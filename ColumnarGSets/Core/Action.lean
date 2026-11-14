@@ -13,25 +13,22 @@ variable [MulAction P (Fin r)] [MulAction K (Fin k)] [MulAction K A]
 
 /-- Acción de `P × K` sobre `Chain A r k`.
 
-  `P` actúa sobre las columnas (`Fin r`), `K` sobre las filas (`Fin k`)
-  y sobre el alfabeto (`A`). La acción es:
-
-    `((π, σ) • c).rows i j = σ • (c.rows (σ⁻¹ • i) (π⁻¹ • j))`.
-
-  Esta es la forma que generaliza la acción JAM:
-  - `π : S_3` permuta las columnas.
-  - `σ : Z/2` permuta las filas (`flip`) y actúa sobre cada token (`sign`).
+  - `P` actúa sobre las columnas (`Fin r`),
+  - `K` actúa sobre las filas (`Fin k`) y sobre el alfabeto (`A`).
 -/
 instance : MulAction (P × K) (Chain A r k) where
-  smul g c :=
-    { rows := fun i j => g.2 • (c.rows (g.2⁻¹ • i) (g.1⁻¹ • j)) }
+  smul g c := ⟨fun i j => g.2 • (c.rows (g.2⁻¹ • i) (g.1⁻¹ • j))⟩
   one_smul c := by
-    ext i j
+    apply Chain.ext
+    funext i j
+    show (1 : K) • (c.rows ((1 : K)⁻¹ • i) ((1 : P)⁻¹ • j)) = c.rows i j
     simp
   mul_smul g h c := by
-    ext i j
-    simp only [Submonoid.smul_def, Prod.smul_mk, Prod.mk_mul_mk, mul_inv_rev,
-               smul_inv_smul, mul_smul, Chain.mk.injEq]
-    rfl
+    apply Chain.ext
+    funext i j
+    show (g.2 * h.2) • (c.rows ((g.2 * h.2)⁻¹ • i) ((g.1 * h.1)⁻¹ • j))
+       = g.2 • (h.2 • (c.rows (h.2⁻¹ • (g.2⁻¹ • i)) (h.1⁻¹ • (g.1⁻¹ • j))))
+    rw [mul_inv_rev, mul_inv_rev]
+    simp only [mul_smul]
 
 end ColumnarGSets.Core
