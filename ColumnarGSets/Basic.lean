@@ -21,7 +21,6 @@ inductive Token (Atom : Type) : Type where
   | pair  : Atom → Atom → Token Atom
   deriving DecidableEq, Repr
 
-/-- Instancia condicional de `Fintype` para `Token Atom`. -/
 instance [Fintype Atom] : Fintype (Token Atom) :=
   Fintype.ofEquiv
     (Unit ⊕ Atom ⊕ Atom ⊕ Atom ⊕ (Atom × Atom))
@@ -53,7 +52,6 @@ abbrev Row (Atom : Type) : Type := Fin 3 → Token Atom
 structure Chain (o : OptionType) (Atom : Type) (k : ℕ) : Type where
   rows : Fin k → Row Atom
 
-/-- Instancia condicional de `Fintype` para `Chain o Atom k`. -/
 instance [Fintype Atom] (o : OptionType) (k : ℕ) : Fintype (Chain o Atom k) :=
   Fintype.ofEquiv
     (Fin k → Row Atom)
@@ -61,6 +59,12 @@ instance [Fintype Atom] (o : OptionType) (k : ℕ) : Fintype (Chain o Atom k) :=
       invFun := fun c => c.rows
       left_inv := by intro _; rfl
       right_inv := by intro c; cases c; rfl }
+
+instance [DecidableEq (Row Atom)] (o : OptionType) (k : ℕ) :
+    DecidableEq (Chain o Atom k) :=
+  fun a b => decidable_of_iff (a.rows = b.rows) ⟨
+    fun h => by cases a; cases b; simp_all,
+    fun h => by subst h; rfl⟩
 
 instance (o : OptionType) (Atom : Type) (k : ℕ) :
     CoeFun (Chain o Atom k) (fun _ => Fin k → Row Atom) :=

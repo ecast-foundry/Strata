@@ -11,6 +11,11 @@ namespace ColumnarGSets
 
 variable {Atom : Type} {k : ℕ} {o : OptionType}
 
+/-- Acción de `S₃` sobre filas por permutación de columnas. -/
+instance : MulAction (Equiv.Perm (Fin 3)) (Row Atom) where
+  smul π r := fun j => r (π.symm j)
+  one_smul r := by funext j; rfl
+  mul_smul π σ r := by funext j; rfl
 /-- El grupo `G = S₃ × ℤ/2`. -/
 abbrev G : Type := Equiv.Perm (Fin 3) × Multiplicative (ZMod 2)
 
