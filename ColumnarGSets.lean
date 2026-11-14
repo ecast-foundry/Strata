@@ -1,7 +1,9 @@
 module
 
 public import ColumnarGSets.Core.Chain
+public import ColumnarGSets.Core.Action
 public import ColumnarGSets.Orbits.Columns
+public import ColumnarGSets.Orbits.Equivalence
 public import ColumnarGSets.Basic
 public import ColumnarGSets.GroupAction
 public import ColumnarGSets.Equivalence
