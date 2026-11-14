@@ -1,21 +1,20 @@
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.ZMod.Basic
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.Tactic
-import ColumnarGSets.Basic
+module
+
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.Tactic
+public import ColumnarGSets.Basic
+
+@[expose] public section
 
 namespace ColumnarGSets
 
 variable {Atom : Type} {k : ℕ} {o : OptionType}
 
-/-- Acción de `S₃` sobre filas por permutación de columnas. -/
-instance : MulAction (Equiv.Perm (Fin 3)) (Row Atom) where
-  smul π r := fun j => r (π.symm j)
-  one_smul r := by funext j; rfl
-  mul_smul π σ r := by funext j; rfl
 /-- El grupo `G = S₃ × ℤ/2`. -/
 abbrev G : Type := Equiv.Perm (Fin 3) × Multiplicative (ZMod 2)
 
@@ -38,6 +37,12 @@ theorem card_G : Fintype.card G = 12 := by
 @[ext] lemma Chain.ext {c₁ c₂ : Chain o Atom k} (h : c₁.rows = c₂.rows) : c₁ = c₂ := by
   cases c₁; cases c₂
   exact congrArg Chain.mk h
+
+/-- Acción de `S₃` sobre filas por permutación de columnas. -/
+instance : MulAction (Equiv.Perm (Fin 3)) (Row Atom) where
+  smul π r := fun j => r (π.symm j)
+  one_smul r := by funext j; rfl
+  mul_smul π σ r := by funext j; rfl
 
 /-- Sign flip on a row. -/
 def Row.sign (r : Row Atom) : Row Atom := fun j => (r j).sign
@@ -84,7 +89,7 @@ def Z2.action (o : OptionType)
     Z2.action o 1 c = c := by
   simp [Z2.action]
 
-/-- **Ley de acción del factor ℤ/2** (cierra el último `sorry` de `GroupAction.lean`). -/
+/-- **Ley de acción del factor ℤ/2**. -/
 lemma Z2.action_mul (o : OptionType)
     (ε₁ ε₂ : Multiplicative (ZMod 2)) (c : Chain o Atom k) :
     Z2.action o (ε₁ * ε₂) c = Z2.action o ε₁ (Z2.action o ε₂ c) := by

@@ -1,5 +1,9 @@
-import ColumnarGSets.Canonical
-import Mathlib.Data.Multiset.Basic
+module
+
+public import ColumnarGSets.Canonical
+public import Mathlib.Data.Multiset.Basic
+
+@[expose] public section
 
 namespace ColumnarGSets
 
@@ -19,7 +23,6 @@ def Chain.cols (a : Chain o Atom k) : Multiset (Column Atom k) :=
 /-- La involución no trivial de ℤ/2 vista como elemento de `G`. -/
 def v : G := (1, Multiplicative.ofAdd (1 : ZMod 2))
 
-/-- `(ofAdd 1).toAdd ≠ 0` en `ZMod 2`. -/
 lemma ofAdd_one_toAdd_ne_zero :
     (Multiplicative.ofAdd (1 : ZMod 2) : Multiplicative (ZMod 2)).toAdd ≠ 0 := by
   decide
@@ -29,7 +32,7 @@ lemma pair_smul_eq (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
     ((π, Multiplicative.ofAdd (1 : ZMod 2)) : G) • a
       = π • Chain.rowSignInvolution o a := by
   show π • Z2.action o (Multiplicative.ofAdd 1) a = π • Chain.rowSignInvolution o a
-  simp [Z2.action, ofAdd_one_toAdd_ne_zero]
+  simp [Z2.action]
 
 /-- El smul de `(π, 1)` sobre `a` es `π • a`. -/
 lemma pair_one_smul_eq (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
@@ -70,9 +73,9 @@ theorem jamEquiv_iff_orbit_union (a b : Chain o Atom k) :
 
 /-- **Teorema 3.10 (`thm:colms`)**: versión multiset.
 
-  TODO: probar. Requiere el puente "multiconjunto igual ⟹ permutación de índices"
-  (resultado estándar sobre `Multiset`/`List.Perm`). La dirección `→` se puede
-  obtener de `jamEquiv_iff_orbit_union` + invarianza de `Chain.cols` bajo `S₃`. -/
+  TODO: probar. Requiere el puente "multiconjunto igual ⟹ permutación de índices".
+  La dirección `→` se obtiene de `jamEquiv_iff_orbit_union` + invarianza de
+  `Chain.cols` bajo `S₃`. -/
 theorem jamEquiv_iff_cols (a b : Chain o Atom k) :
     JamEquiv o a b ↔
     Chain.cols a = Chain.cols b ∨ Chain.cols a = Chain.cols (v • b) := by

@@ -1,7 +1,11 @@
-import ColumnarGSets.KappaOptimal
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic
+module
+
+public import ColumnarGSets.KappaOptimal
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace ColumnarGSets
 
@@ -9,8 +13,7 @@ open Classical
 
 variable {n : ℕ}
 
-/-! ### Modelo semántico para PL (opción 1) -/
-
+/-- Modelo semántico para PL (opción 1). -/
 abbrev AtomPL := Unit
 
 def ValidRowPL (r : Row AtomPL) : Prop :=
@@ -43,7 +46,6 @@ lemma validRowPL_injective : Function.Injective validRowPL := by
   rw [h1] at h2
   cases h2
 
-/-- La acción de `S₃` sobre filas conmuta con `validRowPL`. -/
 lemma validRowPL_smul_S3 (π : Equiv.Perm (Fin 3)) (e : Fin 3) :
     π • validRowPL e = validRowPL (π e) := by
   funext j
@@ -91,8 +93,6 @@ noncomputable instance (n : ℕ) : Fintype (XPL n) := by
 noncomputable instance (n : ℕ) : DecidableEq (XPL n) :=
   Classical.decEq _
 
-/-! ### G-invarianza -/
-
 lemma ValidChainPL_smul_S3 (π : Equiv.Perm (Fin 3)) (c : Chain .planar AtomPL n) :
     ValidChainPL (π • c) ↔ ValidChainPL c := by
   unfold ValidChainPL
@@ -139,8 +139,6 @@ noncomputable instance (n : ℕ) : MulAction G (XPL n) where
     apply Subtype.ext
     show (g * h) • c.val = g • (h • c.val)
     exact mul_smul _ _ _
-
-/-! ### Cardinalidad `|X_n| = 3^n` -/
 
 noncomputable def zeroPos (r : Row AtomPL) (h : ValidRowPL r) : Fin 3 :=
   Classical.choose ((ValidRowPL_iff r).mp h)

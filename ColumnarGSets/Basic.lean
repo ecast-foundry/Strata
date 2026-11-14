@@ -1,14 +1,12 @@
-/-
-  ColumnarGSets/Basic.lean
+module
 
-  Tipos base para el marco JAM.
--/
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Pi
 
-import Mathlib.Data.Fin.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Pi
+@[expose] public section
 
 namespace ColumnarGSets
 

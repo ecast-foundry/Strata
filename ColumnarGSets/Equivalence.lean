@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.GroupAction.Quotient
-import ColumnarGSets.GroupAction
+module
+
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import ColumnarGSets.GroupAction
+
+@[expose] public section
 
 namespace ColumnarGSets
 
