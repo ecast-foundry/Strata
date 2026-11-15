@@ -18,5 +18,6 @@ public import ColumnarGSets.KappaOptimal
 public import ColumnarGSets.Valid
 public import ColumnarGSets.Burnside
 public import ColumnarGSets.Instances.JAM.ValidRows
+public import ColumnarGSets.Burnside.SubgroupClasses
 
 @[expose] public section
