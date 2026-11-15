@@ -2,6 +2,7 @@ module
 
 public import ColumnarGSets.Canonical
 public import Mathlib.Data.Multiset.Basic
+public import Mathlib.Data.List.Basic
 public import Mathlib.Tactic
 
 @[expose] public section
@@ -20,7 +21,7 @@ def Chain.cols (a : Chain o Atom k) : Multiset (Column Atom k) :=
 
 def v : G := (1, Multiplicative.ofAdd (1 : ZMod 2))
 
-/-! ### Lemas básicos de `v` y los pares `(π, σ)` (viejos, usados por `KappaOptimal`) -/
+/-! ### Lemas viejos (usados por KappaOptimal) -/
 
 lemma ofAdd_one_toAdd_ne_zero :
     (Multiplicative.ofAdd (1 : ZMod 2) : Multiplicative (ZMod 2)).toAdd ≠ 0 := by
@@ -30,12 +31,18 @@ lemma pair_smul_eq (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
     ((π, Multiplicative.ofAdd (1 : ZMod 2)) : G) • a
       = π • Chain.rowSignInvolution o a := by
   show π • Z2.action o (Multiplicative.ofAdd 1) a = π • Chain.rowSignInvolution o a
-  simp [Z2.action]
+  have h : Z2.action o (Multiplicative.ofAdd (1 : ZMod 2)) a = a.rowSignInvolution o := by
+    unfold Z2.action
+    simp
+  rw [h]
 
 lemma pair_one_smul_eq (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
     ((π, (1 : Multiplicative (ZMod 2))) : G) • a = π • a := by
   show π • Z2.action o 1 a = π • a
-  simp
+  have h : Z2.action o (1 : Multiplicative (ZMod 2)) a = a := by
+    unfold Z2.action
+    simp
+  rw [h]
 
 @[simp] lemma v_smul (a : Chain o Atom k) :
     v • a = a.rowSignInvolution o := by
@@ -43,8 +50,6 @@ lemma pair_one_smul_eq (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
   rw [hv, pair_smul_eq]
   simp
 
-/-- Descomposición orbital: la órbita de `G` es la unión de las `S₃`-órbitas
-  de `a` y `v • a`. **Usado por `KappaOptimal.lean`.** -/
 theorem jamEquiv_iff_orbit_union (a b : Chain o Atom k) :
     JamEquiv o a b ↔
     (∃ π : Equiv.Perm (Fin 3), π • a = b) ∨
@@ -70,7 +75,7 @@ theorem jamEquiv_iff_orbit_union (a b : Chain o Atom k) :
 /-! ### `fin3_perm_of_perm` vía `decide` (con `revert`) -/
 
 lemma fin3_perm_of_perm (π : Equiv.Perm (Fin 3)) :
-    [π.symm 0, π.symm 1, π.symm 2].Perm [0, 1, 2] := by
+    List.Perm [π.symm 0, π.symm 1, π.symm 2] [0, 1, 2] := by
   revert π
   decide
 
@@ -124,12 +129,43 @@ lemma v_sq : v * v = 1 := by
       = (1 : Multiplicative (ZMod 2)) := by decide
   rw [mul_one, h2]
 
-/-! ### Sub-lema pendiente: extracción multiset → permutación -/
+/-! ### El puente `List.Perm → Equiv.Perm`
+
+  **Problema puro sobre listas**, aislado de Chains y grupos. Recibe
+  `a, b : Fin 3 → α` y una prueba de que las listas
+  `[a 0, a 1, a 2]` y `[b 0, b 1, b 2]` son permutaciones.
+  Devuelve `π : Equiv.Perm (Fin 3)` con `a (π.symm i) = b i` para todo `i`.
+
+  Algoritmo de matching (por casos, tamaño 3):
+  1. Encontrar `j₀ ∈ {0,1,2}` con `a j₀ = b 0` (existe por `h`).
+  2. Encontrar `j₁ ∈ {0,1,2}\{j₀}` con `a j₁ = b 1`.
+  3. `j₂` = el restante.
+  4. `π = {j₀ ↦ 0, j₁ ↦ 1, j₂ ↦ 2}`.
+
+  La prueba de correctitud requiere manejar los casos de duplicados. -/
+
+lemma exists_perm_of_list_perm
+    {α : Type} (a b : Fin 3 → α)
+    (h : List.Perm [a 0, a 1, a 2] [b 0, b 1, b 2]) :
+    ∃ π : Equiv.Perm (Fin 3), ∀ i, a (π.symm i) = b i := by
+  sorry
+
+/-! ### `exists_perm_of_cols_eq` cerrado módulo `exists_perm_of_list_perm` -/
 
 lemma exists_perm_of_cols_eq (a b : Chain o Atom k)
     (h : Chain.cols a = Chain.cols b) :
     ∃ π : Equiv.Perm (Fin 3), ((π, (1 : Multiplicative (ZMod 2))) : G) • a = b := by
-  sorry
+  have h_perm : List.Perm [a.column 0, a.column 1, a.column 2]
+                          [b.column 0, b.column 1, b.column 2] :=
+    Multiset.coe_eq_coe.mp h
+  obtain ⟨π, hπ⟩ := exists_perm_of_list_perm a.column b.column h_perm
+  refine ⟨π, ?_⟩
+  apply Chain.ext
+  funext i j
+  have hcol : ((π, (1 : Multiplicative (ZMod 2))) • a).column j = b.column j := by
+    rw [column_smul_fst π a j]
+    exact hπ j
+  exact congrFun hcol i
 
 /-! ### Teorema principal -/
 

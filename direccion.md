@@ -59,37 +59,48 @@ de `piLexLe`** (`refl`, `antisymm`, `total`, `trans`), evitando duplicar pruebas
 ### Verificado
 
 - `Core.Chain`: estructura base con `Fintype`, `CoeFun`, `ext`.
-- `Core.Action`: `MulAction (P x K) (Chain A r k)`.
-- `Core.Order`: `piLexLe` con sus 4 propiedades. `chainLexLe` **como función
-  computable** con `refl` probado.
+- `Core.Action`: `MulAction (P × K) (Chain A r k)`.
+- `Core.Order`: `piLexLe` con sus 4 propiedades. `chainLexLe` como función
+  computable con `refl` probado.
 - `Orbits.Columns`: `Chain.column` y `Chain.cols` sobre `Fin r`.
 - `Orbits.Equivalence`: `OrbitEquiv` y sus 3 propiedades.
-- `Canonical.Computable`: `kappaComputable` con `foldr`.
+- `Canonical.Computable`: `κComputable` con `foldr`.
 - `Instances.JAM`: `Token Unit`, `P = Equiv.Perm (Fin 3)`, `K = Bool`,
   `LinearOrder (Token Unit)`, `allElems` (12 elementos).
 - **Validación numérica PL**: `numOrbitsPL n = 2, 4, 10` para `n = 2, 3, 4`.
 
-### Pendiente
+### `jamEquiv_iff_cols` (Teorema 3.10)
 
-- **`jamEquiv_iff_cols`** (1 `sorry`): puente multiset↔permutación. Requiere
-  probar que `{a.column 0, a.column 1, a.column 2} = {b.column 0, b.column 1, b.column 2}`
-  implica la existencia de `π : Equiv.Perm (Fin 3)` con `b.column j = a.column (π j)`.
-  Trabajo: 1-2 horas.
+Cerrado módulo **1 `sorry` aislado** en `exists_perm_of_cols_eq`.
 
-- **`native_decide` para `n = 5..8`**: requiere `lean_exe` con `supportInterpreter := true`.
-  La configuración no está resuelta todavía (Lake 4.35 tiene peculiaridades).
-  Alternativa: precomputar los valores externamente y añadir como `example`
-  con `decide` sobre literales.
+**Probados** (sin `sorry`):
+- `fin3_perm_of_perm`: `[π.symm 0, π.symm 1, π.symm 2]` es permutación de `[0,1,2]`.
+- `multiset_perm_of_perm`: `{f (π.symm j)} = {f j}` como multiconjuntos.
+- `column_smul_fst`: `((π, 1) • a).column j = a.column (π.symm j)`.
+- `cols_smul_perm`: `cols ((π, 1) • a) = cols a`.
+- `v_mul_pi_v`: `v * (π, ofAdd 1) = (π, 1)`.
+- `v_mul_pi_one`: `v * (π, 1) = (π, ofAdd 1)`.
+- `v_sq`: `v * v = 1`.
+- `jamEquiv_iff_cols`: dirección (⇒) completa; (⇐) completa módulo
+  `exists_perm_of_cols_eq`.
 
+**Pendiente** (1 `sorry`):
+- `exists_perm_of_cols_eq`: si `cols a = cols b`, existe `π` con
+  `(π, 1) • a = b`. Es el "puente multiset ↔ permutación". Requiere
+  convertir `Multiset` a `List`, extraer `Equiv.Perm (Fin 3)` vía
+  `List.Perm`, y verificar la acción sobre `Chain`. Trabajo: 1-2 horas.
+
+### Pendiente (deuda)
+
+- **`exists_perm_of_cols_eq`**: 1-2 horas (1 `sorry`).
+- **`native_decide` para `n = 5..8`**: configuración Lake con `supportInterpreter`.
+  O alternativamente precomputar externamente y añadir como `example` con
+  `decide` sobre literales.
 - **Modelo BU**: instancia alternativa con `Z2.signSmul` (sign flip real).
-  Requiere una segunda copia de `Instances.lean` con `K` que sign-flipea.
-
+  Requiere una copia de `Instances.lean` con `K` que sign-flipea.
 - **Lemas estructurales de `chainLexLe`**: `antisymm`, `total`, `trans` sobre
-  `Chain A r k`. Se pueden probar por composición de los `piLexLe_*`, con un
-  poco de trabajo. No bloquean `native_decide`.
-
+  `Chain A r k`. Composición de `piLexLe_*` con trabajo medio.
 - **Instancia `LinearOrder (Chain A r k)`**: depende de los 3 lemas anteriores.
-  API de `LinearOrder` en Lean 4.35 cambió (`lt_iff_le_not_ge` vs `lt_iff_le_not_le`).
 
 ## 4. Comandos
 
@@ -108,8 +119,7 @@ lake env lean ColumnarGSets/Instances/JAM/Diagnose.lean
 
 | Item | Dificultad | Bloquea |
 |---|---|---|
-| `jamEquiv_iff_cols` | Media-alta | Teorema 3.10 completo |
+| `exists_perm_of_cols_eq` | Media (1-2 h) | Teorema 3.10 completo |
 | `native_decide` para `n=5..8` | Configuración Lake | Validación numérica completa |
 | Modelo BU con sign flip | Media | Validación BU |
 | `chainLexLe_antisymm/total/trans` | Media | Instancia `LinearOrder (Chain)` |
-
