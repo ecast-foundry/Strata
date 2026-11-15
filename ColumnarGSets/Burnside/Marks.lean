@@ -9,6 +9,91 @@ public import Mathlib.Tactic
 
 set_option maxRecDepth 100000
 
+/-!
+# Marks: fixed-point counts for the 4 binary JAM options
+
+This module formalizes the paper's Table 4 (`tab:fixed`): the number of
+fixed points `|Fix(g)|` for each of the 6 conjugacy classes of `G` and
+each of the 4 binary JAM options (PL, BPL, BU, BBU), for `n = 2` and
+`n = 3`.
+
+## Main definitions
+
+- `GBool := JAMP × JAMK`: the concrete JAM group (with `JAMK = Bool`).
+- `repE_L, repV_L, repTau_L, repTauV_L, repOmega_L, repOmegaV_L`: the
+  6 conjugacy class representatives, local `abbrev` versions of the
+  global `rep*` from `SubgroupClasses.lean` (see ADR-0006 for the
+  rationale).
+- `mkRowL`, `tokenEqBool1`, `tokenEqBool2`, `chainEqBool1`,
+  `chainEqBool2`, `allFunsQ`, `applyG'`, `signFn2`: local computable
+  helpers, used to enumerate and compare chains without relying on
+  non-computable Mathlib instances.
+- `allFunsPL, allFunsBPL, allFunsBU, allFunsBBU`: enumerations of the
+  valid chains for each option, for `n` arbitrary.
+- `fixCountPL, fixCountBPL, fixCountBU, fixCountBBU`: the fixed-point
+  counts `|Fix(g) ∩ X_n|` for each option, for `g` and `n` arbitrary.
+
+## Main results
+
+- **48 verifications of `tab:fixed`**: 4 options × 6 classes × 2 values
+  of `n` (2 and 3), all proved by `native_decide`. Each verification is
+  stated as an `example : fixCountX repY_L n = value`.
+
+## Implementation notes
+
+**The `_L` suffix** on the representatives (`repE_L`, etc.) indicates a
+**local copy** of the global `repE` (from `SubgroupClasses.lean`). The
+reason is that `native_decide` cannot access cross-module `def`s from its
+`meta` context (see ADR-0006). The local copies are `abbrev`, which forces
+inlining and makes `native_decide` work.
+
+**The `applyG'` function** is a **manual, computable** version of the
+group action, which avoids `MulAction` (which would drag in non-computable
+instances). It takes a `signFn` parameter (trivial for PL/BPL, `Token.sign`
+for BU/BBU), which allows the same `applyG'` to implement the planar and
+buckled actions. See ADR-0002 for the planar/buckled distinction.
+
+**The `signFn2` function** for BU/BBU is defined with an **inline `match`**
+on the 5 constructors of `Token`, not via `Token.sign`. The reason is
+that `Token.sign` is a `def` (not a native `match`), and `native_decide`
+cannot access it. See ADR-0006.
+
+**The 4 enumerations** `allFunsPL`, `allFunsBPL`, `allFunsBU`, `allFunsBBU`
+are defined as `allFunsQ n q` for `q = 3, 6, 6, 12` respectively (the
+`q` values are the cardinalities of the valid row sets, from
+`Instances/JAM/ValidRows.lean`).
+
+**The 48 verifications match the paper's `tab:fixed`** exactly. The
+expected values are:
+- PL: `e ↦ 3^n`, `v ↦ 3^⌈n/2⌉`, `τ ↦ 1`, `τv ↦ 3^⌈(n-1)/2⌉`,
+  `ω ↦ 0`, `ωv ↦ 0`.
+- BPL: `e ↦ 6^n`, `v ↦ 6^⌈n/2⌉`, `τ ↦ 0`, `τv ↦ 6^(n/2)` (n even) or 0
+  (n odd), `ω ↦ 0`, `ωv ↦ 0`.
+- BU: `e ↦ 6^n`, `v ↦ 6^(n/2)` (n even) or 0 (n odd), `τ ↦ 0`,
+  `τv ↦ 6^(n/2)` (n even) or `2 · 6^((n-1)/2)` (n odd), `ω ↦ 0`,
+  `ωv ↦ 0`.
+- BBU: `e ↦ 12^n`, `v ↦ 12^(n/2)` (n even) or 0 (n odd), `τ ↦ 0`,
+  `τv ↦ 12^(n/2)` (n even) or 0 (n odd), `ω ↦ 0`, `ωv ↦ 0`.
+
+**The `n = 4` case** is feasible but not included in this module, to
+keep the build time manageable. Extending to `n = 4` is a matter of
+adding more `example` lines with `native_decide`.
+
+## References
+
+- Paper §5, Lemma 5.4 (`lem:fixed`).
+- Paper §5, Table 4 (`tab:fixed`).
+- [ADR-0002](../../../docs/adr/0002-planar-buckled-distinction.md): the
+  planar/buckled distinction, implemented via `signFn2` vs trivial sign.
+- [ADR-0006](../../../docs/adr/0006-local-abbrev-for-native-decide.md):
+  the local `_L` abbreviations and the `signFn2` inline match.
+- [ADR-0009](../../../docs/adr/0009-subgroup-classes-explicit.md): the
+  explicit conjugacy classes.
+- [ADR-0010](../../../docs/adr/0010-marks-tab-fixed.md): the numerical
+  verification of `tab:fixed`.
+- Related: `Burnside/SubgroupClasses.lean`, `Burnside/Enumeration.lean`.
+-/
+
 @[expose] public section
 
 namespace ColumnarGSets.Burnside
