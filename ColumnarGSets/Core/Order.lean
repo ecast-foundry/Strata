@@ -226,4 +226,34 @@ lemma chainLexLe_trans [LinearOrder A] {a b c : Chain A r k}
     chainLexLe a c = true :=
   chainLexLe_go_trans k hab hbc
 
+/-! ### Instancia `LinearOrder (Chain A r k)` -/
+
+/-- `chainLexLe` como relación de orden. -/
+instance [LinearOrder A] : LinearOrder (Chain A r k) where
+  le a b := chainLexLe a b = true
+  lt a b := chainLexLe a b = true ∧ chainLexLe b a = false
+  le_refl := chainLexLe_refl
+  le_trans := fun _ _ _ => chainLexLe_trans
+  le_antisymm := fun _ _ => chainLexLe_antisymm
+  le_total := chainLexLe_total
+  toDecidableLE := fun a b => decEq (chainLexLe a b) true
+  lt_iff_le_not_ge := by
+    intro a b
+    constructor
+    · rintro ⟨h1, h2⟩
+      refine ⟨h1, ?_⟩
+      intro h3
+      rw [h3] at h2
+      exact Bool.noConfusion h2
+    · rintro ⟨h1, h2⟩
+      refine ⟨h1, ?_⟩
+      by_contra h3
+      -- h3 : ¬chainLexLe b a = false
+      -- Por Bool, esto es chainLexLe b a = true
+      have h3' : chainLexLe b a = true := by
+        cases h : chainLexLe b a
+        · exact absurd h h3
+        · rfl
+      exact h2 h3'
+
 end ColumnarGSets.Core
