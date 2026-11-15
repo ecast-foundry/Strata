@@ -101,29 +101,129 @@ lemma piLexLe_trans [LinearOrder A] {n : ℕ} {a b c : Fin n → A}
 
 /-! ### Comparación lexicográfica sobre `Chain A r k` -/
 
+def chainLexLe_go [LinearOrder A] :
+    ∀ m, (Fin m → Fin r → A) → (Fin m → Fin r → A) → Bool
+  | 0, _, _ => true
+  | m + 1, a, b =>
+    if piLexLe (fun j => a 0 j) (fun j => b 0 j) = true then
+      if piLexLe (fun j => b 0 j) (fun j => a 0 j) = true then
+        chainLexLe_go m (fun (i : Fin m) => a i.succ) (fun (i : Fin m) => b i.succ)
+      else true
+    else false
+
+lemma chainLexLe_go_succ [LinearOrder A] {m : ℕ}
+    (a b : Fin (m+1) → Fin r → A) :
+    chainLexLe_go (m+1) a b =
+      (if piLexLe (fun j => a 0 j) (fun j => b 0 j) = true then
+        (if piLexLe (fun j => b 0 j) (fun j => a 0 j) = true then
+          chainLexLe_go m (fun (i : Fin m) => a i.succ) (fun (i : Fin m) => b i.succ)
+        else true)
+      else false) := rfl
+
 def chainLexLe [LinearOrder A] (a b : Chain A r k) : Bool :=
   chainLexLe_go k a.rows b.rows
-where
-  chainLexLe_go : ∀ m, (Fin m → Fin r → A) → (Fin m → Fin r → A) → Bool
-    | 0, _, _ => true
-    | m + 1, a, b =>
-      if piLexLe (fun j => a 0 j) (fun j => b 0 j) = true then
-        if piLexLe (fun j => b 0 j) (fun j => a 0 j) = true then
-          chainLexLe_go m (fun (i : Fin m) => a i.succ) (fun (i : Fin m) => b i.succ)
-        else true
-      else false
 
 lemma chainLexLe_refl [LinearOrder A] (a : Chain A r k) :
     chainLexLe a a = true := by
   suffices h : ∀ (m : ℕ) (b : Fin m → Fin r → A),
-      chainLexLe.chainLexLe_go m b b = true from h k a.rows
+      chainLexLe_go m b b = true from h k a.rows
   intro m
   induction m with
   | zero => intro _; rfl
   | succ n ih =>
     intro b
-    unfold chainLexLe.chainLexLe_go
-    rw [ite_eq_left (piLexLe_refl _), ite_eq_left (piLexLe_refl _)]
+    rw [chainLexLe_go_succ, ite_eq_left (piLexLe_refl _), ite_eq_left (piLexLe_refl _)]
     exact ih _
+
+lemma chainLexLe_go_antisymm [LinearOrder A] :
+    ∀ (m : ℕ) {a b : Fin m → Fin r → A},
+      chainLexLe_go m a b = true → chainLexLe_go m b a = true → a = b
+  | 0, _, _, _, _ => by funext i; exact Fin.elim0 i
+  | m + 1, a, b, hab, hba => by
+    rw [chainLexLe_go_succ] at hab hba
+    by_cases h1 : piLexLe (fun j => a 0 j) (fun j => b 0 j) = true
+    · rw [ite_eq_left h1] at hab
+      by_cases h2 : piLexLe (fun j => b 0 j) (fun j => a 0 j) = true
+      · rw [ite_eq_left h2] at hab
+        rw [ite_eq_left h2, ite_eq_left h1] at hba
+        have hrow : (fun j => a 0 j) = (fun j => b 0 j) := piLexLe_antisymm h1 h2
+        have htail : (fun i : Fin m => a i.succ) = (fun i : Fin m => b i.succ) :=
+          chainLexLe_go_antisymm m hab hba
+        funext i j
+        refine Fin.cases ?_ (fun k => ?_) i
+        · exact congrFun hrow j
+        · exact congrFun (congrFun htail k) j
+      · rw [ite_eq_right h2] at hab
+        rw [ite_eq_right h2] at hba
+        exact absurd hba (by decide)
+    · rw [ite_eq_right h1] at hab
+      exact absurd hab (by decide)
+
+lemma chainLexLe_go_total [LinearOrder A] :
+    ∀ (m : ℕ) (a b : Fin m → Fin r → A),
+      chainLexLe_go m a b = true ∨ chainLexLe_go m b a = true
+  | 0, _, _ => Or.inl rfl
+  | m + 1, a, b => by
+    by_cases h1 : piLexLe (fun j => a 0 j) (fun j => b 0 j) = true
+    · by_cases h2 : piLexLe (fun j => b 0 j) (fun j => a 0 j) = true
+      · -- h1 ∧ h2: recursión sobre las colas
+        rw [chainLexLe_go_succ]
+        rw [ite_eq_left h1, ite_eq_left h2]
+        rw [chainLexLe_go_succ]
+        rw [ite_eq_left h2, ite_eq_left h1]
+        exact chainLexLe_go_total m _ _
+      · -- h1 ∧ ¬h2: chainLexLe a b = true
+        left
+        rw [chainLexLe_go_succ, ite_eq_left h1, ite_eq_right h2]
+    · -- ¬h1: chainLexLe b a = true
+      right
+      have h1' : piLexLe (fun j => b 0 j) (fun j => a 0 j) = true := by
+        rcases piLexLe_total (fun j => a 0 j) (fun j => b 0 j) with h | h
+        · exact absurd h h1
+        · exact h
+      rw [chainLexLe_go_succ, ite_eq_left h1']
+      by_cases h2' : piLexLe (fun j => a 0 j) (fun j => b 0 j) = true
+      · exact absurd h2' h1
+      · rw [ite_eq_right h2']
+
+lemma chainLexLe_go_trans [LinearOrder A] :
+    ∀ (m : ℕ) {a b c : Fin m → Fin r → A},
+      chainLexLe_go m a b = true → chainLexLe_go m b c = true →
+      chainLexLe_go m a c = true
+  | 0, _, _, _, _, _ => rfl
+  | m + 1, a, b, c, hab, hbc => by
+    rw [chainLexLe_go_succ] at hab hbc ⊢
+    by_cases h1 : piLexLe (fun j => a 0 j) (fun j => b 0 j) = true
+    · rw [ite_eq_left h1] at hab
+      by_cases h2 : piLexLe (fun j => b 0 j) (fun j => c 0 j) = true
+      · rw [ite_eq_left h2] at hbc
+        rw [ite_eq_left (piLexLe_trans h1 h2)]
+        by_cases h3 : piLexLe (fun j => c 0 j) (fun j => a 0 j) = true
+        · rw [ite_eq_left h3]
+          have hba : piLexLe (fun j => b 0 j) (fun j => a 0 j) = true :=
+            piLexLe_trans h2 h3
+          have hcb : piLexLe (fun j => c 0 j) (fun j => b 0 j) = true :=
+            piLexLe_trans h3 h1
+          rw [ite_eq_left hba] at hab
+          rw [ite_eq_left hcb] at hbc
+          exact chainLexLe_go_trans m hab hbc
+        · rw [ite_eq_right h3]
+      · rw [ite_eq_right h2] at hbc
+        exact absurd hbc (by decide)
+    · rw [ite_eq_right h1] at hab
+      exact absurd hab (by decide)
+
+lemma chainLexLe_antisymm [LinearOrder A] {a b : Chain A r k}
+    (hab : chainLexLe a b = true) (hba : chainLexLe b a = true) : a = b :=
+  Chain.ext (chainLexLe_go_antisymm k hab hba)
+
+lemma chainLexLe_total [LinearOrder A] (a b : Chain A r k) :
+    chainLexLe a b = true ∨ chainLexLe b a = true :=
+  chainLexLe_go_total k a.rows b.rows
+
+lemma chainLexLe_trans [LinearOrder A] {a b c : Chain A r k}
+    (hab : chainLexLe a b = true) (hbc : chainLexLe b c = true) :
+    chainLexLe a c = true :=
+  chainLexLe_go_trans k hab hbc
 
 end ColumnarGSets.Core
