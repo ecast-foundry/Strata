@@ -17,5 +17,6 @@ public import ColumnarGSets.ColumnMultisets
 public import ColumnarGSets.KappaOptimal
 public import ColumnarGSets.Valid
 public import ColumnarGSets.Burnside
+public import ColumnarGSets.Instances.JAM.ValidRows
 
 @[expose] public section

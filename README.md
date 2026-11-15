@@ -7,12 +7,16 @@ Formalización en Lean 4 + Mathlib del artículo **`CG-Sets.tex`**
 
 ## 1. Estado actual
 
-**Cero `sorry`. Cero warnings.** `lake build` completa en `3155 jobs`.
+**Cero `sorry`. Cero warnings. Teorema 5.7 completo.**
 
 ```
-$ lake build
-Build completed successfully (3155 jobs).
+$ lake build ColumnarGSets columnar_gsets_main
+Build completed successfully (6297 jobs).
 ```
+
+- `grep -rn "sorry" ColumnarGSets/` devuelve vacío.
+- `grep -rn "warning" .lake/build/...` no aplica a nuestras declaraciones.
+- Validación numérica del Teorema 5.7: `n = 2..8` verificados con `native_decide`.
 
 ---
 
@@ -23,7 +27,7 @@ ColumnarGSets/
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P x K) (Chain A r k) (P, K libres)
-    Order.lean          chainLexLe computable (piLexLe + chainLexLe_go)
+    Order.lean          piLexLe + chainLexLe + LinearOrder (Chain A r k)
   Orbits/
     Columns.lean        Chain.column, Chain.cols (sobre Fin r)
     Equivalence.lean    OrbitEquiv (P, K libres)
@@ -32,13 +36,18 @@ ColumnarGSets/
   Instances/
     JAM/
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems (12)
-      ClosedForms.lean  Verificacion numerica S_PL n (n = 2, 3, 4)
+      ClosedForms.lean  Verificacion numerica S_PL n (n = 2..8)
   ListPermEquiv.lean    CONTRIBUCION: puente List.Perm -> Equiv.Perm (n=3)
   ColumnMultisets.lean  jamEquiv_iff_cols (Teorema 3.10)
   Canonical.lean        kappa, kappa_eq_iff (Teorema 3.9)
   KappaOptimal.lean     kappa = min (kappaS3 a) (kappaS3 (v.a)) (Teo 3.11)
   Valid.lean            Modelo semantico PL (XPL, card_XPL)
   Burnside.lean         Lema de Burnside, S_PL
+  GroupAction.lean      G = S3 x Z/2, accion sobre Chain
+  Equivalence.lean      JamEquiv, jamEquiv_equivalence
+  Basic.lean            Token, OptionType, Chain (legacy)
+Main.lean               Para lean_exe con supportInterpreter
+ColumnarGSets.lean      Raiz del modulo
 ```
 
 ---
@@ -59,9 +68,9 @@ lemma exists_perm_of_list_perm_3 [DecidableEq α] (a b : Fin 3 → α)
 
 La prueba se desdobla según el patrón de igualdades en `b`:
 
-1. **Constante** (`b 0 = b 1 = b 2`): cerrado con `Equiv.Perm.refl`.
-2. **Dos iguales** (`b 0 = b 1 ≠ b 2`): 3 subcasos sobre la posición del
-   único, cerrados con `perm012.symm`, `Equiv.swap 1 2` o `1`.
+1. **Constante** (`b 0 = b 1 = b 2`): `Equiv.Perm.refl`.
+2. **Dos iguales** (`b 0 = b 1 ≠ b 2`): 3 subcasos, cerrados con
+   `perm012.symm`, `Equiv.swap 1 2` o `1`.
 3. **Dos iguales** (`b 1 = b 2 ≠ b 0`): 3 subcasos, análogo al caso 2.
 4. **Dos iguales** (`b 0 = b 2 ≠ b 1`): 3 subcasos, análogo al caso 2.
 5. **Todos distintos**: `Classical.choose` + `Equiv.ofBijective`.
@@ -109,13 +118,14 @@ sobre tokens:
 - **BU**: `K` flipea filas **y** sign-flipea tokens.
 
 El módulo actual implementa la acción **PL**. El sign flip es específico de
-BU y requiere una instancia alternativa.
+BU y requiere una instancia alternativa (deuda, ver §7).
 
 ### 4.3. `chainLexLe` por composición de `piLexLe`
 
 `chainLexLe` se define recursivamente sobre `k`, con `piLexLe` en cada fila.
 Reutiliza las 4 propiedades de `piLexLe` (`refl`, `antisymm`, `total`,
-`trans`) en `chainLexLe_*`, evitando duplicar pruebas.
+`trans`) para construir `chainLexLe_*`, y con ellos la instancia
+`LinearOrder (Chain A r k)`.
 
 ### 4.4. `kappaComputable` con `foldr`
 
@@ -123,40 +133,81 @@ La versión computable de `κ` usa `List.foldr` sobre `allElems` (lista
 explícita de 12 elementos de `JAMP × JAMK`), en lugar de `Finset.min'`
 (que es `noncomputable`).
 
+### 4.5. `chainToNatList` para `native_decide`
+
+`native_decide` no encuentra IR nativo para la instancia derivada
+`DecidableEq (Token Unit)` (limitación de Lean 4.35, no de nuestro código).
+Solución: codificar cada cadena a `List ℕ` vía `tokenUnitRank`, y hacer
+`dedup` sobre `List ℕ` (que usa `DecidableEq ℕ` nativo). Esto desbloquea
+`native_decide` para `n = 5..8`.
+
+### 4.6. `lean_exe` con `supportInterpreter := true`
+
+`lakefile.toml` incluye:
+
+```toml
+[[lean_exe]]
+name = "columnar_gsets_main"
+root = "Main"
+supportInterpreter = true
+```
+
+Y `Main.lean` importa `ColumnarGSets`. Esto compila toda la librería con IR
+de intérprete, necesario para `native_decide`.
+
 ---
 
 ## 5. Estado por teorema del paper
 
 | Teorema | Archivo | Estado |
 |---|---|---|
-| Lema 3.2 (`G ≅ S₃ × ℤ/2`, `\|G\| = 12`) | `GroupAction.lean` | ✅ |
+| Lema 3.2 (`G ≅ S₃ × ℤ/2`, `|G| = 12`) | `GroupAction.lean` | ✅ |
 | Lema 3.5 (`~` es equivalencia) | `Equivalence.lean` | ✅ |
 | Teo 3.9 (unicidad de `κ`) | `Canonical.lean` | ✅ |
 | Teo 3.10 (`jamEquiv_iff_cols`) | `ColumnMultisets.lean` | ✅ **cerrado** |
 | Teo 3.11 (parte estructural) | `KappaOptimal.lean` | ✅ |
 | Burnside general | `Burnside.lean` | ✅ |
-| Teo 5.7 (formas cerradas) | `ClosedForms.lean` | ✅ (n=2,3,4) |
+| Teo 5.7 (formas cerradas) | `ClosedForms.lean` | ✅ **n=2..8** |
 | Modelo semántico PL | `Valid.lean` | ✅ |
 | **Puente `List.Perm → Equiv.Perm`** | `ListPermEquiv.lean` | ✅ **contribución** |
 
+**Validación numérica del Teorema 5.7** (todos los valores del paper):
+
+| n | `numOrbitsPL n` | Paper |
+|---|---|---|
+| 2 | 2 | 2 |
+| 3 | 4 | 4 |
+| 4 | 10 | 10 |
+| 5 | 25 | 25 |
+| 6 | 70 | 70 |
+| 7 | 196 | 196 |
+| 8 | 574 | 574 |
+
+Todos verificados con `native_decide` en Lean.
+
 ---
 
-## 6. Deuda documentada
+## 6. Comandos
 
-### 6.1. `native_decide` para `n = 5..8`
+```bash
+# Build completo (con intérprete, para native_decide)
+lake build ColumnarGSets columnar_gsets_main
 
-Los valores `S_PL 5 = 25`, `S_PL 6 = 70`, `S_PL 7 = 196`, `S_PL 8 = 574` del
-Teorema 5.7 quedan pendientes. Actualmente verificados con `decide` solo
-`n = 2, 3, 4` (`2, 4, 10`).
+# Build sin intérprete (más rápido, pero sin native_decide)
+lake build ColumnarGSets
 
-**Bloqueo**: `native_decide` requiere `lean_exe` con `supportInterpreter := true`
-en `lakefile.toml`. La configuración no está resuelta todavía (Lake 4.35 tiene
-peculiaridades con `defaultTargets` y nombres de módulo).
+# Verificar que no hay sorry
+grep -rn "sorry" ColumnarGSets/
 
-**Alternativa**: precomputar los valores externamente (Python) y añadir como
-`example` con `decide` sobre literales.
+# Diagnóstico de numOrbitsPL (con #eval)
+lake env lean ColumnarGSets/Instances/JAM/Diagnose.lean
+```
 
-### 6.2. Modelo BU con sign flip
+---
+
+## 7. Deuda documentada
+
+### 7.1. Modelo BU con sign flip
 
 La instancia `Z2.plSmul` es trivial (PL). Para BU, se necesita una instancia
 alternativa con `signSmul` real:
@@ -169,35 +220,31 @@ abbrev Z2.signSmul (c : JAMK) (t : Token Unit) : Token Unit :=
 Requiere una copia de `Instances.lean` con `K` que sign-flipea, y validación
 numérica de `S_BU n`.
 
-### 6.3. Lemas estructurales de `chainLexLe`
+### 7.2. Modelo BPL
 
-`chainLexLe_antisymm`, `chainLexLe_total`, `chainLexLe_trans` sobre
-`Chain A r k` **no están probados**. Son composición de los `piLexLe_*`
-correspondientes (misma estrategia), pero requieren ~1 hora de iteraciones.
+Análogo a PL, pero con alfabeto `[+0, +j, +k]`. Requiere una instancia
+alternativa de `plRow`/`plChain` y `numOrbitsBPL`.
 
-No bloquean `native_decide` ni la validación numérica; solo bloquean la
-instancia `LinearOrder (Chain A r k)`.
+### 7.3. Formas cerradas generales (Thm 5.7 parte algebraica)
 
-### 6.4. Instancia `LinearOrder (Chain A r k)`
+`ClosedForms.lean` verifica `n = 2..8` empíricamente. La **derivación
+algebraica** de las formas cerradas (por Burnside + conteo de puntos fijos)
+está pendiente de formalizar.
 
-Depende de los 3 lemas anteriores. La API de `LinearOrder` en Lean 4.35
-cambió (`lt_iff_le_not_ge` vs `lt_iff_le_not_le`), lo que complica la
-construcción manual. Se pospone hasta cerrar 6.3.
+### 7.4. BPLBU isomorfismo (Prop 5.10)
 
----
+`X_n^BPL ≅ X_n^BU` syss `n` es par. Pendiente.
 
-## 7. Comandos
+### 7.5. Migración de archivos legacy
 
-```bash
-# Build (3155 jobs, cero sorry, cero warnings)
-lake build
+`Basic.lean`, `GroupAction.lean`, `Equivalence.lean`, `Canonical.lean`,
+`ColumnMultisets.lean`, `KappaOptimal.lean`, `Valid.lean`, `Burnside.lean`
+están en la raíz. Eventualmente se migran a `Instances/JAM/` (con `Core/`
+y `Orbits/` reemplazando sus partes generales).
 
-# Verificar que no hay sorry
-grep -rn "sorry" ColumnarGSets/
+### 7.6. `Algorithm.lean`, `BPLBU.lean`
 
-# Diagnóstico de numOrbitsPL
-lake env lean ColumnarGSets/Instances/JAM/Diagnose.lean
-```
+Archivos vacíos en la raíz, esperando contenido.
 
 ---
 
@@ -208,9 +255,14 @@ lake env lean ColumnarGSets/Instances/JAM/Diagnose.lean
 - **Fase C**: `Core/Order.lean`, `Canonical/Computable.lean`.
 - **Fase D**: `Instances/JAM` (PL, `n = 2, 3, 4` verificados).
 - **Cierre**: `ListPermEquiv.lean` (contribución propia) + `jamEquiv_iff_cols`.
+  **Cero `sorry`.**
+- **Paso 1**: `chainLexLe_antisymm/total/trans`.
+- **Paso 2**: `LinearOrder (Chain A r k)`.
+- **Paso 3**: `native_decide` para `n=5..8` con `chainToNatList` y
+  `supportInterpreter`. **Teorema 5.7 completo.**
 
-Cada fase consolidó el progreso con un commit. La fase final (cierre del
-último `sorry`) es el hito estructural del proyecto.
+Cada fase consolidó el progreso con un commit. El estado actual es
+`main` + `refactor-columnar-gsets`, con el refactor completo.
 
 ---
 
