@@ -1,0 +1,82 @@
+# ADR 0010: Marks table (`tab:fixed`) verified numerically
+
+## Status
+Accepted
+
+## Context
+
+The paper (§5, `tab:fixed`) gives the fixed-point counts `|Fix(g)|` for
+each conjugacy class of `G` and each of the 4 binary options (PL, BPL, BU,
+BBU):
+
+| Class | PL | BPL | BU | BBU |
+|---|---|---|---|---|
+| `e` | `3^n` | `6^n` | `6^n` | `12^n` |
+| `v` | `3^⌈n/2⌉` | `6^⌈n/2⌉` | `6^(n/2)` / `0` | `12^(n/2)` / `0` |
+| `τ` | `1` | `0` | `0` | `0` |
+| `τv` | `3^⌈(n-1)/2⌉` | `6^(n/2)` / `0` | `6^(n/2)` / `2·6^((n-1)/2)` | `12^(n/2)` / `0` |
+| `ω` | `0` | `0` | `0` | `0` |
+| `ωv` | `0` | `0` | `0` | `0` |
+
+**The question**: how to formalize this table.
+
+**Alternatives considered**:
+
+1. **Prove `|Fix(g)| = ...` for each class and each option, for arbitrary
+   `n`.** This is the "algebraic" approach: requires induction on `n` and
+   combinatorial reasoning (palindromes, signed palindromes, etc.). It is
+   the final goal, but expensive.
+2. **Verify `|Fix(g)| = ...` numerically for `n = 2, 3` (or more).**
+   This is the "numerical" approach: enumerate `X_n` for small `n`, filter
+   by fixed points, and use `native_decide` to check the count. It is fast,
+   but only covers small `n`.
+3. **A combination: numerical for small `n`, algebraic later.** Accepted.
+
+## Decision
+
+Implement the numerical approach for `n = 2, 3` (and extend to `n = 4` if
+feasible):
+
+1. **`fixCountPL g n`**: count the fixed points of `g` in `XPL n` using
+   `allFunsPL` (enumerating `3^n` chains) and `chainEqBool1`.
+
+2. **`fixCountBPL/BU/BBU g n`**: same, for the other 3 options, using
+   `allFunsBPL/BU/BBU` and `chainEqBool2`.
+
+3. **`native_decide` on the 48 examples** (4 options × 6 classes × 2 values
+   of `n`).
+
+The algebraic version (for arbitrary `n`) is documented as pending
+(see ADR-0011).
+
+## Consequences
+
+### Positive
+
+- The 48 numerical verifications pass, confirming the paper's `tab:fixed`
+  for `n = 2, 3`.
+- The implementation is reusable: extending to `n = 4` is just adding
+  examples.
+- The numerical approach does not require induction or combinatorial
+  proofs, so it is straightforward to implement.
+
+### Negative
+
+- The numerical approach does not prove the formulas for arbitrary `n`.
+  It only confirms them for small `n`. The algebraic version (induction
+  + combinatorics) is needed for a full formalization.
+- The 48 examples use `native_decide`, so they require the full build
+  (`lake build ColumnarGSets columnar_gsets_main`).
+
+### Neutral
+
+- The table `tab:fixed` is a key input for Burnside's lemma (Theorem 5.7).
+  The numerical verification of `tab:fixed` and the numerical verification
+  of `burnsideSum* = closedFormNum*` together give a complete numerical
+  validation of Theorem 5.7.
+
+## References
+
+- Paper §5, Lemma 5.4, `tab:fixed`.
+- `ColumnarGSets/Burnside/Marks.lean` (implementation).
+- Related: [ADR-0011](0011-burnside-numerical-vs-algebraic.md).
