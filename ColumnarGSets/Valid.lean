@@ -13,7 +13,6 @@ open Classical
 
 variable {n : ℕ}
 
-/-- Modelo semántico para PL (opción 1). -/
 abbrev AtomPL := Unit
 
 def ValidRowPL (r : Row AtomPL) : Prop :=

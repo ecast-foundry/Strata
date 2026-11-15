@@ -19,8 +19,6 @@ namespace ColumnarGSets
 
 variable {Atom : Type} {k : ℕ} {o : OptionType}
 
-/-! ### El orden total `s` (Definición 3.7) -/
-
 noncomputable instance [Fintype Atom] [LinearOrder Atom] : LinearOrder (Token Atom) :=
   LinearOrder.lift' (Fintype.equivFin (Token Atom)) (Fintype.equivFin (Token Atom)).injective
 
@@ -29,10 +27,6 @@ noncomputable instance [Fintype Atom] [LinearOrder Atom] : LinearOrder (Row Atom
 
 noncomputable instance [Fintype Atom] [LinearOrder Atom] : LinearOrder (Chain o Atom k) :=
   LinearOrder.lift' (Fintype.equivFin (Chain o Atom k)) (Fintype.equivFin (Chain o Atom k)).injective
-
-/-! ### La órbita como `Finset`
-
-Los lemas de esta sección no necesitan `[Fintype Atom]` ni `[LinearOrder Atom]`. -/
 
 noncomputable def orbitFinset (a : Chain o Atom k) : Finset (Chain o Atom k) := by
   classical
@@ -76,10 +70,6 @@ lemma orbitFinset_eq_of_common_mem {a b x : Chain o Atom k}
   rw [← smul_smul, hg₁, ← hg₂, smul_smul]
   simp
 
-/-! ### La definición de `κ` y el Teorema de Unicidad
-
-A partir de aquí sí necesitamos `[Fintype Atom] [LinearOrder Atom]`. -/
-
 variable [Fintype Atom] [LinearOrder Atom]
 
 noncomputable def κ (a : Chain o Atom k) : Chain o Atom k :=
@@ -91,7 +81,6 @@ lemma κ_mem_orbit (a : Chain o Atom k) : κ a ∈ orbitFinset a :=
 lemma κ_le_of_mem {a b : Chain o Atom k} (hb : b ∈ orbitFinset a) : κ a ≤ b :=
   Finset.min'_le _ _ hb
 
-/-- **Teorema de Unicidad (Teorema 3.9)**: `κ(a) = κ(b) ↔ a ~ b`. -/
 theorem κ_eq_iff (a b : Chain o Atom k) :
     κ a = κ b ↔ JamEquiv o a b := by
   constructor

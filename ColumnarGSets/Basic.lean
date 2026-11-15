@@ -10,7 +10,6 @@ public import Mathlib.Data.Fintype.Pi
 
 namespace ColumnarGSets
 
-/-- El alfabeto extendido de tokens. -/
 inductive Token (Atom : Type) : Type where
   | zero  : Token Atom
   | pos   : Atom → Token Atom
@@ -37,16 +36,13 @@ instance [Fintype Atom] : Fintype (Token Atom) :=
       left_inv := by intro x; rcases x with _ | _ | _ | _ | _ <;> rfl
       right_inv := by intro t; cases t <;> rfl }
 
-/-- Planar vs buckled (Definición 3.2 del artículo). -/
 inductive OptionType where
   | planar : OptionType
   | buckled : OptionType
   deriving DecidableEq, Repr
 
-/-- Una fila (capa) es un mapa `Fin 3 → Token Atom`. -/
 abbrev Row (Atom : Type) : Type := Fin 3 → Token Atom
 
-/-- Una cadena JAM de longitud `k` para una opción dada. -/
 structure Chain (o : OptionType) (Atom : Type) (k : ℕ) : Type where
   rows : Fin k → Row Atom
 
@@ -68,7 +64,6 @@ instance (o : OptionType) (Atom : Type) (k : ℕ) :
     CoeFun (Chain o Atom k) (fun _ => Fin k → Row Atom) :=
   ⟨Chain.rows⟩
 
-/-- Involución de signo sobre tokens. -/
 def Token.sign : Token Atom → Token Atom
   | .zero     => .zero
   | .pos a    => .neg a

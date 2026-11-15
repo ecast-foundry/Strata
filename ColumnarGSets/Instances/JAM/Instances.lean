@@ -11,8 +11,6 @@ namespace ColumnarGSets.Instances.JAM
 
 open ColumnarGSets
 
-/-! ### Alfabeto JAM y grupo -/
-
 abbrev JAMAlphabet := Token Unit
 abbrev JAMP := Equiv.Perm (Fin 3)
 abbrev JAMK := Bool
@@ -25,8 +23,6 @@ instance : Group Bool where
   one_mul := fun a => by cases a <;> rfl
   mul_one := fun a => by cases a <;> rfl
   inv_mul_cancel := fun a => by cases a <;> rfl
-
-/-! ### Instancias base -/
 
 abbrev tokenUnitRank : Token Unit → ℕ
   | .zero => 0
@@ -48,8 +44,6 @@ instance : Fintype (JAMP × JAMK) := inferInstance
 instance : MulAction JAMP (Fin 3) :=
   Equiv.Perm.applyMulAction (Fin 3)
 
-/-! ### Acción de `K = Bool` sobre `Fin k` (PL: flipea filas) -/
-
 abbrev Z2.revFinSmul (c : JAMK) (i : Fin k) : Fin k :=
   if c = false then i else Fin.rev i
 
@@ -66,11 +60,6 @@ instance (k : ℕ) : MulAction JAMK (Fin k) where
   one_smul := Z2.revFinSmul_one
   mul_smul := Z2.revFinSmul_mul
 
-/-! ### Acción de `K` sobre `Token Unit` para PL: **trivial**
-
-  **PL vs BU**: para PL, `K` solo flipea filas. El sign flip es específico
-  de BU y requiere una instancia alternativa. -/
-
 abbrev Z2.plSmul (_c : JAMK) (t : Token Unit) : Token Unit := t
 
 lemma Z2.plSmul_one (t : Token Unit) : Z2.plSmul false t = t := rfl
@@ -82,8 +71,6 @@ instance : MulAction JAMK (Token Unit) where
   smul := Z2.plSmul
   one_smul := Z2.plSmul_one
   mul_smul := Z2.plSmul_mul
-
-/-! ### Enumeración explícita de `JAMP × JAMK` (12 elementos) -/
 
 abbrev allPerms : List (Equiv.Perm (Fin 3)) :=
   [1,

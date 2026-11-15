@@ -12,14 +12,12 @@ namespace ColumnarGSets
 
 open MulAction
 
-/-- **Lema de Burnside** (re-export de Mathlib). -/
 theorem burnside_G (X : Type) [MulAction G X] [Fintype X] [DecidableEq X]
     [Fintype (Quotient (orbitRel G X))] :
     ∑ g : G, Fintype.card (fixedBy X g)
       = Fintype.card (Quotient (orbitRel G X)) * Fintype.card G :=
   sum_card_fixedBy_eq_card_orbits_mul_card_group (G := G) X
 
-/-- **Fórmula del número de órbitas**: `|X/G| = (1/|G|) Σ_g |Fix(g)|`. -/
 theorem card_orbits_formula (X : Type) [MulAction G X] [Fintype X] [DecidableEq X]
     [Fintype (Quotient (orbitRel G X))] :
     Fintype.card (Quotient (orbitRel G X))
@@ -35,7 +33,6 @@ noncomputable instance (n : ℕ) :
   classical
   exact Quotient.fintype _
 
-/-- Número de configuraciones PL inequivalentes de `n` capas. -/
 noncomputable def S_PL (n : ℕ) : ℕ :=
   Fintype.card (Quotient (orbitRel G (XPL n)))
 

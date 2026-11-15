@@ -15,7 +15,6 @@ namespace ColumnarGSets
 
 variable {Atom : Type} {k : ℕ} {o : OptionType}
 
-/-- El grupo `G = S₃ × ℤ/2`. -/
 abbrev G : Type := Equiv.Perm (Fin 3) × Multiplicative (ZMod 2)
 
 instance : Group G := inferInstance
@@ -24,7 +23,6 @@ instance : Fintype (Multiplicative (ZMod 2)) :=
   Fintype.ofEquiv (ZMod 2) Multiplicative.toAdd
 instance : Fintype G := inferInstance
 
-/-- `|G| = 12`. -/
 theorem card_G : Fintype.card G = 12 := by
   unfold G
   rw [Fintype.card_prod, Fintype.card_perm]
@@ -33,29 +31,21 @@ theorem card_G : Fintype.card G = 12 := by
   rw [h2]
   norm_num
 
-/-- Lema de extensionalidad para `Chain`, registrado como `[ext]`. -/
 @[ext] lemma Chain.ext {c₁ c₂ : Chain o Atom k} (h : c₁.rows = c₂.rows) : c₁ = c₂ := by
   cases c₁; cases c₂
   exact congrArg Chain.mk h
 
-/-- Acción de `S₃` sobre filas por permutación de columnas. -/
 instance : MulAction (Equiv.Perm (Fin 3)) (Row Atom) where
   smul π r := fun j => r (π.symm j)
   one_smul r := by funext j; rfl
   mul_smul π σ r := by funext j; rfl
 
-/-- Sign flip on a row. -/
-def Row.sign (r : Row Atom) : Row Atom := fun j => (r j).sign
-
-/-- Sign flip on a chain. -/
 def Chain.sign (c : Chain o Atom k) : Chain o Atom k :=
   ⟨fun i j => (c.rows i j).sign⟩
 
-/-- Row reversal. -/
 def Chain.flip (c : Chain o Atom k) : Chain o Atom k :=
   ⟨fun i => c.rows (Fin.rev i)⟩
 
-/-- The row/sign involution `f` of Definition 3.2. -/
 def Chain.rowSignInvolution (o : OptionType) (c : Chain o Atom k) : Chain o Atom k :=
   match o with
   | .planar => c.flip
@@ -80,7 +70,6 @@ def Chain.rowSignInvolution (o : OptionType) (c : Chain o Atom k) : Chain o Atom
   | planar => simp [Chain.rowSignInvolution]
   | buckled => simp [Chain.rowSignInvolution]
 
-/-- The Z/2 action on chains. -/
 def Z2.action (o : OptionType)
     (ε : Multiplicative (ZMod 2)) (c : Chain o Atom k) : Chain o Atom k :=
   if ε.toAdd = 0 then c else c.rowSignInvolution o
@@ -89,7 +78,6 @@ def Z2.action (o : OptionType)
     Z2.action o 1 c = c := by
   simp [Z2.action]
 
-/-- **Ley de acción del factor ℤ/2**. -/
 lemma Z2.action_mul (o : OptionType)
     (ε₁ ε₂ : Multiplicative (ZMod 2)) (c : Chain o Atom k) :
     Z2.action o (ε₁ * ε₂) c = Z2.action o ε₁ (Z2.action o ε₂ c) := by
@@ -105,7 +93,6 @@ lemma Z2.action_mul (o : OptionType)
         exact key _ _ h₁ h₂
       simp [h₁, h₂, h12]
 
-/-- The S₃ action on chains by column permutation. -/
 instance : MulAction (Equiv.Perm (Fin 3)) (Chain o Atom k) where
   smul π c := ⟨fun i j => c.rows i (π.symm j)⟩
   one_smul c := by
@@ -142,7 +129,6 @@ instance : MulAction (Equiv.Perm (Fin 3)) (Chain o Atom k) where
   · rfl
   · exact Perm.smul_rowSignInvolution_comm o π c
 
-/-- The action of `G = S₃ × ℤ/2` on chains. -/
 instance (o : OptionType) : MulAction G (Chain o Atom k) where
   smul g c := g.1 • Z2.action o g.2 c
   one_smul c := by

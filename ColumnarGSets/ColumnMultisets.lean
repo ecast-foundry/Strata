@@ -22,12 +22,6 @@ def Chain.cols (a : Chain o Atom k) : Multiset (Column Atom k) :=
 
 def v : G := (1, Multiplicative.ofAdd (1 : ZMod 2))
 
-/-! ### Lemas viejos (usados por KappaOptimal) -/
-
-lemma ofAdd_one_toAdd_ne_zero :
-    (Multiplicative.ofAdd (1 : ZMod 2) : Multiplicative (ZMod 2)).toAdd ≠ 0 := by
-  decide
-
 omit [DecidableEq Atom] in
 lemma pair_smul_eq (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
     ((π, Multiplicative.ofAdd (1 : ZMod 2)) : G) • a
@@ -77,8 +71,6 @@ theorem jamEquiv_iff_orbit_union (a b : Chain o Atom k) :
     · refine ⟨(π, Multiplicative.ofAdd (1 : ZMod 2)), ?_⟩
       rw [pair_smul_eq, ← hπ, v_smul]
 
-/-! ### `fin3_perm_of_perm` vía `decide` -/
-
 lemma fin3_perm_of_perm (π : Equiv.Perm (Fin 3)) :
     List.Perm [π.symm 0, π.symm 1, π.symm 2] [0, 1, 2] := by
   revert π
@@ -87,8 +79,6 @@ lemma fin3_perm_of_perm (π : Equiv.Perm (Fin 3)) :
 lemma multiset_perm_of_perm {α : Type} (f : Fin 3 → α) (π : Equiv.Perm (Fin 3)) :
     ({f (π.symm 0), f (π.symm 1), f (π.symm 2)} : Multiset α) = {f 0, f 1, f 2} :=
   Multiset.coe_eq_coe.mpr ((fin3_perm_of_perm π).map f)
-
-/-! ### Invarianza de `cols` bajo `S₃` -/
 
 omit [DecidableEq Atom] in
 lemma column_smul_fst (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) (j : Fin 3) :
@@ -109,8 +99,6 @@ lemma cols_smul_perm (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
   unfold Chain.cols
   rw [column_smul_fst π a 0, column_smul_fst π a 1, column_smul_fst π a 2]
   exact multiset_perm_of_perm a.column π
-
-/-! ### Álgebra de grupo -/
 
 lemma v_mul_pi_v (π : Equiv.Perm (Fin 3)) :
     v * ((π, Multiplicative.ofAdd (1 : ZMod 2)) : G)
@@ -136,8 +124,6 @@ lemma v_sq : v * v = 1 := by
       = (1 : Multiplicative (ZMod 2)) := by decide
   rw [mul_one, h2]
 
-/-! ### `exists_perm_of_cols_eq` cerrado con `exists_perm_of_list_perm_3` -/
-
 lemma exists_perm_of_cols_eq (a b : Chain o Atom k)
     (h : Chain.cols a = Chain.cols b) :
     ∃ π : Equiv.Perm (Fin 3), ((π, (1 : Multiplicative (ZMod 2))) : G) • a = b := by
@@ -152,8 +138,6 @@ lemma exists_perm_of_cols_eq (a b : Chain o Atom k)
     rw [column_smul_fst π a j]
     exact hπ j
   exact congrFun hcol i
-
-/-! ### Teorema principal -/
 
 theorem jamEquiv_iff_cols (a b : Chain o Atom k) :
     JamEquiv o a b ↔

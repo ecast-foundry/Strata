@@ -10,8 +10,6 @@ namespace ColumnarGSets.Core
 
 variable {A : Type} {r k : ℕ}
 
-/-! ### Comparación lexicográfica sobre `Fin n → A` -/
-
 def piLexLe [LinearOrder A] : ∀ {n : ℕ}, (Fin n → A) → (Fin n → A) → Bool
   | 0, _, _ => true
   | m + 1, a, b =>
@@ -99,8 +97,6 @@ lemma piLexLe_trans [LinearOrder A] {n : ℕ} {a b c : Fin n → A}
             rw [ite_eq_right hac, ite_eq_right hca]
             exact ih hab hbc
 
-/-! ### Comparación lexicográfica sobre `Chain A r k` -/
-
 def chainLexLe_go [LinearOrder A] :
     ∀ m, (Fin m → Fin r → A) → (Fin m → Fin r → A) → Bool
   | 0, _, _ => true
@@ -166,16 +162,16 @@ lemma chainLexLe_go_total [LinearOrder A] :
   | m + 1, a, b => by
     by_cases h1 : piLexLe (fun j => a 0 j) (fun j => b 0 j) = true
     · by_cases h2 : piLexLe (fun j => b 0 j) (fun j => a 0 j) = true
-      · -- h1 ∧ h2: recursión sobre las colas
+      ·
         rw [chainLexLe_go_succ]
         rw [ite_eq_left h1, ite_eq_left h2]
         rw [chainLexLe_go_succ]
         rw [ite_eq_left h2, ite_eq_left h1]
         exact chainLexLe_go_total m _ _
-      · -- h1 ∧ ¬h2: chainLexLe a b = true
+      ·
         left
         rw [chainLexLe_go_succ, ite_eq_left h1, ite_eq_right h2]
-    · -- ¬h1: chainLexLe b a = true
+    ·
       right
       have h1' : piLexLe (fun j => b 0 j) (fun j => a 0 j) = true := by
         rcases piLexLe_total (fun j => a 0 j) (fun j => b 0 j) with h | h
@@ -226,9 +222,6 @@ lemma chainLexLe_trans [LinearOrder A] {a b c : Chain A r k}
     chainLexLe a c = true :=
   chainLexLe_go_trans k hab hbc
 
-/-! ### Instancia `LinearOrder (Chain A r k)` -/
-
-/-- `chainLexLe` como relación de orden. -/
 instance [LinearOrder A] : LinearOrder (Chain A r k) where
   le a b := chainLexLe a b = true
   lt a b := chainLexLe a b = true ∧ chainLexLe b a = false
@@ -248,8 +241,6 @@ instance [LinearOrder A] : LinearOrder (Chain A r k) where
     · rintro ⟨h1, h2⟩
       refine ⟨h1, ?_⟩
       by_contra h3
-      -- h3 : ¬chainLexLe b a = false
-      -- Por Bool, esto es chainLexLe b a = true
       have h3' : chainLexLe b a = true := by
         cases h : chainLexLe b a
         · exact absurd h h3

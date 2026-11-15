@@ -33,13 +33,12 @@ def κJAM (n : ℕ) (c : ChainJAM n) : ChainJAM n :=
 def numOrbitsPL (n : ℕ) : ℕ :=
   ((allFuns n).map (fun f => chainToList n (κJAM n (plChain n f)))).dedup.length
 
--- Diagnóstico
-#eval (allFuns 2).length  -- esperado: 9
-#eval (allFuns 3).length  -- esperado: 27
-#eval (allFuns 4).length  -- esperado: 81
+#eval (allFuns 2).length
+#eval (allFuns 3).length
+#eval (allFuns 4).length
 
-#eval numOrbitsPL 2       -- esperado: 2
-#eval numOrbitsPL 3       -- esperado: 4
-#eval numOrbitsPL 4       -- esperado: 10
+#eval numOrbitsPL 2
+#eval numOrbitsPL 3
+#eval numOrbitsPL 4
 
 end ColumnarGSets.Instances.JAM

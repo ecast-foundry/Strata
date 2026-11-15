@@ -19,8 +19,6 @@ abbrev plRow (e : Fin 3) : Fin 3 → Token Unit :=
 abbrev plChain (n : ℕ) (f : Fin n → Fin 3) : ChainJAM n :=
   ⟨fun i => plRow (f i)⟩
 
-/-- Codificación de `Token Unit` a `ℕ` (rango), para que `dedup` use
-  `DecidableEq ℕ` nativo en lugar de `DecidableEq (Token Unit)` derivada. -/
 abbrev chainToNatList (n : ℕ) (c : ChainJAM n) : List ℕ :=
   (List.finRange n).flatMap (fun i =>
     (List.finRange 3).map (fun j => tokenUnitRank (c.rows i j)))
@@ -39,8 +37,6 @@ abbrev κJAM (n : ℕ) (c : ChainJAM n) : ChainJAM n :=
 
 abbrev numOrbitsPL (n : ℕ) : ℕ :=
   ((allFuns n).map (fun f => chainToNatList n (κJAM n (plChain n f)))).dedup.length
-
-/-! ### Verificación numérica contra el Teorema 5.7 del paper -/
 
 example : numOrbitsPL 2 = 2 := by native_decide
 example : numOrbitsPL 3 = 4 := by native_decide

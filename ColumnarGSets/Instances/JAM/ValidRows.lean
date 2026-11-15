@@ -18,11 +18,6 @@ inductive BinaryOption where
   | BBU : BinaryOption
   deriving DecidableEq, Repr
 
-/-- `OptionType` (planar/buckled) asociada a cada opción.
-  - PL (1): planar (solo flip).
-  - BPL (2): planar (solo flip).
-  - BU (3): buckled (flip + sign).
-  - BBU (4): buckled (flip + sign). -/
 def BinaryOption.toOptionType : BinaryOption → OptionType
   | .PL  => .planar
   | .BPL => .planar
@@ -71,10 +66,6 @@ lemma card_validRowsPL : validRowsPL.card = 3 := by decide
 lemma card_validRowsBPL : validRowsBPL.card = 6 := by decide
 lemma card_validRowsBU : validRowsBU.card = 6 := by decide
 lemma card_validRowsBBU : validRowsBBU.card = 12 := by decide
-
-/-! ### Cadenas válidas BPL (planar), BU y BBU (buckled)
-
-  **Corrección**: BPL es planar (solo flip), no buckled. -/
 
 def ValidChainBPL (n : ℕ) (c : Chain .planar (Fin 2) n) : Prop :=
   ∀ i, c.rows i ∈ validRowsBPL

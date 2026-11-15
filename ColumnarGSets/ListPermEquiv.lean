@@ -47,7 +47,7 @@ lemma exists_perm_of_list_perm_3 [DecidableEq α] (a b : Fin 3 → α)
 
   by_cases h01 : b 0 = b 1
   · by_cases h12 : b 1 = b 2
-    · -- Caso 1: constante
+    ·
       have hb02 : b 0 = b 2 := h01.trans h12
       have ha_eq : ∀ i, a i = b 0 := by
         intro i
@@ -60,7 +60,7 @@ lemma exists_perm_of_list_perm_3 [DecidableEq α] (a b : Fin 3 → α)
       · show a 0 = b 0; exact ha_eq 0
       · show a 1 = b 1; rw [← h01]; exact ha_eq 1
       · show a 2 = b 2; rw [← hb02]; exact ha_eq 2
-    · -- Caso 2: b 0 = b 1 ≠ b 2
+    ·
       have h02 : b 0 ≠ b 2 := fun hh => h12 (h01.symm.trans hh)
       have hcnt : [a 0, a 1, a 2].count (b 2) = 1 := by
         rw [h.count_eq]
@@ -116,7 +116,7 @@ lemma exists_perm_of_list_perm_3 [DecidableEq α] (a b : Fin 3 → α)
         · show a 1 = b 1; rw [ha1]; exact h01
         · show a 2 = b 2; exact hp₀'
   · by_cases h12 : b 1 = b 2
-    · -- Caso 3: b 1 = b 2 ≠ b 0
+    ·
       have h10 : b 1 ≠ b 0 := fun hh => h01 hh.symm
       have h20 : b 2 ≠ b 0 := fun hh => h10 (h12.trans hh)
       have hcnt : [a 0, a 1, a 2].count (b 0) = 1 := by
@@ -173,7 +173,7 @@ lemma exists_perm_of_list_perm_3 [DecidableEq α] (a b : Fin 3 → α)
           · show a 0 = b 1; exact ha0
           · show a 1 = b 2; rw [ha1]; exact h12
     · by_cases h02 : b 0 = b 2
-      · -- Caso 4: b 0 = b 2 ≠ b 1
+      ·
         have h12' : b 2 ≠ b 1 := fun hh => h01 (h02.trans hh)
         have hcnt : [a 0, a 1, a 2].count (b 1) = 1 := by
           rw [h.count_eq]
@@ -228,7 +228,7 @@ lemma exists_perm_of_list_perm_3 [DecidableEq α] (a b : Fin 3 → α)
             · show a 0 = b 0; exact ha0
             · show a 2 = b 1; exact hp₀'
             · show a 1 = b 2; rw [ha1]; exact h02
-      · -- Caso 5: todos distintos
+      ·
         let f : Fin 3 → Fin 3 := fun i => Classical.choose (loc i)
         have hf : ∀ i, a (f i) = b i := fun i => Classical.choose_spec (loc i)
         have hb_inj : Function.Injective b := by

@@ -10,7 +10,6 @@ namespace ColumnarGSets.Core
 
 variable {A : Type} {r k : ℕ}
 
-/-- Una cadena es una `k × r` matriz sobre `A`. -/
 structure Chain (A : Type) (r k : ℕ) : Type where
   rows : Fin k → Fin r → A
 
