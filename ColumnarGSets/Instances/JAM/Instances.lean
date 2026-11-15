@@ -11,12 +11,7 @@ namespace ColumnarGSets.Instances.JAM
 
 open ColumnarGSets
 
-/-! ### Alfabeto JAM y grupo
-
-  Nota sobre **PL vs BU**: esta instancia usa `K` que actúa **trivialmente
-  sobre tokens** (solo flipea índices de fila). Esto corresponde a la
-  acción planar. Para BU, se necesitará una instancia alternativa con
-  sign flip. Se deja para una iteración posterior. -/
+/-! ### Alfabeto JAM y grupo -/
 
 abbrev JAMAlphabet := Token Unit
 abbrev JAMP := Equiv.Perm (Fin 3)
@@ -73,11 +68,10 @@ instance (k : ℕ) : MulAction JAMK (Fin k) where
 
 /-! ### Acción de `K` sobre `Token Unit` para PL: **trivial**
 
-  **Corrección crítica**: para PL, `K` solo flipea filas, **no** sign flipea
-  tokens. La acción sobre tokens debe ser la identidad. El sign flip es
-  específico de BU y requiere una instancia alternativa. -/
+  **PL vs BU**: para PL, `K` solo flipea filas. El sign flip es específico
+  de BU y requiere una instancia alternativa. -/
 
-abbrev Z2.plSmul (c : JAMK) (t : Token Unit) : Token Unit := t
+abbrev Z2.plSmul (_c : JAMK) (t : Token Unit) : Token Unit := t
 
 lemma Z2.plSmul_one (t : Token Unit) : Z2.plSmul false t = t := rfl
 

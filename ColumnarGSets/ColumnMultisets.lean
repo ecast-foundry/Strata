@@ -28,6 +28,7 @@ lemma ofAdd_one_toAdd_ne_zero :
     (Multiplicative.ofAdd (1 : ZMod 2) : Multiplicative (ZMod 2)).toAdd ≠ 0 := by
   decide
 
+omit [DecidableEq Atom] in
 lemma pair_smul_eq (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
     ((π, Multiplicative.ofAdd (1 : ZMod 2)) : G) • a
       = π • Chain.rowSignInvolution o a := by
@@ -37,6 +38,7 @@ lemma pair_smul_eq (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
     simp
   rw [h]
 
+omit [DecidableEq Atom] in
 lemma pair_one_smul_eq (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
     ((π, (1 : Multiplicative (ZMod 2))) : G) • a = π • a := by
   show π • Z2.action o 1 a = π • a
@@ -45,12 +47,14 @@ lemma pair_one_smul_eq (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
     simp
   rw [h]
 
+omit [DecidableEq Atom] in
 @[simp] lemma v_smul (a : Chain o Atom k) :
     v • a = a.rowSignInvolution o := by
   have hv : v = ((1 : Equiv.Perm (Fin 3)), Multiplicative.ofAdd (1 : ZMod 2)) := rfl
   rw [hv, pair_smul_eq]
   simp
 
+omit [DecidableEq Atom] in
 theorem jamEquiv_iff_orbit_union (a b : Chain o Atom k) :
     JamEquiv o a b ↔
     (∃ π : Equiv.Perm (Fin 3), π • a = b) ∨
@@ -86,6 +90,7 @@ lemma multiset_perm_of_perm {α : Type} (f : Fin 3 → α) (π : Equiv.Perm (Fin
 
 /-! ### Invarianza de `cols` bajo `S₃` -/
 
+omit [DecidableEq Atom] in
 lemma column_smul_fst (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) (j : Fin 3) :
     ((π, (1 : Multiplicative (ZMod 2))) • a).column j = a.column (π.symm j) := by
   funext i
@@ -98,6 +103,7 @@ lemma column_smul_fst (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) (j : Fin 3)
   show (π • a).rows i j = a.rows i (π.symm j)
   rfl
 
+omit [DecidableEq Atom] in
 lemma cols_smul_perm (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
     Chain.cols ((π, (1 : Multiplicative (ZMod 2))) • a) = Chain.cols a := by
   unfold Chain.cols
@@ -130,7 +136,7 @@ lemma v_sq : v * v = 1 := by
       = (1 : Multiplicative (ZMod 2)) := by decide
   rw [mul_one, h2]
 
-/-! ### `exists_perm_of_cols_eq` cerrado módulo `exists_perm_of_list_perm_3` -/
+/-! ### `exists_perm_of_cols_eq` cerrado con `exists_perm_of_list_perm_3` -/
 
 lemma exists_perm_of_cols_eq (a b : Chain o Atom k)
     (h : Chain.cols a = Chain.cols b) :
