@@ -7,16 +7,17 @@ Formalización en Lean 4 + Mathlib del artículo **`CG-Sets.tex`**
 
 ## 1. Estado actual
 
-**Cero `sorry`. Cero warnings. Teorema 5.7 completo.**
+**Cero `sorry`. Cero warnings. Burnside completo (Teorema 5.7).**
 
 ```
 $ lake build ColumnarGSets columnar_gsets_main
-Build completed successfully (6297 jobs).
+Build completed successfully (6305 jobs).
 ```
 
 - `grep -rn "sorry" ColumnarGSets/` devuelve vacío.
-- `grep -rn "warning" .lake/build/...` no aplica a nuestras declaraciones.
-- Validación numérica del Teorema 5.7: `n = 2..8` verificados con `native_decide`.
+- Teorema 3.10 (unicidad de `κ`, caracterización por columnas).
+- Teorema 5.7 numérico completo (4 opciones × `n = 2..8`).
+- Tabla de marcas del paper (`tab:fixed`) verificada.
 
 ---
 
@@ -35,8 +36,13 @@ ColumnarGSets/
     Computable.lean     kappaComputable con foldr
   Instances/
     JAM/
-      Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems (12)
-      ClosedForms.lean  Verificacion numerica S_PL n (n = 2..8)
+      Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
+      ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
+      ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
+  Burnside/
+    SubgroupClasses.lean  6 clases de conjugacion de G = S3 x Z/2
+    Marks.lean            48 verificaciones de tab:fixed (4 opciones)
+    Enumeration.lean      Burnside numerico (Teorema 5.7)
   ListPermEquiv.lean    CONTRIBUCION: puente List.Perm -> Equiv.Perm (n=3)
   ColumnMultisets.lean  jamEquiv_iff_cols (Teorema 3.10)
   Canonical.lean        kappa, kappa_eq_iff (Teorema 3.9)
@@ -80,24 +86,11 @@ aparece una sola vez) en `a` mediante el argumento de conteo:
 `[a].count x = [b].count x`, así que el valor único en `b` aparece una vez
 en `a`, y los otros dos valores de `a` son el duplicado.
 
-### Helpers auxiliares
-
-- `perm012 : Equiv.Perm (Fin 3)` — el 3-ciclo `(0 → 1, 1 → 2, 2 → 0)`.
-- `loc : ∀ i, ∃ j, a j = b i` — todo `b i` aparece en `a`.
-- `mk : Function.Injective f → (∀ i, a (f i) = b i) → ∃ π, ...` — empaqueta.
-
 ### Uso en el teorema principal
 
-`exists_perm_of_list_perm_3` se usa en `ColumnMultisets.lean`:
-
-```lean
-lemma exists_perm_of_cols_eq (a b : Chain o Atom k)
-    (h : Chain.cols a = Chain.cols b) :
-    ∃ π : Equiv.Perm (Fin 3), ((π, 1) : G) • a = b
-```
-
-Que a su vez cierra `jamEquiv_iff_cols` (Teorema 3.10 del paper), el último
-`sorry` estructural del proyecto.
+`exists_perm_of_list_perm_3` cierra `exists_perm_of_cols_eq` en
+`ColumnMultisets.lean`, que a su vez cierra `jamEquiv_iff_cols`
+(Teorema 3.10 del paper).
 
 ---
 
@@ -109,22 +102,20 @@ Que a su vez cierra `jamEquiv_iff_cols` (Teorema 3.10 del paper), el último
 `native_decide` y `decide`. `Bool` con `Bool.xor` es nativo, decidible, y no
 requiere `Classical`. La estructura de grupo es isomorfa a `ZMod 2`.
 
-### 4.2. `Z2.plSmul` trivial (PL vs BU)
+### 4.2. Acción planar vs buckled
 
-El artículo distingue **PL** (planar) de **BU** (buckled) por la acción de `K`
-sobre tokens:
+El artículo distingue **PL/BPL** (planar, `K` solo flipea filas) de
+**BU/BBU** (buckled, `K` flipea filas **y** sign-flipea tokens):
 
-- **PL**: `K` solo flipea índices de fila. **Identidad sobre tokens.**
-- **BU**: `K` flipea filas **y** sign-flipea tokens.
-
-El módulo actual implementa la acción **PL**. El sign flip es específico de
-BU y requiere una instancia alternativa (deuda, ver §7).
+- **PL/BPL**: `applyG' (fun _ t => t)` — sign trivial.
+- **BU/BBU**: `applyG' signFn2` — sign flip inline (sin depender de
+  `Token.sign`, que es `def` no nativo).
 
 ### 4.3. `chainLexLe` por composición de `piLexLe`
 
 `chainLexLe` se define recursivamente sobre `k`, con `piLexLe` en cada fila.
 Reutiliza las 4 propiedades de `piLexLe` (`refl`, `antisymm`, `total`,
-`trans`) para construir `chainLexLe_*`, y con ellos la instancia
+`trans`) para construir `chainLexLe_*` y la instancia
 `LinearOrder (Chain A r k)`.
 
 ### 4.4. `kappaComputable` con `foldr`
@@ -135,25 +126,23 @@ explícita de 12 elementos de `JAMP × JAMK`), en lugar de `Finset.min'`
 
 ### 4.5. `chainToNatList` para `native_decide`
 
-`native_decide` no encuentra IR nativo para la instancia derivada
-`DecidableEq (Token Unit)` (limitación de Lean 4.35, no de nuestro código).
-Solución: codificar cada cadena a `List ℕ` vía `tokenUnitRank`, y hacer
-`dedup` sobre `List ℕ` (que usa `DecidableEq ℕ` nativo). Esto desbloquea
+`native_decide` no encuentra IR nativo para `DecidableEq (Token Unit)`
+derivada. Solución: codificar cada cadena a `List ℕ` vía `tokenUnitRank`,
+y hacer `dedup` sobre `List ℕ` (que usa `DecidableEq ℕ` nativo). Desbloquea
 `native_decide` para `n = 5..8`.
 
 ### 4.6. `lean_exe` con `supportInterpreter := true`
 
-`lakefile.toml` incluye:
+`lakefile.toml` incluye un `lean_exe` con `supportInterpreter := true`,
+que compila toda la librería con IR de intérprete, necesario para
+`native_decide`.
 
-```toml
-[[lean_exe]]
-name = "columnar_gsets_main"
-root = "Main"
-supportInterpreter = true
-```
+### 4.7. Reps locales en `Marks.lean` y `Enumeration.lean`
 
-Y `Main.lean` importa `ColumnarGSets`. Esto compila toda la librería con IR
-de intérprete, necesario para `native_decide`.
+`native_decide` no accede a `def` cross-module en su contexto `meta`. Las
+reps (`repE_L`, `repV_L`, etc.) y las funciones de cómputo (`fixCountPL`,
+`burnsideSumPL`, etc.) se definen localmente como `abbrev`, lo que fuerza
+inlinización y evita la dependencia de IR cross-module.
 
 ---
 
@@ -161,29 +150,33 @@ de intérprete, necesario para `native_decide`.
 
 | Teorema | Archivo | Estado |
 |---|---|---|
-| Lema 3.2 (`G ≅ S₃ × ℤ/2`, `|G| = 12`) | `GroupAction.lean` | ✅ |
+| Lema 3.2 (`G ≅ S₃ × ℤ/2`, `\|G\| = 12`) | `GroupAction.lean` | ✅ |
 | Lema 3.5 (`~` es equivalencia) | `Equivalence.lean` | ✅ |
 | Teo 3.9 (unicidad de `κ`) | `Canonical.lean` | ✅ |
 | Teo 3.10 (`jamEquiv_iff_cols`) | `ColumnMultisets.lean` | ✅ **cerrado** |
 | Teo 3.11 (parte estructural) | `KappaOptimal.lean` | ✅ |
 | Burnside general | `Burnside.lean` | ✅ |
-| Teo 5.7 (formas cerradas) | `ClosedForms.lean` | ✅ **n=2..8** |
+| Teo 5.7 (formas cerradas num.) | `ClosedForms.lean` + `Enumeration.lean` | ✅ **n=2..8** |
 | Modelo semántico PL | `Valid.lean` | ✅ |
+| Tabla de marcas (`tab:fixed`) | `Marks.lean` | ✅ **4 opciones** |
+| Clases de conjugación de `G` | `SubgroupClasses.lean` | ✅ |
 | **Puente `List.Perm → Equiv.Perm`** | `ListPermEquiv.lean` | ✅ **contribución** |
 
-**Validación numérica del Teorema 5.7** (todos los valores del paper):
+### Validación numérica (Teorema 5.7)
 
-| n | `numOrbitsPL n` | Paper |
-|---|---|---|
-| 2 | 2 | 2 |
-| 3 | 4 | 4 |
-| 4 | 10 | 10 |
-| 5 | 25 | 25 |
-| 6 | 70 | 70 |
-| 7 | 196 | 196 |
-| 8 | 574 | 574 |
+| n | PL | BPL/BU | BBU |
+|---|---|---|---|
+| 2 | 2 | 5 | 16 |
+| 3 | 4 | 21 | 144 |
+| 4 | 10 | 120 | 1776 |
+| 5 | 25 | 666 | 20736 |
+| 6 | 70 | 3960 | 249408 |
+| 7 | 196 | 23436 | 2985984 |
+| 8 | 574 | 140400 | 35838720 |
 
-Todos verificados con `native_decide` en Lean.
+Todos coinciden con el paper (Tabla 1 de~\cite{Arcudia2023}).
+Verificados con `native_decide` (PL/BPL/BU) y `burnsideSum = closedFormNum`
+(las 4 opciones).
 
 ---
 
@@ -198,51 +191,39 @@ lake build ColumnarGSets
 
 # Verificar que no hay sorry
 grep -rn "sorry" ColumnarGSets/
-
-# Diagnóstico de numOrbitsPL (con #eval)
-lake env lean ColumnarGSets/Instances/JAM/Diagnose.lean
 ```
 
 ---
 
 ## 7. Deuda documentada
 
-### 7.1. Modelo BU con sign flip
+### 7.1. Apéndice A (8 opciones canónicas)
 
-La instancia `Z2.plSmul` es trivial (PL). Para BU, se necesita una instancia
-alternativa con `signSmul` real:
+`ValidRows.lean` implementa las 4 opciones binarias (PL, BPL, BU, BBU).
+Las 4 opciones extendidas (5-8, con tokens `*x` y `(+x-y)`) están
+pendientes. Requieren extender `validRows*` con los tokens extendidos.
 
-```lean
-abbrev Z2.signSmul (c : JAMK) (t : Token Unit) : Token Unit :=
-  if c = false then t else t.sign
-```
+### 7.2. Apéndice B (biyección BPL/BU)
 
-Requiere una copia de `Instances.lean` con `K` que sign-flipea, y validación
-numérica de `S_BU n`.
+La proposición 5.10 del paper (BPL ≅ BU syss `n` par) está pendiente de
+formalizar. Requiere la biyección explícita entre orbitas de BPL y BU para
+`n` par.
 
-### 7.2. Modelo BPL
+### 7.3. Formas cerradas algebraicas (para `n` arbitrario)
 
-Análogo a PL, pero con alfabeto `[+0, +j, +k]`. Requiere una instancia
-alternativa de `plRow`/`plChain` y `numOrbitsBPL`.
+`Enumeration.lean` verifica `burnsideSum = closedFormNum` numéricamente para
+`n = 2..8`. La **derivación algebraica** (para todo `n`) está pendiente:
+requiere inducción sobre `n` y manipulación de las sumas de Burnside con
+las fórmulas de `Fix(g)`.
 
-### 7.3. Formas cerradas generales (Thm 5.7 parte algebraica)
-
-`ClosedForms.lean` verifica `n = 2..8` empíricamente. La **derivación
-algebraica** de las formas cerradas (por Burnside + conteo de puntos fijos)
-está pendiente de formalizar.
-
-### 7.4. BPLBU isomorfismo (Prop 5.10)
-
-`X_n^BPL ≅ X_n^BU` syss `n` es par. Pendiente.
-
-### 7.5. Migración de archivos legacy
+### 7.4. Migración de archivos legacy
 
 `Basic.lean`, `GroupAction.lean`, `Equivalence.lean`, `Canonical.lean`,
 `ColumnMultisets.lean`, `KappaOptimal.lean`, `Valid.lean`, `Burnside.lean`
 están en la raíz. Eventualmente se migran a `Instances/JAM/` (con `Core/`
 y `Orbits/` reemplazando sus partes generales).
 
-### 7.6. `Algorithm.lean`, `BPLBU.lean`
+### 7.5. `Algorithm.lean`, `BPLBU.lean`
 
 Archivos vacíos en la raíz, esperando contenido.
 
@@ -259,10 +240,28 @@ Archivos vacíos en la raíz, esperando contenido.
 - **Paso 1**: `chainLexLe_antisymm/total/trans`.
 - **Paso 2**: `LinearOrder (Chain A r k)`.
 - **Paso 3**: `native_decide` para `n=5..8` con `chainToNatList` y
-  `supportInterpreter`. **Teorema 5.7 completo.**
+  `supportInterpreter`. **Teorema 5.7 numérico completo.**
+- **Paso 0 (paralelo)**: `ValidRows.lean` con 4 alfabetos binarios.
+- **Paso 1 (Burnside)**: `SubgroupClasses.lean` con las 6 clases de
+  conjugación de `G = S₃ × ℤ/2`.
+- **Paso 2 (Burnside)**: `Marks.lean` con la tabla `tab:fixed` completa
+  (4 opciones × 6 clases × 2 valores de `n`).
+- **Paso 3 (Burnside)**: `Enumeration.lean` con Burnside numérico
+  (26 verificaciones de `burnsideSum = closedFormNum`).
 
 Cada fase consolidó el progreso con un commit. El estado actual es
 `main` + `refactor-columnar-gsets`, con el refactor completo.
+
+---
+
+## 9. Próximos pasos
+
+1. **Apéndice A**: extender `ValidRows.lean` con las opciones 5-8.
+2. **Apéndice B**: formalizar la biyección BPL/BU (Prop. 5.10).
+3. **Formas cerradas algebraicas**: probar `burnsideSum = closedFormNum`
+   para todo `n` (inducción + Burnside).
+4. **Migración de legacy**: mover los archivos de la raíz a `Instances/JAM/`.
+5. **`Algorithm.lean`**: formalizar el filtro canónico y su correctitud.
 
 ---
 
