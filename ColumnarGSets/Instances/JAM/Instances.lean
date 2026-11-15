@@ -5,6 +5,68 @@ public import ColumnarGSets.Basic
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Tactic
 
+/-!
+# JAM instances: the concrete symmetry group and its action on chains
+
+This module instantiates the abstract framework (`Core/`) to the JAM
+concrete case. It defines:
+
+- The alphabet `JAMAlphabet = Token Unit` (the binary token alphabet).
+- The symmetry group `G = S₃ × ℤ/2`, encoded as `JAMP × JAMK` with
+  `JAMP = Equiv.Perm (Fin 3)` and `JAMK = Bool`.
+- The action of `G` on `Core.Chain (Token Unit) 3 k`, for any `k`.
+- The explicit enumeration `allElems` of the 12 elements of `G`, used for
+  computable canonicalization.
+
+## Main definitions
+
+- `JAMAlphabet := Token Unit`, `JAMP := Equiv.Perm (Fin 3)`,
+  `JAMK := Bool`.
+- `instance : Group Bool`: `Bool` with `xor` as the group operation.
+- `instance : LinearOrder (Token Unit)`: total order via `tokenUnitRank`.
+- `instance : MulAction JAMP (Fin 3)`: permutation action on columns.
+- `Z2.revFinSmul`: the `JAMK` action on `Fin k` (row flip).
+- `Z2.plSmul`: the `JAMK` action on `Token Unit` (trivial, planar).
+- `allPerms`, `allZ2`, `allElems`: explicit enumeration of `G` (12 elements).
+
+## Main results
+
+- `card_validRowsPL` (and variants): the cardinalities of the valid rows
+  for each option.
+- `one_mem_allElems`, `allElems_length`: structural properties of
+  `allElems` (12 elements, contains the identity).
+
+## Implementation notes
+
+**The use of `Bool` for `JAMK`** (instead of `Multiplicative (ZMod 2)`) is
+the key design decision of this module. See [ADR-0001](../../../docs/adr/0001-use-bool-for-jamk.md)
+for the rationale: `ZMod 2` drags a `noncomputable` `Field` instance that
+blocks `native_decide`, and `Bool` is isomorphic to `ZMod 2` while being
+fully native.
+
+**The action of `JAMK` on `Token Unit` is trivial** (`Z2.plSmul` is the
+identity). This encodes the **planar** case (options 1, 2, 5 in the paper).
+The buckled case (options 3, 4, 6, 7, 8), where `JAMK` sign-flips the
+tokens, is implemented separately in `Burnside/Marks.lean` via
+`signFn2`, to avoid polluting the base instance.
+
+**The `LinearOrder (Token Unit)`** is defined via `tokenUnitRank`, a
+bijection to `ℕ`. The order is `zero < pos < neg < fixed < pair`. This
+matches the paper's order for `κ` (see ADR-0003).
+
+## References
+
+- Paper §3, Definition 3.2 (`G = S₃ × ℤ/2`).
+- Paper §3, Definition 3.3 (the `k × 3` array and its action).
+- [ADR-0001](../../../docs/adr/0001-use-bool-for-jamk.md): `JAMK = Bool`.
+- [ADR-0002](../../../docs/adr/0002-planar-buckled-distinction.md):
+  planar vs buckled, handled via the choice of `MulAction JAMK (Token Unit)`.
+- [ADR-0003](../../../docs/adr/0003-chain-lexicographic-order.md): the
+  order used by `κ`.
+- Related: `Instances/JAM/ValidRows.lean` (the 4 binary options),
+  `Instances/JAM/ClosedForms.lean` (numerical validation of Theorem 5.7).
+-/
+
 @[expose] public section
 
 namespace ColumnarGSets.Instances.JAM

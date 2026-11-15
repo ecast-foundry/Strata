@@ -5,6 +5,74 @@ public import ColumnarGSets.Core.Chain
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Tactic
 
+/-!
+# ValidRows: valid single-layer rows for the 4 binary JAM options
+
+This module defines the valid single-layer rows for the four binary JAM
+options (PL, BPL, BU, BBU), as specified in the paper's §3 (options 1–4)
+and Appendix A (options 5–8, pending). Each option corresponds to a
+different choice of token alphabet and validity constraint.
+
+## Main definitions
+
+- `BinaryOption`: the 4 binary options (`PL`, `BPL`, `BU`, `BBU`).
+- `BinaryOption.toOptionType`: the `OptionType` (planar/buckled) associated
+  with each option.
+- `mkRow {A} (a b c : Token A) : Fin 3 → Token A`: a helper to build a
+  row from 3 tokens.
+- `validRowsPL`, `validRowsBPL`, `validRowsBU`, `validRowsBBU`: the sets
+  of valid rows for each option, as `Finset (Fin 3 → Token ...)`.
+- `ValidChainBPL`, `ValidChainBU`, `ValidChainBBU`: the predicates "all
+  rows of `c` are valid for option X".
+- `XBPL`, `XBU`, `XBBU`: the subtypes of valid chains for each option.
+
+## Main results
+
+- `card_validRowsPL`, `card_validRowsBPL`, `card_validRowsBU`,
+  `card_validRowsBBU`: the cardinalities of the valid row sets (3, 6, 6,
+  12 respectively).
+
+## Implementation notes
+
+**The cardinalities** match the paper's `q` values:
+- PL: `q = 3` (permutations of `[+0, +j, +j]`).
+- BPL: `q = 6` (permutations of `[+0, +j, +k]`).
+- BU: `q = 6` (permutations of `[+0, +j, -j]`).
+- BBU: `q = 12` (permutations of `[+0, +j, -k]` and `[+0, -j, +k]`).
+
+**The `OptionType` associated with each option**:
+- PL: `.planar` (only row flip, no sign flip).
+- BPL: `.planar` (only row flip, no sign flip).
+- BU: `.buckled` (row flip + sign flip).
+- BBU: `.buckled` (row flip + sign flip).
+
+This is a key point: BPL is *planar*, not buckled. The paper's §3
+classifies BPL as planar-type, because the `ℤ/2` factor only flips the
+row order (the token content `{+j, +k}` is preserved under flip). See
+ADR-0002 for the full rationale.
+
+**The `Decidable` instances** for `ValidChain*` are constructed via
+`infer_instance` on the underlying `∀ i, c.rows i ∈ validRows*`, which is
+decidable because `validRows*` is a `Finset` and `Token` has `DecidableEq`.
+This is what enables `Subtype.fintype` for `XBPL`, `XBU`, `XBBU`.
+
+**The `card_XBPL`, `card_XBU`, `card_XBBU` lemmas are pending**: they
+require a bijection with `Fin n → Fin q` (where `q` is the number of valid
+rows). This is analogous to `card_XPL` in `Valid.lean`, and is documented
+as debt in §7 of the main README.
+
+## References
+
+- Paper §3, Table 1 (the four binary options and their single-layer rows).
+- Paper §3, `subsec:jam-columnar` (the JAM instantiation).
+- Paper Appendix A (the eight canonical options, of which 1–4 are here).
+- [ADR-0002](../../../docs/adr/0002-planar-buckled-distinction.md): the
+  planar/buckled distinction.
+- Related: `Instances/JAM/Instances.lean` (the action on tokens),
+  `Burnside/Marks.lean` (the fixed-point computations, which depend on
+  the valid rows).
+-/
+
 @[expose] public section
 
 namespace ColumnarGSets.Instances.JAM

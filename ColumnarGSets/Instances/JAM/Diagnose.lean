@@ -3,6 +3,38 @@ module
 public import ColumnarGSets.Instances.JAM.Instances
 public import ColumnarGSets.Canonical.Computable
 
+/-!
+# Diagnose: diagnostic utilities for the JAM instance
+
+This module is a scratchpad for diagnosing the `numOrbitsPL` computation
+from `ClosedForms.lean`. It is not used by any other module (it is a leaf
+in the import graph), and it is intended for interactive use only.
+
+## Main definitions
+
+- `allFuns 2`, `allFuns 3`, `allFuns 4`: enumerations of `Fin n → Fin 3`.
+- `numOrbitsPL 2`, `numOrbitsPL 3`, `numOrbitsPL 4`: the orbit counts.
+
+## Main results
+
+None (this file only contains `#eval` commands, no theorems).
+
+## Implementation notes
+
+This file is a **development artifact**, not part of the formalization.
+It can be deleted at any time without affecting the build. It is kept
+because it is occasionally useful when debugging `numOrbitsPL` or
+`chainToNatList`.
+
+The `#eval` commands print to the standard output when the file is
+loaded in `lake env lean`. They are not evaluated during `lake build`
+(they are not theorems, and the build system does not run `#eval`).
+
+## References
+
+- Related: `Instances/JAM/ClosedForms.lean` (the module being diagnosed).
+-/
+
 @[expose] public section
 
 namespace ColumnarGSets.Instances.JAM
