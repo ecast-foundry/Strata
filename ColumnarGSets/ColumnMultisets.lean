@@ -1,6 +1,7 @@
 module
 
 public import ColumnarGSets.Canonical
+public import ColumnarGSets.ListPermEquiv
 public import Mathlib.Data.Multiset.Basic
 public import Mathlib.Data.List.Basic
 public import Mathlib.Tactic
@@ -9,7 +10,7 @@ public import Mathlib.Tactic
 
 namespace ColumnarGSets
 
-variable {Atom : Type} {k : ℕ} {o : OptionType}
+variable {Atom : Type} [DecidableEq Atom] {k : ℕ} {o : OptionType}
 
 abbrev Column (Atom : Type) (k : ℕ) : Type := Fin k → Token Atom
 
@@ -72,7 +73,7 @@ theorem jamEquiv_iff_orbit_union (a b : Chain o Atom k) :
     · refine ⟨(π, Multiplicative.ofAdd (1 : ZMod 2)), ?_⟩
       rw [pair_smul_eq, ← hπ, v_smul]
 
-/-! ### `fin3_perm_of_perm` vía `decide` (con `revert`) -/
+/-! ### `fin3_perm_of_perm` vía `decide` -/
 
 lemma fin3_perm_of_perm (π : Equiv.Perm (Fin 3)) :
     List.Perm [π.symm 0, π.symm 1, π.symm 2] [0, 1, 2] := by
@@ -129,28 +130,7 @@ lemma v_sq : v * v = 1 := by
       = (1 : Multiplicative (ZMod 2)) := by decide
   rw [mul_one, h2]
 
-/-! ### El puente `List.Perm → Equiv.Perm`
-
-  **Problema puro sobre listas**, aislado de Chains y grupos. Recibe
-  `a, b : Fin 3 → α` y una prueba de que las listas
-  `[a 0, a 1, a 2]` y `[b 0, b 1, b 2]` son permutaciones.
-  Devuelve `π : Equiv.Perm (Fin 3)` con `a (π.symm i) = b i` para todo `i`.
-
-  Algoritmo de matching (por casos, tamaño 3):
-  1. Encontrar `j₀ ∈ {0,1,2}` con `a j₀ = b 0` (existe por `h`).
-  2. Encontrar `j₁ ∈ {0,1,2}\{j₀}` con `a j₁ = b 1`.
-  3. `j₂` = el restante.
-  4. `π = {j₀ ↦ 0, j₁ ↦ 1, j₂ ↦ 2}`.
-
-  La prueba de correctitud requiere manejar los casos de duplicados. -/
-
-lemma exists_perm_of_list_perm
-    {α : Type} (a b : Fin 3 → α)
-    (h : List.Perm [a 0, a 1, a 2] [b 0, b 1, b 2]) :
-    ∃ π : Equiv.Perm (Fin 3), ∀ i, a (π.symm i) = b i := by
-  sorry
-
-/-! ### `exists_perm_of_cols_eq` cerrado módulo `exists_perm_of_list_perm` -/
+/-! ### `exists_perm_of_cols_eq` cerrado módulo `exists_perm_of_list_perm_3` -/
 
 lemma exists_perm_of_cols_eq (a b : Chain o Atom k)
     (h : Chain.cols a = Chain.cols b) :
@@ -158,7 +138,7 @@ lemma exists_perm_of_cols_eq (a b : Chain o Atom k)
   have h_perm : List.Perm [a.column 0, a.column 1, a.column 2]
                           [b.column 0, b.column 1, b.column 2] :=
     Multiset.coe_eq_coe.mp h
-  obtain ⟨π, hπ⟩ := exists_perm_of_list_perm a.column b.column h_perm
+  obtain ⟨π, hπ⟩ := exists_perm_of_list_perm_3 a.column b.column h_perm
   refine ⟨π, ?_⟩
   apply Chain.ext
   funext i j

@@ -12,6 +12,7 @@ public import ColumnarGSets.Basic
 public import ColumnarGSets.GroupAction
 public import ColumnarGSets.Equivalence
 public import ColumnarGSets.Canonical
+public import ColumnarGSets.ListPermEquiv
 public import ColumnarGSets.ColumnMultisets
 public import ColumnarGSets.KappaOptimal
 public import ColumnarGSets.Valid
