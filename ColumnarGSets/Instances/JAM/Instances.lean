@@ -81,9 +81,8 @@ abbrev Z2.plSmul (c : JAMK) (t : Token Unit) : Token Unit := t
 
 lemma Z2.plSmul_one (t : Token Unit) : Z2.plSmul false t = t := rfl
 
-lemma Z2.plSmul_mul (c d : JAMK) (t : Token Unit) :
-    Z2.plSmul (c * d) t = Z2.plSmul c (Z2.plSmul d t) := by
-  simp only [Z2.plSmul]
+lemma Z2.plSmul_mul (_c d : JAMK) (t : Token Unit) :
+    Z2.plSmul (_c * d) t = Z2.plSmul _c (Z2.plSmul d t) := rfl
 
 instance : MulAction JAMK (Token Unit) where
   smul := Z2.plSmul

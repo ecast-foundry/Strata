@@ -2,6 +2,7 @@ module
 
 public import ColumnarGSets.Canonical
 public import Mathlib.Data.Multiset.Basic
+public import Mathlib.Tactic
 
 @[expose] public section
 
@@ -9,46 +10,41 @@ namespace ColumnarGSets
 
 variable {Atom : Type} {k : ℕ} {o : OptionType}
 
-/-- Una columna de una cadena es un vector de `k` tokens. -/
 abbrev Column (Atom : Type) (k : ℕ) : Type := Fin k → Token Atom
 
-/-- La `j`-ésima columna de una cadena `a`. -/
 def Chain.column (a : Chain o Atom k) (j : Fin 3) : Column Atom k :=
   fun i => a.rows i j
 
-/-- El multiconjunto de las tres columnas de `a`. -/
 def Chain.cols (a : Chain o Atom k) : Multiset (Column Atom k) :=
   {a.column 0, a.column 1, a.column 2}
 
-/-- La involución no trivial de ℤ/2 vista como elemento de `G`. -/
 def v : G := (1, Multiplicative.ofAdd (1 : ZMod 2))
+
+/-! ### Lemas básicos de `v` y los pares `(π, σ)` (viejos, usados por `KappaOptimal`) -/
 
 lemma ofAdd_one_toAdd_ne_zero :
     (Multiplicative.ofAdd (1 : ZMod 2) : Multiplicative (ZMod 2)).toAdd ≠ 0 := by
   decide
 
-/-- El smul de `(π, ofAdd 1)` sobre `a` es `π • rowSignInvolution o a`. -/
 lemma pair_smul_eq (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
     ((π, Multiplicative.ofAdd (1 : ZMod 2)) : G) • a
       = π • Chain.rowSignInvolution o a := by
   show π • Z2.action o (Multiplicative.ofAdd 1) a = π • Chain.rowSignInvolution o a
   simp [Z2.action]
 
-/-- El smul de `(π, 1)` sobre `a` es `π • a`. -/
 lemma pair_one_smul_eq (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
     ((π, (1 : Multiplicative (ZMod 2))) : G) • a = π • a := by
   show π • Z2.action o 1 a = π • a
   simp
 
-/-- `v • a = rowSignInvolution o a`. -/
 @[simp] lemma v_smul (a : Chain o Atom k) :
     v • a = a.rowSignInvolution o := by
   have hv : v = ((1 : Equiv.Perm (Fin 3)), Multiplicative.ofAdd (1 : ZMod 2)) := rfl
   rw [hv, pair_smul_eq]
   simp
 
-/-- **Descomposición orbital**: `a ~ b` si y solo si `b` está en la
-`S₃`-órbita de `a` o en la `S₃`-órbita de `v • a`. -/
+/-- Descomposición orbital: la órbita de `G` es la unión de las `S₃`-órbitas
+  de `a` y `v • a`. **Usado por `KappaOptimal.lean`.** -/
 theorem jamEquiv_iff_orbit_union (a b : Chain o Atom k) :
     JamEquiv o a b ↔
     (∃ π : Equiv.Perm (Fin 3), π • a = b) ∨
@@ -71,14 +67,105 @@ theorem jamEquiv_iff_orbit_union (a b : Chain o Atom k) :
     · refine ⟨(π, Multiplicative.ofAdd (1 : ZMod 2)), ?_⟩
       rw [pair_smul_eq, ← hπ, v_smul]
 
-/-- **Teorema 3.10 (`thm:colms`)**: versión multiset.
+/-! ### `fin3_perm_of_perm` vía `decide` (con `revert`) -/
 
-  TODO: probar. Requiere el puente "multiconjunto igual ⟹ permutación de índices".
-  La dirección `→` se obtiene de `jamEquiv_iff_orbit_union` + invarianza de
-  `Chain.cols` bajo `S₃`. -/
+lemma fin3_perm_of_perm (π : Equiv.Perm (Fin 3)) :
+    [π.symm 0, π.symm 1, π.symm 2].Perm [0, 1, 2] := by
+  revert π
+  decide
+
+lemma multiset_perm_of_perm {α : Type} (f : Fin 3 → α) (π : Equiv.Perm (Fin 3)) :
+    ({f (π.symm 0), f (π.symm 1), f (π.symm 2)} : Multiset α) = {f 0, f 1, f 2} :=
+  Multiset.coe_eq_coe.mpr ((fin3_perm_of_perm π).map f)
+
+/-! ### Invarianza de `cols` bajo `S₃` -/
+
+lemma column_smul_fst (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) (j : Fin 3) :
+    ((π, (1 : Multiplicative (ZMod 2))) • a).column j = a.column (π.symm j) := by
+  funext i
+  show ((π, (1 : Multiplicative (ZMod 2))) • a).rows i j = a.rows i (π.symm j)
+  show (π • Z2.action o (1 : Multiplicative (ZMod 2)) a).rows i j = a.rows i (π.symm j)
+  have h : Z2.action o (1 : Multiplicative (ZMod 2)) a = a := by
+    unfold Z2.action
+    simp
+  rw [h]
+  show (π • a).rows i j = a.rows i (π.symm j)
+  rfl
+
+lemma cols_smul_perm (π : Equiv.Perm (Fin 3)) (a : Chain o Atom k) :
+    Chain.cols ((π, (1 : Multiplicative (ZMod 2))) • a) = Chain.cols a := by
+  unfold Chain.cols
+  rw [column_smul_fst π a 0, column_smul_fst π a 1, column_smul_fst π a 2]
+  exact multiset_perm_of_perm a.column π
+
+/-! ### Álgebra de grupo -/
+
+lemma v_mul_pi_v (π : Equiv.Perm (Fin 3)) :
+    v * ((π, Multiplicative.ofAdd (1 : ZMod 2)) : G)
+      = ((π, (1 : Multiplicative (ZMod 2))) : G) := by
+  show ((1 : Equiv.Perm (Fin 3)) * π,
+        Multiplicative.ofAdd (1 : ZMod 2) * Multiplicative.ofAdd 1) = (π, 1)
+  have h2 : Multiplicative.ofAdd (1 : ZMod 2) * Multiplicative.ofAdd 1
+      = (1 : Multiplicative (ZMod 2)) := by decide
+  rw [one_mul, h2]
+
+lemma v_mul_pi_one (π : Equiv.Perm (Fin 3)) :
+    v * ((π, (1 : Multiplicative (ZMod 2))) : G)
+      = ((π, Multiplicative.ofAdd (1 : ZMod 2)) : G) := by
+  show ((1 : Equiv.Perm (Fin 3)) * π,
+        Multiplicative.ofAdd (1 : ZMod 2) * 1) = (π, Multiplicative.ofAdd 1)
+  rw [one_mul, mul_one]
+
+lemma v_sq : v * v = 1 := by
+  show ((1 : Equiv.Perm (Fin 3)) * 1,
+        Multiplicative.ofAdd (1 : ZMod 2) * Multiplicative.ofAdd 1)
+      = ((1 : Equiv.Perm (Fin 3)), (1 : Multiplicative (ZMod 2)))
+  have h2 : Multiplicative.ofAdd (1 : ZMod 2) * Multiplicative.ofAdd 1
+      = (1 : Multiplicative (ZMod 2)) := by decide
+  rw [mul_one, h2]
+
+/-! ### Sub-lema pendiente: extracción multiset → permutación -/
+
+lemma exists_perm_of_cols_eq (a b : Chain o Atom k)
+    (h : Chain.cols a = Chain.cols b) :
+    ∃ π : Equiv.Perm (Fin 3), ((π, (1 : Multiplicative (ZMod 2))) : G) • a = b := by
+  sorry
+
+/-! ### Teorema principal -/
+
 theorem jamEquiv_iff_cols (a b : Chain o Atom k) :
     JamEquiv o a b ↔
     Chain.cols a = Chain.cols b ∨ Chain.cols a = Chain.cols (v • b) := by
-  sorry
+  constructor
+  · rintro ⟨⟨π, σ⟩, hg⟩
+    have hσ : σ = 1 ∨ σ = Multiplicative.ofAdd 1 := by
+      have : ∀ x : Multiplicative (ZMod 2), x = 1 ∨ x = Multiplicative.ofAdd 1 := by decide
+      exact this σ
+    rcases hσ with h1 | hv
+    · left
+      rw [h1] at hg
+      rw [← hg]
+      exact (cols_smul_perm π a).symm
+    · right
+      rw [hv] at hg
+      have hv_smul : v • ((π, Multiplicative.ofAdd (1 : ZMod 2)) • a)
+          = ((π, (1 : Multiplicative (ZMod 2))) : G) • a := by
+        rw [← mul_smul, v_mul_pi_v]
+      rw [← hg, hv_smul]
+      exact (cols_smul_perm π a).symm
+  · rintro (h | h)
+    · obtain ⟨π, hπ⟩ := exists_perm_of_cols_eq a b h
+      exact ⟨(π, 1), hπ⟩
+    · obtain ⟨π, hπ⟩ := exists_perm_of_cols_eq a (v • b) h
+      refine ⟨((π, Multiplicative.ofAdd (1 : ZMod 2)) : G), ?_⟩
+      have h1 : v • (((π, (1 : Multiplicative (ZMod 2))) : G) • a) = v • (v • b) := by
+        rw [hπ]
+      rw [show v • (((π, (1 : Multiplicative (ZMod 2))) : G) • a)
+            = (v * ((π, (1 : Multiplicative (ZMod 2))) : G)) • a
+            from (mul_smul v _ a).symm] at h1
+      rw [v_mul_pi_one] at h1
+      rw [show v • (v • b) = (v * v) • b from (mul_smul v v b).symm] at h1
+      rw [v_sq, one_smul] at h1
+      exact h1
 
 end ColumnarGSets
