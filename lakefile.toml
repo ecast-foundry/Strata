@@ -1,6 +1,5 @@
 name = "ColumnarGSets"
 version = "0.1.0"
-defaultTargets = ["ColumnarGSets"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +8,8 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "ColumnarGSets"
+
+[[lean_exe]]
+name = "columnar_gsets_main"
+root = "Main"
+supportInterpreter = true

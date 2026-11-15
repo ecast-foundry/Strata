@@ -5,8 +5,6 @@ public import ColumnarGSets.Canonical.Computable
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Tactic
 
-set_option maxRecDepth 100000
-
 @[expose] public section
 
 namespace ColumnarGSets.Instances.JAM
@@ -21,8 +19,11 @@ abbrev plRow (e : Fin 3) : Fin 3 → Token Unit :=
 abbrev plChain (n : ℕ) (f : Fin n → Fin 3) : ChainJAM n :=
   ⟨fun i => plRow (f i)⟩
 
-abbrev chainToList (n : ℕ) (c : ChainJAM n) : List (Token Unit) :=
-  (List.finRange n).flatMap (fun i => (List.finRange 3).map (fun j => c.rows i j))
+/-- Codificación de `Token Unit` a `ℕ` (rango), para que `dedup` use
+  `DecidableEq ℕ` nativo en lugar de `DecidableEq (Token Unit)` derivada. -/
+abbrev chainToNatList (n : ℕ) (c : ChainJAM n) : List ℕ :=
+  (List.finRange n).flatMap (fun i =>
+    (List.finRange 3).map (fun j => tokenUnitRank (c.rows i j)))
 
 abbrev allFuns : (n : ℕ) → List (Fin n → Fin 3)
   | 0 => [fun i => i.elim0]
@@ -37,20 +38,16 @@ abbrev κJAM (n : ℕ) (c : ChainJAM n) : ChainJAM n :=
     (P := JAMP) (K := JAMK) allElems c
 
 abbrev numOrbitsPL (n : ℕ) : ℕ :=
-  ((allFuns n).map (fun f => chainToList n (κJAM n (plChain n f)))).dedup.length
+  ((allFuns n).map (fun f => chainToNatList n (κJAM n (plChain n f)))).dedup.length
 
 /-! ### Verificación numérica contra el Teorema 5.7 del paper -/
 
-example : numOrbitsPL 2 = 2 := by decide
-example : numOrbitsPL 3 = 4 := by decide
-example : numOrbitsPL 4 = 10 := by decide
-
--- Los casos `n ≥ 5` requieren `native_decide` (kernel demasiado lento).
--- `native_decide` requiere configuración extra (`lean_exe` con `supportInterpreter`)
--- que no está resuelta todavía. Pendiente para una sesión dedicada.
--- example : numOrbitsPL 5 = 25 := by native_decide
--- example : numOrbitsPL 6 = 70 := by native_decide
--- example : numOrbitsPL 7 = 196 := by native_decide
--- example : numOrbitsPL 8 = 574 := by native_decide
+example : numOrbitsPL 2 = 2 := by native_decide
+example : numOrbitsPL 3 = 4 := by native_decide
+example : numOrbitsPL 4 = 10 := by native_decide
+example : numOrbitsPL 5 = 25 := by native_decide
+example : numOrbitsPL 6 = 70 := by native_decide
+example : numOrbitsPL 7 = 196 := by native_decide
+example : numOrbitsPL 8 = 574 := by native_decide
 
 end ColumnarGSets.Instances.JAM
