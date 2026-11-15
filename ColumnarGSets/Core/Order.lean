@@ -2,7 +2,6 @@ module
 
 public import ColumnarGSets.Core.Chain
 public import Mathlib.Data.Fintype.Basic
-public import Mathlib.Logic.Equiv.Fin
 public import Mathlib.Order.Basic
 
 @[expose] public section
@@ -11,14 +10,14 @@ namespace ColumnarGSets.Core
 
 variable {A : Type} {r k : ℕ}
 
-/-! ### Comparación lexicográfica computable sobre `Fin n → A` -/
+/-! ### Comparación lexicográfica sobre `Fin n → A` -/
 
 def piLexLe [LinearOrder A] : ∀ {n : ℕ}, (Fin n → A) → (Fin n → A) → Bool
   | 0, _, _ => true
   | m + 1, a, b =>
     if a 0 < b 0 then true
     else if b 0 < a 0 then false
-    else piLexLe (fun i : Fin m => a i.succ) (fun i : Fin m => b i.succ)
+    else piLexLe (fun (i : Fin m) => a i.succ) (fun (i : Fin m) => b i.succ)
 
 lemma piLexLe_refl [LinearOrder A] {n : ℕ} (a : Fin n → A) :
     piLexLe a a = true := by
@@ -27,7 +26,7 @@ lemma piLexLe_refl [LinearOrder A] {n : ℕ} (a : Fin n → A) :
   | succ m ih =>
     unfold piLexLe
     have h1 : ¬ a 0 < a 0 := lt_irrefl _
-    rw [if_neg h1, if_neg h1]
+    rw [ite_eq_right h1, ite_eq_right h1]
     exact ih (fun i => a i.succ)
 
 lemma piLexLe_antisymm [LinearOrder A] {n : ℕ} {a b : Fin n → A}
@@ -37,14 +36,14 @@ lemma piLexLe_antisymm [LinearOrder A] {n : ℕ} {a b : Fin n → A}
   | succ m ih =>
     unfold piLexLe at hab hba
     by_cases h1 : a 0 < b 0
-    · rw [if_pos h1] at hab
-      rw [if_neg (lt_asymm h1), if_pos h1] at hba
+    · rw [ite_eq_left h1] at hab
+      rw [ite_eq_right (lt_asymm h1), ite_eq_left h1] at hba
       exact absurd hba (by decide)
     · by_cases h2 : b 0 < a 0
-      · rw [if_neg h1, if_pos h2] at hab
+      · rw [ite_eq_right h1, ite_eq_left h2] at hab
         exact absurd hab (by decide)
-      · rw [if_neg h1, if_neg h2] at hab hba
-        have h0 : a 0 = b 0 := le_antisymm (le_of_not_gt h1) (le_of_not_gt h2)
+      · rw [ite_eq_right h1, ite_eq_right h2] at hab hba
+        have h0 : a 0 = b 0 := le_antisymm (le_of_not_gt h2) (le_of_not_gt h1)
         have hsucc : (fun i : Fin m => a i.succ) = (fun i : Fin m => b i.succ) :=
           ih hab hba
         funext i
@@ -56,14 +55,13 @@ lemma piLexLe_total [LinearOrder A] {n : ℕ} (a b : Fin n → A) :
   induction n with
   | zero => left; rfl
   | succ m ih =>
-    unfold piLexLe
-    rcases lt_trichotomy (a 0) (b 0) with h | h | h
-    · left; rw [if_pos h]
-    · subst h
-      have h1 : ¬ a 0 < a 0 := lt_irrefl _
-      rw [if_neg h1, if_neg h1]
-      exact ih _ _
-    · right; rw [if_pos h]
+    by_cases h1 : a 0 < b 0
+    · left; unfold piLexLe; rw [ite_eq_left h1]
+    · by_cases h2 : b 0 < a 0
+      · right; unfold piLexLe; rw [ite_eq_left h2]
+      · rcases ih (fun i => a i.succ) (fun i => b i.succ) with h | h
+        · left; unfold piLexLe; rw [ite_eq_right h1, ite_eq_right h2]; exact h
+        · right; unfold piLexLe; rw [ite_eq_right h2, ite_eq_right h1]; exact h
 
 lemma piLexLe_trans [LinearOrder A] {n : ℕ} {a b c : Fin n → A}
     (hab : piLexLe a b = true) (hbc : piLexLe b c = true) :
@@ -73,96 +71,59 @@ lemma piLexLe_trans [LinearOrder A] {n : ℕ} {a b c : Fin n → A}
   | succ m ih =>
     unfold piLexLe at hab hbc ⊢
     by_cases h1 : a 0 < b 0
-    · rw [if_pos h1] at hab
+    · rw [ite_eq_left h1] at hab
       by_cases h2 : b 0 < c 0
-      · rw [if_pos (lt_trans h1 h2)]
+      · rw [ite_eq_left (lt_trans h1 h2)]
       · by_cases h3 : c 0 < b 0
-        · rw [if_neg h2, if_pos h3] at hbc
+        · rw [ite_eq_right h2, ite_eq_left h3] at hbc
           exact absurd hbc (by decide)
-        · rw [if_neg h2, if_neg h3] at hbc
+        · rw [ite_eq_right h2, ite_eq_right h3] at hbc
           have hbc0 : b 0 = c 0 := le_antisymm (le_of_not_gt h3) (le_of_not_gt h2)
-          rw [if_pos (hbc0 ▸ h1)]
-    · by_cases h2 : b 0 < a 0
-      · rw [if_neg h1, if_pos h2] at hab
+          rw [ite_eq_left (hbc0 ▸ h1)]
+    · rw [ite_eq_right h1] at hab
+      by_cases h2 : b 0 < a 0
+      · rw [ite_eq_left h2] at hab
         exact absurd hab (by decide)
-      · rw [if_neg h1, if_neg h2] at hab
-        have hab0 : a 0 = b 0 := le_antisymm (le_of_not_gt h1) (le_of_not_gt h2)
+      · rw [ite_eq_right h2] at hab
+        have hab0 : a 0 = b 0 := le_antisymm (le_of_not_gt h2) (le_of_not_gt h1)
         by_cases h3 : b 0 < c 0
-        · rw [if_pos h3] at hbc
-          rw [if_pos (hab0 ▸ h3)]
+        · rw [ite_eq_left h3] at hbc
+          rw [ite_eq_left (hab0 ▸ h3)]
         · by_cases h4 : c 0 < b 0
-          · rw [if_neg h3, if_pos h4] at hbc
+          · rw [ite_eq_right h3, ite_eq_left h4] at hbc
             exact absurd hbc (by decide)
-          · rw [if_neg h3, if_neg h4] at hbc
+          · rw [ite_eq_right h3, ite_eq_right h4] at hbc
             have hbc0 : b 0 = c 0 := le_antisymm (le_of_not_gt h4) (le_of_not_gt h3)
-            have hac0 : ¬ a 0 < c 0 := by rw [hab0, hbc0]; exact lt_irrefl _
-            rw [if_neg hac0]
+            have hac : ¬ a 0 < c 0 := by rw [hab0, hbc0]; exact lt_irrefl _
+            have hca : ¬ c 0 < a 0 := by rw [hab0, hbc0]; exact lt_irrefl _
+            rw [ite_eq_right hac, ite_eq_right hca]
             exact ih hab hbc
 
-/-! ### Aplanado de `Chain` y comparación lexicográfica computable -/
+/-! ### Comparación lexicográfica sobre `Chain A r k` -/
 
-/-- Aplanado de `Chain A r k` a `Fin (k * r) → A`, usando la biyección
-  `finProdFinEquiv : Fin k × Fin r ≃ Fin (k * r)`. -/
-def chainToFlat (a : Chain A r k) : Fin (k * r) → A :=
-  fun n =>
-    let p := (finProdFinEquiv (m := k) (n := r)).symm n
-    a.rows p.1 p.2
-
-lemma chainToFlat_injective {a b : Chain A r k}
-    (h : chainToFlat a = chainToFlat b) : a = b := by
-  apply Chain.ext
-  funext i j
-  have key : chainToFlat a (finProdFinEquiv (m := k) (n := r) (i, j))
-           = chainToFlat b (finProdFinEquiv (m := k) (n := r) (i, j)) := by
-    rw [h]
-  have ha : chainToFlat a (finProdFinEquiv (m := k) (n := r) (i, j)) = a.rows i j := by
-    simp [chainToFlat, Equiv.symm_apply_apply]
-  have hb : chainToFlat b (finProdFinEquiv (m := k) (n := r) (i, j)) = b.rows i j := by
-    simp [chainToFlat, Equiv.symm_apply_apply]
-  rw [ha, hb] at key
-  exact key
-
-/-- Comparación lexicográfica computable sobre `Chain A r k`. -/
 def chainLexLe [LinearOrder A] (a b : Chain A r k) : Bool :=
-  piLexLe (chainToFlat a) (chainToFlat b)
+  chainLexLe_go k a.rows b.rows
+where
+  chainLexLe_go : ∀ m, (Fin m → Fin r → A) → (Fin m → Fin r → A) → Bool
+    | 0, _, _ => true
+    | m + 1, a, b =>
+      if piLexLe (fun j => a 0 j) (fun j => b 0 j) = true then
+        if piLexLe (fun j => b 0 j) (fun j => a 0 j) = true then
+          chainLexLe_go m (fun (i : Fin m) => a i.succ) (fun (i : Fin m) => b i.succ)
+        else true
+      else false
 
 lemma chainLexLe_refl [LinearOrder A] (a : Chain A r k) :
-    chainLexLe a a = true :=
-  piLexLe_refl _
-
-lemma chainLexLe_antisymm [LinearOrder A] {a b : Chain A r k}
-    (hab : chainLexLe a b = true) (hba : chainLexLe b a = true) : a = b :=
-  chainToFlat_injective (piLexLe_antisymm hab hba)
-
-lemma chainLexLe_total [LinearOrder A] (a b : Chain A r k) :
-    chainLexLe a b = true ∨ chainLexLe b a = true :=
-  piLexLe_total _ _
-
-lemma chainLexLe_trans [LinearOrder A] {a b c : Chain A r k}
-    (hab : chainLexLe a b = true) (hbc : chainLexLe b c = true) :
-    chainLexLe a c = true :=
-  piLexLe_trans hab hbc
-
-/-! ### Instancia `LinearOrder` computable -/
-
-instance [LinearOrder A] : LinearOrder (Chain A r k) where
-  le a b := chainLexLe a b = true
-  le_refl a := chainLexLe_refl a
-  le_trans _ _ _ hab hbc := chainLexLe_trans hab hbc
-  le_antisymm _ _ hab hba := chainLexLe_antisymm hab hba
-  le_total a b := chainLexLe_total a b
-  lt a b := chainLexLe a b = true ∧ chainLexLe b a = false
-  lt_iff_le_not_le a b := by
-    constructor
-    · rintro ⟨h1, h2⟩
-      refine ⟨h1, ?_⟩
-      intro h3
-      rw [h3] at h2
-      exact Bool.noConfusion h2
-    · rintro ⟨h1, h2⟩
-      refine ⟨h1, ?_⟩
-      cases h : chainLexLe b a
-      · rfl
-      · exact absurd h h2
+    chainLexLe a a = true := by
+  suffices h : ∀ (m : ℕ) (b : Fin m → Fin r → A),
+      chainLexLe.chainLexLe_go m b b = true from h k a.rows
+  intro m
+  induction m with
+  | zero => intro _; rfl
+  | succ n ih =>
+    intro b
+    unfold chainLexLe.chainLexLe_go
+    rw [ite_eq_left (piLexLe_refl _), ite_eq_left (piLexLe_refl _)]
+    exact ih _
 
 end ColumnarGSets.Core

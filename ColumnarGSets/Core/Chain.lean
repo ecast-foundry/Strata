@@ -33,4 +33,10 @@ abbrev Column (A : Type) (k : ℕ) : Type := Fin k → A
 instance : CoeFun (Chain A r k) (fun _ => Fin k → Fin r → A) :=
   ⟨Chain.rows⟩
 
+instance [DecidableEq A] : DecidableEq (Chain A r k) :=
+  fun a b =>
+    match (inferInstance : DecidableEq (Fin k → Fin r → A)) a.rows b.rows with
+    | isTrue h => isTrue (Chain.ext h)
+    | isFalse h => isFalse (fun hab => h (congrArg Chain.rows hab))
+
 end ColumnarGSets.Core

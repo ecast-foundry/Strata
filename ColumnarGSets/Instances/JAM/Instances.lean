@@ -2,7 +2,6 @@ module
 
 public import ColumnarGSets.Canonical.Computable
 public import ColumnarGSets.Basic
-public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Tactic
 
@@ -14,27 +13,27 @@ open ColumnarGSets
 
 /-! ### Alfabeto JAM y grupo
 
-  El alfabeto es `Token Unit`, el grupo es `P × K` con
-  `P := Equiv.Perm (Fin 3)` y `K := Multiplicative (ZMod 2)`.
-  `r := 3`. -/
+  Nota sobre **PL vs BU**: esta instancia usa `K` que actúa **trivialmente
+  sobre tokens** (solo flipea índices de fila). Esto corresponde a la
+  acción planar. Para BU, se necesitará una instancia alternativa con
+  sign flip. Se deja para una iteración posterior. -/
 
-/-- Alfabeto JAM: `Token Unit`. -/
 abbrev JAMAlphabet := Token Unit
-
-/-- `P`: permutaciones de `Fin 3` (columnas). -/
 abbrev JAMP := Equiv.Perm (Fin 3)
+abbrev JAMK := Bool
 
-/-- `K`: `Multiplicative (ZMod 2)` (filas/signo). -/
-abbrev JAMK := Multiplicative (ZMod 2)
+instance : Group Bool where
+  mul := Bool.xor
+  one := false
+  inv := id
+  mul_assoc := fun a b c => by cases a <;> cases b <;> cases c <;> rfl
+  one_mul := fun a => by cases a <;> rfl
+  mul_one := fun a => by cases a <;> rfl
+  inv_mul_cancel := fun a => by cases a <;> rfl
 
 /-! ### Instancias base -/
 
-/-- `LinearOrder (Token Unit)`: orden lexicográfico sobre constructores.
-
-  Orden: `zero < pos < neg < fixed < pair` (por el orden de construcción).
-  Dentro de cada constructor, `Unit` tiene un único elemento, así que
-  el orden es trivial en esos subcasos. -/
-def tokenUnitRank : Token Unit → ℕ
+abbrev tokenUnitRank : Token Unit → ℕ
   | .zero => 0
   | .pos _ => 1
   | .neg _ => 2
@@ -49,45 +48,70 @@ lemma tokenUnitRank_injective :
 instance : LinearOrder (Token Unit) :=
   LinearOrder.lift' tokenUnitRank tokenUnitRank_injective
 
-/-- `Fintype (JAMP × JAMK)`. -/
 instance : Fintype (JAMP × JAMK) := inferInstance
 
-/-- Acción de `P = Equiv.Perm (Fin 3)` sobre `Fin 3`: aplicación directa
-  (la permutación actúa como permutación). -/
 instance : MulAction JAMP (Fin 3) :=
   Equiv.Perm.applyMulAction (Fin 3)
 
-/-- Acción de `K = Multiplicative (ZMod 2)` sobre `Fin k`:
-  `1 ↦ Fin.rev` (invierte el orden de las filas). -/
-def Z2.revFinSmul (c : JAMK) (i : Fin k) : Fin k :=
-  if c = 1 then i else Fin.rev i
+/-! ### Acción de `K = Bool` sobre `Fin k` (PL: flipea filas) -/
 
-lemma Z2.revFinSmul_one (i : Fin k) : Z2.revFinSmul 1 i = i := by
-  simp [Z2.revFinSmul]
+abbrev Z2.revFinSmul (c : JAMK) (i : Fin k) : Fin k :=
+  if c = false then i else Fin.rev i
+
+lemma Z2.revFinSmul_one (i : Fin k) : Z2.revFinSmul false i = i := by
+  show (if (false : Bool) = false then i else Fin.rev i) = i
+  rw [ite_eq_left rfl]
 
 lemma Z2.revFinSmul_mul (c d : JAMK) (i : Fin k) :
     Z2.revFinSmul (c * d) i = Z2.revFinSmul c (Z2.revFinSmul d i) := by
-  fin_cases c <;> fin_cases d <;> simp [Z2.revFinSmul, Fin.rev_rev]
+  cases c <;> cases d <;> simp [Z2.revFinSmul, Fin.rev_rev]
 
 instance (k : ℕ) : MulAction JAMK (Fin k) where
   smul := Z2.revFinSmul
   one_smul := Z2.revFinSmul_one
   mul_smul := Z2.revFinSmul_mul
 
-/-- Acción de `K = Multiplicative (ZMod 2)` sobre `Token Unit`: sign flip. -/
-def Z2.signSmul (c : JAMK) (t : Token Unit) : Token Unit :=
-  if c = 1 then t else t.sign
+/-! ### Acción de `K` sobre `Token Unit` para PL: **trivial**
 
-lemma Z2.signSmul_one (t : Token Unit) : Z2.signSmul 1 t = t := by
-  simp [Z2.signSmul]
+  **Corrección crítica**: para PL, `K` solo flipea filas, **no** sign flipea
+  tokens. La acción sobre tokens debe ser la identidad. El sign flip es
+  específico de BU y requiere una instancia alternativa. -/
 
-lemma Z2.signSmul_mul (c d : JAMK) (t : Token Unit) :
-    Z2.signSmul (c * d) t = Z2.signSmul c (Z2.signSmul d t) := by
-  fin_cases c <;> fin_cases d <;> simp [Z2.signSmul, Token.sign_sign]
+abbrev Z2.plSmul (c : JAMK) (t : Token Unit) : Token Unit := t
+
+lemma Z2.plSmul_one (t : Token Unit) : Z2.plSmul false t = t := rfl
+
+lemma Z2.plSmul_mul (c d : JAMK) (t : Token Unit) :
+    Z2.plSmul (c * d) t = Z2.plSmul c (Z2.plSmul d t) := by
+  simp only [Z2.plSmul]
 
 instance : MulAction JAMK (Token Unit) where
-  smul := Z2.signSmul
-  one_smul := Z2.signSmul_one
-  mul_smul := Z2.signSmul_mul
+  smul := Z2.plSmul
+  one_smul := Z2.plSmul_one
+  mul_smul := Z2.plSmul_mul
+
+/-! ### Enumeración explícita de `JAMP × JAMK` (12 elementos) -/
+
+abbrev allPerms : List (Equiv.Perm (Fin 3)) :=
+  [1,
+   Equiv.swap 0 1,
+   Equiv.swap 0 2,
+   Equiv.swap 1 2,
+   Equiv.swap 0 1 * Equiv.swap 0 2,
+   Equiv.swap 0 2 * Equiv.swap 0 1]
+
+abbrev allZ2 : List JAMK :=
+  [false, true]
+
+abbrev allElems : List (JAMP × JAMK) :=
+  allPerms.flatMap (fun π => allZ2.map (fun σ => (π, σ)))
+
+lemma one_mem_allElems : ((1 : JAMP), false) ∈ allElems := by
+  unfold allElems allPerms allZ2
+  simp
+
+lemma allElems_length : allElems.length = 12 := by
+  unfold allElems allPerms allZ2
+  simp
 
 end ColumnarGSets.Instances.JAM
