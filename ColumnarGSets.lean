@@ -19,5 +19,8 @@ public import ColumnarGSets.Valid
 public import ColumnarGSets.Burnside
 public import ColumnarGSets.Instances.JAM.ValidRows
 public import ColumnarGSets.Burnside.SubgroupClasses
+public import ColumnarGSets.Burnside.Marks
+
+
 
 @[expose] public section

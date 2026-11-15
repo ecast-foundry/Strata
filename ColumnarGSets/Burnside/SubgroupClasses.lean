@@ -25,12 +25,12 @@ instance : DecidableEq GZ2 := inferInstance
 
 /-! ### Las 6 permutaciones de `Fin 3` -/
 
-def pId : Equiv.Perm (Fin 3) := 1
-def pSwap01 : Equiv.Perm (Fin 3) := Equiv.swap 0 1
-def pSwap02 : Equiv.Perm (Fin 3) := Equiv.swap 0 2
-def pSwap12 : Equiv.Perm (Fin 3) := Equiv.swap 1 2
-def pCyc : Equiv.Perm (Fin 3) := Equiv.swap 0 1 * Equiv.swap 0 2
-def pCycInv : Equiv.Perm (Fin 3) := Equiv.swap 0 2 * Equiv.swap 0 1
+abbrev pId : Equiv.Perm (Fin 3) := 1
+abbrev pSwap01 : Equiv.Perm (Fin 3) := Equiv.swap 0 1
+abbrev pSwap02 : Equiv.Perm (Fin 3) := Equiv.swap 0 2
+abbrev pSwap12 : Equiv.Perm (Fin 3) := Equiv.swap 1 2
+abbrev pCyc : Equiv.Perm (Fin 3) := Equiv.swap 0 1 * Equiv.swap 0 2
+abbrev pCycInv : Equiv.Perm (Fin 3) := Equiv.swap 0 2 * Equiv.swap 0 1
 
 /-! ### Representantes y clases (construcción explícita)
 
