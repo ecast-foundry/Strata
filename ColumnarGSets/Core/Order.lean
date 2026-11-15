@@ -4,6 +4,60 @@ public import ColumnarGSets.Core.Chain
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Order.Basic
 
+/-!
+# Order: computable lexicographic order on chains
+
+This module defines a **computable** total order `≤` on `Chain A r k`,
+used to define the canonical representative `κ` (paper §4, Def. 4.7).
+
+The order is lexicographic: chains are compared row by row, and rows are
+compared component-wise. The key point is that the order is defined by
+recursion (not by `LinearOrder.lift'` or `Pi.instLinearOrder`, which are
+`noncomputable` in Mathlib4), so that `native_decide` works on `κ` and
+downstream computations.
+
+## Main definitions
+
+- `piLexLe A n`: computable lexicographic comparison on `Fin n → A`.
+- `chainLexLe A r k`: computable lexicographic comparison on
+  `Chain A r k`, defined by recursion on `k` with `piLexLe` in each step.
+- `instLinearOrderChain`: the `LinearOrder (Chain A r k)` instance.
+
+## Main results
+
+- `piLexLe_refl`, `piLexLe_antisymm`, `piLexLe_total`, `piLexLe_trans`:
+  the `piLexLe` order is a linear order.
+- `chainLexLe_antisymm`, `chainLexLe_total`, `chainLexLe_trans`: the
+  `chainLexLe` order is a linear order.
+- `chainLexLe_refl`: reflexivity.
+
+## Implementation notes
+
+The order is defined in two layers:
+
+1. `piLexLe`: lexicographic on `Fin n → A`, by recursion on `n`.
+2. `chainLexLe`: lexicographic on `Fin k → Fin r → A`, by recursion on
+   `k`, comparing rows with `piLexLe`.
+
+This two-layer structure allows reusing the `piLexLe_*` lemmas: only the
+`chainLexLe_go_*` lemmas need fresh proofs.
+
+The `LinearOrder` instance is constructed explicitly (not via
+`LinearOrder.lift'`), because `LinearOrder.lift'` requires a bijection
+with `Fin (card α)`, which is `noncomputable` (it uses `Fintype.equivFin`,
+which itself depends on `Classical.choice` in some configurations). By
+constructing the `LinearOrder` manually, we keep it computable.
+
+## References
+
+- Paper §4, Def. 4.7 (the order `s`).
+- [ADR-0003](../../docs/adr/0003-chain-lexicographic-order.md): rationale
+  for the two-layer definition and the `LinearOrder` construction.
+- [ADR-0004](../../docs/adr/0004-kappa-computable.md): why the order must
+  be computable (to support `κComputable` and `native_decide`).
+- Related: `Canonical/Computable.lean`, `Canonical.lean`.
+-/
+
 @[expose] public section
 
 namespace ColumnarGSets.Core
