@@ -25,14 +25,11 @@ The lemma is used in `ColumnMultisets.lean` (via
   (h : List.Perm [a 0, a 1, a 2] [b 0, b 1, b 2]) :
   ∃ π : Equiv.Perm (Fin 3), ∀ i, a (π.symm i) = b i`:
   **the bridge lemma**.
-- `exists_perm_of_cols_eq`: **the multiset bridge**, from `Chain.cols`
-  equality to a permutation `(π, 1) • a = b`.
 
 ## Main results
 
 - `exists_perm_of_list_perm_3`: the core bridge lemma (5 cases by
   multiplicity pattern of `b`).
-- `exists_perm_of_cols_eq`: the multiset bridge, using the above.
 
 ## Implementation notes
 
@@ -67,12 +64,46 @@ is reusable outside JAM. In the JAM context, `α = Column (Token Atom) k`.
 
 namespace ColumnarGSets
 
+/-- The 3-cycle `0 ↦ 1`, `1 ↦ 2`, `2 ↦ 0` on `Fin 3`.
+
+Used in `exists_perm_of_list_perm_3` to align a duplicated value that
+occupies an odd position in the case analysis. -/
 def perm012 : Equiv.Perm (Fin 3) where
   toFun := fun i => Fin.cases 1 (Fin.cases 2 (fun _ => 0)) i
   invFun := fun i => Fin.cases 2 (Fin.cases 0 (fun _ => 1)) i
   left_inv := by intro i; fin_cases i <;> rfl
   right_inv := by intro i; fin_cases i <;> rfl
 
+/-- **The bridge lemma**: given two `Fin 3`-tuples `a b : Fin 3 → α` whose
+lists `[a 0, a 1, a 2]` and `[b 0, b 1, b 2]` are permutations of each
+other, construct a permutation `π : Equiv.Perm (Fin 3)` with
+`a (π.symm i) = b i` for every `i ∈ Fin 3`.
+
+This is `List.Perm.equiv` specialized to `Fin 3`. Mathlib has `List.Perm`
+(permutation of lists) but no construction of the underlying `Equiv.Perm`;
+moreover, `Classical.choose` on `List.Perm` does not suffice in the
+presence of duplicates (it may pick the same index twice).
+
+The proof proceeds by case analysis on the multiplicity pattern of `b`:
+
+1. `b` constant (`b 0 = b 1 = b 2`): `π = 1`.
+2. `b 0 = b 1 ≠ b 2`: 3 subcases, by position of the unique value `b 2`
+   in `a`.
+3. `b 1 = b 2 ≠ b 0`: 3 subcases, analogous to case 2.
+4. `b 0 = b 2 ≠ b 1`: 3 subcases, analogous to case 2.
+5. `b` pairwise distinct: `Classical.choose` on the "index of `b i` in
+   `a`" map, which is injective because each `b i` occurs exactly once;
+   package via `Equiv.ofBijective`.
+
+In cases 2-4 the key input is a count argument: if `b i` has multiplicity
+`1` in `[b 0, b 1, b 2]`, then by `List.Perm.count_eq` it also has
+multiplicity `1` in `[a 0, a 1, a 2]`, so the other two positions of `a`
+carry the duplicated value.
+
+Used in `ColumnMultisets.exists_perm_of_cols_eq` to prove the backward
+direction of Theorem 3.10 (`jamEquiv_iff_cols`): `cols a = cols b → a ∼ b`.
+
+See `docs/adr/0007-list-perm-equiv-contribution.md` for the rationale. -/
 lemma exists_perm_of_list_perm_3 [DecidableEq α] (a b : Fin 3 → α)
     (h : List.Perm [a 0, a 1, a 2] [b 0, b 1, b 2]) :
     ∃ π : Equiv.Perm (Fin 3), ∀ i, a (π.symm i) = b i := by
