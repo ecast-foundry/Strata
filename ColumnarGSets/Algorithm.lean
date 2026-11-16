@@ -1,0 +1,17 @@
+/-!
+# Algorithm: the canonical filtering algorithm (paper §7)
+
+**Status**: placeholder. This module is reserved for the formalization of
+the paper's §7: the linear-time canonical filtering algorithm
+(`filterCanonical`) and its correctness theorem
+(`filterCanonical_spec`: the filter is complete and non-redundant).
+
+The current version of the filter is described in the paper and
+implemented in `canonJAM`; the Lean formalization is pending.
+
+## References
+
+- Paper §7, `def:problem` (canonical filtering problem).
+- Paper Appendix, `app:algorithms` (pseudocode).
+- Related: `Canonical.lean` (the canonical form `κ` used by the filter).
+-/

@@ -26,9 +26,13 @@ It can be deleted at any time without affecting the build. It is kept
 because it is occasionally useful when debugging `numOrbitsPL` or
 `chainToNatList`.
 
-The `#eval` commands print to the standard output when the file is
-loaded in `lake env lean`. They are not evaluated during `lake build`
-(they are not theorems, and the build system does not run `#eval`).
+**This file is a development artifact.** It contains `#eval` commands
+that execute at *check time*: both in the LSP and in `lake build` when
+this module is reachable from a build target. It is intentionally
+**not imported** by `ColumnarGSets.lean`, so `lake build ColumnarGSets
+columnar_gsets_main` does not trigger it. To run it explicitly:
+
+    lake env lean ColumnarGSets/Instances/JAM/Diagnose.lean
 
 ## References
 

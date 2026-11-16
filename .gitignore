@@ -1,1 +1,51 @@
-/.lake
+# Lean build artifacts
+.lake/
+lake-packages/
+*.olean
+*.ilean
+*.trace
+*.hash
+*.c
+*.h
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.bc
+*.ll
+
+# Build output
+build/
+result
+
+# Documentation build (doc-gen4)
+docs/_build/
+docs/html/
+_build/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python (for tools/doc_coverage.py)
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Local notes / backups
+*.bak
+*.orig
+gitlog.txt
+gitlog.txt
