@@ -64,6 +64,13 @@ namespace ColumnarGSets.Core
 
 variable {A : Type} {r k : ℕ}
 
+/-- Computable lexicographic comparison on `Fin n → A`.
+
+  `piLexLe a b = true` if and only if `a ≤ b` in the lexicographic
+  order induced by the `LinearOrder A`. For `n = 0`, the unique
+  function is the minimum, so the result is `true`. For `n > 0`, the
+  comparison of `a` and `b` is decided by the first coordinate where
+  they differ; if `a 0 = b 0`, the comparison recurses on the tail. -/
 def piLexLe [LinearOrder A] : ∀ {n : ℕ}, (Fin n → A) → (Fin n → A) → Bool
   | 0, _, _ => true
   | m + 1, a, b =>
@@ -71,6 +78,7 @@ def piLexLe [LinearOrder A] : ∀ {n : ℕ}, (Fin n → A) → (Fin n → A) →
     else if b 0 < a 0 then false
     else piLexLe (fun (i : Fin m) => a i.succ) (fun (i : Fin m) => b i.succ)
 
+/-- `piLexLe` is reflexive. -/
 lemma piLexLe_refl [LinearOrder A] {n : ℕ} (a : Fin n → A) :
     piLexLe a a = true := by
   induction n with
@@ -81,6 +89,7 @@ lemma piLexLe_refl [LinearOrder A] {n : ℕ} (a : Fin n → A) :
     rw [ite_eq_right h1, ite_eq_right h1]
     exact ih (fun i => a i.succ)
 
+/-- `piLexLe` is antisymmetric: if `a ≤ b` and `b ≤ a`, then `a = b`. -/
 lemma piLexLe_antisymm [LinearOrder A] {n : ℕ} {a b : Fin n → A}
     (hab : piLexLe a b = true) (hba : piLexLe b a = true) : a = b := by
   induction n with
@@ -102,6 +111,7 @@ lemma piLexLe_antisymm [LinearOrder A] {n : ℕ} {a b : Fin n → A}
         refine Fin.cases h0 (fun j => ?_) i
         exact congrFun hsucc j
 
+/-- `piLexLe` is total: for every `a, b`, either `a ≤ b` or `b ≤ a`. -/
 lemma piLexLe_total [LinearOrder A] {n : ℕ} (a b : Fin n → A) :
     piLexLe a b = true ∨ piLexLe b a = true := by
   induction n with
@@ -115,6 +125,7 @@ lemma piLexLe_total [LinearOrder A] {n : ℕ} (a b : Fin n → A) :
         · left; unfold piLexLe; rw [ite_eq_right h1, ite_eq_right h2]; exact h
         · right; unfold piLexLe; rw [ite_eq_right h2, ite_eq_right h1]; exact h
 
+/-- `piLexLe` is transitive: if `a ≤ b` and `b ≤ c`, then `a ≤ c`. -/
 lemma piLexLe_trans [LinearOrder A] {n : ℕ} {a b c : Fin n → A}
     (hab : piLexLe a b = true) (hbc : piLexLe b c = true) :
     piLexLe a c = true := by
@@ -151,6 +162,14 @@ lemma piLexLe_trans [LinearOrder A] {n : ℕ} {a b c : Fin n → A}
             rw [ite_eq_right hac, ite_eq_right hca]
             exact ih hab hbc
 
+/-- Computable lexicographic comparison on `Chain A r k`, by recursion
+  on `k`. At each step, the first rows of `a` and `b` are compared with
+  `piLexLe`; if they are `piLexLe`-equal, the comparison recurses on the
+  tails.
+
+  This is the implementation underlying `chainLexLe`, kept as a
+  separate definition so that its recursion on `k` is explicit and can
+  be unfolded with `chainLexLe_go_succ`. -/
 def chainLexLe_go [LinearOrder A] :
     ∀ m, (Fin m → Fin r → A) → (Fin m → Fin r → A) → Bool
   | 0, _, _ => true
@@ -161,6 +180,11 @@ def chainLexLe_go [LinearOrder A] :
       else true
     else false
 
+/-- Unfolding lemma for `chainLexLe_go` at `m + 1`.
+
+  This is a `rfl`-lemma: the right-hand side is definitionally equal to
+  the left-hand side. It is registered separately so that `rw` can
+  rewrite `chainLexLe_go (m+1) a b` into the nested `if` expression. -/
 lemma chainLexLe_go_succ [LinearOrder A] {m : ℕ}
     (a b : Fin (m+1) → Fin r → A) :
     chainLexLe_go (m+1) a b =
@@ -170,9 +194,15 @@ lemma chainLexLe_go_succ [LinearOrder A] {m : ℕ}
         else true)
       else false) := rfl
 
+/-- Computable lexicographic comparison on `Chain A r k`.
+
+  `chainLexLe a b = true` if and only if `a ≤ b` in the lexicographic
+  order on chains, induced by `piLexLe` on rows. This is the order `s`
+  of paper §4, Def. 4.7. -/
 def chainLexLe [LinearOrder A] (a b : Chain A r k) : Bool :=
   chainLexLe_go k a.rows b.rows
 
+/-- `chainLexLe` is reflexive. -/
 lemma chainLexLe_refl [LinearOrder A] (a : Chain A r k) :
     chainLexLe a a = true := by
   suffices h : ∀ (m : ℕ) (b : Fin m → Fin r → A),
@@ -185,6 +215,7 @@ lemma chainLexLe_refl [LinearOrder A] (a : Chain A r k) :
     rw [chainLexLe_go_succ, ite_eq_left (piLexLe_refl _), ite_eq_left (piLexLe_refl _)]
     exact ih _
 
+/-- `chainLexLe_go` is antisymmetric. -/
 lemma chainLexLe_go_antisymm [LinearOrder A] :
     ∀ (m : ℕ) {a b : Fin m → Fin r → A},
       chainLexLe_go m a b = true → chainLexLe_go m b a = true → a = b
@@ -209,6 +240,7 @@ lemma chainLexLe_go_antisymm [LinearOrder A] :
     · rw [ite_eq_right h1] at hab
       exact absurd hab (by decide)
 
+/-- `chainLexLe_go` is total. -/
 lemma chainLexLe_go_total [LinearOrder A] :
     ∀ (m : ℕ) (a b : Fin m → Fin r → A),
       chainLexLe_go m a b = true ∨ chainLexLe_go m b a = true
@@ -236,6 +268,7 @@ lemma chainLexLe_go_total [LinearOrder A] :
       · exact absurd h2' h1
       · rw [ite_eq_right h2']
 
+/-- `chainLexLe_go` is transitive. -/
 lemma chainLexLe_go_trans [LinearOrder A] :
     ∀ (m : ℕ) {a b c : Fin m → Fin r → A},
       chainLexLe_go m a b = true → chainLexLe_go m b c = true →
@@ -263,19 +296,27 @@ lemma chainLexLe_go_trans [LinearOrder A] :
     · rw [ite_eq_right h1] at hab
       exact absurd hab (by decide)
 
+/-- `chainLexLe` is antisymmetric. -/
 lemma chainLexLe_antisymm [LinearOrder A] {a b : Chain A r k}
     (hab : chainLexLe a b = true) (hba : chainLexLe b a = true) : a = b :=
   Chain.ext (chainLexLe_go_antisymm k hab hba)
 
+/-- `chainLexLe` is total. -/
 lemma chainLexLe_total [LinearOrder A] (a b : Chain A r k) :
     chainLexLe a b = true ∨ chainLexLe b a = true :=
   chainLexLe_go_total k a.rows b.rows
 
+/-- `chainLexLe` is transitive. -/
 lemma chainLexLe_trans [LinearOrder A] {a b c : Chain A r k}
     (hab : chainLexLe a b = true) (hbc : chainLexLe b c = true) :
     chainLexLe a c = true :=
   chainLexLe_go_trans k hab hbc
 
+/-- The `LinearOrder (Chain A r k)` instance, induced by `chainLexLe`.
+
+  This instance is **computable** (unlike `LinearOrder.lift'` via
+  `Fintype.equivFin`, which is `noncomputable`). It is what allows
+  `native_decide` to be used on `κ` and on downstream computations. -/
 instance [LinearOrder A] : LinearOrder (Chain A r k) where
   le a b := chainLexLe a b = true
   lt a b := chainLexLe a b = true ∧ chainLexLe b a = false
