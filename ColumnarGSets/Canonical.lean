@@ -139,6 +139,16 @@ lemma κ_mem_orbit (a : Chain o Atom k) : κ a ∈ orbitFinset a :=
 lemma κ_le_of_mem {a b : Chain o Atom k} (hb : b ∈ orbitFinset a) : κ a ≤ b :=
   Finset.min'_le _ _ hb
 
+/-- **Theorem 3.9** (`thm:uniqueness` of the paper): two chains have the
+same canonical representative `κ` if and only if they are `JamEquiv`.
+
+Forward direction: if `κ a = κ b`, then `κ a` lies in both orbits, so the
+orbits coincide (`orbitFinset_eq_of_common_mem`), hence `a` and `b` are
+`JamEquiv`.
+
+Backward direction: if `a ∼ b`, then the orbits are equal, so their
+minima under `s` coincide; `le_antisymm` on the two `κ_le_of_mem` bounds
+gives `κ a = κ b`. -/
 theorem κ_eq_iff (a b : Chain o Atom k) :
     κ a = κ b ↔ JamEquiv o a b := by
   constructor

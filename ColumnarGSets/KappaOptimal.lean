@@ -91,6 +91,17 @@ lemma κS3_mem_orbitS3 (b : Chain o Atom k) : κS3 b ∈ orbitS3 b :=
 lemma κS3_le_of_mem {b x : Chain o Atom k} (h : x ∈ orbitS3 b) : κS3 b ≤ x :=
   Finset.min'_le _ _ h
 
+/-- **Theorem 3.11** (`thm:kappa_optimal` of the paper), structural part:
+the canonical representative `κ a` is the minimum of the two `S₃`-minima,
+one over `Orb_{S₃}(a)` and one over `Orb_{S₃}(v · a)`.
+
+This is the "constant 2" of the paper's Remark 4.12: the `G`-orbit of `a`
+decomposes as the union of the two `S₃`-orbits (`orbitFinset_eq_union`),
+so `κ` is computable in `2` `S₃`-minimizations instead of `|G| = 12`
+group evaluations.
+
+The algebraic identity is `orbitFinset a = orbitS3 a ∪ orbitS3 (v · a)`,
+combined with `Finset.min'_le` and `min` bounds on both sides. -/
 theorem κ_eq_min_κS3 (a : Chain o Atom k) :
     κ a = min (κS3 a) (κS3 (v • a)) := by
   classical

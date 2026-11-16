@@ -182,6 +182,13 @@ lemma v_sq : v * v = 1 := by
       = (1 : Multiplicative (ZMod 2)) := by decide
   rw [mul_one, h2]
 
+/-- **The multiset bridge**: if two chains have the same column multiset,
+there is a permutation `π : Equiv.Perm (Fin 3)` with `(π, 1) • a = b`.
+
+Reduces the multiset equality to a pure list problem via
+`Multiset.coe_eq_coe`, then invokes `exists_perm_of_list_perm_3` from
+`ListPermEquiv.lean`. This is the "backward direction" ingredient of
+`jamEquiv_iff_cols`. -/
 lemma exists_perm_of_cols_eq (a b : Chain o Atom k)
     (h : Chain.cols a = Chain.cols b) :
     ∃ π : Equiv.Perm (Fin 3), ((π, (1 : Multiplicative (ZMod 2))) : G) • a = b := by
@@ -197,6 +204,20 @@ lemma exists_perm_of_cols_eq (a b : Chain o Atom k)
     exact hπ j
   exact congrFun hcol i
 
+/-- **Theorem 3.10** (`thm:colms` of the paper): two JAM chains are
+`JamEquiv` if and only if their column multisets coincide, up to the
+action of the `ℤ/2` factor.
+
+This is the core orbit-theoretic statement of the paper: the orbits of
+`G = S₃ × ℤ/2` on `Chain o Atom k` are the `K`-orbits of the column
+multiset.
+
+Forward direction: from `JamEquiv` and `cols_smul_perm` (the column
+multiset is invariant under `S₃`) plus the `ℤ/2` case split.
+
+Backward direction: from `exists_perm_of_cols_eq`, which uses the
+original contribution `exists_perm_of_list_perm_3` from
+`ListPermEquiv.lean`. -/
 theorem jamEquiv_iff_cols (a b : Chain o Atom k) :
     JamEquiv o a b ↔
     Chain.cols a = Chain.cols b ∨ Chain.cols a = Chain.cols (v • b) := by
