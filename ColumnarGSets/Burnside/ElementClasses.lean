@@ -6,7 +6,7 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Tactic
 
 /-!
-# SubgroupClasses: the 6 conjugacy classes of `G = S₃ × ℤ/2`
+# ElementClasses: the 6 conjugacy classes of elements of `G = S₃ × ℤ/2`
 
 This module formalizes the paper's Lemma 5.2 (`lem:subgroups`): the
 12-element group `G = S₃ × ℤ/2` has exactly 6 conjugacy classes, with

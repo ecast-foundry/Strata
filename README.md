@@ -40,7 +40,7 @@ ColumnarGSets/
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
   Burnside/
-    SubgroupClasses.lean  6 clases de conjugacion de G = S3 x Z/2
+    ElementClasses.lean  6 clases de conjugacion de G = S3 x Z/2
     Marks.lean            48 verificaciones de tab:fixed (4 opciones)
     Enumeration.lean      Burnside numerico (Teorema 5.7)
   ListPermEquiv.lean    CONTRIBUCION: puente List.Perm -> Equiv.Perm (n=3)
@@ -159,7 +159,7 @@ inlinización y evita la dependencia de IR cross-module.
 | Teo 5.7 (formas cerradas num.) | `ClosedForms.lean` + `Enumeration.lean` | ✅ **n=2..8** |
 | Modelo semántico PL | `Valid.lean` | ✅ |
 | Tabla de marcas (`tab:fixed`) | `Marks.lean` | ✅ **4 opciones** |
-| Clases de conjugación de `G` | `SubgroupClasses.lean` | ✅ |
+| Clases de conjugación de `G` | `ElementClasses.lean` | ✅ |
 | **Puente `List.Perm → Equiv.Perm`** | `ListPermEquiv.lean` | ✅ **contribución** |
 
 ### Validación numérica (Teorema 5.7)
@@ -242,7 +242,7 @@ Archivos vacíos en la raíz, esperando contenido.
 - **Paso 3**: `native_decide` para `n=5..8` con `chainToNatList` y
   `supportInterpreter`. **Teorema 5.7 numérico completo.**
 - **Paso 0 (paralelo)**: `ValidRows.lean` con 4 alfabetos binarios.
-- **Paso 1 (Burnside)**: `SubgroupClasses.lean` con las 6 clases de
+- **Paso 1 (Burnside)**: `ElementClasses.lean` con las 6 clases de
   conjugación de `G = S₃ × ℤ/2`.
 - **Paso 2 (Burnside)**: `Marks.lean` con la tabla `tab:fixed` completa
   (4 opciones × 6 clases × 2 valores de `n`).

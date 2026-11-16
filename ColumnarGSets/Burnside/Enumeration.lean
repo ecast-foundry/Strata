@@ -86,7 +86,7 @@ is a matter of adding the example line.
   which feeds into the Burnside sums.
 - [ADR-0011](../../../docs/adr/0011-burnside-numerical-vs-algebraic.md):
   numerical vs algebraic Burnside.
-- Related: `Burnside/Marks.lean`, `Burnside/SubgroupClasses.lean`,
+- Related: `Burnside/Marks.lean`, `Burnside/ElementClasses.lean`,
   `Instances/JAM/ClosedForms.lean`.
 -/
 

@@ -90,5 +90,5 @@ lemma union_classes_eq_univ :
 ## References
 
 - Paper §5, Lemma 5.2, `tab:fixed`.
-- `ColumnarGSets/Burnside/SubgroupClasses.lean` (implementation).
+- `ColumnarGSets/Burnside/ElementClasses.lean` (implementation).
 - Related: [ADR-0010](0010-marks-tab-fixed.md).

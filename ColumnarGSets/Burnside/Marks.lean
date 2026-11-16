@@ -1,6 +1,6 @@
 module
 
-public import ColumnarGSets.Burnside.SubgroupClasses
+public import ColumnarGSets.Burnside.ElementClasses
 public import ColumnarGSets.Instances.JAM.ValidRows
 public import ColumnarGSets.Instances.JAM.ClosedForms
 public import ColumnarGSets.GroupAction
@@ -91,7 +91,7 @@ adding more `example` lines with `native_decide`.
   explicit conjugacy classes.
 - [ADR-0010](../../../docs/adr/0010-marks-tab-fixed.md): the numerical
   verification of `tab:fixed`.
-- Related: `Burnside/SubgroupClasses.lean`, `Burnside/Enumeration.lean`.
+- Related: `Burnside/ElementClasses.lean`, `Burnside/Enumeration.lean`.
 -/
 
 @[expose] public section

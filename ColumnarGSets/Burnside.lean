@@ -13,7 +13,7 @@ public import Mathlib.Tactic
 lemma applied to the JAM group, and the `S_PL n` orbit count for the PL
 case. It is partially superseded by `Burnside/Enumeration.lean` (the
 general Burnside sums for all 4 options) and by
-`Burnside/SubgroupClasses.lean` (the explicit conjugacy classes). Migration
+`Burnside/ElementClasses.lean` (the explicit conjugacy classes). Migration
 pending ([ADR-0012](../../docs/adr/0012-legacy-migration-pending.md)).
 
 ## Main definitions
@@ -55,7 +55,7 @@ values.
   numerical vs algebraic Burnside.
 - [ADR-0012](../../docs/adr/0012-legacy-migration-pending.md): migration
   plan.
-- Related: `Burnside/SubgroupClasses.lean` (the 6 classes),
+- Related: `Burnside/ElementClasses.lean` (the 6 classes),
   `Burnside/Marks.lean` (the marks `|Fix(g)|`),
   `Burnside/Enumeration.lean` (the closed forms),
   `Instances/JAM/ClosedForms.lean` (numerical `numOrbitsPL`).

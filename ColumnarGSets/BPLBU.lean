@@ -17,5 +17,5 @@ argument of `Lemma 4.5`) is pending.
 - [ADR-0012](../../docs/adr/0012-legacy-migration-pending.md): placeholders
   and migration plan.
 - Related: `Burnside/Enumeration.lean` (numerical coincidence of the
-  closed forms), `Burnside/SubgroupClasses.lean` (the marks classification).
+  closed forms), `Burnside/ElementClasses.lean` (the marks classification).
 -/
