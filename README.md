@@ -168,7 +168,7 @@ inlinización y evita la dependencia de IR cross-module.
 | Modelo semántico PL | `Valid.lean` | ✅ |
 | Tabla de marcas (`tab:fixed`) | `Marks.lean` | ✅ **4 opciones** |
 | 6 clases de conjugación de **elementos** de `G` | `ElementClasses.lean` | ✅ |
-| 10 clases de conjugación de **subgrupos** de `G` | `SubgroupClasses.lean` | ❌ **pendiente** (ADR-0014) |
+| 10 clases de conjugación de **subgrupos** de `G` | `SubgroupClasses.lean` | ✅ |
 | `Lemma 4.5` (clasificación por marks) | — | ❌ **pendiente** |
 | Prop. 5.10 (BPL/BU dichotomy) | `BPLBU.lean` | ❌ **placeholder** |
 | Opciones 5–8 (extendidas) | `ValidRows.lean` | ❌ **solo opciones 1–4** |

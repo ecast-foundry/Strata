@@ -28,6 +28,7 @@ Living document. Last updated: 2026-11-15.
 | §5.3, Thm 5.7 (BPL/BU/BBU closed forms, n ≤ 7) | `Burnside/Enumeration.lean` | ✅ **numerical only** |
 | §5.3, `tab:fixed` (marks of 6 element classes) | `Burnside/Marks.lean` | ✅ **numerical only** |
 | §5.3, 6 conjugacy classes of **elements** of G | `Burnside/ElementClasses.lean` | ✅ |
+| §5.3, 10 conjugacy classes of **subgroups** of G | `Burnside/SubgroupClasses.lean` | ✅ |
 
 ## What is **not** yet formalized (the real work)
 
@@ -102,7 +103,7 @@ not the 10 **subgroup** classes.
 
 - [x] Rename `Burnside/SubgroupClasses.lean` → `Burnside/ElementClasses.lean`
       (it implements element classes, not subgroup classes).
-- [ ] New `Burnside/SubgroupClasses.lean`: the 10 conjugacy classes of
+- [x] New `Burnside/SubgroupClasses.lean`: the 10 conjugacy classes of
       **subgroups** of `G` (paper `tab:subgroups`). See
       [ADR-0014](../adr/0014-subgroup-classes-burnside-ring.md).
 - [ ] Compute the 10×10 table of marks (`paper App. tab:marks`).
