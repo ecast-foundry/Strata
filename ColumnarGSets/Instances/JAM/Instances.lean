@@ -77,6 +77,9 @@ abbrev JAMAlphabet := Token Unit
 abbrev JAMP := Equiv.Perm (Fin 3)
 abbrev JAMK := Bool
 
+/-- `Bool` with `xor` as the group law is the group `ℤ/2`. The encoding
+choice (`Bool` instead of `Multiplicative (ZMod 2)`) is the key
+computability decision of the JAM instance; see ADR-0001. -/
 instance : Group Bool where
   mul := Bool.xor
   one := false
@@ -93,6 +96,10 @@ abbrev tokenUnitRank : Token Unit → ℕ
   | .fixed _ => 3
   | .pair _ _ => 4
 
+/-- `tokenUnitRank` is injective on `Token Unit`: the five constructors
+map to five distinct `ℕ` values. This is what justifies the encoding of
+`Token Unit` as `ℕ` in `chainToNatList` (ADR-0008), which is the
+workaround that makes `native_decide` work on `numOrbitsPL` (ADR-0005). -/
 lemma tokenUnitRank_injective :
     Function.Injective (tokenUnitRank : Token Unit → ℕ) := by
   intro a b h
@@ -148,10 +155,16 @@ abbrev allZ2 : List JAMK :=
 abbrev allElems : List (JAMP × JAMK) :=
   allPerms.flatMap (fun π => allZ2.map (fun σ => (π, σ)))
 
+/-- The identity `(1, false)` of `G` belongs to `allElems`. Used to prove
+that `foldr` over `allElems` (in `κComputable`) includes the identity
+evaluation, as required for the correctness of the canonical form. -/
 lemma one_mem_allElems : ((1 : JAMP), false) ∈ allElems := by
   unfold allElems allPerms allZ2
   simp
 
+/-- `allElems` has exactly `12 = |G|` elements. This is the cardinality
+that makes `κComputable` iterate over all of `G`, matching the paper's
+`κ = argmin over Orb(a)` definition. -/
 lemma allElems_length : allElems.length = 12 := by
   unfold allElems allPerms allZ2
   simp

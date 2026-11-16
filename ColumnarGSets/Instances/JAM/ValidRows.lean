@@ -130,9 +130,17 @@ def validRowsBBU : Finset (Fin 3 → Token (Fin 2)) :=
    mkRow (.neg 0) (.pos 1) .zero,
    mkRow (.pos 1) (.neg 0) .zero}
 
+/-- The PL valid-row set has cardinality `q = 3` (paper Table 1, option 1).
+This is the `q` used in the PL closed form of Theorem 5.7. -/
 lemma card_validRowsPL : validRowsPL.card = 3 := by decide
+
+/-- The BPL valid-row set has cardinality `q = 6` (paper Table 1, option 2). -/
 lemma card_validRowsBPL : validRowsBPL.card = 6 := by decide
+
+/-- The BU valid-row set has cardinality `q = 6` (paper Table 1, option 3). -/
 lemma card_validRowsBU : validRowsBU.card = 6 := by decide
+
+/-- The BBU valid-row set has cardinality `q = 12` (paper Table 1, option 4). -/
 lemma card_validRowsBBU : validRowsBBU.card = 12 := by decide
 
 def ValidChainBPL (n : ℕ) (c : Chain .planar (Fin 2) n) : Prop :=

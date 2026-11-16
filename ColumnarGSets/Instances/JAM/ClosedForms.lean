@@ -96,10 +96,21 @@ abbrev allFuns : (n : ℕ) → List (Fin n → Fin 3)
         fun i : Fin (n + 1) =>
           if h : i.val < n then f ⟨i.val, h⟩ else k))
 
+/-- The JAM canonical representative: `κComputable` applied to the
+explicit 12-element list `allElems`. This is the computable `κ` used for
+the numerical validation of Theorem 5.7, and is the specific instance
+of ADR-0004 for the JAM group. -/
 abbrev κJAM (n : ℕ) (c : ChainJAM n) : ChainJAM n :=
   Core.κComputable (A := Token Unit) (r := 3) (k := n)
     (P := JAMP) (K := JAMK) allElems c
 
+/-- The number of inequivalent PL `n`-layer configurations, computed as
+the number of distinct canonical forms of valid PL chains: enumerate the
+`3^n` valid PL chains, apply `κJAM`, serialize to `List ℕ` (via
+`chainToNatList`, ADR-0008), and count distinct values.
+
+For `n = 2..8`, `numOrbitsPL n` matches the paper's Theorem 5.7 (PL case):
+`2, 4, 10, 25, 70, 196, 574`. -/
 abbrev numOrbitsPL (n : ℕ) : ℕ :=
   ((allFuns n).map (fun f => chainToNatList n (κJAM n (plChain n f)))).dedup.length
 
