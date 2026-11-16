@@ -3,6 +3,66 @@ module
 public import Mathlib.Data.List.Count
 public import Mathlib.Tactic
 
+/-!
+# ListPermEquiv: original contribution — the bridge from `List.Perm` to
+`Equiv.Perm`
+
+**Status**: **Original contribution**, not legacy. This module builds
+`exists_perm_of_list_perm_3`, the bridge from `List.Perm` to
+`Equiv.Perm (Fin 3)`, which is the key ingredient for the paper's
+Theorem 3.10 (`jamEquiv_iff_cols`). Mathlib4 does not have
+`List.Perm.equiv`, so we built it here. See
+[ADR-0007](../../docs/adr/0007-list-perm-equiv-contribution.md).
+
+The lemma is used in `ColumnMultisets.lean` (via
+`exists_perm_of_cols_eq`) to prove the backward direction of Theorem
+3.10: `cols(a) = cols(b) → a ∼ b`.
+
+## Main definitions
+
+- `perm012 : Equiv.Perm (Fin 3)`: the 3-cycle `(0 → 1, 1 → 2, 2 → 0)`.
+- `exists_perm_of_list_perm_3 [DecidableEq α] (a b : Fin 3 → α)
+  (h : List.Perm [a 0, a 1, a 2] [b 0, b 1, b 2]) :
+  ∃ π : Equiv.Perm (Fin 3), ∀ i, a (π.symm i) = b i`:
+  **the bridge lemma**.
+- `exists_perm_of_cols_eq`: **the multiset bridge**, from `Chain.cols`
+  equality to a permutation `(π, 1) • a = b`.
+
+## Main results
+
+- `exists_perm_of_list_perm_3`: the core bridge lemma (5 cases by
+  multiplicity pattern of `b`).
+- `exists_perm_of_cols_eq`: the multiset bridge, using the above.
+
+## Implementation notes
+
+**The 5 cases** of `exists_perm_of_list_perm_3`:
+1. **Constant** (`b 0 = b 1 = b 2`): `1` (the identity). The
+   `List.Perm` forces `a 0 = a 1 = a 2 = b 0`, so the identity works.
+2. **`b 0 = b 1 ≠ b 2`**: 3 subcases by position of `b 2` in `a`. Use
+   `perm012.symm`, `Equiv.swap 1 2`, or `1` to align.
+3. **`b 1 = b 2 ≠ b 0`**: 3 subcases, analogous to case 2.
+4. **`b 0 = b 2 ≠ b 1`**: 3 subcases, analogous to case 2.
+5. **All distinct**: `Classical.choose` on the "index of `b i` in `a`"
+   map, which is injective because each `b i` appears exactly once.
+   Use `Equiv.ofBijective`.
+
+**In cases 2-4**, the key is the **count argument**: if `b i` has
+multiplicity 1 in `[b 0, b 1, b 2]`, then by `List.Perm.count_eq` it also
+has multiplicity 1 in `[a 0, a 1, a 2]`, so the other two positions of
+`a` must carry the duplicated value.
+
+**The lemma is general** over `α : Type` with `[DecidableEq α]`, so it
+is reusable outside JAM. In the JAM context, `α = Column (Token Atom) k`.
+
+## References
+
+- Paper §4, Theorem 3.10 (`jamEquiv_iff_cols`).
+- [ADR-0007](../../docs/adr/0007-list-perm-equiv-contribution.md): the
+  rationale and the 5-case proof strategy.
+- Related: `ColumnMultisets.lean` (uses `exists_perm_of_cols_eq`).
+-/
+
 @[expose] public section
 
 namespace ColumnarGSets

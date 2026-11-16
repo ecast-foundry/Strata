@@ -6,6 +6,58 @@ public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Fintype.Pi
 
+/-!
+# Basic: legacy types for the JAM framework
+
+**Legacy status**: This module is the original definition of the JAM types
+(`Token`, `OptionType`, `Chain`, `Row`, `Token.sign`). It is partially
+superseded by `Core/Chain.lean` (the general `Chain A r k` without
+`OptionType`) and `Instances/JAM/Instances.lean` (the concrete JAM token
+alphabet). It is kept because the legacy files (`GroupAction.lean`,
+`Equivalence.lean`, `Canonical.lean`, `ColumnMultisets.lean`,
+`KappaOptimal.lean`, `Valid.lean`, `Burnside.lean`) depend on it, and
+because migration is pending (see [ADR-0012](../../docs/adr/0012-legacy-migration-pending.md)).
+
+## Main definitions
+
+- `Token Atom`: the extended token alphabet (`zero`, `pos`, `neg`,
+  `fixed`, `pair`).
+- `OptionType`: `planar` vs `buckled`.
+- `Row Atom := Fin 3 → Token Atom`: a single row.
+- `Chain o Atom k`: a `k × 3` matrix of tokens, indexed by `OptionType`.
+- `Token.sign`: the sign involution on tokens.
+
+## Main results
+
+- `Token.sign_sign`: `sign` is an involution.
+
+## Implementation notes
+
+**The `OptionType` index** on `Chain` is the legacy approach: it makes the
+type carry the planar/buckled choice. The general `Core.Chain` is
+`OptionType`-free, and the distinction is handled by the choice of
+`MulAction` instance. See [ADR-0002](../../docs/adr/0002-planar-buckled-distinction.md)
+for the rationale, and ADR-0012 for the migration plan.
+
+**The `Token.sign` function** is defined as a `def` (not a `match` in a
+`def`), which is why `native_decide` has trouble accessing it. The
+buckled-action workaround (inline `match` in `signFn2`, in
+`Burnside/Marks.lean`) is documented in
+[ADR-0006](../../docs/adr/0006-local-abbrev-for-native-decide.md).
+
+## References
+
+- Paper §3, Definition 3.2 (token alphabet and `OptionType`).
+- [ADR-0002](../../docs/adr/0002-planar-buckled-distinction.md): the
+  planar/buckled distinction.
+- [ADR-0006](../../docs/adr/0006-local-abbrev-for-native-decide.md):
+  the `native_decide` workaround.
+- [ADR-0012](../../docs/adr/0012-legacy-migration-pending.md): the
+  migration plan.
+- Related: `Core/Chain.lean` (general), `Instances/JAM/Instances.lean`
+  (JAM instance).
+-/
+
 @[expose] public section
 
 namespace ColumnarGSets

@@ -6,6 +6,64 @@ public import Mathlib.Data.Multiset.Basic
 public import Mathlib.Data.List.Basic
 public import Mathlib.Tactic
 
+/-!
+# ColumnMultisets: legacy Theorem 3.10 (`jamEquiv_iff_cols`)
+
+**Legacy status**: This module contains the paper's Theorem 3.10
+(`jamEquiv_iff_cols`), which characterizes orbits as column multisets.
+It is the *target* of the `ListPermEquiv` contribution, and uses the
+legacy `Chain o Atom k`. Migration to `Orbits/Characterization.lean` is
+pending ([ADR-0012](../../docs/adr/0012-legacy-migration-pending.md)).
+
+## Main definitions
+
+- `Column := Fin k → Token Atom`: a column of `k` tokens.
+- `Chain.column a j := fun i => a.rows i j`: the `j`-th column of `a`.
+- `Chain.cols a := {a.column 0, a.column 1, a.column 2}`: the multiset of
+  columns.
+- `v := (1, Multiplicative.ofAdd 1)`: the non-trivial element of the
+  `ℤ/2` factor.
+
+## Main results
+
+- `fin3_perm_of_perm`, `multiset_perm_of_perm`: the multiset-level
+  permutation lemmas.
+- `column_smul_fst`: the action of `(π, 1)` on columns.
+- `cols_smul_perm`: the column multiset is `S₃`-invariant.
+- `v_mul_pi_v`, `v_mul_pi_one`, `v_sq`: the group algebra for `v`.
+- `exists_perm_of_cols_eq`: **the bridge lemma** — if `cols a = cols b`,
+  there is `π : Equiv.Perm (Fin 3)` with `(π, 1) • a = b`. Uses
+  `ListPermEquiv.exists_perm_of_list_perm_3`.
+- `jamEquiv_iff_cols`: **Theorem 3.10** (the main result).
+
+## Implementation notes
+
+**The bridge lemma `exists_perm_of_cols_eq`** is the key ingredient. It
+reduces the multiset equality to a pure list problem, and uses the
+original contribution `exists_perm_of_list_perm_3` from
+`ColumnarGSets/ListPermEquiv.lean` (see
+[ADR-0007](../../docs/adr/0007-list-perm-equiv-contribution.md)).
+
+**The `chainToList`/`chainToNatList` distinction** does NOT apply here:
+this module works on `Multiset`, not on `List`, so the multiset equality
+is used directly, with `Multiset.coe_eq_coe` to convert to `List.Perm`.
+
+**The `[DecidableEq Atom]` parameter** is required because `Multiset`
+equality uses `DecidableEq` on the elements. `Token Atom` has
+`DecidableEq` when `Atom` does.
+
+## References
+
+- Paper §4, Theorem 3.10 (`thm:colms`).
+- Paper §4, Corollary 4.5 (`cor:coset`).
+- [ADR-0007](../../docs/adr/0007-list-perm-equiv-contribution.md): the
+  `ListPermEquiv` contribution, used here.
+- [ADR-0012](../../docs/adr/0012-legacy-migration-pending.md): migration
+  plan.
+- Related: `ColumnarGSets/ListPermEquiv.lean` (the bridge),
+  `KappaOptimal.lean` (uses the structural result).
+-/
+
 @[expose] public section
 
 namespace ColumnarGSets

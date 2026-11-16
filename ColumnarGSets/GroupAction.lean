@@ -9,6 +9,66 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Tactic
 public import ColumnarGSets.Basic
 
+/-!
+# GroupAction: legacy group `G = S₃ × ℤ/2` and its action on chains
+
+**Legacy status**: This module defines the JAM group `G = S₃ × ℤ/2` and
+its action on `Basic.Chain o Atom k`. It is partially superseded by
+`Core/Action.lean` (the general `MulAction (P × K) (Chain A r k)`) and
+`Instances/JAM/Instances.lean` (the concrete `JAMK = Bool` and
+`JAMP = S₃`). It is kept because the legacy files depend on it, and
+because migration is pending ([ADR-0012](../../docs/adr/0012-legacy-migration-pending.md)).
+
+## Main definitions
+
+- `G := Equiv.Perm (Fin 3) × Multiplicative (ZMod 2)`: the JAM group.
+- `card_G = 12`: the order of `G`.
+- `Chain.flip`, `Chain.sign`, `Chain.rowSignInvolution`: the row/sign
+  involutions.
+- `Z2.action`: the `ℤ/2` action on chains.
+- `MulAction (Equiv.Perm (Fin 3)) (Row Atom)` and
+  `MulAction (Equiv.Perm (Fin 3)) (Chain o Atom k)`: the `S₃` action.
+- `MulAction G (Chain o Atom k)`: the combined action.
+
+## Main results
+
+- `Z2.action_mul`: the `ℤ/2` action law.
+- `Perm.smul_flip_comm`, `Perm.smul_sign_comm`,
+  `Perm.smul_rowSignInvolution_comm`, `Perm.smul_z2_comm`: the `S₃` and
+  `ℤ/2` actions commute.
+
+## Implementation notes
+
+**The `G` type uses `Multiplicative (ZMod 2)`**, not `Bool`. This is the
+legacy choice, matching the paper's abstract notation. The concrete
+computational side (`Instances/JAM/`, `Burnside/`) uses `Bool`, because
+`ZMod 2` drags a `noncomputable` `Field` instance. See
+[ADR-0001](../../docs/adr/0001-use-bool-for-jamk.md) for the full rationale.
+
+**The `rowSignInvolution`** is the `f` of the paper's Definition 3.2:
+`flip` for planar options, `sign ∘ flip` for buckled options. This is
+what makes `G` a direct product `S₃ × ℤ/2` and not `S₃ × ℤ/2 × ℤ/2`
+(see the paper's Remark 3.4).
+
+**The commuting actions** (`Perm.smul_flip_comm`, etc.) are the formal
+statement that the `S₃` and `ℤ/2` factors commute. This is what makes
+`G = S₃ × ℤ/2` a direct product, and not a more complex semidirect
+product.
+
+## References
+
+- Paper §3, Definition 3.2 (the group `G = S₃ × ℤ/2`).
+- Paper §3, Lemma 3.2 (`lem:group`, `G ≅ S₃ × ℤ/2`).
+- Paper §3, Remark 3.4 (`rem:buckled`, why `τ ∘ f` and not `f` alone).
+- [ADR-0001](../../docs/adr/0001-use-bool-for-jamk.md): `JAMK = Bool` in
+  the concrete instance.
+- [ADR-0002](../../docs/adr/0002-planar-buckled-distinction.md): planar
+  vs buckled.
+- [ADR-0012](../../docs/adr/0012-legacy-migration-pending.md): migration
+  plan.
+- Related: `Core/Action.lean`, `Instances/JAM/Instances.lean`.
+-/
+
 @[expose] public section
 
 namespace ColumnarGSets

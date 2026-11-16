@@ -5,6 +5,59 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Tactic
 
+/-!
+# Valid: legacy PL validity predicate and the set `XPL n`
+
+**Legacy status**: This module defines `ValidRowPL`, `ValidChainPL`, and
+`XPL n`, the PL validity predicate and the set of valid PL chains. It is
+partially superseded by `Instances/JAM/ValidRows.lean` (the 4 binary
+options, with `XBPL`, `XBU`, `XBBU`). Kept because the legacy
+`Burnside.lean` depends on it. Migration pending
+([ADR-0012](../../docs/adr/0012-legacy-migration-pending.md)).
+
+## Main definitions
+
+- `AtomPL := Unit`: the PL alphabet (single atom `j`).
+- `ValidRowPL r`: `r` is a permutation of `[+0, +j, +j]`.
+- `validRowPL e`: the row with `+0` at position `e`.
+- `ValidChainPL c`: all rows of `c` are `ValidRowPL`.
+- `XPL n := { c : Chain .planar AtomPL n // ValidChainPL c }`: the set of
+  valid PL chains of length `n`.
+
+## Main results
+
+- `ValidRowPL_iff`: `ValidRowPL r ↔ ∃ e, r = validRowPL e`.
+- `ValidRowPL_smul_S3_iff`: `ValidRowPL` is `S₃`-invariant.
+- `ValidChainPL_smul`, `ValidChainPL_flip`: `ValidChainPL` is `G`-invariant.
+- `XPL_equiv`: a bijection `XPL n ≃ (Fin n → Fin 3)`.
+- `card_XPL n = 3^n`: the cardinality of `XPL n`.
+
+## Implementation notes
+
+**The `XPL n` cardinality `3^n`** comes from the bijection with `Fin n →
+Fin 3`: each row is determined by the position of the `+0` token, which
+has 3 possibilities. The bijection `XPL_equiv` is explicit.
+
+**The `G`-invariance** of `ValidChainPL` is what allows `G` to act on
+`XPL n`, which is used in `Burnside.lean` (S_PL, the Burnside count for
+PL). The invariance proof is `ValidChainPL_smul`.
+
+**The `[DecidableEq]`** for `ValidChainPL` is derived from the underlying
+`Finset` membership (via `Fintype.decidableForallFintype`), which is
+needed for `Subtype.fintype` in `XPL`.
+
+## References
+
+- Paper §3, Table 1 (option 1, PL).
+- Paper §3, `subsec:jam-columnar` (the PL instantiation).
+- [ADR-0002](../../docs/adr/0002-planar-buckled-distinction.md): the
+  planar/buckled distinction (PL is planar).
+- [ADR-0012](../../docs/adr/0012-legacy-migration-pending.md): migration
+  plan.
+- Related: `Instances/JAM/ValidRows.lean` (the 4 binary options, including
+  PL), `Burnside.lean` (S_PL).
+-/
+
 @[expose] public section
 
 namespace ColumnarGSets
