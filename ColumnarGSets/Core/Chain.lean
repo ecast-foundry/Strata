@@ -54,6 +54,18 @@ namespace ColumnarGSets.Core
 
 variable {A : Type} {r k : ℕ}
 
+/-- A `k × r` matrix of atoms from `A`.
+
+  A `Chain` represents a stacking of `k` layers, each layer being a row
+  of `r` atomic sites (the Wyckoff positions of the material). The two
+  indices — layers (`Fin k`) and Wyckoff sites (`Fin r`) — are
+  independent, which is why the symmetry group `G = S_r × K` of the
+  framework is a direct product: one factor acts on the columns, the
+  other on the rows and on the atoms.
+
+  See `docs/adr/0002-planar-buckled-distinction.md` for the rationale
+  behind the absence of an `OptionType` index (handled in
+  `Instances/JAM/`, not here). -/
 structure Chain (A : Type) (r k : ℕ) : Type where
   rows : Fin k → Fin r → A
 
@@ -65,21 +77,22 @@ instance [Fintype A] : Fintype (Chain A r k) :=
       left_inv := by intro _; rfl
       right_inv := by intro c; cases c; rfl }
 
+/-- A single row of `r` atoms, i.e., a layer of the stacking. -/
 abbrev Row (A : Type) (r : ℕ) : Type := Fin r → A
 
+/-- A single column of `k` atoms, i.e., a Wyckoff site across all layers. -/
 abbrev Column (A : Type) (k : ℕ) : Type := Fin k → A
 
+/-- Two chains are equal if their `rows` functions are equal.
+
+  This is the `[ext]` lemma for `Chain`. It is registered as an
+  extensionality lemma, so `ext i j` works on chain equalities. -/
 @[ext] lemma Chain.ext {c₁ c₂ : Chain A r k}
     (h : c₁.rows = c₂.rows) : c₁ = c₂ := by
-  cases c₁; cases c₂; exact congrArg Chain.mk h
+  cases c₁; cases c₂
+  exact congrArg Chain.mk h
 
 instance : CoeFun (Chain A r k) (fun _ => Fin k → Fin r → A) :=
   ⟨Chain.rows⟩
-
-instance [DecidableEq A] : DecidableEq (Chain A r k) :=
-  fun a b =>
-    match (inferInstance : DecidableEq (Fin k → Fin r → A)) a.rows b.rows with
-    | isTrue h => isTrue (Chain.ext h)
-    | isFalse h => isFalse (fun hab => h (congrArg Chain.rows hab))
 
 end ColumnarGSets.Core
