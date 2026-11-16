@@ -62,6 +62,22 @@ variable {A : Type} {r k : ℕ}
 variable {P : Type} [Group P] {K : Type} [Group K]
 variable [MulAction P (Fin r)] [MulAction K (Fin k)] [MulAction K A]
 
+/-- The combined action of `P × K` on `Chain A r k`.
+
+  The two factors act on disjoint coordinates:
+
+  - `P` acts on the columns (`Fin r`), by permuting Wyckoff sites
+    (contravariantly, via `g.1⁻¹ • j`).
+  - `K` acts on the rows (`Fin k`, via `g.2⁻¹ • i`) and on the atoms
+    `A` (covariantly, via `g.2 • _`).
+
+  Because the two factors modify disjoint coordinates, the actions
+  commute, and `P × K` acts on `Chain A r k` as a direct product.
+
+  This is the general form of the JAM action: for JAM, `P = S₃` acts
+  on the 3 Wyckoff positions, and `K = Bool` flips the layer order and
+  (for buckled options) sign-flips the atoms. See
+  `Instances/JAM/Instances.lean` for the concrete instance. -/
 instance : MulAction (P × K) (Chain A r k) where
   smul g c := ⟨fun i j => g.2 • (c.rows (g.2⁻¹ • i) (g.1⁻¹ • j))⟩
   one_smul c := by
