@@ -49,3 +49,4 @@ venv/
 *.orig
 gitlog.txt
 gitlog.txt
+/diff*.txt
