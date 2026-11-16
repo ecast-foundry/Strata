@@ -83,6 +83,11 @@ instance : Fintype (Multiplicative (ZMod 2)) :=
   Fintype.ofEquiv (ZMod 2) Multiplicative.toAdd
 instance : Fintype G := inferInstance
 
+/-- The JAM group `G = S₃ × ℤ/2` has order `12` (paper Lemma `lem:group`).
+
+Computed as `|S₃| · |ℤ/2| = 6 · 2 = 12`, using
+`Fintype.card_perm` for `|Equiv.Perm (Fin 3)|` and `ZMod.card` for
+`|ZMod 2|`. -/
 theorem card_G : Fintype.card G = 12 := by
   unfold G
   rw [Fintype.card_prod, Fintype.card_perm]

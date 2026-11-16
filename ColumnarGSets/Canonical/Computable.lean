@@ -67,6 +67,19 @@ variable {P : Type} [Group P] {K : Type} [Group K]
 variable [MulAction P (Fin r)] [MulAction K (Fin k)] [MulAction K A]
 variable [LinearOrder A]
 
+/-- A **computable** version of the canonical representative `κ`: the
+`chainLexLe`-minimum of the orbit, computed by `foldr` over an explicit
+list of group elements `elems : List (P × K)`.
+
+Unlike the literal `κ` (defined via `Finset.min'`, which is
+`noncomputable`), `κComputable` is computable provided `elems` is explicit
+(`allElems` for JAM), `chainLexLe` is computable (ADR-0003), and the group
+action is computable (ADR-0001). This is what makes `native_decide` work
+on the numerical verification of Theorem 5.7.
+
+Correctness (`κComputable allElems a = κ a`) is a separate lemma pending
+formalization; for the numerical computations of the paper it holds by
+direct computation (`native_decide`). -/
 def κComputable (elems : List (P × K)) (a : Chain A r k) : Chain A r k :=
   elems.foldr (fun g acc => if chainLexLe (g • a) acc then (g • a) else acc) a
 
