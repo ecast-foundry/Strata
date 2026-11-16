@@ -7,17 +7,19 @@ Formalización en Lean 4 + Mathlib del artículo **`CG-Sets.tex`**
 
 ## 1. Estado actual
 
-**Cero `sorry`. Cero warnings. Burnside completo (Teorema 5.7) numéricamente.**
+**Cero `sorry`. Cero warnings. Burnside numérico completo (Teorema 5.7) + 10 subgroup classes.**
 
 ```
 $ lake build ColumnarGSets columnar_gsets_main
-Build completed successfully (6305 jobs).
+Build completed successfully (6307 jobs).
 ```
 
 - `grep -rn "sorry" ColumnarGSets/` devuelve vacío.
 - Teorema 3.10 (unicidad de `κ`, caracterización por columnas).
 - Teorema 5.7 numérico completo (4 opciones × `n = 2..8`).
 - Tabla de marcas del paper (`tab:fixed`) verificada.
+- 6 clases de conjugación de **elementos** de `G` formalizadas (ADR-0009).
+- 10 clases de conjugación de **subgrupos** de `G` formalizadas (ADR-0014).
 
 **Nota**: la verificación del Teorema 5.7 es **numérica** (`native_decide` para `n ≤ 8`), no algebraica. La prueba algebraica para `n` arbitrario está pendiente (ver `docs/ROADMAP.md`).
 
@@ -43,6 +45,7 @@ ColumnarGSets/
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
   Burnside/
     ElementClasses.lean   6 clases de conjugacion de **elementos** de G = S3 x Z/2
+    SubgroupClasses.lean  10 clases de conjugacion de **subgrupos** de G (Burnside ring)
     Marks.lean            48 verificaciones de tab:fixed (4 opciones)
     Enumeration.lean      Burnside numerico (Teorema 5.7)
   ListPermEquiv.lean    CONTRIBUCION: puente List.Perm -> Equiv.Perm (n=3)
@@ -58,11 +61,10 @@ Main.lean               Para lean_exe con supportInterpreter
 ColumnarGSets.lean      Raiz del modulo
 ```
 
-**Nota**: las 6 clases de conjugación de **elementos** (arriba en
-`Burnside/ElementClasses.lean`) son distintas de las 10 clases de
-conjugación de **subgrupos** de `G`, que son la entrada del Burnside ring
-(§5.1–5.2 del paper). Las 10 clases de subgrupos **no están formalizadas
-aún** (ver `docs/ROADMAP.md` §F y ADR-0014).
+**Nota**: las 6 clases de conjugación de **elementos** son la entrada de
+Burnside's lemma (§5.3, `tab:fixed`). Las 10 clases de conjugación de
+**subgrupos** son la entrada del Burnside ring (§5.1–5.2, `tab:subgroups`).
+Ambas están formalizadas (ADR-0009 y ADR-0014, respectivamente).
 
 ---
 
@@ -152,6 +154,13 @@ reps (`repE_L`, `repV_L`, etc.) y las funciones de cómputo (`fixCountPL`,
 `burnsideSumPL`, etc.) se definen localmente como `abbrev`, lo que fuerza
 inlinización y evita la dependencia de IR cross-module.
 
+### 4.8. `public meta import` para `native_decide`
+
+En `Burnside/SubgroupClasses.lean` (y en general donde `native_decide`
+acceda a instancias de otro módulo), se usa `public meta import` para
+que el contexto `meta` de `native_decide` vea las instancias
+(`DecidableEq GZ2`, etc.). Mismo patrón que ADR-0006.
+
 ---
 
 ## 5. Estado por teorema del paper
@@ -237,9 +246,9 @@ las fórmulas de `Fix(g)`.
 
 El paper (§5.1–5.2) usa el Burnside ring y una tabla de marcas 10×10
 correspondiente a las **10 clases de subgrupos** de `G = S₃ × ℤ/2`.
-La formalización actual solo tiene las 6 clases de **elementos**
-(`ElementClasses.lean`). Las 10 de subgrupos (`SubgroupClasses.lean`) y
-el Lema 4.5 están pendientes (ADR-0014).
+Las 10 clases de subgrupos están formalizadas en `SubgroupClasses.lean`
+(ADR-0014). La **tabla de marcas 10×10** y el **Lema 4.5** (clasificación
+de G-sets por marks) están pendientes.
 
 ### 7.5. USCI-CF y chiral/achiral split (§5.4)
 
@@ -278,6 +287,8 @@ Placeholders. Ver `docs/ROADMAP.md` §D y §B.
   (4 opciones × 6 clases × 2 valores de `n`).
 - **Paso 3 (Burnside)**: `Enumeration.lean` con Burnside numérico
   (26 verificaciones de `burnsideSum = closedFormNum`).
+- **Paso 4 (Burnside ring)**: `SubgroupClasses.lean` con las 10 clases
+  de conjugación de **subgrupos** de `G`.
 
 Cada fase consolidó el progreso con un commit.
 
@@ -287,11 +298,15 @@ Cada fase consolidó el progreso con un commit.
 
 Ver `docs/ROADMAP.md` para el plan detallado. En orden de prioridad:
 
-1. **Burnside ring** (§F del ROADMAP): las 10 clases de subgrupos de `G`,
-   la tabla de marcas 10×10, y el Lema 4.5. Prerequisito de B y E.
-2. **Burnside algebraico** (§A): probar `burnsideSum = closedFormNum` para
-   `n` arbitrario, y `tab:fixed` para `n` arbitrario.
-3. **BPL/BU dichotomy** (§B): Prop. 5.10 del paper.
-4. **Opciones 5–8** (§C): alfabeto extendido.
-5. **USCI-CF** (§E).
-6. **Algoritmo de filtrado** (§D): `Algorithm.lean`.
+1. **Tabla de marcas 10×10** (§F del ROADMAP): las entradas de
+   `App. tab:marks` para las 10 subgroup classes de `G`, con el factor
+   de multiplicidad de Pfeiffer en las entradas `(3,1)`, `(4,1)`,
+   `(6,1)`, `(6,2)`.
+2. **`Lemma 4.5`** (clasificación por marks): dos G-sets finitos son
+   isomorfos syss tienen la misma tabla de marcas. Prerequisito de B y E.
+3. **Burnside algebraico** (§A): probar `burnsideSum = closedFormNum` para
+   `n` arbitrario.
+4. **BPL/BU dichotomy** (§B): Prop. 5.10 del paper.
+5. **Opciones 5–8** (§C): alfabeto extendido.
+6. **USCI-CF** (§E).
+7. **Algoritmo de filtrado** (§D): `Algorithm.lean`.

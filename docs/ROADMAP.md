@@ -8,7 +8,8 @@ Living document. Last updated: 2026-11-15.
 - The formalization is **in progress**, not finished. The paper
   (`CG-Sets.tex`) describes more than what is currently formalized.
 - Current scope: the enumerative side of the paper (§3–§4 + §5.3
-  numerical). The algebraic side (§5.1–5.2 Burnside ring, §5.4
+  numerical) plus the 10 subgroup classes of the Burnside ring (§5.1–5.2,
+  first milestone). The algebraic side (§5.1–5.2 table of marks, §5.4
   USCI-CF) is **not yet formalized**.
 - `.github/workflows/` files exist from initial commit but never run
   (no remote). They are speculative.
@@ -28,7 +29,7 @@ Living document. Last updated: 2026-11-15.
 | §5.3, Thm 5.7 (BPL/BU/BBU closed forms, n ≤ 7) | `Burnside/Enumeration.lean` | ✅ **numerical only** |
 | §5.3, `tab:fixed` (marks of 6 element classes) | `Burnside/Marks.lean` | ✅ **numerical only** |
 | §5.3, 6 conjugacy classes of **elements** of G | `Burnside/ElementClasses.lean` | ✅ |
-| §5.3, 10 conjugacy classes of **subgroups** of G | `Burnside/SubgroupClasses.lean` | ✅ |
+| §5.1–5.2, 10 conjugacy classes of **subgroups** of G | `Burnside/SubgroupClasses.lean` | ✅ |
 
 ## What is **not** yet formalized (the real work)
 
@@ -43,8 +44,6 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
 - [ ] Same for BPL, BU, BBU.
 - [ ] Algebraic version of `tab:fixed`: prove `|Fix(g)| = ...` for
       arbitrary `n`, not just `n = 2, 3`.
-      - PL: `v ↦ 3^⌈n/2⌉`, `τv ↦ 3^⌈(n-1)/2⌉`, etc.
-      - BPL/BU/BBU: parity-dependent formulas.
 - [ ] Combine: derive `Thm 5.7` algebraically from `tab:fixed` +
       Burnside's lemma, without `native_decide`.
 
@@ -59,7 +58,7 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
       coincide, table `tab:marks-k2`).
 - [ ] Lift to `k = 2m` via block decomposition.
 - [ ] Odd case: `|Fix(v)|` differs (use `tab:fixed`).
-- [ ] Requires the marks argument (`Lemma 4.5` in the paper).
+- [ ] Requires the marks argument (`Lemma 4.5`).
 
 ### C. Extended options 5–8 (paper §6)
 
@@ -69,8 +68,7 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
 - [ ] Extend `Token` with `fixed` and `pair` (already in `Basic.lean`,
       but `ValidRows` only uses options 1–4).
 - [ ] Define `validRows5`, `validRows6`, `validRows7`, `validRows8`.
-- [ ] State and prove the fixed-point counts for options 5–8
-      (paper §6, `rem:option-5`).
+- [ ] State and prove the fixed-point counts for options 5–8.
 - [ ] Confirm `burnsideSum* = closedFormNum*` for options 5–8.
 
 ### D. The canonical filtering algorithm (paper §7)
@@ -97,16 +95,13 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
 
 ### F. Burnside ring and table of marks (paper §5.1–5.2)
 
-The paper uses the Burnside ring Ω(G) and the **10×10 table of marks**
-of `S₃ × ℤ/2`. The Lean code only has the 6 **element** classes,
-not the 10 **subgroup** classes.
-
-- [x] Rename `Burnside/SubgroupClasses.lean` → `Burnside/ElementClasses.lean`
-      (it implements element classes, not subgroup classes).
+- [x] Rename `Burnside/SubgroupClasses.lean` → `Burnside/ElementClasses.lean`.
 - [x] New `Burnside/SubgroupClasses.lean`: the 10 conjugacy classes of
       **subgroups** of `G` (paper `tab:subgroups`). See
       [ADR-0014](../adr/0014-subgroup-classes-burnside-ring.md).
 - [ ] Compute the 10×10 table of marks (`paper App. tab:marks`).
+      Careful: Pfeiffer's multiplicity factor affects exactly the
+      entries `(3,1)`, `(4,1)`, `(6,1)`, `(6,2)`.
 - [ ] Formalize `Lemma 4.5` (classification of finite G-sets by marks).
 - [ ] Prerequisite for **B** and **E**.
 
@@ -117,18 +112,20 @@ not the 10 **subgroup** classes.
       (`Basic.Chain o Atom k` and `Core.Chain A r k`).
 - [ ] Align the two `κ` definitions (`Canonical.κ` via `Finset.min'`,
       and `Canonical/Computable.κComputable`).
-- [ ] Re-apply the 16 `Core/Order.lean` docstrings that were reverted
-      (see "Known regressions" below).
 
 ## Technical debt (non-mathematical)
 
-- [ ] `docs/adr/README.md`: index lists only 3 of 13 ADRs.
-- [ ] ADR-0007: align with implementation (`loc`/`mk` are `have`).
-- [ ] ADR-0001: appears truncated (missing Consequences/References).
-- [ ] `Core/Order.lean`: 16 docstrings reverted. Re-apply
-      **block-by-block**, do not touch proofs.
-- [ ] `Basic.lean`: `Token.sign` docstring (1 line).
-- [ ] Check P0 coverage of `Orbits/` and `Burnside/` (not yet done).
+- [x] `docs/adr/README.md`: full index (13 accepted + 1 proposed).
+- [x] ADR-0007: aligned with actual implementation.
+- [x] ADR-0009: renamed to `element-classes-explicit`, corrected
+      citation and title (was incorrectly citing `lem:subgroups` for the
+      6 element classes; now cites `tab:fixed`).
+- [x] `Basic.lean`: `Token.sign` docstring added.
+- [x] Removed `gitlog.txt`.
+- [x] Warning migration in `Core/Order.lean`: `if_pos` → `ite_eq_left`,
+      `if_neg` → `ite_eq_right` (migrated in a separate commit).
+- [ ] `Theory/Alphabets/`: reserved with `.gitkeep` (intentional, not
+      debt).
 
 ## When (and only when) the formalization above is complete
 
@@ -143,17 +140,15 @@ not the 10 **subgroup** classes.
 
 ## Known regressions / gotchas
 
-- **`Core/Order.lean`**: 16 docstrings reverted (previous attempt
-  regressed `ite_eq_left` → `if_pos` and broke proofs at lines 239, 255).
-  Re-apply docstrings only, never proof terms.
 - **`Diagnose.lean`**: must NOT be imported. Contains `#eval` that runs
   at check time. Keep as leaf.
 - **`native_decide` fragility**: no new `example` in docstrings
-  (ADR-0006).
+  (ADR-0006). Cross-module instances require `public meta import` (see
+  `Burnside/SubgroupClasses.lean`, ADR-0014).
 - **`Burnside/ElementClasses.lean`**: was named `SubgroupClasses.lean`
   until 2026-11-15 (ADR-0009 Changelog). Implements the 6 **element**
-  classes; the 10 **subgroup** classes are the new
-  `Burnside/SubgroupClasses.lean` (ADR-0014, pending).
+  classes; the 10 **subgroup** classes are in the new
+  `Burnside/SubgroupClasses.lean` (ADR-0014).
 - **Zero-warnings claim**: not verified from a clean build. Verify with
   `lake clean && lake build ColumnarGSets columnar_gsets_main` before
   publishing anything.
@@ -170,13 +165,11 @@ git status --short
 ## Commit log (recent)
 
 ```
-f206064 docs(core/order): add the 16 declaration docstrings
-8c0454f docs(instances/jam): add P0 docstrings for computability layer
-ca77221 docs(core): add P0 docstrings for kappaComputable and card_G
-b558360 chore(gitignore): ignore root-level diagnostic diffs
-48365dd docs(legacy): add P0 docstrings for Theorems 3.9, 3.10, 3.11
-de43295 docs(list-perm-equiv): add P0 docstrings for the bridge lemma
-4844945 chore: extend gitignore, reserve dirs, document placeholders
-1bb720b docs(core/action): add declaration docstrings
+f612527 docs: mark 10 subgroup classes as done in ROADMAP and README
+b08a393 chore: import Burnside.SubgroupClasses in the root module
+111b431 feat(burnside): add the 10 subgroup conjugacy classes of S₃ × ℤ/2
+80df9d7 docs: fix element-vs-subgroup ADR confusion, update index and README/ROADMAP
+95b1f93 refactor(burnside): rename SubgroupClasses → ElementClasses
+4a57c67 chore: remove duplicate ROADMAP.md from root
 ...
 ```
