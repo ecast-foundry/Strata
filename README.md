@@ -7,7 +7,7 @@ Formalización en Lean 4 + Mathlib del artículo **`CG-Sets.tex`**
 
 ## 1. Estado actual
 
-**Cero `sorry`. Cero warnings. Burnside completo (Teorema 5.7).**
+**Cero `sorry`. Cero warnings. Burnside completo (Teorema 5.7) numéricamente.**
 
 ```
 $ lake build ColumnarGSets columnar_gsets_main
@@ -19,6 +19,8 @@ Build completed successfully (6305 jobs).
 - Teorema 5.7 numérico completo (4 opciones × `n = 2..8`).
 - Tabla de marcas del paper (`tab:fixed`) verificada.
 
+**Nota**: la verificación del Teorema 5.7 es **numérica** (`native_decide` para `n ≤ 8`), no algebraica. La prueba algebraica para `n` arbitrario está pendiente (ver `docs/ROADMAP.md`).
+
 ---
 
 ## 2. Estructura del proyecto
@@ -27,7 +29,7 @@ Build completed successfully (6305 jobs).
 ColumnarGSets/
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
-    Action.lean         MulAction (P x K) (Chain A r k) (P, K libres)
+    Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
     Order.lean          piLexLe + chainLexLe + LinearOrder (Chain A r k)
   Orbits/
     Columns.lean        Chain.column, Chain.cols (sobre Fin r)
@@ -40,7 +42,7 @@ ColumnarGSets/
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
   Burnside/
-    ElementClasses.lean  6 clases de conjugacion de G = S3 x Z/2
+    ElementClasses.lean   6 clases de conjugacion de **elementos** de G = S3 x Z/2
     Marks.lean            48 verificaciones de tab:fixed (4 opciones)
     Enumeration.lean      Burnside numerico (Teorema 5.7)
   ListPermEquiv.lean    CONTRIBUCION: puente List.Perm -> Equiv.Perm (n=3)
@@ -55,6 +57,12 @@ ColumnarGSets/
 Main.lean               Para lean_exe con supportInterpreter
 ColumnarGSets.lean      Raiz del modulo
 ```
+
+**Nota**: las 6 clases de conjugación de **elementos** (arriba en
+`Burnside/ElementClasses.lean`) son distintas de las 10 clases de
+conjugación de **subgrupos** de `G`, que son la entrada del Burnside ring
+(§5.1–5.2 del paper). Las 10 clases de subgrupos **no están formalizadas
+aún** (ver `docs/ROADMAP.md` §F y ADR-0014).
 
 ---
 
@@ -156,10 +164,15 @@ inlinización y evita la dependencia de IR cross-module.
 | Teo 3.10 (`jamEquiv_iff_cols`) | `ColumnMultisets.lean` | ✅ **cerrado** |
 | Teo 3.11 (parte estructural) | `KappaOptimal.lean` | ✅ |
 | Burnside general | `Burnside.lean` | ✅ |
-| Teo 5.7 (formas cerradas num.) | `ClosedForms.lean` + `Enumeration.lean` | ✅ **n=2..8** |
+| Teo 5.7 (formas cerradas, num.) | `ClosedForms.lean` + `Enumeration.lean` | ✅ **n=2..8, numérico** |
 | Modelo semántico PL | `Valid.lean` | ✅ |
 | Tabla de marcas (`tab:fixed`) | `Marks.lean` | ✅ **4 opciones** |
-| Clases de conjugación de `G` | `ElementClasses.lean` | ✅ |
+| 6 clases de conjugación de **elementos** de `G` | `ElementClasses.lean` | ✅ |
+| 10 clases de conjugación de **subgrupos** de `G` | `SubgroupClasses.lean` | ❌ **pendiente** (ADR-0014) |
+| `Lemma 4.5` (clasificación por marks) | — | ❌ **pendiente** |
+| Prop. 5.10 (BPL/BU dichotomy) | `BPLBU.lean` | ❌ **placeholder** |
+| Opciones 5–8 (extendidas) | `ValidRows.lean` | ❌ **solo opciones 1–4** |
+| Algoritmo de filtrado (§7) | `Algorithm.lean` | ❌ **placeholder** |
 | **Puente `List.Perm → Equiv.Perm`** | `ListPermEquiv.lean` | ✅ **contribución** |
 
 ### Validación numérica (Teorema 5.7)
@@ -177,6 +190,10 @@ inlinización y evita la dependencia de IR cross-module.
 Todos coinciden con el paper (Tabla 1 de~\cite{Arcudia2023}).
 Verificados con `native_decide` (PL/BPL/BU) y `burnsideSum = closedFormNum`
 (las 4 opciones).
+
+**Verificación numérica, no algebraica**: el paper prueba las fórmulas
+para `n` arbitrario; el Lean verifica `n = 2..8` por cálculo. La prueba
+algebraica está pendiente (`docs/ROADMAP.md` §A).
 
 ---
 
@@ -207,7 +224,7 @@ pendientes. Requieren extender `validRows*` con los tokens extendidos.
 
 La proposición 5.10 del paper (BPL ≅ BU syss `n` par) está pendiente de
 formalizar. Requiere la biyección explícita entre orbitas de BPL y BU para
-`n` par.
+`n` par. `BPLBU.lean` es placeholder.
 
 ### 7.3. Formas cerradas algebraicas (para `n` arbitrario)
 
@@ -216,16 +233,29 @@ formalizar. Requiere la biyección explícita entre orbitas de BPL y BU para
 requiere inducción sobre `n` y manipulación de las sumas de Burnside con
 las fórmulas de `Fix(g)`.
 
-### 7.4. Migración de archivos legacy
+### 7.4. Burnside ring y tabla de marcas
+
+El paper (§5.1–5.2) usa el Burnside ring y una tabla de marcas 10×10
+correspondiente a las **10 clases de subgrupos** de `G = S₃ × ℤ/2`.
+La formalización actual solo tiene las 6 clases de **elementos**
+(`ElementClasses.lean`). Las 10 de subgrupos (`SubgroupClasses.lean`) y
+el Lema 4.5 están pendientes (ADR-0014).
+
+### 7.5. USCI-CF y chiral/achiral split (§5.4)
+
+El split quirales/akirales (sign-twisted Burnside) y el USCI-CF de Fujita
+no están formalizados.
+
+### 7.6. Migración de archivos legacy
 
 `Basic.lean`, `GroupAction.lean`, `Equivalence.lean`, `Canonical.lean`,
 `ColumnMultisets.lean`, `KappaOptimal.lean`, `Valid.lean`, `Burnside.lean`
 están en la raíz. Eventualmente se migran a `Instances/JAM/` (con `Core/`
 y `Orbits/` reemplazando sus partes generales).
 
-### 7.5. `Algorithm.lean`, `BPLBU.lean`
+### 7.7. `Algorithm.lean`, `BPLBU.lean`
 
-Archivos vacíos en la raíz, esperando contenido.
+Placeholders. Ver `docs/ROADMAP.md` §D y §B.
 
 ---
 
@@ -243,25 +273,25 @@ Archivos vacíos en la raíz, esperando contenido.
   `supportInterpreter`. **Teorema 5.7 numérico completo.**
 - **Paso 0 (paralelo)**: `ValidRows.lean` con 4 alfabetos binarios.
 - **Paso 1 (Burnside)**: `ElementClasses.lean` con las 6 clases de
-  conjugación de `G = S₃ × ℤ/2`.
+  conjugación de **elementos** de `G = S₃ × ℤ/2`.
 - **Paso 2 (Burnside)**: `Marks.lean` con la tabla `tab:fixed` completa
   (4 opciones × 6 clases × 2 valores de `n`).
 - **Paso 3 (Burnside)**: `Enumeration.lean` con Burnside numérico
   (26 verificaciones de `burnsideSum = closedFormNum`).
 
-Cada fase consolidó el progreso con un commit. El estado actual es
-`main` + `refactor-columnar-gsets`, con el refactor completo.
+Cada fase consolidó el progreso con un commit.
 
 ---
 
 ## 9. Próximos pasos
 
-1. **Apéndice A**: extender `ValidRows.lean` con las opciones 5-8.
-2. **Apéndice B**: formalizar la biyección BPL/BU (Prop. 5.10).
-3. **Formas cerradas algebraicas**: probar `burnsideSum = closedFormNum`
-   para todo `n` (inducción + Burnside).
-4. **Migración de legacy**: mover los archivos de la raíz a `Instances/JAM/`.
-5. **`Algorithm.lean`**: formalizar el filtro canónico y su correctitud.
+Ver `docs/ROADMAP.md` para el plan detallado. En orden de prioridad:
 
----
-
+1. **Burnside ring** (§F del ROADMAP): las 10 clases de subgrupos de `G`,
+   la tabla de marcas 10×10, y el Lema 4.5. Prerequisito de B y E.
+2. **Burnside algebraico** (§A): probar `burnsideSum = closedFormNum` para
+   `n` arbitrario, y `tab:fixed` para `n` arbitrario.
+3. **BPL/BU dichotomy** (§B): Prop. 5.10 del paper.
+4. **Opciones 5–8** (§C): alfabeto extendido.
+5. **USCI-CF** (§E).
+6. **Algoritmo de filtrado** (§D): `Algorithm.lean`.

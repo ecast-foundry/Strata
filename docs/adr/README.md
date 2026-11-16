@@ -10,19 +10,31 @@ decision, following the format proposed by Michael Nygard (2011).
   sequential number.
 - **Status field**: one of `Proposed`, `Accepted`, `Deprecated`,
   `Superseded by ADR-NNNN`.
-- **Immutability**: accepted ADRs are not edited. If a decision changes,
-  a new ADR supersedes the old one, and the old one's status is updated
-  to `Superseded by ADR-NNNN`.
+- **Immutability of decisions**: accepted ADRs are not edited to change
+  the *decision*. If a decision changes, a new ADR supersedes the old one,
+  and the old one's status is updated to `Superseded by ADR-NNNN`.
+- **Corrections allowed**: factual errors (wrong titles, wrong citations,
+  wrong file paths, typos) are corrected in place, with a `## Changelog`
+  entry at the end of the ADR documenting the change.
 
 ## Index
 
 | ID | Title | Status |
 |---|---|---|
 | [0001](0001-use-bool-for-jamk.md) | Use `Bool` instead of `Multiplicative (ZMod 2)` for JAMK | Accepted |
+| [0002](0002-planar-buckled-distinction.md) | Planar/Buckled distinction via `OptionType` | Accepted |
 | [0003](0003-chain-lexicographic-order.md) | Chain lexicographic order via `piLexLe` composition | Accepted |
+| [0004](0004-kappa-computable.md) | Computable `kappa` with `foldr` over explicit list | Accepted |
+| [0005](0005-support-interpreter.md) | `lean_exe` with `supportInterpreter := true` | Accepted |
+| [0006](0006-local-abbrev-for-native-decide.md) | Local `abbrev` for `native_decide` cross-module access | Accepted |
 | [0007](0007-list-perm-equiv-contribution.md) | `ListPermEquiv` (original contribution) | Accepted |
-
-_Pending: 0002, 0004, 0005, 0006, 0008, 0009, 0010, 0011, 0012, 0013._
+| [0008](0008-chain-to-nat-list.md) | `chainToNatList` for `native_decide` | Accepted |
+| [0009](0009-element-classes-explicit.md) | Explicit **element** conjugacy classes as `Finset` literals | Accepted |
+| [0010](0010-marks-tab-fixed.md) | Marks table (`tab:fixed`) verified numerically | Accepted |
+| [0011](0011-burnside-numerical-vs-algebraic.md) | Burnside numerical vs algebraic | Accepted |
+| [0012](0012-legacy-migration-pending.md) | Legacy files migration pending | Accepted |
+| [0013](0013-namespace-conventions.md) | Namespace conventions | Accepted |
+| [0014](0014-subgroup-classes-burnside-ring.md) | The 10 **subgroup** conjugacy classes (Burnside ring) | Proposed |
 
 ## Template
 

@@ -1,12 +1,13 @@
-# ADR 0009: Explicit subgroup conjugacy classes as `Finset` literals
+# ADR 0009: Explicit element conjugacy classes as `Finset` literals
 
 ## Status
-Accepted
+Accepted. Renamed from `0009-subgroup-classes-explicit.md` on 2026-11-15;
+see Changelog.
 
 ## Context
 
-The paper (§5, Lemma 5.2) classifies the 12 elements of `G = S₃ × ℤ/2`
-into 6 conjugacy classes:
+The 12 elements of `G = S₃ × ℤ/2` partition into 6 conjugacy classes,
+listed in the paper's `tab:fixed` (Table 4):
 
 | Class | Representative | Size | Order |
 |---|---|---|---|
@@ -19,7 +20,14 @@ into 6 conjugacy classes:
 
 where `τ` is a transposition in `S₃` and `ω` is a 3-cycle.
 
-The natural formalization of "conjugacy class of `g`" is:
+These are the classes used in Burnside's lemma applied to `G` (paper §5,
+`thm:closed`), because Burnside's lemma sums over group **elements**, not
+over subgroups. They are **distinct from** the 10 conjugacy classes of
+**subgroups** of `G` (`lem:subgroups`, `tab:subgroups`), which are the
+input to the Burnside ring / table of marks (§5.1–5.2). The latter are
+tracked in [ADR-0014](0014-subgroup-classes-burnside-ring.md).
+
+The natural formalization of "conjugacy class of an element `g`" is:
 
 ```lean
 noncomputable def conjClass (g : G) : Finset G :=
@@ -40,7 +48,8 @@ the union/disjointness lemmas.
 
 ## Decision
 
-Write the 6 conjugacy classes as **explicit `Finset` literals**:
+Write the 6 conjugacy classes of **elements** as **explicit `Finset`
+literals**:
 
 ```lean
 def classE : Finset GZ2 := {repE}
@@ -89,6 +98,19 @@ lemma union_classes_eq_univ :
 
 ## References
 
-- Paper §5, Lemma 5.2, `tab:fixed`.
+- Paper §5, `tab:fixed` (Table 4: fixed points of the 6 element classes).
+- Paper §5, `lem:subgroups` + `tab:subgroups` (the 10 **subgroup**
+  classes, distinct from the element classes here; see ADR-0014).
 - `ColumnarGSets/Burnside/ElementClasses.lean` (implementation).
 - Related: [ADR-0010](0010-marks-tab-fixed.md).
+- Related: [ADR-0014](0014-subgroup-classes-burnside-ring.md) (pending).
+
+## Changelog
+
+- **2026-11-15**: Renamed from `0009-subgroup-classes-explicit.md`. Title
+  corrected from "subgroup conjugacy classes" to "element conjugacy
+  classes". The paper citation was corrected from `lem:subgroups` (which
+  is about the 10 subgroup classes) to `tab:fixed` (which is about the 6
+  element classes). The **decision** (explicit `Finset` literals for the
+  element classes) is unchanged. The 10 subgroup classes are now tracked
+  in ADR-0014.

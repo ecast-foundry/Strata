@@ -27,7 +27,7 @@ Living document. Last updated: 2026-11-15.
 | §5.3, Thm 5.7 (PL closed form, n = 2..8) | `Instances/JAM/ClosedForms.lean` (`numOrbitsPL`) | ✅ **numerical only** |
 | §5.3, Thm 5.7 (BPL/BU/BBU closed forms, n ≤ 7) | `Burnside/Enumeration.lean` | ✅ **numerical only** |
 | §5.3, `tab:fixed` (marks of 6 element classes) | `Burnside/Marks.lean` | ✅ **numerical only** |
-| §5.3, 6 conjugacy classes of G (elements) | `Burnside/SubgroupClasses.lean` | ✅ |
+| §5.3, 6 conjugacy classes of **elements** of G | `Burnside/ElementClasses.lean` | ✅ |
 
 ## What is **not** yet formalized (the real work)
 
@@ -100,10 +100,11 @@ The paper uses the Burnside ring Ω(G) and the **10×10 table of marks**
 of `S₃ × ℤ/2`. The Lean code only has the 6 **element** classes,
 not the 10 **subgroup** classes.
 
-- [ ] Rename `Burnside/SubgroupClasses.lean` → `Burnside/ElementClasses.lean`
+- [x] Rename `Burnside/SubgroupClasses.lean` → `Burnside/ElementClasses.lean`
       (it implements element classes, not subgroup classes).
 - [ ] New `Burnside/SubgroupClasses.lean`: the 10 conjugacy classes of
-      subgroups of `G` (paper `tab:subgroups`).
+      **subgroups** of `G` (paper `tab:subgroups`). See
+      [ADR-0014](../adr/0014-subgroup-classes-burnside-ring.md).
 - [ ] Compute the 10×10 table of marks (`paper App. tab:marks`).
 - [ ] Formalize `Lemma 4.5` (classification of finite G-sets by marks).
 - [ ] Prerequisite for **B** and **E**.
@@ -148,8 +149,10 @@ not the 10 **subgroup** classes.
   at check time. Keep as leaf.
 - **`native_decide` fragility**: no new `example` in docstrings
   (ADR-0006).
-- **`Burnside/SubgroupClasses.lean`**: misleading name (element classes,
-  not subgroup classes). See item **F**.
+- **`Burnside/ElementClasses.lean`**: was named `SubgroupClasses.lean`
+  until 2026-11-15 (ADR-0009 Changelog). Implements the 6 **element**
+  classes; the 10 **subgroup** classes are the new
+  `Burnside/SubgroupClasses.lean` (ADR-0014, pending).
 - **Zero-warnings claim**: not verified from a clean build. Verify with
   `lake clean && lake build ColumnarGSets columnar_gsets_main` before
   publishing anything.
@@ -166,6 +169,7 @@ git status --short
 ## Commit log (recent)
 
 ```
+f206064 docs(core/order): add the 16 declaration docstrings
 8c0454f docs(instances/jam): add P0 docstrings for computability layer
 ca77221 docs(core): add P0 docstrings for kappaComputable and card_G
 b558360 chore(gitignore): ignore root-level diagnostic diffs
@@ -173,4 +177,5 @@ b558360 chore(gitignore): ignore root-level diagnostic diffs
 de43295 docs(list-perm-equiv): add P0 docstrings for the bridge lemma
 4844945 chore: extend gitignore, reserve dirs, document placeholders
 1bb720b docs(core/action): add declaration docstrings
+...
 ```
