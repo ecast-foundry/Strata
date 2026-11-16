@@ -116,6 +116,12 @@ instance (o : OptionType) (Atom : Type) (k : ℕ) :
     CoeFun (Chain o Atom k) (fun _ => Fin k → Row Atom) :=
   ⟨Chain.rows⟩
 
+
+/-- The sign involution on tokens: swaps `pos a ↔ neg a`, fixes `zero`
+and `fixed a`, and swaps the two atoms of `pair a b`
+(`pair a b ↦ pair b a`). This is the "buckled" component of the `ℤ/2`
+action; the "planar" component is the row flip `Chain.flip`. -/
+
 def Token.sign : Token Atom → Token Atom
   | .zero     => .zero
   | .pos a    => .neg a
