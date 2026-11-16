@@ -4,155 +4,163 @@ Living document. Last updated: 2026-11-15.
 
 ## Context
 
-- Solo project, no collaborators.
-- No GitHub repo yet (local-only `.git`).
+- Solo project, no collaborators, no remote.
+- The formalization is **in progress**, not finished. The paper
+  (`CG-Sets.tex`) describes more than what is currently formalized.
+- Current scope: the enumerative side of the paper (§3–§4 + §5.3
+  numerical). The algebraic side (§5.1–5.2 Burnside ring, §5.4
+  USCI-CF) is **not yet formalized**.
 - `.github/workflows/` files exist from initial commit but never run
-  (no remote). They activate when the repo is pushed.
-- Goal of this phase: **paper validation artifact**, citable via Zenodo.
-- Goal of the next phase (post-paper): abstract theory of columnar
-  alphabets, then GitHub + Mathlib PRs.
+  (no remote). They are speculative.
 
-## Three artifacts (unchanged, still valid)
+## What is currently closed
 
-| Artifact | Destination | Timeline |
+| Paper result | File | Status |
 |---|---|---|
-| This repo | Zenodo DOI, cited from MATCH | **Now** |
-| `ListPermEquiv.lean` + `Core/` general | Mathlib PR | After paper |
-| `Theory/Alphabets/` | Post-theory (G-sets) | After paper |
+| §3, Def. 3.2 (G = S₃ × ℤ/2, \|G\| = 12) | `GroupAction.lean`, `Instances/JAM/Instances.lean` | ✅ |
+| §3, Lemma 3.2 (G ≅ S₃ × ℤ/2) | `GroupAction.lean` (`card_G`) | ✅ |
+| §4, Lemma 4.2 (~ is equivalence) | `Equivalence.lean` | ✅ |
+| §4, Thm 3.9 (κ uniqueness) | `Canonical.lean` (`κ_eq_iff`) | ✅ |
+| §4, Thm 3.10 (column multisets) | `ColumnMultisets.lean` (`jamEquiv_iff_cols`) | ✅ |
+| §4, Thm 3.11 (κ optimal, structural) | `KappaOptimal.lean` (`κ_eq_min_κS3`) | ✅ |
+| `List.Perm → Equiv.Perm (Fin 3)` bridge | `ListPermEquiv.lean` (original contribution) | ✅ |
+| §5.3, Thm 5.7 (PL closed form, n = 2..8) | `Instances/JAM/ClosedForms.lean` (`numOrbitsPL`) | ✅ **numerical only** |
+| §5.3, Thm 5.7 (BPL/BU/BBU closed forms, n ≤ 7) | `Burnside/Enumeration.lean` | ✅ **numerical only** |
+| §5.3, `tab:fixed` (marks of 6 element classes) | `Burnside/Marks.lean` | ✅ **numerical only** |
+| §5.3, 6 conjugacy classes of G (elements) | `Burnside/SubgroupClasses.lean` | ✅ |
 
-## Immediate priorities (paper → Zenodo)
+## What is **not** yet formalized (the real work)
 
-### 1. Close Phase 4 (docstrings)
+### A. Algebraic Burnside
 
-Done (commits in `main`):
+Current `Burnside/Enumeration.lean` verifies `burnsideSum* n =
+closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
+`native_decide` on `Nat`, not a proof.
 
-- `de43295` ListPermEquiv P0
-- `48365dd` ColumnMultisets / Canonical / KappaOptimal P0
-- `ca77221` Computable / GroupAction P0
-- `8c0454f` Instances / ValidRows / ClosedForms P0
+- [ ] Algebraic proof of `burnsideSumPL n = closedFormNumPL n` for
+      **arbitrary n** (parity split, induction, combinatorial identity).
+- [ ] Same for BPL, BU, BBU.
+- [ ] Algebraic version of `tab:fixed`: prove `|Fix(g)| = ...` for
+      arbitrary `n`, not just `n = 2, 3`.
+      - PL: `v ↦ 3^⌈n/2⌉`, `τv ↦ 3^⌈(n-1)/2⌉`, etc.
+      - BPL/BU/BBU: parity-dependent formulas.
+- [ ] Combine: derive `Thm 5.7` algebraically from `tab:fixed` +
+      Burnside's lemma, without `native_decide`.
 
-Pending (not blocking the paper, but good for "clean finish"):
+### B. BPL/BU dichotomy (paper §5, Prop 5.10)
 
-- [ ] **chore commit** (still uncommitted from previous session):
-  - `.gitignore` extended
-  - `Algorithm.lean`, `BPLBU.lean` module docstrings
-  - `Diagnose.lean` fix (`#eval` docstring)
-  - `Theory/Alphabets/.gitkeep`, `Test/.gitkeep`
-  - `rm diff.txt`
-- [ ] `docs/adr/README.md`: index still lists only 3 of 13 ADRs
-- [ ] ADR-0007: align with implementation (`loc`/`mk` are `have`)
-- [ ] ADR-0001: appears truncated (missing Consequences/References)
-- [ ] `Core/Order.lean`: **16 docstrings reverted**, re-apply
-      **block-by-block** with `lake build` between. Do NOT touch proofs
-      (previous attempt regressed `ite_eq_left` → `if_pos` and broke
-      lines 239/255).
+`BPLBU.lean` is a placeholder. The paper states:
 
-### 2. Package for Zenodo (can be done without GitHub)
+> For k ≥ 2, `X_k^BPL` and `X_k^BU` are isomorphic as G-sets iff k is
+> even.
 
-Zenodo accepts a direct upload — no GitHub required. Path:
+- [ ] Formalize the `k = 2` case (marks of `X_2^BPL` and `X_2^BU`
+      coincide, table `tab:marks-k2`).
+- [ ] Lift to `k = 2m` via block decomposition.
+- [ ] Odd case: `|Fix(v)|` differs (use `tab:fixed`).
+- [ ] Requires the marks argument (`Lemma 4.5` in the paper).
 
-- [ ] `lake build ColumnarGSets columnar_gsets_main` (6305 jobs)
-- [ ] `grep -rn sorry ColumnarGSets/` (empty)
-- [ ] `CITATION.cff`:
-  - ORCID `0009-0006-4268-3323`
-  - Honest scope: *"Formalization of Theorems 3.9, 3.10, 3.11 and
-    numerical verification of Theorem 5.7 (PL) for n ≤ 8"*
-  - **NOT** "full formalization of the paper" (see §Gap below)
-- [ ] `CHANGELOG.md` (v0.1.0)
-- [ ] `.zenodo.json` (optional but recommended for metadata control)
-- [ ] `README.md`: add "How to cite" section
-- [ ] Create `columnar-gsets-v0.1.0.zip` (git archive)
-- [ ] Upload to Zenodo → get DOI
-- [ ] Add DOI badge to `README.md` + `CITATION.cff`
+### C. Extended options 5–8 (paper §6)
 
-### 3. Paper edit (before submission)
+`Instances/JAM/ValidRows.lean` covers options 1–4 (PL, BPL, BU, BBU)
+only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
 
-- [ ] Resolve `canonJAM` vs `ColumnarGSets`: they are different artifacts
-      (`canonJAM` is the Python reference implementation; `ColumnarGSets`
-      is the Lean formalization). Either the paper cites both, or the
-      README clarifies the relationship.
-- [ ] Abstract currently says *"implemented in the open-source canonJAM
-      package"* — if the paper is not yet submitted, add a line for the
-      Lean artifact + DOI. If already submitted, the Zenodo README
-      handles it.
+- [ ] Extend `Token` with `fixed` and `pair` (already in `Basic.lean`,
+      but `ValidRows` only uses options 1–4).
+- [ ] Define `validRows5`, `validRows6`, `validRows7`, `validRows8`.
+- [ ] State and prove the fixed-point counts for options 5–8
+      (paper §6, `rem:option-5`).
+- [ ] Confirm `burnsideSum* = closedFormNum*` for options 5–8.
 
-## Deferred (activate when ready)
+### D. The canonical filtering algorithm (paper §7)
 
-### When the repo goes to GitHub
+`Algorithm.lean` is a placeholder.
 
-- [ ] Push to GitHub
-- [ ] Verify `.github/workflows/lean_action_ci.yml` runs (it exists but
-      has never run — no remote)
-- [ ] Verify `.github/workflows/update.yml` runs (lake update automation)
-- [ ] `.github/workflows/create-release.yml`: check Zenodo compatibility
-      if you switch to GitHub-Zenodo integration
-- [ ] If/when collaborators join: `CONTRIBUTING.md`, `STYLE.md`,
-      `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md`
-- [ ] `docs.yml` for doc-gen4 (requires GitHub Pages)
+- [ ] Define `filterCanonical : List (Chain A r k) → List (Chain A r k)`
+      (or `Finset` variant) using `κComputable`.
+- [ ] Correctness theorem:
+      - Completeness: every equivalence class in the input is
+        represented.
+      - Non-redundancy: no two distinct representatives are equivalent.
+- [ ] The paper's cost claim (`O(m · |K| · k)`) is not formalizable
+      without a cost model; do correctness only.
 
-### When the abstract theory (G-sets / alphabets) is ready
+### E. USCI-CF and chiral/achiral split (paper §5.4)
 
-- [ ] `Theory/Alphabets/`: formalize Theorems A–D
-  - A: factorization `X/(P×K) ≅ (X/P)/K`
-  - B: multiset collapse `X/S_r ≅ ValidMultisets` (needs `P = S_r`)
-  - C: canonical form via `κ_K` + sort
-  - D: alphabet equivalence `X_k ≅_G X'_k`
-- [ ] Generalize `ListPermEquiv` from `Fin 3` to `Fin n`
-- [ ] Separate repo for Mathlib-ready modules (`Core/`, `ListPermEquiv`)
+- [ ] Define the sign map `ε : G → {±1}` and the sign-twisted
+      Burnside formula (Theorem 5.9 in the paper).
+- [ ] Formalize the homospheric / enantiospheric classification of the
+      10 subgroup classes (paper, `rem:usci-cf`).
+- [ ] (Optional) Compute USCI-CF for `X_k` for the four binary options.
+      Depends on **A** and **F**.
 
-### Mathlib PRs (after paper)
+### F. Burnside ring and table of marks (paper §5.1–5.2)
 
-- [ ] PR #1: `List.Perm.equiv` for `Fin 3` (from `ListPermEquiv.lean`,
-      strip ADR references)
-- [ ] PR #2 (if worthwhile): `chainLexLe` general lex order
+The paper uses the Burnside ring Ω(G) and the **10×10 table of marks**
+of `S₃ × ℤ/2`. The Lean code only has the 6 **element** classes,
+not the 10 **subgroup** classes.
+
+- [ ] Rename `Burnside/SubgroupClasses.lean` → `Burnside/ElementClasses.lean`
+      (it implements element classes, not subgroup classes).
+- [ ] New `Burnside/SubgroupClasses.lean`: the 10 conjugacy classes of
+      subgroups of `G` (paper `tab:subgroups`).
+- [ ] Compute the 10×10 table of marks (`paper App. tab:marks`).
+- [ ] Formalize `Lemma 4.5` (classification of finite G-sets by marks).
+- [ ] Prerequisite for **B** and **E**.
+
+### G. Migration and cleanup
+
+- [ ] Migrate legacy root files to `Core/` / `Orbits/` / `Instances/JAM/`
+      (ADR-0012). Unifies the two `Chain` types
+      (`Basic.Chain o Atom k` and `Core.Chain A r k`).
+- [ ] Align the two `κ` definitions (`Canonical.κ` via `Finset.min'`,
+      and `Canonical/Computable.κComputable`).
+- [ ] Re-apply the 16 `Core/Order.lean` docstrings that were reverted
+      (see "Known regressions" below).
+
+## Technical debt (non-mathematical)
+
+- [ ] `docs/adr/README.md`: index lists only 3 of 13 ADRs.
+- [ ] ADR-0007: align with implementation (`loc`/`mk` are `have`).
+- [ ] ADR-0001: appears truncated (missing Consequences/References).
+- [ ] `Core/Order.lean`: 16 docstrings reverted. Re-apply
+      **block-by-block**, do not touch proofs.
+- [ ] `Basic.lean`: `Token.sign` docstring (1 line).
+- [ ] Check P0 coverage of `Orbits/` and `Burnside/` (not yet done).
+
+## When (and only when) the formalization above is complete
+
+- [ ] Paper: rewrite to match the formalization scope, or extend the
+      formalization to match the paper. Decide when complete.
+- [ ] Resolve `canonJAM` vs `ColumnarGSets`: different artifacts.
+- [ ] Zenodo DOI (direct upload, no GitHub required).
+- [ ] GitHub repo (activates the speculative `.github/workflows/`).
+- [ ] Mathlib PR for `List.Perm.equiv` (strip ADR references).
+- [ ] `Theory/Alphabets/`: abstract theory of columnar alphabets
+      (Theorems A–D), post-paper.
 
 ## Known regressions / gotchas
 
-- **`Core/Order.lean`**: 16 docstrings reverted (previous attempt broke
-  proofs at lines 239, 255). Re-apply docstrings only.
-- **`Diagnose.lean`**: must NOT be imported. Contains `#eval` that
-  executes at check time. Keep as leaf.
-- **`native_decide` fragility**: no new `example` in docstrings (ADR-0006).
-- **`Burnside/SubgroupClasses.lean`**: misleading name. Implements the 6
-  **element** conjugacy classes (for Burnside's lemma), NOT the 10
-  **subgroup** conjugacy classes of the Burnside ring. Rename post-paper.
-- **Zero-warnings claim**: not verified from clean build. Verify with
+- **`Core/Order.lean`**: 16 docstrings reverted (previous attempt
+  regressed `ite_eq_left` → `if_pos` and broke proofs at lines 239, 255).
+  Re-apply docstrings only, never proof terms.
+- **`Diagnose.lean`**: must NOT be imported. Contains `#eval` that runs
+  at check time. Keep as leaf.
+- **`native_decide` fragility**: no new `example` in docstrings
+  (ADR-0006).
+- **`Burnside/SubgroupClasses.lean`**: misleading name (element classes,
+  not subgroup classes). See item **F**.
+- **Zero-warnings claim**: not verified from a clean build. Verify with
   `lake clean && lake build ColumnarGSets columnar_gsets_main` before
-  Zenodo.
+  publishing anything.
 - **`.github/workflows/`**: speculative — have never executed.
-
-## Paper ↔ Lean gap (for honest Zenodo metadata)
-
-The paper §5 has more theory than the Lean formalization:
-
-| Paper § | Lean status |
-|---|---|
-| §3 (definitions, group G) | ✅ complete |
-| §4.4 Thm 3.10 (column multisets) | ✅ complete |
-| §4.5 Thm 3.9 (κ uniqueness) | ✅ complete |
-| §4.6 Thm 3.11 (κ optimal, structural) | ✅ complete |
-| §4.8 Prop 5.10 (BPL/BU dichotomy) | ❌ `BPLBU.lean` is placeholder |
-| §5.1–5.2 (Burnside ring, 10×10 table of marks) | ❌ not formalized |
-| §5.3 Thm 5.7 (closed forms) | ⚠️ **numerical** for n = 2..8, not algebraic |
-| §5.4 (USCI-CF, chiral split) | ❌ not formalized |
-| §6 (extended options 5–8) | ❌ `ValidRows.lean` covers options 1–4 only |
-| §7 (algorithm) | ❌ `Algorithm.lean` is placeholder |
-
-`CITATION.cff` scope must match this table, not the paper's abstract.
 
 ## Verification (before each commit)
 
 ```bash
-lake build ColumnarGSets columnar_gsets_main    # must say "successfully"
-grep -rn "sorry" ColumnarGSets/                  # must be empty
-git status --short                                # check what's staged
-```
-
-For a full reproducibility check (before Zenodo):
-
-```bash
-lake clean && lake build ColumnarGSets columnar_gsets_main
-grep -rn sorry ColumnarGSets/
+lake build ColumnarGSets columnar_gsets_main
+grep -rn "sorry" ColumnarGSets/
+git status --short
 ```
 
 ## Commit log (recent)
@@ -160,9 +168,9 @@ grep -rn sorry ColumnarGSets/
 ```
 8c0454f docs(instances/jam): add P0 docstrings for computability layer
 ca77221 docs(core): add P0 docstrings for kappaComputable and card_G
+b558360 chore(gitignore): ignore root-level diagnostic diffs
 48365dd docs(legacy): add P0 docstrings for Theorems 3.9, 3.10, 3.11
 de43295 docs(list-perm-equiv): add P0 docstrings for the bridge lemma
+4844945 chore: extend gitignore, reserve dirs, document placeholders
 1bb720b docs(core/action): add declaration docstrings
-df77b465 docs(legacy): add module docstrings for the 9 legacy files
-...
 ```
