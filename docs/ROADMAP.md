@@ -44,9 +44,10 @@ Current `Burnside/Enumeration.lean` verifies `burnsideSum* n =
 closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
 `native_decide` on `Nat`, not a proof.
 
-- [ ] Algebraic proof of `burnsideSumPL n = closedFormNumPL n` for
-      **arbitrary n** (parity split, induction, combinatorial identity).
-- [ ] Same for BPL, BU, BBU.
+- [x] Theorem 5.7 for **all n ≥ 2**, the four binary options:
+      `Instances/JAM/Enumeration.lean` (`card_orbits_PL/BPL/BU/BBU`),
+      stated on the number of orbits itself (`|X_n/G|·12 = closedFormNum* n`).
+- [x] Same for BPL, BU, BBU.
 - [ ] Algebraic version of `tab:fixed`: prove `|Fix(g)| = ...` for
       arbitrary `n`, not just `n = 2, 3`.
 - [ ] Combine: derive `Thm 5.7` algebraically from `tab:fixed` +

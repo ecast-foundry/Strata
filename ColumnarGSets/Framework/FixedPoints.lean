@@ -99,13 +99,18 @@ theorem card_fixed_chains :
   funext O
   rw [smul_iterate]
 
-/-- **Burnside's lemma for any columnar `G`-set**, with the cycle formula:
-`|X_k / G| · |G| = Σ_g ∏_O #{w ∈ R | g^|O| • w = w}`. -/
-theorem burnside_cycles [Finite S.A] [Fintype S.P] [Fintype S.K] :
+/-- The number of valid chains fixed by `g` is the number of maps from the
+layers to the valid rows intertwining `layerAct k g.2` with `g • ·`. -/
+lemma card_fixed_chains_eq_semiconj :
+    Nat.card {c : S.Chain k // c ∈ R.chains k ∧ g • c = c} =
+      Nat.card {d : Fin k → R // Semiconj d (S.layerAct k g.2) (fun w => g • w)} :=
+  Nat.card_congr (fixedChainsEquiv R g)
+
+/-- **Burnside's lemma for the valid chains of any columnar `G`-set**:
+`|X_k / G| · |G| = Σ_g |Fix(g)|`. -/
+theorem burnside_fixed [Finite S.A] [Fintype S.P] [Fintype S.K] :
     Nat.card (Quotient (MulAction.orbitRel (S.P × S.K) (R.chains k))) * Nat.card (S.P × S.K) =
-      ∑ g : S.P × S.K, ∏ O : Cycles (S.layerAct k g.2),
-        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct k g.2)
-          (cycleRep (S.layerAct k g.2) O)) • w = w} := by
+      ∑ g : S.P × S.K, Nat.card {c : S.Chain k // c ∈ R.chains k ∧ g • c = c} := by
   classical
   let _ : Fintype S.A := Fintype.ofFinite _
   let _ : Fintype (R.chains k) := Fintype.ofFinite _
@@ -113,12 +118,22 @@ theorem burnside_cycles [Finite S.A] [Fintype S.P] [Fintype S.K] :
   rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card,
     ← MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group]
   refine Finset.sum_congr rfl fun g _ => ?_
-  rw [← card_fixed_chains, ← Nat.card_eq_fintype_card]
-  refine Nat.card_congr
+  rw [← Nat.card_eq_fintype_card]
+  exact Nat.card_congr
     { toFun := fun x => ⟨x.1.1, x.1.2, congrArg Subtype.val x.2⟩
       invFun := fun c => ⟨⟨c.1, c.2.1⟩, Subtype.ext c.2.2⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
+
+/-- **Burnside's lemma for any columnar `G`-set**, with the cycle formula:
+`|X_k / G| · |G| = Σ_g ∏_O #{w ∈ R | g^|O| • w = w}`. -/
+theorem burnside_cycles [Finite S.A] [Fintype S.P] [Fintype S.K] :
+    Nat.card (Quotient (MulAction.orbitRel (S.P × S.K) (R.chains k))) * Nat.card (S.P × S.K) =
+      ∑ g : S.P × S.K, ∏ O : Cycles (S.layerAct k g.2),
+        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct k g.2)
+          (cycleRep (S.layerAct k g.2) O)) • w = w} := by
+  rw [burnside_fixed]
+  exact Finset.sum_congr rfl fun g _ => card_fixed_chains R g
 
 end RowSystem
 

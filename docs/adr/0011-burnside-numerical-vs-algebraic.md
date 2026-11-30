@@ -90,3 +90,11 @@ The algebraic version is documented as pending (see §7 of the README).
 - Paper §5, Theorem 5.7.
 - `ColumnarGSets/Burnside/Enumeration.lean` (implementation).
 - Related: [ADR-0010](0010-marks-tab-fixed.md).
+
+## Changelog
+
+- 2026-11-30: the algebraic side is done for the four binary options:
+  `Instances/JAM/Enumeration.lean` proves Theorem 5.7 for all `n ≥ 2` from
+  `Framework/FixedPoints.lean` (Burnside + fixed points by cycles).
+  `native_decide` remains only for the finite profile of each option; the
+  numerical checks of `Burnside/Enumeration.lean` are kept as a cross-check.

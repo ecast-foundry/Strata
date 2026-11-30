@@ -3,6 +3,8 @@ module
 public import Mathlib.GroupTheory.Perm.Cycle.Basic
 public import Mathlib.Dynamics.PeriodicPts.Defs
 public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Data.Fin.Rev
+public import Mathlib.Tactic.Ring
 
 /-!
 # Cycles: counting maps that intertwine a permutation with a map
@@ -132,5 +134,108 @@ theorem card_semiconj :
     Nat.card {c : ι → Y // Semiconj c τ f} =
       ∏ O : Cycles τ, Nat.card {y : Y // f^[minimalPeriod τ (cycleRep τ O)] y = y} := by
   rw [Nat.card_congr (semiconjEquiv τ f), Nat.card_pi]
+
+/-! ## Two explicit cases: the identity and the reversal of `Fin n` -/
+
+section Explicit
+
+variable {Y : Type*} (f : Y → Y)
+
+/-- With `τ = 1` every layer is its own cycle: an intertwining map is any
+map into the fixed points of `f`. -/
+theorem card_semiconj_one {ι : Type*} [Finite ι] :
+    Nat.card {c : ι → Y // Semiconj c (1 : Perm ι) f} = Nat.card {y // f y = y} ^ Nat.card ι := by
+  rw [← Nat.card_fun]
+  exact Nat.card_congr
+    { toFun := fun c i => ⟨c.1 i, (c.2 i).symm⟩
+      invFun := fun d => ⟨fun i => (d i).1, fun i => (d i).2.symm⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+
+/-- Peeling the outer pair of layers: for the reversal of `Fin (n + 2)`,
+an intertwining map is a point fixed by `f ∘ f` (the value on the first
+layer; the last one is its image) together with an intertwining map for
+the reversal of the `n` inner layers. -/
+def semiconjRevSuccSucc (n : ℕ) :
+    {c : Fin (n + 2) → Y // Semiconj c Fin.revPerm f} ≃
+      {y // f (f y) = y} × {c : Fin n → Y // Semiconj c Fin.revPerm f} where
+  toFun c :=
+    (⟨c.1 0, by
+        have h0 := c.2 0
+        have hl := c.2 (Fin.last (n + 1))
+        simp only [Fin.revPerm_apply, Fin.rev_zero, Fin.rev_last] at h0 hl
+        rw [← h0, ← hl]⟩,
+     ⟨fun i => c.1 ⟨i.1 + 1, by omega⟩, by
+        intro i
+        have h := c.2 ⟨i.1 + 1, by omega⟩
+        simp only [Fin.revPerm_apply] at h ⊢
+        have e : (⟨(Fin.rev i).1 + 1, by omega⟩ : Fin (n + 2)) = Fin.rev ⟨i.1 + 1, by omega⟩ := by
+          ext; simp only [Fin.val_rev]; omega
+        rw [e, h]⟩)
+  invFun p := ⟨fun j => if h0 : j.1 = 0 then p.1.1 else if hl : j.1 = n + 1 then f p.1.1
+      else p.2.1 ⟨j.1 - 1, by have := j.isLt; omega⟩, by
+    intro j
+    have hj := j.isLt
+    simp only [Fin.revPerm_apply, Fin.val_rev]
+    by_cases h0 : j.1 = 0
+    · rw [dite_eq_left h0, dite_eq_right (by omega), dite_eq_left (by omega)]
+    · by_cases hl : j.1 = n + 1
+      · rw [dite_eq_right h0, dite_eq_left hl, dite_eq_left (by omega)]
+        exact p.1.2.symm
+      · rw [dite_eq_right h0, dite_eq_right hl, dite_eq_right (by omega), dite_eq_right (by omega)]
+        have h := p.2.2 ⟨j.1 - 1, by omega⟩
+        simp only [Fin.revPerm_apply] at h
+        have e : (⟨n + 2 - (j.1 + 1) - 1, by omega⟩ : Fin n) = Fin.rev ⟨j.1 - 1, by omega⟩ := by
+          ext; simp only [Fin.val_rev]; omega
+        rw [e, h]⟩
+  left_inv c := by
+    apply Subtype.ext
+    funext j
+    have hj := j.isLt
+    dsimp only
+    split_ifs with h0 hl
+    · exact congrArg c.1 (Fin.ext (by simp [h0]))
+    · have h := c.2 0
+      simp only [Fin.revPerm_apply, Fin.rev_zero] at h
+      rw [← h]
+      exact congrArg c.1 (Fin.ext (by simp [hl]))
+    · exact congrArg c.1 (Fin.ext (by simp only; omega))
+  right_inv p := by
+    obtain ⟨⟨y, hy⟩, ⟨c, hc⟩⟩ := p
+    refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)
+    · simp
+    · funext i
+      have hi := i.isLt
+      dsimp only
+      rw [dite_eq_right (by omega), dite_eq_right (by omega)]
+      exact congrArg c (Fin.ext (by simp))
+
+/-- **Intertwining the reversal of the layers**: the `n` layers split into
+`n / 2` pairs `{i, rev i}` (cycles of length 2) and, when `n` is odd, one
+middle layer (a cycle of length 1). -/
+theorem card_semiconj_rev (n : ℕ) :
+    Nat.card {c : Fin n → Y // Semiconj c Fin.revPerm f} =
+      Nat.card {y // f (f y) = y} ^ (n / 2) * Nat.card {y // f y = y} ^ (n % 2) := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 =>
+      simp only [Nat.zero_div, Nat.zero_mod, pow_zero, mul_one]
+      rw [Nat.card_eq_one_iff_unique]
+      exact ⟨⟨fun a b => Subtype.ext (funext fun i => i.elim0)⟩,
+        ⟨⟨fun i => i.elim0, fun i => i.elim0⟩⟩⟩
+    | 1 =>
+      simp only [Nat.reduceDiv, Nat.one_mod, pow_zero, pow_one, one_mul]
+      exact Nat.card_congr
+        { toFun := fun c => ⟨c.1 0, by have := c.2 0; simpa using this.symm⟩
+          invFun := fun y => ⟨fun _ => y.1, fun _ => y.2.symm⟩
+          left_inv := fun c => Subtype.ext (funext fun i => by rw [Subsingleton.elim i 0])
+          right_inv := fun _ => rfl }
+    | m + 2 =>
+      rw [Nat.card_congr (semiconjRevSuccSucc f m), Nat.card_prod, ih m (by omega),
+        show (m + 2) / 2 = m / 2 + 1 by omega, show (m + 2) % 2 = m % 2 by omega, pow_succ]
+      ring
+
+end Explicit
 
 end ColumnarGSets.Framework

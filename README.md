@@ -7,7 +7,7 @@ Formalización en Lean 4 + Mathlib del artículo **`CG-Sets.tex`**
 
 ## 1. Estado actual
 
-**Cero `sorry`. Burnside numérico completo (Teorema 5.7) + 10 subgroup classes + tabla de marcas 10×10.**
+**Cero `sorry`. Teorema 5.7 demostrado para todo `n ≥ 2` (las 4 opciones binarias) + marco general `ColumnarSpec` (P arbitrario) + 10 subgroup classes + tabla de marcas 10×10.**
 
 ```
 $ lake build ColumnarGSets columnar_gsets_main
@@ -22,7 +22,7 @@ Build completed successfully (6307 jobs).
 - 10 clases de conjugación de **subgrupos** de `G` formalizadas (ADR-0014).
 - Tabla de marcas 10×10 (`App. tab:marks`) verificada (`MarksTable.lean`).
 
-**Nota**: la verificación del Teorema 5.7 es **numérica** (`native_decide` para `n ≤ 8`), no algebraica. La prueba algebraica para `n` arbitrario está pendiente (ver `docs/ROADMAP.md`).
+**Nota**: el Teorema 5.7 está demostrado para **todo** `n ≥ 2` en `Instances/JAM/Enumeration.lean` (`card_orbits_PL/BPL/BU/BBU`), vía Burnside y el conteo de puntos fijos por ciclos del marco general. `native_decide` solo interviene en el perfil finito de cada opción (12 elementos de `G`, sin dependencia de `n`). La verificación numérica de `Burnside/Enumeration.lean` (`n ≤ 8`) queda como comprobación cruzada.
 
 ---
 
@@ -53,6 +53,7 @@ ColumnarGSets/
       Spec.lean         JAM como ColumnarSpec (filas generadas, puente al legacy)
       Canonical.lean    Teos 3.9 y 3.11 de JAM como corolarios del marco
       Columns.lean      Teo 3.10 de JAM como corolario del marco
+      Enumeration.lean  Teo 5.7 para todo n >= 2 (4 opciones), via Burnside + ciclos
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
@@ -187,7 +188,7 @@ que el contexto `meta` de `native_decide` vea las instancias
 | Teo 3.10 (`jamEquiv_iff_cols`) | `Framework/Columns.lean` (cualquier `r`), `Instances/JAM/Columns.lean` | ✅ **general** |
 | Teo 3.11 (parte estructural) | `Framework/Product.lean` (cualquier `P`), `Instances/JAM/Canonical.lean` | ✅ **general** |
 | Burnside general | `Burnside.lean` | ✅ |
-| Teo 5.7 (formas cerradas, num.) | `ClosedForms.lean` + `Enumeration.lean` | ✅ **n=2..8, numérico** |
+| Teo 5.7 (formas cerradas) | `Instances/JAM/Enumeration.lean` | ✅ **todo `n ≥ 2`** (numérico `n ≤ 8` como cross-check) |
 | Modelo semántico PL | `Valid.lean` | ✅ |
 | Tabla de marcas (`tab:fixed`) | `Marks.lean` | ✅ **4 opciones** |
 | 6 clases de conjugación de **elementos** de `G` | `ElementClasses.lean` | ✅ |
