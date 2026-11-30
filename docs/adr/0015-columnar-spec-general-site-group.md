@@ -185,7 +185,12 @@ standalone computations.
    Thms 3.9 and 3.11 for JAM as corollaries (`κ_eq_iff_jamEquiv`,
    `κ_eq_min_κP`).
 4. `Framework/FixedPoints.lean`: fixed points by cycles.
-5. `Framework/Symmetric.lean`: H1 (multiset bridge for `Fin r`, Thm 3.10).
+5. ✅ `Framework/Bridge.lean`: equal multisets of values ⇔ permutation,
+   any finite domain (case-free, via fibers). `Framework/Columns.lean`:
+   `equiv_iff_cols` (Thm 3.10, any `r`) and
+   `fullySymmetric_iff_cols_complete` (the column multiset is a complete
+   `P`-invariant iff `P = S_r`, given `r` distinct atoms).
+   `Instances/JAM/Columns.lean`: `jamEquiv_iff_cols` as a corollary.
 6. Restate Thms 3.9–3.11 for `jamSpec` as corollaries of the general
    results (or transport them through `toLegacy`); `@[deprecated]` on the
    legacy files.

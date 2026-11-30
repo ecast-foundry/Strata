@@ -1,0 +1,9 @@
+import Mathlib
+#check @Equiv.ofFiberEquiv
+#check @Equiv.ofFiberEquiv_map
+#check @Fintype.equivOfCardEq
+#check @Fintype.card_subtype
+#check @Multiset.count_map
+#check @Finset.map_univ_val_equiv
+#check @Multiset.count_eq_card_filter_eq
+#check @Multiset.ext

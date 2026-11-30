@@ -42,17 +42,20 @@ instance : LinearOrder (jamSpec Atom o).A := inferInstanceAs (LinearOrder (Token
 /-- The JAM group `G = S₃ × ℤ/2` of the spec. -/
 abbrev Gs (Atom : Type) (o : OptionType) : Type := (jamSpec Atom o).P × (jamSpec Atom o).K
 
+omit [LinearOrder (Token Atom)] in
+/-- `JamEquiv` of the legacy images is the orbit relation of the
+framework action. -/
+lemma jamEquiv_toLegacy_iff (a b : (jamSpec Atom o).Chain k) :
+    JamEquiv o (toLegacy a) (toLegacy b) ↔ ∃ g : Gs Atom o, g • a = b :=
+  ⟨fun ⟨g, hg⟩ => ⟨g, toLegacy.injective ((toLegacy_smul g a).trans hg)⟩,
+   fun ⟨g, hg⟩ => ⟨g, by rw [← hg]; exact (toLegacy_smul g a).symm⟩⟩
+
 /-- **Theorem 3.9 for JAM**, from the framework: the canonical forms of two
 chains coincide iff the chains are `JamEquiv` (legacy definition, paper
 `def:equiv`). -/
 theorem κ_eq_iff_jamEquiv (a b : (jamSpec Atom o).Chain k) :
     κ (Gs Atom o) a = κ (Gs Atom o) b ↔ JamEquiv o (toLegacy a) (toLegacy b) := by
-  rw [ColumnarSpec.κ_eq_iff]
-  constructor
-  · rintro ⟨g, rfl⟩
-    exact ⟨g, (toLegacy_smul g a).symm⟩
-  · rintro ⟨g, hg⟩
-    exact ⟨g, toLegacy.injective ((toLegacy_smul g a).trans hg)⟩
+  rw [ColumnarSpec.κ_eq_iff, jamEquiv_toLegacy_iff]
 
 /-- **Theorem 3.11 for JAM**, from the framework: the canonical form is
 the smaller of the `S₃`-canonical forms of `a` and of `v • a`. -/

@@ -5,8 +5,11 @@ public import ColumnarGSets.Framework.Spec
 public import ColumnarGSets.Framework.Involution
 public import ColumnarGSets.Framework.Canonical
 public import ColumnarGSets.Framework.Product
+public import ColumnarGSets.Framework.Bridge
+public import ColumnarGSets.Framework.Columns
 public import ColumnarGSets.Instances.JAM.Spec
 public import ColumnarGSets.Instances.JAM.Canonical
+public import ColumnarGSets.Instances.JAM.Columns
 public import ColumnarGSets.Core.Action
 public import ColumnarGSets.Core.Order
 public import ColumnarGSets.Orbits.Columns
