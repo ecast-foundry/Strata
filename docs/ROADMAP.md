@@ -118,8 +118,8 @@ design and the step-by-step migration plan. Supersedes the target of
 - [ ] Migrate legacy root files to `Core/` / `Orbits/` / `Instances/JAM/`
       (ADR-0012). Unifies the two `Chain` types
       (`Basic.Chain o Atom k` and `Core.Chain A r k`).
-- [ ] Align the two `κ` definitions (`Canonical.κ` via `Finset.min'`,
-      and `Canonical/Computable.κComputable`).
+- [x] Align the two `κ` definitions: superseded by `Framework.κ` and
+      `Framework.κList` with `κList_eq_κ` (ADR-0015).
 
 ## Technical debt (non-mathematical)
 

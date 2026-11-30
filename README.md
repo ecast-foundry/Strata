@@ -33,6 +33,8 @@ ColumnarGSets/
   Framework/
     Spec.lean           ColumnarSpec: P general (S_r como caso), K, filas validas (ADR-0015)
     Involution.lean     Homomorfismo Z/2 ->* G a partir de una involucion
+    Canonical.lean      kappa para cualquier accion finita: Teo 3.9 general, kappaList = kappa
+    Product.lean        kappa para P x K = min sobre K de kappa_P (Teo 3.11, cualquier P)
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
@@ -45,6 +47,7 @@ ColumnarGSets/
   Instances/
     JAM/
       Spec.lean         JAM como ColumnarSpec (filas generadas, puente al legacy)
+      Canonical.lean    Teos 3.9 y 3.11 de JAM como corolarios del marco
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
@@ -175,9 +178,9 @@ que el contexto `meta` de `native_decide` vea las instancias
 |---|---|---|
 | Lema 3.2 (`G ≅ S₃ × ℤ/2`, `\|G\| = 12`) | `GroupAction.lean` | ✅ |
 | Lema 3.5 (`~` es equivalencia) | `Equivalence.lean` | ✅ |
-| Teo 3.9 (unicidad de `κ`) | `Canonical.lean` | ✅ |
+| Teo 3.9 (unicidad de `κ`) | `Framework/Canonical.lean` (general), `Instances/JAM/Canonical.lean` | ✅ **general** |
 | Teo 3.10 (`jamEquiv_iff_cols`) | `ColumnMultisets.lean` | ✅ **cerrado** |
-| Teo 3.11 (parte estructural) | `KappaOptimal.lean` | ✅ |
+| Teo 3.11 (parte estructural) | `Framework/Product.lean` (cualquier `P`), `Instances/JAM/Canonical.lean` | ✅ **general** |
 | Burnside general | `Burnside.lean` | ✅ |
 | Teo 5.7 (formas cerradas, num.) | `ClosedForms.lean` + `Enumeration.lean` | ✅ **n=2..8, numérico** |
 | Modelo semántico PL | `Valid.lean` | ✅ |
