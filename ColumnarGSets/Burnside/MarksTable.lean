@@ -41,8 +41,8 @@ each coset `C = gU`, we check `∀ v ∈ V, v·C = C`, which is the same as
 `V ≤ gUg⁻¹`. The mark is the cardinality of the filtered set. This
 directly implements `β_{G/U}(V) = |{C ∈ G/U : ∀ v ∈ V, v·C = C}|`.
 
-**The expected table** is written as a `Vector (Vector ℕ 10) 10` for
-readability, and then used as a function via indexing.
+**The expected table** is written as a nested `![...]` matrix literal for
+readability; it is a function `Fin 10 → Fin 10 → ℕ`, applied as `M i j`.
 
 **Pfeiffer's multiplicity factor** affects exactly the entries
 `(3,1), (4,1), (6,1), (6,2)` of the table (1-indexed, as in the paper;
@@ -131,7 +131,7 @@ def expectedMarks (i j : Fin 10) : ℕ :=
      ![ 2,  0,  2,  0,  2,  0,  2,  0,  0,  0],
      ![ 2,  0,  0,  2,  2,  0,  0,  2,  0,  0],
      ![ 2,  2,  0,  0,  2,  0,  0,  0,  2,  0],
-     ![ 1,  1,  1,  1,  1,  1,  1,  1,  1,  1]])[i][j]
+     ![ 1,  1,  1,  1,  1,  1,  1,  1,  1,  1]]) i j
 
 /-! ## Verification -/
 
@@ -144,7 +144,7 @@ theorem marksTable_eq_expected : marksTable = expectedMarks := by
 
 /-- The first column is `|G : U_i|` (paper `tab:subgroups`, column
 "Index"), as predicted by the mark formula for `U_j = U_1 = {e}`. -/
-theorem marksTable_col0 : ∀ i : Fin 10, marksTable i 0 = (subgroupOf i).card⁻¹ * 12 := by
+theorem marksTable_col0 : ∀ i : Fin 10, marksTable i 0 = 12 / (subgroupOf i).card := by
   intro i
   fin_cases i <;> native_decide
 
