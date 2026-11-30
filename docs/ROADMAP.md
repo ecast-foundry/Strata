@@ -99,11 +99,19 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
 - [x] New `Burnside/SubgroupClasses.lean`: the 10 conjugacy classes of
       **subgroups** of `G` (paper `tab:subgroups`). See
       [ADR-0014](../adr/0014-subgroup-classes-burnside-ring.md).
-- [ ] Compute the 10×10 table of marks (`paper App. tab:marks`).
-      Careful: Pfeiffer's multiplicity factor affects exactly the
-      entries `(3,1)`, `(4,1)`, `(6,1)`, `(6,2)`.
+- [x] Compute the 10×10 table of marks (`paper App. tab:marks`):
+      `Burnside/MarksTable.lean`, `marksTable_eq_expected`
+      (`native_decide`).
 - [ ] Formalize `Lemma 4.5` (classification of finite G-sets by marks).
 - [ ] Prerequisite for **B** and **E**.
+
+### H. General site group `P ≤ S_r` (ADR-0015, proposed)
+
+Make JAM one instance of a general framework in which `P` is any group
+acting on the sites (square cells: `D₄ ≤ S₄`; rectangular: `V₄ ≤ S₄`).
+See [ADR-0015](adr/0015-columnar-spec-general-site-group.md) for the
+design and the step-by-step migration plan. Supersedes the target of
+**G** below.
 
 ### G. Migration and cleanup
 

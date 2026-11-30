@@ -7,7 +7,7 @@ Formalización en Lean 4 + Mathlib del artículo **`CG-Sets.tex`**
 
 ## 1. Estado actual
 
-**Cero `sorry`. Cero warnings. Burnside numérico completo (Teorema 5.7) + 10 subgroup classes.**
+**Cero `sorry`. Burnside numérico completo (Teorema 5.7) + 10 subgroup classes + tabla de marcas 10×10.**
 
 ```
 $ lake build ColumnarGSets columnar_gsets_main
@@ -20,6 +20,7 @@ Build completed successfully (6307 jobs).
 - Tabla de marcas del paper (`tab:fixed`) verificada.
 - 6 clases de conjugación de **elementos** de `G` formalizadas (ADR-0009).
 - 10 clases de conjugación de **subgrupos** de `G` formalizadas (ADR-0014).
+- Tabla de marcas 10×10 (`App. tab:marks`) verificada (`MarksTable.lean`).
 
 **Nota**: la verificación del Teorema 5.7 es **numérica** (`native_decide` para `n ≤ 8`), no algebraica. La prueba algebraica para `n` arbitrario está pendiente (ver `docs/ROADMAP.md`).
 
@@ -47,6 +48,7 @@ ColumnarGSets/
     ElementClasses.lean   6 clases de conjugacion de **elementos** de G = S3 x Z/2
     SubgroupClasses.lean  10 clases de conjugacion de **subgrupos** de G (Burnside ring)
     Marks.lean            48 verificaciones de tab:fixed (4 opciones)
+    MarksTable.lean       Tabla de marcas 10x10 (App. tab:marks)
     Enumeration.lean      Burnside numerico (Teorema 5.7)
   ListPermEquiv.lean    CONTRIBUCION: puente List.Perm -> Equiv.Perm (n=3)
   ColumnMultisets.lean  jamEquiv_iff_cols (Teorema 3.10)
@@ -178,6 +180,7 @@ que el contexto `meta` de `native_decide` vea las instancias
 | Tabla de marcas (`tab:fixed`) | `Marks.lean` | ✅ **4 opciones** |
 | 6 clases de conjugación de **elementos** de `G` | `ElementClasses.lean` | ✅ |
 | 10 clases de conjugación de **subgrupos** de `G` | `SubgroupClasses.lean` | ✅ |
+| Tabla de marcas 10×10 (`App. tab:marks`) | `MarksTable.lean` | ✅ **numérico** |
 | `Lemma 4.5` (clasificación por marks) | — | ❌ **pendiente** |
 | Prop. 5.10 (BPL/BU dichotomy) | `BPLBU.lean` | ❌ **placeholder** |
 | Opciones 5–8 (extendidas) | `ValidRows.lean` | ❌ **solo opciones 1–4** |
@@ -247,8 +250,9 @@ las fórmulas de `Fix(g)`.
 El paper (§5.1–5.2) usa el Burnside ring y una tabla de marcas 10×10
 correspondiente a las **10 clases de subgrupos** de `G = S₃ × ℤ/2`.
 Las 10 clases de subgrupos están formalizadas en `SubgroupClasses.lean`
-(ADR-0014). La **tabla de marcas 10×10** y el **Lema 4.5** (clasificación
-de G-sets por marks) están pendientes.
+(ADR-0014). La **tabla de marcas 10×10** está verificada en
+`MarksTable.lean`. El **Lema 4.5** (clasificación de G-sets por marks)
+está pendiente.
 
 ### 7.5. USCI-CF y chiral/achiral split (§5.4)
 
@@ -298,10 +302,9 @@ Cada fase consolidó el progreso con un commit.
 
 Ver `docs/ROADMAP.md` para el plan detallado. En orden de prioridad:
 
-1. **Tabla de marcas 10×10** (§F del ROADMAP): las entradas de
-   `App. tab:marks` para las 10 subgroup classes de `G`, con el factor
-   de multiplicidad de Pfeiffer en las entradas `(3,1)`, `(4,1)`,
-   `(6,1)`, `(6,2)`.
+1. **Marco general `ColumnarSpec`** (§H del ROADMAP, ADR-0015): grupo de
+   sitios `P` arbitrario (celdas cuadradas `D₄`, rectangulares `V₄`), con
+   `S_r` (JAM) como caso particular.
 2. **`Lemma 4.5`** (clasificación por marks): dos G-sets finitos son
    isomorfos syss tienen la misma tabla de marcas. Prerequisito de B y E.
 3. **Burnside algebraico** (§A): probar `burnsideSum = closedFormNum` para
