@@ -32,6 +32,7 @@ Build completed successfully (6307 jobs).
 ColumnarGSets/
   Framework/
     Spec.lean           ColumnarSpec: P general (S_r como caso), K, filas validas (ADR-0015)
+    Involution.lean     Homomorfismo Z/2 ->* G a partir de una involucion
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
@@ -43,6 +44,7 @@ ColumnarGSets/
     Computable.lean     kappaComputable con foldr
   Instances/
     JAM/
+      Spec.lean         JAM como ColumnarSpec (filas generadas, puente al legacy)
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
