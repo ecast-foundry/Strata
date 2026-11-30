@@ -50,3 +50,9 @@ venv/
 gitlog.txt
 gitlog.txt
 /diff*.txt
+
+# Working-notes paper (kept local, not versioned)
+CG-Sets.tex
+
+# Personal notes / refreshers (kept local, not versioned)
+notes/

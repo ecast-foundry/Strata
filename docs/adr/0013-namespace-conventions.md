@@ -27,6 +27,7 @@ Use **one namespace per layer**:
 
 | Layer | Namespace |
 |---|---|
+| `Framework/` | `ColumnarGSets.Framework` (ADR-0015) |
 | `Core/` | `ColumnarGSets.Core` |
 | `Orbits/` | `ColumnarGSets.Orbits` |
 | `Canonical/` | `ColumnarGSets.Canonical` |
@@ -73,3 +74,8 @@ sub-namespace (except for the legacy files, which use namespaces like
   `Burnside/` (layer namespaces).
 - `ColumnarGSets/` (root, legacy namespace).
 - Related: [ADR-0012](0012-legacy-migration-pending.md).
+
+## Changelog
+
+- 2026-11-30: added the `Framework/` layer (`ColumnarGSets.Framework`),
+  introduced by ADR-0015.

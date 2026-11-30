@@ -30,6 +30,8 @@ Build completed successfully (6307 jobs).
 
 ```
 ColumnarGSets/
+  Framework/
+    Spec.lean           ColumnarSpec: P general (S_r como caso), K, filas validas (ADR-0015)
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
