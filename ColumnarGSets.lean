@@ -22,5 +22,6 @@ public import ColumnarGSets.Burnside.ElementClasses
 public import ColumnarGSets.Burnside.Marks
 public import ColumnarGSets.Burnside.Enumeration
 public import ColumnarGSets.Burnside.SubgroupClasses
+public import ColumnarGSets.Burnside.MarksTable
 
 @[expose] public section
