@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-
-#!/usr/bin/env python3
 """Add declaration docstrings to Core/Order.lean.
 
 Idempotent (safe to re-run). Only inserts lines; never deletes.
