@@ -184,7 +184,10 @@ standalone computations.
    `κ_prod_Z2`; order on `S.Chain k`. `Instances/JAM/Canonical.lean`:
    Thms 3.9 and 3.11 for JAM as corollaries (`κ_eq_iff_jamEquiv`,
    `κ_eq_min_κP`).
-4. `Framework/FixedPoints.lean`: fixed points by cycles.
+4. ✅ `Framework/Cycles.lean`: `card_semiconj` (maps intertwining a
+   permutation with a map, counted by cycles). `Framework/FixedPoints.lean`:
+   `card_fixed_chains` (`|Fix(p,t)| = ∏_O #{w ∈ R | (p,t)^|O| • w = w}`)
+   and `burnside_cycles` (Burnside with the cycle formula, any spec).
 5. ✅ `Framework/Bridge.lean`: equal multisets of values ⇔ permutation,
    any finite domain (case-free, via fibers). `Framework/Columns.lean`:
    `equiv_iff_cols` (Thm 3.10, any `r`) and

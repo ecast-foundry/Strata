@@ -35,6 +35,11 @@ Living document. Last updated: 2026-11-15.
 
 ### A. Algebraic Burnside
 
+**Reduced (2026-11-30):** `Framework/FixedPoints.lean` proves, for every
+columnar spec, `|X/G|·|G| = Σ_g ∏_{cycles O of t} #{w ∈ R | g^|O| • w = w}`
+(`burnside_cycles`). What remains for Thm 5.7 is instance data: the cycle
+type of `Fin.revPerm` on `Fin n` and the row fixed-point counts per class.
+
 Current `Burnside/Enumeration.lean` verifies `burnsideSum* n =
 closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
 `native_decide` on `Nat`, not a proof.

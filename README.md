@@ -37,6 +37,8 @@ ColumnarGSets/
     Product.lean        kappa para P x K = min sobre K de kappa_P (Teo 3.11, cualquier P)
     Bridge.lean         multiconjuntos iguales <-> permutacion (cualquier dominio finito)
     Columns.lean        Teo 3.10 para cualquier r; multiconjunto completo <-> P = S_r
+    Cycles.lean         conteo de aplicaciones c . tau = f . c por ciclos de tau
+    FixedPoints.lean    |Fix(g)| por ciclos de capas; Burnside para cualquier spec
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)

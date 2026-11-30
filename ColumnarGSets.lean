@@ -7,6 +7,8 @@ public import ColumnarGSets.Framework.Canonical
 public import ColumnarGSets.Framework.Product
 public import ColumnarGSets.Framework.Bridge
 public import ColumnarGSets.Framework.Columns
+public import ColumnarGSets.Framework.Cycles
+public import ColumnarGSets.Framework.FixedPoints
 public import ColumnarGSets.Instances.JAM.Spec
 public import ColumnarGSets.Instances.JAM.Canonical
 public import ColumnarGSets.Instances.JAM.Columns
