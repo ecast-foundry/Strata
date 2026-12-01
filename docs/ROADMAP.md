@@ -131,7 +131,13 @@ equivalence; BPL/BU; table of marks).
       `SlotModel.toSpec`), `Instances/JAM/Slots.lean` (`tokenEquiv`,
       `tokenEquiv_smul`: the extended alphabet and `Token.sign` are the
       configurations of the slots `{+, 0, −}` with `0` excluding `±`).
-- [ ] B: orbit enumeration of rows, annotated (likely in Laminar).
+- [x] B: `Alphabets/RowOrbits.lean` (`rowSystemOrderIso`: row systems ≃o
+      sets of row orbits; `card_rowSystems`; `ofInvariant`;
+      `sameOrbit_iff_tokens`: for `P = S_r`, row orbits are `K`-classes of
+      token multisets). `Instances/JAM/RowOrbits.lean`: the four binary
+      options as classes of token multisets.
+- [ ] Annotated enumeration of all row orbits for new geometries (likely
+      in Laminar).
 - [ ] C, D.
 - [ ] Square cell: pending confirmation of the "double buckling"; may
       require generalizing `ColumnarSpec` to one group `G` with three
@@ -156,8 +162,8 @@ equivalence; BPL/BU; table of marks).
 - [x] Removed `gitlog.txt`.
 - [x] Warning migration in `Core/Order.lean`: `if_pos` → `ite_eq_left`,
       `if_neg` → `ite_eq_right` (migrated in a separate commit).
-- [ ] `Theory/Alphabets/`: reserved with `.gitkeep` (intentional, not
-      debt).
+- [x] `Theory/Alphabets/` removed: the theory of alphabets lives in
+      `ColumnarGSets/Alphabets/` (§I).
 
 ## When (and only when) the formalization above is complete
 
@@ -166,9 +172,9 @@ equivalence; BPL/BU; table of marks).
 - [ ] Resolve `canonJAM` vs `ColumnarGSets`: different artifacts.
 - [ ] Zenodo DOI (direct upload, no GitHub required).
 - [ ] GitHub repo (activates the speculative `.github/workflows/`).
-- [ ] Mathlib PR for `List.Perm.equiv` (strip ADR references).
-- [ ] `Theory/Alphabets/`: abstract theory of columnar alphabets
-      (Theorems A–D), post-paper.
+- [ ] Mathlib PR for the multiset/permutation bridge
+      (`Framework/Bridge.lean`, generalizing `ListPermEquiv`).
+- [ ] Theory of alphabets (Theorems A–D): in progress, see §I.
 
 ## Known regressions / gotchas
 

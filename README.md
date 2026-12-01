@@ -41,6 +41,7 @@ ColumnarGSets/
     FixedPoints.lean    |Fix(g)| por ciclos de capas; Burnside para cualquier spec
   Alphabets/
     Slots.lean          modelo de ranuras: alfabeto = configuraciones locales (Teorema A)
+    RowOrbits.lean      filas validas = conjuntos de orbitas de filas; S_r: K-clases de multiconjuntos (Teorema B)
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
@@ -57,6 +58,7 @@ ColumnarGSets/
       Columns.lean      Teo 3.10 de JAM como corolario del marco
       Enumeration.lean  Teo 5.7 para todo n >= 2 (4 opciones), via Burnside + ciclos
       Slots.lean        el alfabeto JAM es el de las ranuras {+, 0, -}, con 0 excluyendo +-
+      RowOrbits.lean    las 4 opciones binarias como clases de multiconjuntos de tokens
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
