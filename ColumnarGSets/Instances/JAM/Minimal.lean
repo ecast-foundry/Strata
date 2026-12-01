@@ -2,9 +2,6 @@ module
 
 public import ColumnarGSets.Alphabets.Minimal
 public import ColumnarGSets.Instances.JAM.Extended
-public meta import ColumnarGSets.Alphabets.Minimal
-public meta import ColumnarGSets.Instances.JAM.Extended
-public meta import ColumnarGSets.Instances.JAM.Spec
 
 /-!
 # Minimal alphabets of the JAM options (Theorem C for JAM)
@@ -43,11 +40,14 @@ apart.
 
 ## Implementation notes
 
-The checks use the token-multiset description of the rows (Theorem B,
-`Instances/JAM/RowOrbits.lean`, `Instances/JAM/Extended.lean`) through
-`synEquiv_iff_of_mem_iff` and `mem_support_iff_of_mem_iff`: deciding
-`≈` directly from orbit membership enumerates the group for every one of
-millions of rows and is too slow for the three-species options.
+Every option is the orbit of one base row `b`, and `≈` only depends on the
+valid rows (`synEquiv_of_forall_mem`, `eq_of_synEquiv_of_witness`). So the
+checks run on the twelve rows `x • b` of the orbit (`mem_support_of_orbit`,
+`class_eq_of_orbit`, `synEquiv_of_orbit`), with the token-multiset
+description of the rows (Theorem B, `Instances/JAM/RowOrbits.lean`,
+`Instances/JAM/Extended.lean`) for the membership of the substituted rows:
+`|A| · 12 · 3 · |A|` multiset comparisons, instead of all rows and all
+contexts.
 
 ## References
 
@@ -60,6 +60,72 @@ namespace ColumnarGSets.Instances.JAM
 
 open ColumnarGSets ColumnarGSets.Framework ColumnarGSets.Alphabets
 
+/-! ### On the orbit of a base row -/
+
+section Orbit
+
+variable {Atom : Type} [Fintype Atom] [DecidableEq Atom] {o : OptionType}
+  {R : RowSystem (jamSpec Atom o)} {b₀ : (jamSpec Atom o).Row}
+
+/-- The row number `x` of the orbit of `b₀`. -/
+abbrev orbitRow (b₀ : (jamSpec Atom o).Row) (x : ℕ) : (jamSpec Atom o).Row :=
+  (jamElt x : (jamSpec Atom o).P × (jamSpec Atom o).K) • b₀
+
+omit [Fintype Atom] [DecidableEq Atom] in
+/-- The support of an orbit: the tokens of its twelve rows. -/
+lemma mem_support_of_orbit (hR : ∀ w, w ∈ R ↔ ∃ x < 12, orbitRow b₀ x = w)
+    (a : (jamSpec Atom o).A) :
+    a ∈ support R ↔ ∃ x < 12, ∃ j, rowFun (orbitRow b₀ x) j = a := by
+  simp only [support, Set.mem_ofPred_eq, hR]
+  constructor
+  · rintro ⟨w, ⟨x, hx, rfl⟩, j, hj⟩
+    exact ⟨x, hx, j, hj⟩
+  · rintro ⟨x, hx, j, hj⟩
+    exact ⟨_, ⟨x, hx, rfl⟩, j, hj⟩
+
+omit [Fintype Atom] [DecidableEq Atom] in
+/-- **Separation on the orbit**: if every used token `a` sits at some
+position `j` of an orbit row from which only tokens of the class of `a`
+can replace it, then `≈` refines the class `π` on the support. -/
+lemma class_eq_of_orbit {B : Type*} (π : (jamSpec Atom o).A → B)
+    (hR : ∀ w, w ∈ R ↔ ∃ x < 12, orbitRow b₀ x = w) {Q : (jamSpec Atom o).Row → Prop}
+    (hQ : ∀ w, w ∈ R ↔ Q w)
+    (h : ∀ a, (∃ x < 12, ∃ j, rowFun (orbitRow b₀ x) j = a) →
+      ∃ x < 12, ∃ j, rowFun (orbitRow b₀ x) j = a ∧ ∀ c, Q (subst (orbitRow b₀ x) j c) → π c = π a) :
+    ∀ a b, a ∈ support R → SynEquiv R a b → π a = π b := by
+  intro a b ha hab
+  obtain ⟨x, hx, j, hj, hsep⟩ := h a ((mem_support_of_orbit hR a).1 ha)
+  exact eq_of_synEquiv_of_witness R π ((hR _).2 ⟨x, hx, rfl⟩) hj
+    (fun c hc => hsep c ((hQ _).1 hc)) hab
+
+omit [Fintype Atom] [DecidableEq Atom] in
+/-- **Equivalence on the orbit**: `a ≈ b` if exchanging them at one position
+of an orbit row keeps it valid. -/
+lemma synEquiv_of_orbit (hR : ∀ w, w ∈ R ↔ ∃ x < 12, orbitRow b₀ x = w)
+    {Q : (jamSpec Atom o).Row → Prop} (hQ : ∀ w, w ∈ R ↔ Q w) {a b : (jamSpec Atom o).A}
+    (hab : ∀ x < 12, ∀ j, rowFun (orbitRow b₀ x) j = a → Q (subst (orbitRow b₀ x) j b))
+    (hba : ∀ x < 12, ∀ j, rowFun (orbitRow b₀ x) j = b → Q (subst (orbitRow b₀ x) j a)) :
+    SynEquiv R a b := by
+  refine synEquiv_of_forall_mem R (fun u hu j hj => ?_) (fun u hu j hj => ?_)
+  · obtain ⟨x, hx, rfl⟩ := (hR u).1 hu
+    exact (hQ _).2 (hab x hx j hj)
+  · obtain ⟨x, hx, rfl⟩ := (hR u).1 hu
+    exact (hQ _).2 (hba x hx j hj)
+
+omit [Fintype Atom] [DecidableEq Atom] in
+/-- **Equivalence on the orbit, by classes**: tokens with the same class `π`
+are equivalent if exchanging any two of them at one position of an orbit
+row keeps it valid. -/
+lemma synEquiv_of_orbit_class {B : Type*} (π : (jamSpec Atom o).A → B)
+    (hR : ∀ w, w ∈ R ↔ ∃ x < 12, orbitRow b₀ x = w)
+    {Q : (jamSpec Atom o).Row → Prop} (hQ : ∀ w, w ∈ R ↔ Q w)
+    (h : ∀ a b, π a = π b → ∀ x < 12, ∀ j, rowFun (orbitRow b₀ x) j = a →
+      Q (subst (orbitRow b₀ x) j b))
+    {a b : (jamSpec Atom o).A} (hab : π a = π b) : SynEquiv R a b :=
+  synEquiv_of_orbit hR hQ (h a b hab) (h b a hab.symm)
+
+end Orbit
+
 /-! ### PL -/
 
 /-- The rows of PL, described by their token multisets (Theorem B). -/
@@ -69,12 +135,12 @@ lemma mem_iff_Q_PL (w : (jamSpec (Unit) .planar).Row) : w ∈ plRows ↔ Q_PL w 
 
 theorem support_PL (a : (jamSpec (Unit) .planar).A) :
     a ∈ support plRows ↔ a ∈ ({.zero, .pos ()} : Finset (jamSpec (Unit) .planar).A) := by
-  rw [mem_support_iff_of_mem_iff _ mem_iff_Q_PL]
+  refine (mem_support_of_orbit (R := plRows) (mem_generated_single_iff _) a).trans ?_
   revert a
-  native_decide
+  decide +kernel
 
 theorem minimal_PL : ∀ a b : (jamSpec (Unit) .planar).A, a ∈ support plRows → SynEquiv plRows a b → a = b :=
-  separates_of_mem_iff _ mem_iff_Q_PL (by native_decide)
+  class_eq_of_orbit id (mem_generated_single_iff _) mem_iff_Q_PL (by decide +kernel)
 
 theorem synEquiv_PL_iff (a b : (jamSpec (Unit) .planar).A) :
     SynEquiv plRows a b ↔ a = b ∨ (a ∉ support plRows ∧ b ∉ support plRows) :=
@@ -89,12 +155,12 @@ lemma mem_iff_Q_BPL (w : (jamSpec (Fin 2) .planar).Row) : w ∈ bplRows ↔ Q_BP
 
 theorem support_BPL (a : (jamSpec (Fin 2) .planar).A) :
     a ∈ support bplRows ↔ a ∈ ({.zero, .pos 0, .pos 1} : Finset (jamSpec (Fin 2) .planar).A) := by
-  rw [mem_support_iff_of_mem_iff _ mem_iff_Q_BPL]
+  refine (mem_support_of_orbit (R := bplRows) (mem_generated_single_iff _) a).trans ?_
   revert a
-  native_decide
+  decide +kernel
 
 theorem minimal_BPL : ∀ a b : (jamSpec (Fin 2) .planar).A, a ∈ support bplRows → SynEquiv bplRows a b → a = b :=
-  separates_of_mem_iff _ mem_iff_Q_BPL (by native_decide)
+  class_eq_of_orbit id (mem_generated_single_iff _) mem_iff_Q_BPL (by decide +kernel)
 
 theorem synEquiv_BPL_iff (a b : (jamSpec (Fin 2) .planar).A) :
     SynEquiv bplRows a b ↔ a = b ∨ (a ∉ support bplRows ∧ b ∉ support bplRows) :=
@@ -109,12 +175,12 @@ lemma mem_iff_Q_BU (w : (jamSpec (Fin 2) .buckled).Row) : w ∈ buRows ↔ Q_BU 
 
 theorem support_BU (a : (jamSpec (Fin 2) .buckled).A) :
     a ∈ support buRows ↔ a ∈ ({.zero, .pos 0, .neg 0} : Finset (jamSpec (Fin 2) .buckled).A) := by
-  rw [mem_support_iff_of_mem_iff _ mem_iff_Q_BU]
+  refine (mem_support_of_orbit (R := buRows) (mem_generated_single_iff _) a).trans ?_
   revert a
-  native_decide
+  decide +kernel
 
 theorem minimal_BU : ∀ a b : (jamSpec (Fin 2) .buckled).A, a ∈ support buRows → SynEquiv buRows a b → a = b :=
-  separates_of_mem_iff _ mem_iff_Q_BU (by native_decide)
+  class_eq_of_orbit id (mem_generated_single_iff _) mem_iff_Q_BU (by decide +kernel)
 
 theorem synEquiv_BU_iff (a b : (jamSpec (Fin 2) .buckled).A) :
     SynEquiv buRows a b ↔ a = b ∨ (a ∉ support buRows ∧ b ∉ support buRows) :=
@@ -129,12 +195,12 @@ lemma mem_iff_Q_BBU (w : (jamSpec (Fin 2) .buckled).Row) : w ∈ bbuRows ↔ Q_B
 
 theorem support_BBU (a : (jamSpec (Fin 2) .buckled).A) :
     a ∈ support bbuRows ↔ a ∈ ({.zero, .pos 0, .neg 1, .neg 0, .pos 1} : Finset (jamSpec (Fin 2) .buckled).A) := by
-  rw [mem_support_iff_of_mem_iff _ mem_iff_Q_BBU]
+  refine (mem_support_of_orbit (R := bbuRows) (mem_generated_single_iff _) a).trans ?_
   revert a
-  native_decide
+  decide +kernel
 
 theorem minimal_BBU : ∀ a b : (jamSpec (Fin 2) .buckled).A, a ∈ support bbuRows → SynEquiv bbuRows a b → a = b :=
-  separates_of_mem_iff _ mem_iff_Q_BBU (by native_decide)
+  class_eq_of_orbit id (mem_generated_single_iff _) mem_iff_Q_BBU (by decide +kernel)
 
 theorem synEquiv_BBU_iff (a b : (jamSpec (Fin 2) .buckled).A) :
     SynEquiv bbuRows a b ↔ a = b ∨ (a ∉ support bbuRows ∧ b ∉ support bbuRows) :=
@@ -149,12 +215,12 @@ lemma mem_iff_Q_opt5 (w : (jamSpec (Fin 2) .planar).Row) : w ∈ opt5Rows ↔ Q_
 
 theorem support_opt5 (a : (jamSpec (Fin 2) .planar).A) :
     a ∈ support opt5Rows ↔ a ∈ ({.zero, .fixed 0, .pair 1 1} : Finset (jamSpec (Fin 2) .planar).A) := by
-  rw [mem_support_iff_of_mem_iff _ mem_iff_Q_opt5]
+  refine (mem_support_of_orbit (R := opt5Rows) (mem_generated_single_iff _) a).trans ?_
   revert a
-  native_decide
+  decide +kernel
 
 theorem minimal_opt5 : ∀ a b : (jamSpec (Fin 2) .planar).A, a ∈ support opt5Rows → SynEquiv opt5Rows a b → a = b :=
-  separates_of_mem_iff _ mem_iff_Q_opt5 (by native_decide)
+  class_eq_of_orbit id (mem_generated_single_iff _) mem_iff_Q_opt5 (by decide +kernel)
 
 theorem synEquiv_opt5_iff (a b : (jamSpec (Fin 2) .planar).A) :
     SynEquiv opt5Rows a b ↔ a = b ∨ (a ∉ support opt5Rows ∧ b ∉ support opt5Rows) :=
@@ -169,12 +235,12 @@ lemma mem_iff_Q_opt6 (w : (jamSpec (Fin 2) .buckled).Row) : w ∈ opt6Rows ↔ Q
 
 theorem support_opt6 (a : (jamSpec (Fin 2) .buckled).A) :
     a ∈ support opt6Rows ↔ a ∈ ({.fixed 0, .pos 1, .neg 1} : Finset (jamSpec (Fin 2) .buckled).A) := by
-  rw [mem_support_iff_of_mem_iff _ mem_iff_Q_opt6]
+  refine (mem_support_of_orbit (R := opt6Rows) (mem_generated_single_iff _) a).trans ?_
   revert a
-  native_decide
+  decide +kernel
 
 theorem minimal_opt6 : ∀ a b : (jamSpec (Fin 2) .buckled).A, a ∈ support opt6Rows → SynEquiv opt6Rows a b → a = b :=
-  separates_of_mem_iff _ mem_iff_Q_opt6 (by native_decide)
+  class_eq_of_orbit id (mem_generated_single_iff _) mem_iff_Q_opt6 (by decide +kernel)
 
 theorem synEquiv_opt6_iff (a b : (jamSpec (Fin 2) .buckled).A) :
     SynEquiv opt6Rows a b ↔ a = b ∨ (a ∉ support opt6Rows ∧ b ∉ support opt6Rows) :=
@@ -189,16 +255,9 @@ lemma mem_iff_Q_opt7 (w : (jamSpec (Fin 3) .buckled).Row) : w ∈ opt7Rows ↔ Q
 
 theorem support_opt7 (a : (jamSpec (Fin 3) .buckled).A) :
     a ∈ support opt7Rows ↔ a ∈ ({.zero, .fixed 0, .pair 1 2, .pair 2 1} : Finset (jamSpec (Fin 3) .buckled).A) := by
-  rw [mem_support_iff_of_mem_iff _ mem_iff_Q_opt7]
+  refine (mem_support_of_orbit (R := opt7Rows) (mem_generated_single_iff _) a).trans ?_
   revert a
-  native_decide
-
-/-- **Option 7 is not minimal**: the two orientations of the Janus pair,
-`(+k−l)` and `(+l−k)`, are interchangeable in every context. The validity
-rule of Janus 1H does not see the orientation of the pair; only the group
-(the sign flip) does. -/
-theorem synEquiv_opt7_janus : SynEquiv opt7Rows (.pair 1 2) (.pair 2 1) :=
-  (synEquiv_iff_of_mem_iff _ mem_iff_Q_opt7 _ _).2 (by native_decide)
+  decide +kernel
 
 /-- The syntactic class of a token of option 7: the two Janus orientations
 are identified, every other token is its own class. -/
@@ -207,18 +266,20 @@ def janusClass (a : (jamSpec (Fin 3) .buckled).A) : (jamSpec (Fin 3) .buckled).A
   | .pair 2 1 => .pair 1 2
   | a => a
 
+/-- **Option 7 is not minimal**: the two orientations of the Janus pair,
+`(+k−l)` and `(+l−k)`, are interchangeable in every context. The validity
+rule of Janus 1H does not see the orientation of the pair; only the group
+(the sign flip) does. -/
+theorem synEquiv_opt7_janus : SynEquiv opt7Rows (.pair 1 2) (.pair 2 1) :=
+  synEquiv_of_orbit_class janusClass (mem_generated_single_iff _) mem_iff_Q_opt7
+    (by decide +kernel) rfl
+
 /-- Apart from the two Janus orientations, the used tokens of option 7 are
 pairwise distinguishable: used tokens are equivalent only if they have the
 same `janusClass`. -/
 theorem minimal_opt7 : ∀ a b : (jamSpec (Fin 3) .buckled).A, a ∈ support opt7Rows →
-    SynEquiv opt7Rows a b → janusClass a = janusClass b := by
-  have h : ∀ a b : (jamSpec (Fin 3) .buckled).A, (∃ w, Q_opt7 w ∧ ∃ j, rowFun w j = a) →
-      (∀ (w : (jamSpec (Fin 3) .buckled).Row) (j : Fin (jamSpec (Fin 3) .buckled).r),
-        Q_opt7 (subst w j a) ↔ Q_opt7 (subst w j b)) →
-      janusClass a = janusClass b := by
-    native_decide
-  exact fun a b ha hab => h a b ((mem_support_iff_of_mem_iff _ mem_iff_Q_opt7 a).1 ha)
-    ((synEquiv_iff_of_mem_iff _ mem_iff_Q_opt7 a b).1 hab)
+    SynEquiv opt7Rows a b → janusClass a = janusClass b :=
+  class_eq_of_orbit janusClass (mem_generated_single_iff _) mem_iff_Q_opt7 (by decide +kernel)
 
 /-! ### opt8 -/
 
@@ -229,12 +290,12 @@ lemma mem_iff_Q_opt8 (w : (jamSpec (Fin 3) .buckled).Row) : w ∈ opt8Rows ↔ Q
 
 theorem support_opt8 (a : (jamSpec (Fin 3) .buckled).A) :
     a ∈ support opt8Rows ↔ a ∈ ({.fixed 0, .pos 1, .neg 2, .neg 1, .pos 2} : Finset (jamSpec (Fin 3) .buckled).A) := by
-  rw [mem_support_iff_of_mem_iff _ mem_iff_Q_opt8]
+  refine (mem_support_of_orbit (R := opt8Rows) (mem_generated_single_iff _) a).trans ?_
   revert a
-  native_decide
+  decide +kernel
 
 theorem minimal_opt8 : ∀ a b : (jamSpec (Fin 3) .buckled).A, a ∈ support opt8Rows → SynEquiv opt8Rows a b → a = b :=
-  separates_of_mem_iff _ mem_iff_Q_opt8 (by native_decide)
+  class_eq_of_orbit id (mem_generated_single_iff _) mem_iff_Q_opt8 (by decide +kernel)
 
 theorem synEquiv_opt8_iff (a b : (jamSpec (Fin 3) .buckled).A) :
     SynEquiv opt8Rows a b ↔ a = b ∨ (a ∉ support opt8Rows ∧ b ∉ support opt8Rows) :=

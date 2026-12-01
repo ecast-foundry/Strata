@@ -2,7 +2,6 @@ module
 
 public import ColumnarGSets.Instances.Square.Spec
 public import ColumnarGSets.Alphabets.SubgroupMarks
-public meta import ColumnarGSets.Instances.Square.Spec
 
 /-!
 # The rectangular cell: `P = D₂` acting on four sites

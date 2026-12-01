@@ -89,9 +89,22 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
       `D₂ × ℤ/2` (`Rectangle/Subgroups.lean`, `OrbitTypes`). The orbit row
       marks (`orbitMark`, `rowTripleOf_eq_orbit`) are now generic
       (`Alphabets/SubgroupMarks.lean`). `Audit/Axioms.lean` guards 71
-      theorems. `native_decide` remains for the row-level cross-checks of
-      JAM (`Spec`, `Extended`, `RowOrbits`, `Minimal`, `VerticalSlots`,
-      `Slots`, `Chirality`) and the numerical examples for fixed `n`.
+      theorems.
+- [x] Row-level facts of JAM without `native_decide` (2026-12-01), on the
+      orbit of the base row instead of all `|Σ|³` rows. Explicit row sets
+      and counts (`Spec`, `Extended`): the twelve rows `jamElt x • b`
+      (`orbitRows`), against an explicit set by `orbit ⊆ V` and
+      `|V| ≤ |orbit|`. Token descriptions (`RowOrbits`, `Extended`):
+      `mem_generated_singleton_iff` (fully symmetric), so `w ∈ R ↔ tokens w`
+      is the tokens of `b` or of `v • b` (`mem_singleRows_iff_tokens`).
+      Minimal alphabets (`Minimal`): `≈` only depends on the valid rows
+      (`synEquiv_of_forall_mem`, `eq_of_synEquiv_of_witness` in
+      `Alphabets/Minimal.lean`), so support, separation and the Janus
+      equivalence are checked on the twelve orbit rows. `Slots`,
+      `Chirality`, `VerticalSlots`: plain `decide +kernel`.
+      `Audit/Axioms.lean` guards 105 theorems. `native_decide` remains only
+      for the numerical examples for fixed `n` (`Burnside/Marks`,
+      `Burnside/Enumeration`, `JAM/ClosedForms`).
 
 ### B. BPL/BU dichotomy (paper §5, Prop 5.10)
 
@@ -350,6 +363,21 @@ equivalence; BPL/BU; table of marks).
   `sq_gen₁ … sq_gen₄` in `Square/Subgroups.lean`), and state a large table
   check as its own theorem rather than after `rw`/`revert` inside a proof
   (`sq_maskMark_eq`: 0.8 GB alone, 4.4 GB after `revert`).
+- **Kernel and the enumeration of `Equiv.Perm (Fin 3)`**: quantify over the
+  group with an explicit list of elements (`jamEltList`: swaps and their
+  products) rather than `Finset.univ`, whose permutations are deep terms.
+- **`∀ w ∈ V` over a `Finset` literal is slow in the kernel** (11 s for 12
+  rows): prove `orbit ⊆ V` and compare cardinals instead
+  (`mem_iff_mem_generated_single`).
+- **Decidability and `jamSpec`**: instances are found up to reducible
+  unfolding, which does not see through `jamSpec`. A literal token
+  (`Token.pair 1 2 : Token (Fin 3)`) compared with `a : (jamSpec …).A`
+  finds no `Decidable` instance; quantify over tokens as variables (see
+  `synEquiv_opt7_janus`), and type row values as plain rows
+  (`(jamRow …).symm`) when comparing them.
+- **A filter equality with another `DecidablePred` instance** makes the
+  kernel evaluate both filters on all rows to compare them (24 s): state
+  such lemmas for any instance (`card_filter_mem_generated_single`).
 - **Build memory**: `tools/build-capped.sh` runs `lake build` under a
   memory cap (8 GB by default), so a runaway build is killed instead of
   freezing the machine.

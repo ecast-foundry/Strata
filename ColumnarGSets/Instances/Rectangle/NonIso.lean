@@ -2,7 +2,6 @@ module
 
 public import ColumnarGSets.Instances.Rectangle.Options
 public import ColumnarGSets.Alphabets.FlipMarks
-public meta import ColumnarGSets.Instances.Rectangle.Options
 
 /-!
 # Long edge, short edge, diagonal: same counts, which are isomorphic?

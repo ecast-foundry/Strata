@@ -3,8 +3,6 @@ module
 public import ColumnarGSets.Instances.JAM.Canonical
 public import ColumnarGSets.Framework.FixedPoints
 public import ColumnarGSets.Burnside.Enumeration
-public meta import ColumnarGSets.Instances.JAM.Spec
-public meta import ColumnarGSets.Framework.Spec
 
 /-!
 # Theorem 5.7 for all `n`: closed forms of the JAM orbit counts

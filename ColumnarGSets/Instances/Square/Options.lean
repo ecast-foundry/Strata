@@ -2,8 +2,6 @@ module
 
 public import ColumnarGSets.Instances.Square.Spec
 public import ColumnarGSets.Alphabets.RowOrbits
-public meta import ColumnarGSets.Instances.Square.Spec
-public meta import ColumnarGSets.Alphabets.RowOrbits
 
 /-!
 # Illustrative options on the square cell

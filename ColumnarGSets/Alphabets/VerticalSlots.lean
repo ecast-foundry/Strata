@@ -3,8 +3,6 @@ module
 public import ColumnarGSets.Alphabets.Slots
 public import ColumnarGSets.Framework.Flip
 public import Mathlib.Data.Fin.Rev
-public meta import Mathlib.Data.Fintype.Card
-public meta import ColumnarGSets.Alphabets.Slots
 
 /-!
 # Vertical buckling with several heights
@@ -103,10 +101,10 @@ def heightFlip (P : Type) [Group P] {r : ℕ} (colAct : P →* Equiv.Perm (Fin r
 
 /-- `L = 1`, two species: the 11 JAM tokens. -/
 theorem card_height_one : Fintype.card ((heightSlots 1).Config (Fin 2)) = 11 := by
-  native_decide
+  decide +kernel
 
 /-- `L = 2`, two species: `(1 + 2)^4 + 2 = 83` configurations. -/
 theorem card_height_two : Fintype.card ((heightSlots 2).Config (Fin 2)) = 83 := by
-  native_decide
+  decide +kernel
 
 end ColumnarGSets.Alphabets

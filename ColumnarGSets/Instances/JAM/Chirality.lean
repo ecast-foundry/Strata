@@ -3,7 +3,6 @@ module
 public import ColumnarGSets.Alphabets.Chirality
 public import ColumnarGSets.Instances.JAM.Dichotomy
 public import ColumnarGSets.Burnside.SubgroupClasses
-public meta import ColumnarGSets.Burnside.SubgroupClasses
 
 /-!
 # Chiral and achiral JAM configurations (paper §5.4)
@@ -202,6 +201,6 @@ theorem sphericity :
     (∀ g ∈ U1, g.2 = 1) ∧ (∃ g ∈ U2, g.2 ≠ 1) ∧ (∀ g ∈ U3, g.2 = 1) ∧ (∃ g ∈ U4, g.2 ≠ 1) ∧
     (∀ g ∈ U5, g.2 = 1) ∧ (∃ g ∈ U6, g.2 ≠ 1) ∧ (∀ g ∈ U7, g.2 = 1) ∧ (∃ g ∈ U8, g.2 ≠ 1) ∧
     (∃ g ∈ U9, g.2 ≠ 1) ∧ (∃ g ∈ U10, g.2 ≠ 1) := by
-  native_decide
+  decide +kernel
 
 end ColumnarGSets.Instances.JAM

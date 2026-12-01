@@ -234,4 +234,40 @@ theorem separates_of_mem_iff {Q : S.Row → Prop} (hQ : ∀ w, w ∈ R ↔ Q w)
     ∀ a b, a ∈ support R → SynEquiv R a b → a = b := fun a b ha hab =>
   h a b ((mem_support_iff_of_mem_iff R hQ a).1 ha) ((synEquiv_iff_of_mem_iff R hQ a b).1 hab)
 
+/-! ## Checking on the valid rows only
+
+Whether `a ≈ b` depends only on the valid rows: a context `(w, j)` with
+`subst w j a ∈ R` is a valid row `u = subst w j a` with `u j = a`, and
+`subst u j b = subst w j b`. So both directions below quantify over `R`,
+not over all rows (`synEquiv_of_forall_mem`, `eq_of_synEquiv_of_witness`). -/
+
+lemma subst_subst (w : S.Row) (j : Fin S.r) (a b : S.A) : subst (subst w j a) j b = subst w j b := by
+  show Function.update (Function.update (rowFun w) j a) j b = Function.update (rowFun w) j b
+  exact Function.update_idem _ _ _
+
+lemma rowFun_subst_self (w : S.Row) (j : Fin S.r) (a : S.A) : rowFun (subst w j a) j = a := by
+  rw [rowFun_subst, Function.update_self]
+
+/-- **Equivalence from the valid rows**: `a ≈ b` if replacing `a` by `b` (and
+`b` by `a`) at one position of a valid row always gives a valid row. -/
+theorem synEquiv_of_forall_mem {a b : S.A}
+    (hab : ∀ u ∈ R, ∀ j, rowFun u j = a → subst u j b ∈ R)
+    (hba : ∀ u ∈ R, ∀ j, rowFun u j = b → subst u j a ∈ R) : SynEquiv R a b := by
+  intro w j
+  constructor
+  · intro h
+    simpa [subst_subst] using hab _ h j (rowFun_subst_self w j a)
+  · intro h
+    simpa [subst_subst] using hba _ h j (rowFun_subst_self w j b)
+
+/-- **Separation from one witness**: if some valid row `w` has `a` at
+position `j`, and every token `c` that keeps `subst w j c` valid has the same
+class `π c = π a`, then every `b ≈ a` has the class of `a`. -/
+theorem eq_of_synEquiv_of_witness {B : Type*} (π : S.A → B) {a b : S.A} {w : S.Row}
+    (hw : w ∈ R) {j : Fin S.r} (hwj : rowFun w j = a)
+    (hsep : ∀ c, subst w j c ∈ R → π c = π a) (hab : SynEquiv R a b) : π a = π b := by
+  have hwa : subst w j a = w := by rw [← hwj]; exact subst_self w j
+  have : subst w j b ∈ R := (hab w j).1 (by rw [hwa]; exact hw)
+  exact (hsep b this).symm
+
 end ColumnarGSets.Alphabets

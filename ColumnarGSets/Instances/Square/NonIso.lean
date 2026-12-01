@@ -2,7 +2,6 @@ module
 
 public import ColumnarGSets.Instances.Square.Subgroups
 public import ColumnarGSets.Alphabets.Equivalence
-public meta import ColumnarGSets.Instances.Square.Subgroups
 
 /-!
 # Adjacent-planar and diagonal-buckled: same counts, different `G`-sets

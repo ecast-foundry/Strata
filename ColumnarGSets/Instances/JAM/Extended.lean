@@ -2,9 +2,6 @@ module
 
 public import ColumnarGSets.Instances.JAM.Enumeration
 public import ColumnarGSets.Instances.JAM.RowOrbits
-public meta import ColumnarGSets.Instances.JAM.Enumeration
-public meta import ColumnarGSets.Instances.JAM.RowOrbits
-public meta import ColumnarGSets.Instances.JAM.Spec
 
 /-!
 # Options 5–8: the extended JAM options (TMDC phases)
@@ -79,40 +76,44 @@ abbrev opt8Rows : RowSystem (jamSpec (Fin 3) .buckled) :=
 
 /-! ## Number of valid rows `q` -/
 
-theorem card_opt5Rows : (Finset.univ.filter (· ∈ opt5Rows)).card = 6 := by native_decide
-theorem card_opt6Rows : (Finset.univ.filter (· ∈ opt6Rows)).card = 6 := by native_decide
-theorem card_opt7Rows : (Finset.univ.filter (· ∈ opt7Rows)).card = 12 := by native_decide
-theorem card_opt8Rows : (Finset.univ.filter (· ∈ opt8Rows)).card = 12 := by native_decide
+theorem card_opt5Rows : (Finset.univ.filter (· ∈ opt5Rows)).card = 6 :=
+  (card_filter_mem_generated_single _).trans (by decide +kernel)
+theorem card_opt6Rows : (Finset.univ.filter (· ∈ opt6Rows)).card = 6 :=
+  (card_filter_mem_generated_single _).trans (by decide +kernel)
+theorem card_opt7Rows : (Finset.univ.filter (· ∈ opt7Rows)).card = 12 :=
+  (card_filter_mem_generated_single _).trans (by decide +kernel)
+theorem card_opt8Rows : (Finset.univ.filter (· ∈ opt8Rows)).card = 12 :=
+  (card_filter_mem_generated_single _).trans (by decide +kernel)
 
 /-! ## The rows as classes of token multisets (paper `tab:options`) -/
 
 theorem opt5Rows_tokens : ∀ w : Fin 3 → Token (Fin 2),
     jamRow (Fin 2) .planar w ∈ opt5Rows ↔
       tokens (jamRow (Fin 2) .planar w) =
-        ({.zero, .fixed 0, .pair 1 1} : Multiset (jamSpec (Fin 2) .planar).A) := by
-  native_decide
+        ({.zero, .fixed 0, .pair 1 1} : Multiset (jamSpec (Fin 2) .planar).A) := fun w =>
+  (mem_singleRows_iff_tokens _ _ _ (by decide +kernel) (by decide +kernel) _).trans or_self_iff
 
 theorem opt6Rows_tokens : ∀ w : Fin 3 → Token (Fin 2),
     jamRow (Fin 2) .buckled w ∈ opt6Rows ↔
       tokens (jamRow (Fin 2) .buckled w) =
-        ({.fixed 0, .pos 1, .neg 1} : Multiset (jamSpec (Fin 2) .buckled).A) := by
-  native_decide
+        ({.fixed 0, .pos 1, .neg 1} : Multiset (jamSpec (Fin 2) .buckled).A) := fun w =>
+  (mem_singleRows_iff_tokens _ _ _ (by decide +kernel) (by decide +kernel) _).trans or_self_iff
 
 theorem opt7Rows_tokens : ∀ w : Fin 3 → Token (Fin 3),
     jamRow (Fin 3) .buckled w ∈ opt7Rows ↔
       (tokens (jamRow (Fin 3) .buckled w) =
           ({.zero, .fixed 0, .pair 1 2} : Multiset (jamSpec (Fin 3) .buckled).A) ∨
         tokens (jamRow (Fin 3) .buckled w) =
-          ({.zero, .fixed 0, .pair 2 1} : Multiset (jamSpec (Fin 3) .buckled).A)) := by
-  native_decide
+          ({.zero, .fixed 0, .pair 2 1} : Multiset (jamSpec (Fin 3) .buckled).A)) := fun w =>
+  mem_singleRows_iff_tokens _ _ _ (by decide +kernel) (by decide +kernel) _
 
 theorem opt8Rows_tokens : ∀ w : Fin 3 → Token (Fin 3),
     jamRow (Fin 3) .buckled w ∈ opt8Rows ↔
       (tokens (jamRow (Fin 3) .buckled w) =
           ({.fixed 0, .pos 1, .neg 2} : Multiset (jamSpec (Fin 3) .buckled).A) ∨
         tokens (jamRow (Fin 3) .buckled w) =
-          ({.fixed 0, .neg 1, .pos 2} : Multiset (jamSpec (Fin 3) .buckled).A)) := by
-  native_decide
+          ({.fixed 0, .neg 1, .pos 2} : Multiset (jamSpec (Fin 3) .buckled).A)) := fun w =>
+  mem_singleRows_iff_tokens _ _ _ (by decide +kernel) (by decide +kernel) _
 
 /-- **Option 5 is planar-type** (paper `rem:option-5`): every one of its
 rows is fixed by the sign flip, because `*j` and `(+k−k)` are
@@ -120,7 +121,20 @@ sign-invariant. So the buckled `v = sign ∘ flip` and the planar
 `v = flip` act in the same way on its chains. -/
 theorem opt5Rows_sign : ∀ w : Fin 3 → Token (Fin 2),
     jamRow (Fin 2) .planar w ∈ opt5Rows → (fun j => Token.sign (w j)) = w := by
-  native_decide
+  have key : ∀ a < 12, ∀ j : Fin 3,
+      Token.sign ((jamRow (Fin 2) .planar).symm ((jamElt a : (jamSpec (Fin 2) .planar).P × _) •
+        jamRow (Fin 2) .planar (mkRow .zero (.fixed 0) (.pair 1 1))) j) =
+      (jamRow (Fin 2) .planar).symm ((jamElt a : (jamSpec (Fin 2) .planar).P × _) •
+        jamRow (Fin 2) .planar (mkRow .zero (.fixed 0) (.pair 1 1))) j := by
+    decide +kernel
+  intro w hw
+  obtain ⟨a, ha, h⟩ := (mem_generated_single_iff _ _).1 hw
+  have h' : (jamRow (Fin 2) .planar).symm ((jamElt a : (jamSpec (Fin 2) .planar).P × _) •
+      jamRow (Fin 2) .planar (mkRow .zero (.fixed 0) (.pair 1 1))) = w := h
+  funext j
+  have := key a ha j
+  rw [h'] at this
+  exact this
 
 /-! ## Profiles and Theorem 5.7 for options 5–8 -/
 

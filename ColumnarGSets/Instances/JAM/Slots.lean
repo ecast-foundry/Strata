@@ -2,8 +2,6 @@ module
 
 public import ColumnarGSets.Alphabets.Slots
 public import ColumnarGSets.Instances.JAM.Spec
-public meta import ColumnarGSets.Alphabets.Slots
-public meta import ColumnarGSets.Instances.JAM.Spec
 
 /-!
 # The JAM alphabet is derived from a slot model
@@ -180,6 +178,6 @@ theorem tokenEquiv_smul (h : Multiplicative (ZMod 2)) (t : Token Atom) :
 /-- With `m` atom species there are `1 + 3m + m²` local configurations,
 as many as tokens: e.g. `11` for two species. -/
 theorem card_config_fin2 : Fintype.card ((jamSlots .buckled).Config (Fin 2)) = 11 := by
-  native_decide
+  decide +kernel
 
 end ColumnarGSets.Instances.JAM

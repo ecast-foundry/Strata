@@ -2,8 +2,6 @@ module
 
 public import ColumnarGSets.Instances.Rectangle.Spec
 public import ColumnarGSets.Instances.Square.Options
-public meta import ColumnarGSets.Instances.Rectangle.Spec
-public meta import ColumnarGSets.Instances.Square.Options
 
 /-!
 # Illustrative options on the rectangular cell

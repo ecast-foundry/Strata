@@ -3,8 +3,6 @@ module
 public import ColumnarGSets.Instances.JAM.Enumeration
 public import ColumnarGSets.Alphabets.Equivalence
 public import ColumnarGSets.Alphabets.SubgroupMarks
-public meta import ColumnarGSets.Instances.JAM.Enumeration
-public meta import ColumnarGSets.Instances.JAM.Spec
 
 /-!
 # The BPL/BU dichotomy: same counts, different `G`-sets

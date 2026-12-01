@@ -1,7 +1,6 @@
 module
 
 public import ColumnarGSets.Instances.JAM.ChainMarks
-public meta import ColumnarGSets.Instances.JAM.Extended
 
 /-!
 # Isomorphisms between JAM options

@@ -5,6 +5,10 @@ public import ColumnarGSets.Instances.JAM.Extended
 public import ColumnarGSets.Instances.JAM.Dichotomy
 public import ColumnarGSets.Instances.JAM.ChainMarks
 public import ColumnarGSets.Instances.JAM.Isomorphisms
+public import ColumnarGSets.Alphabets.VerticalSlots
+public import ColumnarGSets.Instances.JAM.Chirality
+public import ColumnarGSets.Instances.JAM.Slots
+public import ColumnarGSets.Instances.JAM.Minimal
 public import ColumnarGSets.Instances.JAM.OrbitTypes
 public import ColumnarGSets.Instances.Square.Subgroups
 public import ColumnarGSets.Instances.Rectangle.OrbitTypes
@@ -31,10 +35,8 @@ row counts and row marks on the group (`orbitFix`, `orbitMark`,
 Cayley models with bit masks (`Framework/SubgroupLattice.lean`).
 
 Each check below fails the build if the axioms of its theorem change.
-`native_decide` is still used elsewhere: the row-level cross-checks of
-JAM (`Spec`, `Extended`, `RowOrbits`, `Minimal`) and the numerical
-examples for fixed `n` (`Burnside/Marks`, `Burnside/Enumeration`,
-`JAM/ClosedForms`).
+`native_decide` is still used elsewhere only for the numerical examples for
+fixed `n` (`Burnside/Marks`, `Burnside/Enumeration`, `JAM/ClosedForms`).
 -/
 
 namespace ColumnarGSets.Audit
@@ -328,5 +330,141 @@ open ColumnarGSets.Instances.JAM
 /-- info: 'ColumnarGSets.Instances.Rectangle.types_diagB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ColumnarGSets.Instances.Rectangle.types_diagB
+
+/-- info: 'ColumnarGSets.Instances.JAM.plRows_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.plRows_eq
+
+/-- info: 'ColumnarGSets.Instances.JAM.bplRows_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.bplRows_eq
+
+/-- info: 'ColumnarGSets.Instances.JAM.buRows_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.buRows_eq
+
+/-- info: 'ColumnarGSets.Instances.JAM.bbuRows_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.bbuRows_eq
+
+/-- info: 'ColumnarGSets.Instances.JAM.card_plRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.card_plRows
+
+/-- info: 'ColumnarGSets.Instances.JAM.card_bplRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.card_bplRows
+
+/-- info: 'ColumnarGSets.Instances.JAM.card_buRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.card_buRows
+
+/-- info: 'ColumnarGSets.Instances.JAM.card_bbuRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.card_bbuRows
+
+/-- info: 'ColumnarGSets.Instances.JAM.card_opt5Rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.card_opt5Rows
+
+/-- info: 'ColumnarGSets.Instances.JAM.card_opt6Rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.card_opt6Rows
+
+/-- info: 'ColumnarGSets.Instances.JAM.card_opt7Rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.card_opt7Rows
+
+/-- info: 'ColumnarGSets.Instances.JAM.card_opt8Rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.card_opt8Rows
+
+/-- info: 'ColumnarGSets.Instances.JAM.plRows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.plRows_tokens
+
+/-- info: 'ColumnarGSets.Instances.JAM.bplRows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.bplRows_tokens
+
+/-- info: 'ColumnarGSets.Instances.JAM.buRows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.buRows_tokens
+
+/-- info: 'ColumnarGSets.Instances.JAM.bbuRows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.bbuRows_tokens
+
+/-- info: 'ColumnarGSets.Instances.JAM.opt5Rows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.opt5Rows_tokens
+
+/-- info: 'ColumnarGSets.Instances.JAM.opt6Rows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.opt6Rows_tokens
+
+/-- info: 'ColumnarGSets.Instances.JAM.opt7Rows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.opt7Rows_tokens
+
+/-- info: 'ColumnarGSets.Instances.JAM.opt8Rows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.opt8Rows_tokens
+
+/-- info: 'ColumnarGSets.Instances.JAM.opt5Rows_sign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.opt5Rows_sign
+
+/-- info: 'ColumnarGSets.Instances.JAM.synEquiv_PL_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.synEquiv_PL_iff
+
+/-- info: 'ColumnarGSets.Instances.JAM.synEquiv_BPL_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.synEquiv_BPL_iff
+
+/-- info: 'ColumnarGSets.Instances.JAM.synEquiv_BU_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.synEquiv_BU_iff
+
+/-- info: 'ColumnarGSets.Instances.JAM.synEquiv_BBU_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.synEquiv_BBU_iff
+
+/-- info: 'ColumnarGSets.Instances.JAM.synEquiv_opt5_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.synEquiv_opt5_iff
+
+/-- info: 'ColumnarGSets.Instances.JAM.synEquiv_opt6_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.synEquiv_opt6_iff
+
+/-- info: 'ColumnarGSets.Instances.JAM.synEquiv_opt8_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.synEquiv_opt8_iff
+
+/-- info: 'ColumnarGSets.Instances.JAM.synEquiv_opt7_janus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.synEquiv_opt7_janus
+
+/-- info: 'ColumnarGSets.Instances.JAM.minimal_opt7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.minimal_opt7
+
+/-- info: 'ColumnarGSets.Instances.JAM.sphericity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.sphericity
+
+/-- info: 'ColumnarGSets.Instances.JAM.card_config_fin2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.card_config_fin2
+
+/-- info: 'ColumnarGSets.Alphabets.card_height_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Alphabets.card_height_one
+
+/-- info: 'ColumnarGSets.Alphabets.card_height_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Alphabets.card_height_two
 
 end ColumnarGSets.Audit
