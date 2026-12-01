@@ -187,6 +187,42 @@ theorem card_fixed_orbit_mul (b : S.Row) (hR : ∀ w, w ∈ R ↔ ∃ x : S.P ×
   · intro x _
     simp
 
+/-- **Rows fixed by a set of elements, for one orbit, counted on the group.**
+The version of `card_fixed_orbit_mul` for every element of a finite set `U`
+at once (marks of subgroups): the valid rows fixed by all of `U`, times
+`|Stab(b)|`, are the `x ∈ G` with `(x⁻¹ h x) • b = b` for all `h ∈ U`. -/
+theorem card_fixedSet_orbit_mul [DecidableEq S.P] [DecidableEq S.K] (U : Finset (S.P × S.K))
+    (b : S.Row) (hR : ∀ w, w ∈ R ↔ ∃ x : S.P × S.K, x • b = w) :
+    (Finset.univ.filter fun w : S.Row => w ∈ R ∧ ∀ h ∈ U, h • w = w).card *
+      (Finset.univ.filter fun x : S.P × S.K => x • b = b).card =
+    (Finset.univ.filter fun x : S.P × S.K => ∀ h ∈ U, (x⁻¹ * h * x) • b = b).card := by
+  have key : ∀ x : S.P × S.K,
+      (∀ h ∈ U, (x⁻¹ * h * x) • b = b) ↔ ∀ h ∈ U, h • (x • b) = x • b := by
+    intro x
+    refine forall₂_congr fun h _ => ?_
+    rw [mul_smul, mul_smul, inv_smul_eq_iff, eq_comm]
+  have hmaps : ∀ x ∈ Finset.univ.filter fun x : S.P × S.K => ∀ h ∈ U, (x⁻¹ * h * x) • b = b,
+      x • b ∈ Finset.univ.filter fun w : S.Row => w ∈ R ∧ ∀ h ∈ U, h • w = w := by
+    intro x hx
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
+    exact ⟨(hR _).2 ⟨x, rfl⟩, (key x).1 hx⟩
+  rw [Finset.card_eq_sum_card_fiberwise hmaps, ← smul_eq_mul, ← Finset.sum_const]
+  refine Finset.sum_congr rfl fun w hw => ?_
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hw
+  obtain ⟨⟨x₀, hx₀⟩, hgw⟩ := And.intro ((hR w).1 hw.1) hw.2
+  refine Finset.card_nbij' (fun y => x₀ * y) (fun x => x₀⁻¹ * x) ?_ ?_ ?_ ?_
+  · intro y hy
+    simp only [Finset.coe_filter, Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hy ⊢
+    have hyb : (x₀ * y) • b = w := by rw [mul_smul, hy, hx₀]
+    exact ⟨(key _).2 (by rw [hyb]; exact hgw), hyb⟩
+  · intro x hx
+    simp only [Finset.coe_filter, Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hx ⊢
+    rw [mul_smul, hx.2, ← hx₀, inv_smul_smul]
+  · intro y _
+    simp
+  · intro x _
+    simp
+
 end Orbit
 
 end RowSystem

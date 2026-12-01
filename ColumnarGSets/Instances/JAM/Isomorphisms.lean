@@ -46,21 +46,21 @@ theorem stab_opt5_BPL : ∀ g : Gs (Fin 2) .planar,
         jamRow _ _ (mkRow .zero (.fixed 0) (.pair 1 1)) ↔
       g • jamRow (Fin 2) .planar (mkRow .zero (.pos 0) (.pos 1)) =
         jamRow _ _ (mkRow .zero (.pos 0) (.pos 1)) := by
-  native_decide
+  decide +kernel
 
 theorem stab_opt6_BU : ∀ g : Gs (Fin 2) .buckled,
     g • jamRow (Fin 2) .buckled (mkRow (.fixed 0) (.pos 1) (.neg 1)) =
         jamRow _ _ (mkRow (.fixed 0) (.pos 1) (.neg 1)) ↔
       g • jamRow (Fin 2) .buckled (mkRow .zero (.pos 0) (.neg 0)) =
         jamRow _ _ (mkRow .zero (.pos 0) (.neg 0)) := by
-  native_decide
+  decide +kernel
 
 theorem stab_opt7_opt8 : ∀ g : Gs (Fin 3) .buckled,
     g • jamRow (Fin 3) .buckled (mkRow .zero (.fixed 0) (.pair 1 2)) =
         jamRow _ _ (mkRow .zero (.fixed 0) (.pair 1 2)) ↔
       g • jamRow (Fin 3) .buckled (mkRow (.fixed 0) (.pos 1) (.neg 2)) =
         jamRow _ _ (mkRow (.fixed 0) (.pos 1) (.neg 2)) := by
-  native_decide
+  decide +kernel
 
 /-- **Option 5 (1H) and BPL are isomorphic `G`-sets for every `n`.** -/
 theorem opt5_equiv_BPL (n : ℕ) :
