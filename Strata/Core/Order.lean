@@ -13,8 +13,8 @@ used to define the canonical representative `κ` (paper §4, Def. 4.7).
 The order is lexicographic: chains are compared row by row, and rows are
 compared component-wise. The key point is that the order is defined by
 recursion (not by `LinearOrder.lift'` or `Pi.instLinearOrder`, which are
-`noncomputable` in Mathlib4), so that `native_decide` works on `κ` and
-downstream computations.
+`noncomputable` in Mathlib4), so that `κ` and downstream computations can
+be evaluated (`#eval`, `decide`).
 
 ## Main definitions
 
@@ -54,7 +54,7 @@ constructing the `LinearOrder` manually, we keep it computable.
 - [ADR-0003](../../docs/adr/0003-chain-lexicographic-order.md): rationale
   for the two-layer definition and the `LinearOrder` construction.
 - [ADR-0004](../../docs/adr/0004-kappa-computable.md): why the order must
-  be computable (to support `κComputable` and `native_decide`).
+  be computable (to support `κComputable` and evaluation).
 - Related: `Canonical/Computable.lean`, `Framework/Canonical.lean`.
 -/
 
@@ -316,7 +316,7 @@ lemma chainLexLe_trans [LinearOrder A] {a b c : Chain A r k}
 
   This instance is **computable** (unlike `LinearOrder.lift'` via
   `Fintype.equivFin`, which is `noncomputable`). It is what allows
-  `native_decide` to be used on `κ` and on downstream computations. -/
+  `κ` and downstream computations to be evaluated. -/
 instance [LinearOrder A] : LinearOrder (Chain A r k) where
   le a b := chainLexLe a b = true
   lt a b := chainLexLe a b = true ∧ chainLexLe b a = false

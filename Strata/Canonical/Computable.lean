@@ -43,9 +43,9 @@ minimum of `{g • a : g ∈ elems} ∪ {a}`.
 
 The correctness of `κComputable` (i.e., that it equals the literal `κ`
 when `elems` enumerates all of `P × K`) is a separate lemma, planned for
-a future iteration. For the numerical computations of the paper (§5), the
-list `allElems` (12 elements for `JAMP × JAMK`) is used, and the equality
-holds by direct computation (`native_decide`).
+a future iteration. No proof in the project depends on it: until
+2026-12-01 the numerical checks of §5 ran `κComputable allElems` under
+`native_decide`; they are now corollaries of Theorem 5.7.
 
 ## References
 
@@ -75,12 +75,11 @@ list of group elements `elems : List (P × K)`.
 Unlike the literal `κ` (defined via `Finset.min'`, which is
 `noncomputable`), `κComputable` is computable provided `elems` is explicit
 (`allElems` for JAM), `chainLexLe` is computable (ADR-0003), and the group
-action is computable (ADR-0001). This is what makes `native_decide` work
-on the numerical verification of Theorem 5.7.
+action is computable (ADR-0001), so it can be evaluated (`#eval`,
+`decide`).
 
 Correctness (`κComputable allElems a = κ a`) is a separate lemma pending
-formalization; for the numerical computations of the paper it holds by
-direct computation (`native_decide`). -/
+formalization; no proof in the project uses `κComputable`. -/
 def κComputable (elems : List (P × K)) (a : Chain A r k) : Chain A r k :=
   elems.foldr (fun g acc => if chainLexLe (g • a) acc then (g • a) else acc) a
 

@@ -7,7 +7,7 @@ Strata es la formalización en Lean 4 + Mathlib del artículo **`CG-Sets.tex`**
 
 ## 1. Estado actual
 
-**Cero `sorry`. Teorema 5.7 demostrado para todo `n ≥ 2` (las 4 opciones binarias) + marco general `ColumnarSpec` (P arbitrario) + 10 subgroup classes + tabla de marcas 10×10.**
+**Cero `sorry`. Teorema 5.7 demostrado para todo `n ≥ 2` (las 8 opciones) + marco general `ColumnarSpec` (P arbitrario) + 10 subgroup classes + tabla de marcas 10×10.**
 
 ```
 $ lake build Strata
@@ -71,7 +71,7 @@ Strata/
       Spec.lean         JAM como ColumnarSpec (filas generadas)
       Canonical.lean    Teos 3.9 y 3.11 de JAM como corolarios del marco
       Columns.lean      Teo 3.10 de JAM como corolario del marco
-      Enumeration.lean  Teo 5.7 para todo n >= 2 (4 opciones), via Burnside + ciclos
+      Enumeration.lean  Teo 5.7 para todo n >= 2, opciones 1-4 (5-8 en Extended), via Burnside + ciclos
       Slots.lean        el alfabeto JAM es el de las ranuras {+, 0, -}, con 0 excluyendo +-
       RowOrbits.lean    las 4 opciones binarias como clases de multiconjuntos de tokens
       Extended.lean     opciones 5-8 (1H, 1T, Janus 1H, Janus 1T): filas, q, Teo 5.7
@@ -198,7 +198,8 @@ y hacer `dedup` sobre `List ℕ` (que usa `DecidableEq ℕ` nativo). Desbloquea
 
 Hasta 2026-12-01, `lakefile.toml` incluía un `lean_exe` con
 `supportInterpreter := true` (y `Main.lean`), necesario para
-`native_decide`. Sin `native_decide`, se eliminó: basta `lake build Strata`.
+`native_decide`. Al eliminar `native_decide` dejó de hacer falta y se quitó:
+basta `lake build Strata`.
 
 ### 4.7. Reps locales en `Marks.lean` y `Enumeration.lean` (histórico)
 

@@ -36,7 +36,7 @@ _build/
 .DS_Store
 Thumbs.db
 
-# Python (for tools/doc_coverage.py)
+# Python (tools/)
 __pycache__/
 *.pyc
 *.pyo
@@ -47,7 +47,6 @@ venv/
 # Local notes / backups
 *.bak
 *.orig
-gitlog.txt
 gitlog.txt
 /diff*.txt
 
