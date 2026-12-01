@@ -45,6 +45,7 @@ ColumnarGSets/
     Equivalence.lean    equivalencia por filas => por cadenas; las marcas ciclicas son invariantes (Teorema D)
     Marks.lean          Lema 4.5: dos G-conjuntos finitos son isomorfos syss tienen las mismas marcas
     SubgroupMarks.lean  marcas de subgrupos sobre cadenas (capas fijas o invertidas)
+    Minimal.lean        congruencia sintactica: alfabeto minimo de descripcion (Teorema C)
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
@@ -64,6 +65,7 @@ ColumnarGSets/
       RowOrbits.lean    las 4 opciones binarias como clases de multiconjuntos de tokens
       Extended.lean     opciones 5-8 (1H, 1T, Janus 1H, Janus 1T): filas, q, Teo 5.7
       Dichotomy.lean    Prop 5.10 completa: BPL ~ BU syss n par
+      Minimal.lean      alfabetos minimos: 7 opciones minimas; en la 7 los pares Janus son intercambiables
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
@@ -331,7 +333,7 @@ Ver `docs/ROADMAP.md` para el plan detallado. En orden de prioridad:
 1. **Marco general `ColumnarSpec`** (§H del ROADMAP, ADR-0015): grupo de
    sitios `P` arbitrario (celdas cuadradas `D₄`, rectangulares `V₄`), con
    `S_r` (JAM) como caso particular.
-2. **Teorema C** (alfabeto mínimo) y la celda cuadrada (§I).
+2. **Celda cuadrada** (§I), pendiente de confirmar el doble buckling.
 3. **BPL/BU dichotomy** (§B): Prop. 5.10 del paper.
 4. **Teoría de alfabetos** (§I): teoremas C y D; celda cuadrada.
 5. **USCI-CF** (§E).

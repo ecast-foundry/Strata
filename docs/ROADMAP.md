@@ -148,7 +148,12 @@ equivalence; BPL/BU; table of marks).
 - [x] D, second part: Lemma 4.5 (`Alphabets/Marks.lean`).
 - [x] Marks of subgroups on chains (`Alphabets/SubgroupMarks.lean`);
       Prop. 5.10 complete (`Instances/JAM/Dichotomy.lean`, `prop_5_10`).
-- [ ] C (minimal alphabet).
+- [x] C (minimal alphabet): `Alphabets/Minimal.lean` (syntactic
+      congruence `≈`: validity depends only on classes, `≈` is the coarsest
+      such relation, compatible with `K`; unused tokens form one class).
+      `Instances/JAM/Minimal.lean`: options 1–6 and 8 are minimal (the
+      support); in option 7 the two Janus orientations are interchangeable
+      (`synEquiv_opt7_janus`).
 - [ ] Square cell: pending confirmation of the "double buckling"; may
       require generalizing `ColumnarSpec` to one group `G` with three
       homomorphisms (sites, layers, atoms).
