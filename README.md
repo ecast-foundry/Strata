@@ -31,6 +31,7 @@ Build completed successfully (6307 jobs).
 ```
 ColumnarGSets/
   Framework/
+    Flip.lean           specs con inversion de capas (K = Z/2): Burnside y perfiles genericos
     Spec.lean           ColumnarSpec: P general (S_r como caso), K, filas validas (ADR-0015)
     Involution.lean     Homomorfismo Z/2 ->* G a partir de una involucion
     Canonical.lean      kappa para cualquier accion finita: Teo 3.9 general, kappaList = kappa
@@ -49,6 +50,7 @@ ColumnarGSets/
     Minimal.lean        congruencia sintactica: alfabeto minimo de descripcion (Teorema C)
     Chirality.lean      split quiral/achiral (Burnside torcido por el signo, sec. 5.4)
     OrbitTypes.lean     las marcas se descomponen por orbitas; tipo de orbita
+    VerticalSlots.lean  buckling vertical con 2L+1 alturas (L = 1 es JAM)
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
@@ -93,6 +95,9 @@ ColumnarGSets/
   GroupAction.lean      G = S3 x Z/2, accion sobre Chain
   Equivalence.lean      JamEquiv, jamEquiv_equivalence
   Basic.lean            Token, OptionType, Chain (legacy)
+  Instances/Square/
+    Spec.lean           celda cuadrada: D4 sobre 4 esquinas; el Teo 3.10 falla
+    Options.lean        opciones ilustrativas (adyacente/diagonal, planar/buckled)
 Main.lean               Para lean_exe con supportInterpreter
 ColumnarGSets.lean      Raiz del modulo
 ```
@@ -221,6 +226,7 @@ que el contexto `meta` de `native_decide` vea las instancias
 | Opción 5 ≅ BPL, 6 ≅ BU, BBU ≅ 7 ≅ 8 como G-conjuntos, todo `n` | `Instances/JAM/Isomorphisms.lean`, `SubgroupClassification.lean` | ✅ (nuevo): las 8 opciones son 4 espacios de configuración |
 | Clasificación de subgrupos de `G` (`lem:subgroups`): todo subgrupo es conjugado de exactamente un `Uᵢ` | `Instances/JAM/SubgroupClassification.lean` | ✅ |
 | USCI-CF (`rem:usci-cf`): multiplicidades de cada tipo de órbita, todo `n ≥ 2`, 8 opciones | `Instances/JAM/OrbitTypes.lean` (`usci_*`) | ✅ (el paper lo dejaba abierto) |
+| Celda cuadrada (`P = D₄`, buckling vertical): el Teo 3.10 falla; opciones ilustrativas con conteos para todo `n` | `Instances/Square/` | ✅ (primera instancia con `P < S_r`) |
 | Teo `thm:chiral-split` (quiral/achiral, §5.4) | `Alphabets/Chirality.lean`, `Instances/JAM/Chirality.lean` | ✅ **general**; esfericidad de las 10 clases |
 | Opciones 5–8 (extendidas: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | ✅ **filas, q, Teo 5.7 para todo `n ≥ 2`** |
 | Algoritmo de filtrado (§7) | `Framework/Filter.lean`, `Instances/JAM/Filter.lean` | ✅ **corrección general** (completo, no redundante, mismo resultado con κ computable y rápida; cuenta = |X/G|) |

@@ -32,6 +32,10 @@ public import ColumnarGSets.Instances.JAM.Isomorphisms
 public import ColumnarGSets.Instances.JAM.SubgroupClassification
 public import ColumnarGSets.Alphabets.OrbitTypes
 public import ColumnarGSets.Instances.JAM.OrbitTypes
+public import ColumnarGSets.Framework.Flip
+public import ColumnarGSets.Alphabets.VerticalSlots
+public import ColumnarGSets.Instances.Square.Spec
+public import ColumnarGSets.Instances.Square.Options
 public import ColumnarGSets.Instances.JAM.Dichotomy
 public import ColumnarGSets.Core.Action
 public import ColumnarGSets.Core.Order

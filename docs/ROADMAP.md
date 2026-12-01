@@ -174,6 +174,26 @@ equivalence; BPL/BU; table of marks).
       require generalizing `ColumnarSpec` to one group `G` with three
       homomorphisms (sites, layers, atoms).
 
+### J. Other geometries (started 2026-11-30)
+
+- [x] `Framework/Flip.lean`: flip specs (any site group `P`, any alphabet
+      with a vertical reflection, `K = ℤ/2` reversing the stack) with the
+      generic Burnside/profile machinery.
+- [x] `Alphabets/VerticalSlots.lean`: vertical buckling with `2L + 1` heights
+      (`L = 1` is JAM), usable with any flip spec.
+- [x] Square cell (`P = D₄` on four corners, vertical buckling):
+      `Instances/Square/Spec.lean` (Theorem 3.10 fails:
+      `square_not_fullySymmetric`, `square_cols_not_complete`);
+      `Instances/Square/Options.lean` (illustrative options: adjacent and
+      diagonal pairs, planar and buckled; `q`, a concrete failure of 3.10,
+      profiles, orbit counts for every `n`).
+- [ ] Physical options for the square cell (need input), rectangular cell
+      (`D₂`), subgroup classes and table of marks of `D₄ × ℤ/2`.
+- [ ] Lateral buckling: atoms acted on by `P` too (one group `G` with three
+      homomorphisms), pending physical confirmation.
+- [ ] Constraints between adjacent layers (transfer matrices), periodic
+      stacking (polytypes).
+
 ### G. Migration and cleanup
 
 - [ ] Migrate legacy root files to `Core/` / `Orbits/` / `Instances/JAM/`
