@@ -70,6 +70,8 @@ ColumnarGSets/
       Minimal.lean      alfabetos minimos: 7 opciones minimas; en la 7 los pares Janus son intercambiables
       Filter.lean       el filtro sobre todas las cadenas validas devuelve el conteo del Teo 5.7
       Chirality.lean    quirales/achirales en JAM; esfericidad de las 10 clases (USCI-CF)
+      ChainMarks.lean   marcas de los 10 subgrupos sobre X_n, todo n, 8 opciones (4 tablas)
+      Isomorphisms.lean opcion 5 ~ BPL, 6 ~ BU, 7 ~ 8 para todo n
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
@@ -212,6 +214,8 @@ que el contexto `meta` de `native_decide` vea las instancias
 | Tabla de marcas 10×10 (`App. tab:marks`) | `MarksTable.lean` | ✅ **numérico** |
 | `Lemma 4.5` (clasificación por marks) | `Alphabets/Marks.lean` | ✅ **general** (cualquier grupo finito y G-conjuntos finitos) |
 | Prop. 5.10 (BPL/BU dichotomy) | `Instances/JAM/Dichotomy.lean` (`prop_5_10`) | ✅ **completa**: isomorfos syss `n` par |
+| Tabla de marcas de `X_n` (todos los subgrupos, todo `n`, 8 opciones) | `Instances/JAM/ChainMarks.lean` | ✅ (generaliza `tab:marks-k2`) |
+| Opción 5 ≅ BPL, 6 ≅ BU, 7 ≅ 8 como G-conjuntos, todo `n` | `Instances/JAM/Isomorphisms.lean` | ✅ (nuevo) |
 | Teo `thm:chiral-split` (quiral/achiral, §5.4) | `Alphabets/Chirality.lean`, `Instances/JAM/Chirality.lean` | ✅ **general**; esfericidad de las 10 clases |
 | Opciones 5–8 (extendidas: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | ✅ **filas, q, Teo 5.7 para todo `n ≥ 2`** |
 | Algoritmo de filtrado (§7) | `Framework/Filter.lean`, `Instances/JAM/Filter.lean` | ✅ **corrección general** (completo, no redundante, mismo resultado con κ computable y rápida; cuenta = |X/G|) |
@@ -346,4 +350,5 @@ Ver `docs/ROADMAP.md` para el plan detallado. En orden de prioridad:
 2. **Celda cuadrada** (§I), pendiente de confirmar el doble buckling.
 3. **BPL/BU dichotomy** (§B): Prop. 5.10 del paper.
 4. **Teoría de alfabetos** (§I): teoremas C y D; celda cuadrada.
-5. **USCI-CF completo** (§E): multiplicidades de cada tipo de órbita para todo `n`.
+5. **USCI-CF completo** (§E): fase 1 hecha (marcas de `X_n`); faltan las fases 2–3
+   (clasificación completa de subgrupos, descomposición por tipos de órbita, inversión).

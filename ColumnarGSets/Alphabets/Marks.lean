@@ -284,4 +284,16 @@ theorem exists_equiv_iff_marks [Finite G] (X Y : Type u) [MulAction G X] [MulAct
   ⟨fun ⟨_, he⟩ H => mark_eq_of_equiv he H,
    fun h => exists_equiv_of_marks _ X Y rfl h⟩
 
+/-! ## Composing isomorphisms -/
+
+lemma isEquivariant_trans {Z : Type*} [MulAction G Z] {e : X ≃ Y} {f : Y ≃ Z}
+    (he : IsEquivariant (G := G) e) (hf : IsEquivariant (G := G) f) :
+    IsEquivariant (G := G) (e.trans f) := fun g x => by
+  rw [Equiv.trans_apply, Equiv.trans_apply, he g x, hf g (e x)]
+
+lemma isEquivariant_symm {e : X ≃ Y} (he : IsEquivariant (G := G) e) :
+    IsEquivariant (G := G) e.symm := fun g y => by
+  apply e.injective
+  rw [Equiv.apply_symm_apply, he, Equiv.apply_symm_apply]
+
 end ColumnarGSets.Alphabets

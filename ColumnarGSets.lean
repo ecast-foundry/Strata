@@ -27,6 +27,8 @@ public import ColumnarGSets.Framework.Filter
 public import ColumnarGSets.Instances.JAM.Filter
 public import ColumnarGSets.Alphabets.Chirality
 public import ColumnarGSets.Instances.JAM.Chirality
+public import ColumnarGSets.Instances.JAM.ChainMarks
+public import ColumnarGSets.Instances.JAM.Isomorphisms
 public import ColumnarGSets.Instances.JAM.Dichotomy
 public import ColumnarGSets.Core.Action
 public import ColumnarGSets.Core.Order

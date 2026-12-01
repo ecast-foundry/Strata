@@ -101,8 +101,18 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
       BBU with odd `n` has no achiral stacking).
 - [x] Homospheric / enantiospheric classification of the 10 subgroup
       classes (`sphericity`, paper `rem:usci-cf`).
-- [ ] (Optional) Compute USCI-CF for `X_k` for the four binary options.
-      Depends on **A** and **F**.
+- [x] USCI-CF, phase 1: marks of all ten subgroup classes on `X_n` for
+      every `n` and every option (`Instances/JAM/ChainMarks.lean`; generic
+      `mark_chains_of_rev_all` for odd `n`). Four distinct tables; options
+      5 ≅ BPL, 6 ≅ BU, 7 ≅ 8 as `G`-sets for every `n`
+      (`Instances/JAM/Isomorphisms.lean`).
+- [ ] USCI-CF, phase 2: the `Uᵢ` as the complete list of subgroup classes
+      (every subgroup is conjugate to exactly one); conjugation invariance of
+      marks.
+- [ ] USCI-CF, phase 3: decomposition of marks by orbit type
+      (`β_X(U_j) = Σᵢ aᵢ M(G/Uᵢ, U_j)`), link with `MarksTable.lean`,
+      inversion of the triangular table: the orbit-type multiplicities
+      `aᵢ(n)` and the monomial.
 
 ### F. Burnside ring and table of marks (paper §5.1–5.2)
 
