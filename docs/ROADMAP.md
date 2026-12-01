@@ -119,6 +119,24 @@ See [ADR-0015](adr/0015-columnar-spec-general-site-group.md) for the
 design and the step-by-step migration plan. Supersedes the target of
 **G** below.
 
+### I. Theory of alphabets (started 2026-11-30)
+
+Derive token alphabets and valid rows from the geometry instead of
+choosing them by hand. Planned theorems: A (alphabet = configuration
+space of a slot model), B (row systems = unions of row orbits),
+C (minimal alphabet, unique up to iso), D (row-level vs chain-level
+equivalence; BPL/BU; table of marks).
+
+- [x] A for JAM: `Alphabets/Slots.lean` (generic slot model,
+      `SlotModel.toSpec`), `Instances/JAM/Slots.lean` (`tokenEquiv`,
+      `tokenEquiv_smul`: the extended alphabet and `Token.sign` are the
+      configurations of the slots `{+, 0, −}` with `0` excluding `±`).
+- [ ] B: orbit enumeration of rows, annotated (likely in Laminar).
+- [ ] C, D.
+- [ ] Square cell: pending confirmation of the "double buckling"; may
+      require generalizing `ColumnarSpec` to one group `G` with three
+      homomorphisms (sites, layers, atoms).
+
 ### G. Migration and cleanup
 
 - [ ] Migrate legacy root files to `Core/` / `Orbits/` / `Instances/JAM/`

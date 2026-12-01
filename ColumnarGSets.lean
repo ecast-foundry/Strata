@@ -13,6 +13,8 @@ public import ColumnarGSets.Instances.JAM.Spec
 public import ColumnarGSets.Instances.JAM.Canonical
 public import ColumnarGSets.Instances.JAM.Columns
 public import ColumnarGSets.Instances.JAM.Enumeration
+public import ColumnarGSets.Alphabets.Slots
+public import ColumnarGSets.Instances.JAM.Slots
 public import ColumnarGSets.Core.Action
 public import ColumnarGSets.Core.Order
 public import ColumnarGSets.Orbits.Columns

@@ -39,6 +39,8 @@ ColumnarGSets/
     Columns.lean        Teo 3.10 para cualquier r; multiconjunto completo <-> P = S_r
     Cycles.lean         conteo de aplicaciones c . tau = f . c por ciclos de tau
     FixedPoints.lean    |Fix(g)| por ciclos de capas; Burnside para cualquier spec
+  Alphabets/
+    Slots.lean          modelo de ranuras: alfabeto = configuraciones locales (Teorema A)
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
@@ -54,6 +56,7 @@ ColumnarGSets/
       Canonical.lean    Teos 3.9 y 3.11 de JAM como corolarios del marco
       Columns.lean      Teo 3.10 de JAM como corolario del marco
       Enumeration.lean  Teo 5.7 para todo n >= 2 (4 opciones), via Burnside + ciclos
+      Slots.lean        el alfabeto JAM es el de las ranuras {+, 0, -}, con 0 excluyendo +-
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
