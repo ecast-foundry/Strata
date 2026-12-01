@@ -271,6 +271,11 @@ lake build ColumnarGSets columnar_gsets_main
 # Build sin intérprete (más rápido, pero sin native_decide)
 lake build ColumnarGSets
 
+# Build con tope de memoria (8G por defecto; MEM_MAX=10G para cambiarlo):
+# si se pasa, se mata el build en vez de congelar la máquina
+tools/build-capped.sh                       # = ColumnarGSets columnar_gsets_main
+tools/build-capped.sh ColumnarGSets.Foo.Bar # cualquier target
+
 # Verificar que no hay sorry
 grep -rn "sorry" ColumnarGSets/
 ```
