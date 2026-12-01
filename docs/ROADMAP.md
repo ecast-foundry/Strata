@@ -111,10 +111,12 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
       `Instances/JAM/SubgroupClassification.lean`: every subgroup of `G` is
       conjugate to exactly one `Uᵢ` (completes `lem:subgroups`);
       `exists_equiv_of_tables`; BBU ≅ option 7 for every `n`.
-- [ ] USCI-CF, phase 3: decomposition of marks by orbit type
-      (`β_X(U_j) = Σᵢ aᵢ M(G/Uᵢ, U_j)`), link with `MarksTable.lean`,
-      inversion of the triangular table: the orbit-type multiplicities
-      `aᵢ(n)` and the monomial.
+- [x] USCI-CF, phase 3: `Alphabets/OrbitTypes.lean` (marks add up over
+      orbits; orbits with conjugate stabilizers have equal marks);
+      `Instances/JAM/OrbitTypes.lean`: model orbits `G/Uᵢ` (subsets of `G`
+      under translation), `modelMark_eq` (link with `MarksTable.lean`),
+      `marks_system` (`β_X(Uⱼ) = Σᵢ aᵢ(X) M(G/Uᵢ, Uⱼ)`), and the
+      multiplicities for every `n ≥ 2` and the eight options (`usci_*`).
 
 ### F. Burnside ring and table of marks (paper §5.1–5.2)
 

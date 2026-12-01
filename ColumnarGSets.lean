@@ -30,6 +30,8 @@ public import ColumnarGSets.Instances.JAM.Chirality
 public import ColumnarGSets.Instances.JAM.ChainMarks
 public import ColumnarGSets.Instances.JAM.Isomorphisms
 public import ColumnarGSets.Instances.JAM.SubgroupClassification
+public import ColumnarGSets.Alphabets.OrbitTypes
+public import ColumnarGSets.Instances.JAM.OrbitTypes
 public import ColumnarGSets.Instances.JAM.Dichotomy
 public import ColumnarGSets.Core.Action
 public import ColumnarGSets.Core.Order

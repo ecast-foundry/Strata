@@ -48,6 +48,7 @@ ColumnarGSets/
     SubgroupMarks.lean  marcas de subgrupos sobre cadenas (capas fijas o invertidas)
     Minimal.lean        congruencia sintactica: alfabeto minimo de descripcion (Teorema C)
     Chirality.lean      split quiral/achiral (Burnside torcido por el signo, sec. 5.4)
+    OrbitTypes.lean     las marcas se descomponen por orbitas; tipo de orbita
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
@@ -73,6 +74,7 @@ ColumnarGSets/
       ChainMarks.lean   marcas de los 10 subgrupos sobre X_n, todo n, 8 opciones (4 tablas)
       Isomorphisms.lean opcion 5 ~ BPL, 6 ~ BU, 7 ~ 8 para todo n
       SubgroupClassification.lean  todo subgrupo ~ exactamente un U_i; BBU ~ opcion 7
+      OrbitTypes.lean   exponentes USCI-CF (orbitas por tipo) para todo n, 8 opciones
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
@@ -218,6 +220,7 @@ que el contexto `meta` de `native_decide` vea las instancias
 | Tabla de marcas de `X_n` (todos los subgrupos, todo `n`, 8 opciones) | `Instances/JAM/ChainMarks.lean` | ✅ (generaliza `tab:marks-k2`) |
 | Opción 5 ≅ BPL, 6 ≅ BU, BBU ≅ 7 ≅ 8 como G-conjuntos, todo `n` | `Instances/JAM/Isomorphisms.lean`, `SubgroupClassification.lean` | ✅ (nuevo): las 8 opciones son 4 espacios de configuración |
 | Clasificación de subgrupos de `G` (`lem:subgroups`): todo subgrupo es conjugado de exactamente un `Uᵢ` | `Instances/JAM/SubgroupClassification.lean` | ✅ |
+| USCI-CF (`rem:usci-cf`): multiplicidades de cada tipo de órbita, todo `n ≥ 2`, 8 opciones | `Instances/JAM/OrbitTypes.lean` (`usci_*`) | ✅ (el paper lo dejaba abierto) |
 | Teo `thm:chiral-split` (quiral/achiral, §5.4) | `Alphabets/Chirality.lean`, `Instances/JAM/Chirality.lean` | ✅ **general**; esfericidad de las 10 clases |
 | Opciones 5–8 (extendidas: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | ✅ **filas, q, Teo 5.7 para todo `n ≥ 2`** |
 | Algoritmo de filtrado (§7) | `Framework/Filter.lean`, `Instances/JAM/Filter.lean` | ✅ **corrección general** (completo, no redundante, mismo resultado con κ computable y rápida; cuenta = |X/G|) |
@@ -298,9 +301,10 @@ está pendiente.
 ✅ Resuelto el split quiral/achiral: `Alphabets/Chirality.lean` (general, para
 cualquier subgrupo de índice 2) e `Instances/JAM/Chirality.lean` (fórmulas
 explícitas; BPL y BU con el mismo split para todo `n`; BBU con `n` impar sin
-configuraciones achirales; esfericidad de las 10 clases de subgrupos). Queda
-abierto, como en el paper, el monomio USCI-CF completo (multiplicidades de
-cada tipo de órbita `G/Uᵢ` para todo `n`).
+configuraciones achirales; esfericidad de las 10 clases de subgrupos). El
+monomio USCI-CF completo, que el paper dejaba abierto, está en
+`Instances/JAM/OrbitTypes.lean`: multiplicidades de cada tipo de órbita para
+todo `n ≥ 2` y las 8 opciones.
 
 ### 7.6. Migración de archivos legacy
 
@@ -352,5 +356,3 @@ Ver `docs/ROADMAP.md` para el plan detallado. En orden de prioridad:
 2. **Celda cuadrada** (§I), pendiente de confirmar el doble buckling.
 3. **BPL/BU dichotomy** (§B): Prop. 5.10 del paper.
 4. **Teoría de alfabetos** (§I): teoremas C y D; celda cuadrada.
-5. **USCI-CF completo** (§E): fases 1–2 hechas (marcas de `X_n`, clasificación de
-   subgrupos); falta la fase 3 (descomposición por tipos de órbita, inversión).
