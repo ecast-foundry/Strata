@@ -296,4 +296,32 @@ lemma isEquivariant_symm {e : X ≃ Y} (he : IsEquivariant (G := G) e) :
   apply e.injective
   rw [Equiv.apply_symm_apply, he, Equiv.apply_symm_apply]
 
+/-! ## Conjugation and representatives -/
+
+/-- **Marks are invariant under conjugation**: `β_X(g H g⁻¹) = β_X(H)`. -/
+theorem mark_map_conj (H : Subgroup G) (g : G) :
+    mark (H.map (MulAut.conj g).toMonoidHom) X = mark H X :=
+  Nat.card_congr
+    { toFun := fun x => ⟨g⁻¹ • x.1, fun h hh => by
+        have := x.2 (g * h * g⁻¹) ⟨h, hh, rfl⟩
+        rw [mul_smul, mul_smul] at this
+        calc h • g⁻¹ • x.1 = g⁻¹ • (g • h • g⁻¹ • x.1) := (inv_smul_smul g _).symm
+          _ = g⁻¹ • x.1 := by rw [this]⟩
+      invFun := fun x => ⟨g • x.1, fun h hh => by
+        obtain ⟨h', hh', rfl⟩ := hh
+        show (g * h' * g⁻¹) • g • x.1 = g • x.1
+        rw [mul_smul, mul_smul, inv_smul_smul, x.2 h' hh']⟩
+      left_inv := fun x => Subtype.ext (smul_inv_smul g x.1)
+      right_inv := fun x => Subtype.ext (inv_smul_smul g x.1) }
+
+/-- **Lemma 4.5 with representatives**: if every subgroup is conjugate to one
+of the `U i`, it suffices to compare the marks of the `U i`. -/
+theorem exists_equiv_of_marks_reps [Finite G] {ι : Type*} (U : ι → Subgroup G)
+    (hU : ∀ H : Subgroup G, ∃ i g, H = (U i).map (MulAut.conj g).toMonoidHom)
+    (X Y : Type u) [MulAction G X] [MulAction G Y] [Finite X] [Finite Y]
+    (h : ∀ i, mark (U i) X = mark (U i) Y) : ∃ e : X ≃ Y, IsEquivariant (G := G) e :=
+  exists_equiv_of_marks _ X Y rfl fun H => by
+    obtain ⟨i, g, rfl⟩ := hU H
+    rw [mark_map_conj, mark_map_conj, h i]
+
 end ColumnarGSets.Alphabets

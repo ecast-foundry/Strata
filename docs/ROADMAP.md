@@ -106,9 +106,11 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
       `mark_chains_of_rev_all` for odd `n`). Four distinct tables; options
       5 ≅ BPL, 6 ≅ BU, 7 ≅ 8 as `G`-sets for every `n`
       (`Instances/JAM/Isomorphisms.lean`).
-- [ ] USCI-CF, phase 2: the `Uᵢ` as the complete list of subgroup classes
-      (every subgroup is conjugate to exactly one); conjugation invariance of
-      marks.
+- [x] USCI-CF, phase 2: `mark_map_conj` (marks are conjugation invariant),
+      `exists_equiv_of_marks_reps` (Lemma 4.5 with representatives);
+      `Instances/JAM/SubgroupClassification.lean`: every subgroup of `G` is
+      conjugate to exactly one `Uᵢ` (completes `lem:subgroups`);
+      `exists_equiv_of_tables`; BBU ≅ option 7 for every `n`.
 - [ ] USCI-CF, phase 3: decomposition of marks by orbit type
       (`β_X(U_j) = Σᵢ aᵢ M(G/Uᵢ, U_j)`), link with `MarksTable.lean`,
       inversion of the triangular table: the orbit-type multiplicities
