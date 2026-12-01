@@ -102,9 +102,17 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
       `Alphabets/Minimal.lean`), so support, separation and the Janus
       equivalence are checked on the twelve orbit rows. `Slots`,
       `Chirality`, `VerticalSlots`: plain `decide +kernel`.
-      `Audit/Axioms.lean` guards 105 theorems. `native_decide` remains only
-      for the numerical examples for fixed `n` (`Burnside/Marks`,
-      `Burnside/Enumeration`, `JAM/ClosedForms`).
+      `Audit/Axioms.lean` guards 105 theorems. 
+- [x] **No `native_decide` left** (2026-12-01). The numerical examples are
+      corollaries: `tab:fixed` for every `n` (`Burnside/Marks.lean`,
+      `card_fixed_*` from `card_fixed_jam` and the profiles of the six
+      classes), the Burnside sums equal the closed forms for every `n`
+      (`burnsideSum*_eq`, by parity and `ring`), and the number of
+      configurations of the four binary options is `closedForm / 12` for
+      every `n ≥ 2` (`numOrbits_*`, values for `n ≤ 8` in
+      `JAM/ClosedForms.lean`). The separate hand-written enumerations
+      (`applyG'`, `allFuns`, `chainToNatList`, `K = Bool`) were removed.
+      `Audit/Axioms.lean` guards 118 theorems.
 
 ### B. BPL/BU dichotomy (paper §5, Prop 5.10)
 
@@ -328,9 +336,8 @@ equivalence; BPL/BU; table of marks).
 
 ## Known regressions / gotchas
 
-- **`Diagnose.lean`**: must NOT be imported. Contains `#eval` that runs
-  at check time. Keep as leaf.
-- **`native_decide` fragility**: no new `example` in docstrings
+- **`native_decide` fragility** (historical: no `native_decide` is left since
+  2026-12-01): no new `example` in docstrings
   (ADR-0006). Cross-module instances require `public meta import` (see
   `Burnside/SubgroupClasses.lean`, ADR-0014).
 - **`Burnside/ElementClasses.lean`**: was named `SubgroupClasses.lean`

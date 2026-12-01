@@ -16,13 +16,13 @@ Build completed successfully (6307 jobs).
 
 - `grep -rn "sorry" ColumnarGSets/` devuelve vacío.
 - Teorema 3.10 (unicidad de `κ`, caracterización por columnas).
-- Teorema 5.7 numérico completo (4 opciones × `n = 2..8`).
-- Tabla de marcas del paper (`tab:fixed`) verificada.
+- Teorema 5.7 para todo `n ≥ 2` (8 opciones); número de configuraciones para todo `n` (`ClosedForms.lean`).
+- Tabla de marcas del paper (`tab:fixed`) demostrada para todo `n` (`Burnside/Marks.lean`).
 - 6 clases de conjugación de **elementos** de `G` formalizadas (ADR-0009).
 - 10 clases de conjugación de **subgrupos** de `G` formalizadas (ADR-0014).
 - Tabla de marcas 10×10 (`App. tab:marks`) verificada (`MarksTable.lean`).
 
-**Nota**: el Teorema 5.7 está demostrado para **todo** `n ≥ 2` en `Instances/JAM/Enumeration.lean` (`card_orbits_PL/BPL/BU/BBU`), vía Burnside y el conteo de puntos fijos por ciclos del marco general. El perfil finito de cada opción (12 elementos de `G`, sin dependencia de `n`) se calcula sobre el grupo (`orbitFix`) y lo verifica el kernel (`decide +kernel`): el Teorema 5.7 (8 opciones) y la Prop. 5.10 dependen **solo de los axiomas estándar**, sin `native_decide`, y `Audit/Axioms.lean` hace fallar el build si eso cambia. La verificación numérica de `Burnside/Enumeration.lean` (`n ≤ 8`) queda como comprobación cruzada.
+**Nota**: el Teorema 5.7 está demostrado para **todo** `n ≥ 2` en `Instances/JAM/Enumeration.lean` (`card_orbits_PL/BPL/BU/BBU`), vía Burnside y el conteo de puntos fijos por ciclos del marco general. El perfil finito de cada opción (12 elementos de `G`, sin dependencia de `n`) se calcula sobre el grupo (`orbitFix`) y lo verifica el kernel (`decide +kernel`): el Teorema 5.7 (8 opciones) y la Prop. 5.10 dependen **solo de los axiomas estándar**, sin `native_decide`, y `Audit/Axioms.lean` hace fallar el build si eso cambia. Desde 2026-12-01 ningún módulo usa `native_decide`: los valores numéricos (`n = 2..8`) son corolarios.
 
 ---
 
@@ -85,14 +85,14 @@ ColumnarGSets/
       OrbitTypes.lean   exponentes USCI-CF (orbitas por tipo) para todo n, 8 opciones
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
-      ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
+      ClosedForms.lean  numero de configuraciones (Teo 5.7) para todo n; valores n = 2..8
   Burnside/
     ElementClasses.lean   6 clases de conjugacion de **elementos** de G = S3 x Z/2
     SubgroupClasses.lean  10 clases de conjugacion de **subgrupos** de G (Burnside ring)
     CayleyGZ2.lean        modelo de Cayley de G; clasificacion de subgrupos por generacion
-    Marks.lean            48 verificaciones de tab:fixed (4 opciones)
+    Marks.lean            tab:fixed para todo n (4 opciones), corolario de card_fixed_jam
     MarksTable.lean       Tabla de marcas 10x10 (App. tab:marks)
-    Enumeration.lean      Burnside numerico (Teorema 5.7)
+    Enumeration.lean      formas cerradas del Teo 5.7 = sumas de Burnside, para todo n
   Instances/Square/
     Spec.lean           celda cuadrada: D4 sobre 4 esquinas; el Teo 3.10 falla
     Options.lean        opciones ilustrativas (adyacente/diagonal, planar/buckled)
@@ -184,7 +184,11 @@ La versión computable de `κ` usa `List.foldr` sobre `allElems` (lista
 explícita de 12 elementos de `JAMP × JAMK`), en lugar de `Finset.min'`
 (que es `noncomputable`).
 
-### 4.5. `chainToNatList` para `native_decide`
+### 4.5. `chainToNatList` para `native_decide` (histórico)
+
+Desde 2026-12-01 la biblioteca no usa `native_decide` (las secciones 4.5,
+4.7 y 4.8 describen la solución anterior); las comprobaciones finitas son
+decisiones del kernel (`decide +kernel`), ver `docs/ROADMAP.md` §A.
 
 `native_decide` no encuentra IR nativo para `DecidableEq (Token Unit)`
 derivada. Solución: codificar cada cadena a `List ℕ` vía `tokenUnitRank`,
@@ -197,14 +201,14 @@ y hacer `dedup` sobre `List ℕ` (que usa `DecidableEq ℕ` nativo). Desbloquea
 que compila toda la librería con IR de intérprete, necesario para
 `native_decide`.
 
-### 4.7. Reps locales en `Marks.lean` y `Enumeration.lean`
+### 4.7. Reps locales en `Marks.lean` y `Enumeration.lean` (histórico)
 
 `native_decide` no accede a `def` cross-module en su contexto `meta`. Las
 reps (`repE_L`, `repV_L`, etc.) y las funciones de cómputo (`fixCountPL`,
 `burnsideSumPL`, etc.) se definen localmente como `abbrev`, lo que fuerza
 inlinización y evita la dependencia de IR cross-module.
 
-### 4.8. `public meta import` para `native_decide`
+### 4.8. `public meta import` para `native_decide` (histórico)
 
 Donde `native_decide` acceda a instancias de otro módulo, se usa `public meta import` para
 que el contexto `meta` de `native_decide` vea las instancias
@@ -222,7 +226,7 @@ que el contexto `meta` de `native_decide` vea las instancias
 | Teo 3.10 (`jamEquiv_iff_cols`) | `Framework/Columns.lean` (cualquier `r`), `Instances/JAM/Columns.lean` | ✅ **general** |
 | Teo 3.11 (parte estructural) | `Framework/Product.lean` (cualquier `P`), `Instances/JAM/Canonical.lean` | ✅ **general** |
 | Burnside general | `Framework/FixedPoints.lean` (`burnside_cycles`), `Framework/Flip.lean` | ✅ **general** |
-| Teo 5.7 (formas cerradas) | `Instances/JAM/Enumeration.lean` | ✅ **todo `n ≥ 2`** (numérico `n ≤ 8` como cross-check) |
+| Teo 5.7 (formas cerradas) | `Instances/JAM/Enumeration.lean` | ✅ **todo `n ≥ 2`** |
 | Modelo semántico PL | `Instances/JAM/Spec.lean` (`plRows`, `card_plRows`) | ✅ |
 | Tabla de marcas (`tab:fixed`) | `Marks.lean` | ✅ **4 opciones** |
 | 6 clases de conjugación de **elementos** de `G` | `ElementClasses.lean` | ✅ |
@@ -254,22 +258,20 @@ que el contexto `meta` de `native_decide` vea las instancias
 | 8 | 574 | 140400 | 35838720 |
 
 Todos coinciden con el paper (Tabla 1 de~\cite{Arcudia2023}).
-Verificados con `native_decide` (PL/BPL/BU) y `burnsideSum = closedFormNum`
-(las 4 opciones).
-
-**Verificación numérica, no algebraica**: el paper prueba las fórmulas
-para `n` arbitrario; el Lean verifica `n = 2..8` por cálculo. La prueba
-algebraica está pendiente (`docs/ROADMAP.md` §A).
+Son corolarios del Teorema 5.7 para todo `n` (`numOrbits_*`,
+`numOrbits_values` en `Instances/JAM/ClosedForms.lean`); las sumas de
+Burnside coinciden con las formas cerradas para todo `n`
+(`burnsideSum*_eq`, `Burnside/Enumeration.lean`).
 
 ---
 
 ## 6. Comandos
 
 ```bash
-# Build completo (con intérprete, para native_decide)
+# Build completo (librería y ejecutable)
 lake build ColumnarGSets columnar_gsets_main
 
-# Build sin intérprete (más rápido, pero sin native_decide)
+# Solo la librería
 lake build ColumnarGSets
 
 # Build con tope de memoria (8G por defecto; MEM_MAX=10G para cambiarlo):
@@ -304,8 +306,7 @@ de BU. Para `n` par, las marcas de todos los subgrupos coinciden
 
 ✅ Resuelto: `Instances/JAM/Enumeration.lean` y `Instances/JAM/Extended.lean`
 demuestran el Teorema 5.7 para todo `n ≥ 2` en las 8 opciones.
-`Burnside/Enumeration.lean` (numérico, `n ≤ 8`) queda como comprobación
-cruzada.
+Los valores para `n ≤ 8` son corolarios (`Instances/JAM/ClosedForms.lean`).
 
 ### 7.4. Burnside ring y tabla de marcas
 

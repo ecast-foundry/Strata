@@ -98,3 +98,4 @@ The algebraic version is documented as pending (see §7 of the README).
   `Framework/FixedPoints.lean` (Burnside + fixed points by cycles).
   `native_decide` remains only for the finite profile of each option; the
   numerical checks of `Burnside/Enumeration.lean` are kept as a cross-check.
+- 2026-12-01: the numerical side is gone. `burnsideSum*_eq` proves the Burnside sums equal the closed forms for every `n` (by parity and `ring`), and the values for `n ≤ 8` are corollaries (`numOrbits_values`). No `native_decide` remains in the library.

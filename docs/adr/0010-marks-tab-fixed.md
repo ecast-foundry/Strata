@@ -80,3 +80,7 @@ The algebraic version (for arbitrary `n`) is documented as pending
 - Paper §5, Lemma 5.4, `tab:fixed`.
 - `ColumnarGSets/Burnside/Marks.lean` (implementation).
 - Related: [ADR-0011](0011-burnside-numerical-vs-algebraic.md).
+
+## Changelog
+
+- 2026-12-01: `tab:fixed` is now proved for every `n` on the formal model (`card_fixed_*`, `Burnside/Marks.lean`, from `card_fixed_jam` and the fixed-row profiles of the six classes, checked by the kernel). The separate enumeration (`applyG'`, `GBool`, `fixCount*`) and its 48 `native_decide` checks were removed.

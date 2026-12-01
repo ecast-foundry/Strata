@@ -89,3 +89,7 @@ The `burnsideSum*` and `closedFormNum*` functions are defined locally
   `repE_L`, etc.).
 - `ColumnarGSets/Burnside/Enumeration.lean` (local `burnsideSum*`).
 - Related: [ADR-0005](0005-support-interpreter.md).
+
+## Changelog
+
+- 2026-12-01: superseded. The library no longer uses `native_decide`; the local `_L` copies of `Burnside/Marks.lean` and `Burnside/Enumeration.lean` were removed with the numerical checks they served (now corollaries on the formal model, kernel decisions).

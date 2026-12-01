@@ -1,289 +1,158 @@
 module
 
-public import ColumnarGSets.Burnside.ElementClasses
-public import ColumnarGSets.Instances.JAM.ValidRows
-public import ColumnarGSets.Instances.JAM.ClosedForms
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Tactic
-
-set_option maxRecDepth 100000
+public import ColumnarGSets.Instances.JAM.Enumeration
 
 /-!
-# Marks: fixed-point counts for the 4 binary JAM options
+# Marks: fixed-point counts for the four binary JAM options (`tab:fixed`)
 
-This module formalizes the paper's Table 4 (`tab:fixed`): the number of
-fixed points `|Fix(g)|` for each of the 6 conjugacy classes of `G` and
-each of the 4 binary JAM options (PL, BPL, BU, BBU), for `n = 2` and
-`n = 3`.
+The paper's Table 4 (`tab:fixed`): the number `|Fix(g)|` of valid
+`n`-layer chains fixed by each of the six conjugacy classes of
+`G = S₃ × ℤ/2`, for the four binary options, **for every `n`**.
 
-## Main definitions
+By `card_fixed_jam` (fixed chains by cycles of the layers), a class `g`
+that keeps the layer order fixes `aⁿ` chains, and one that reverses it
+fixes `b^(n/2) · a^(n%2)`, where `a`, `b` are the numbers of valid rows
+fixed by `g` and `g²` (`tabFixed`). These numbers are counted on the
+group (`fixRows_eq_orbitFix`) and checked by the kernel; the table is
+`fixedProfile*`:
 
-- `GBool := JAMP × JAMK`: the concrete JAM group (with `JAMK = Bool`).
-- `repE_L, repV_L, repTau_L, repTauV_L, repOmega_L, repOmegaV_L`: the
-  6 conjugacy class representatives, local `abbrev` versions of the
-  global `rep*` from `SubgroupClasses.lean` (see ADR-0006 for the
-  rationale).
-- `mkRowL`, `tokenEqBool1`, `tokenEqBool2`, `chainEqBool1`,
-  `chainEqBool2`, `allFunsQ`, `applyG'`, `signFn2`: local computable
-  helpers, used to enumerate and compare chains without relying on
-  non-computable Mathlib instances.
-- `allFunsPL, allFunsBPL, allFunsBU, allFunsBBU`: enumerations of the
-  valid chains for each option, for `n` arbitrary.
-- `fixCountPL, fixCountBPL, fixCountBU, fixCountBBU`: the fixed-point
-  counts `|Fix(g) ∩ X_n|` for each option, for `g` and `n` arbitrary.
+| class | `e` | `v` | `τ` | `τv` | `ω` | `ωv` |
+|---|---|---|---|---|---|---|
+| PL  | `3ⁿ`   | `3^⌈n/2⌉`  | `1` | `3^⌊n/2⌋` | `0` | `0` |
+| BPL | `6ⁿ`   | `6^⌈n/2⌉`  | `0` | `6^(n/2)` (`n` even), `0` (odd) | `0` | `0` |
+| BU  | `6ⁿ`   | `6^(n/2)` (even), `0` (odd) | `0` | `6^(n/2)` (even), `2·6^⌊n/2⌋` (odd) | `0` | `0` |
+| BBU | `12ⁿ`  | `12^(n/2)` (even), `0` (odd) | `0` | `12^(n/2)` (even), `0` (odd) | `0` | `0` |
+
+The values for `n = 2, 3` (the paper's table) are `tabFixed_values_*`.
 
 ## Main results
 
-- **48 verifications of `tab:fixed`**: 4 options × 6 classes × 2 values
-  of `n` (2 and 3), all proved by `native_decide`. Each verification is
-  stated as an `example : fixCountX repY_L n = value`.
+- `classRep`: the six class representatives `e, v, τ, τv, ω, ωv`.
+- **`card_fixed_PL`**, …, **`card_fixed_BBU`**: `|Fix(g)|` for every class
+  and every `n`.
+- `tabFixed_values_PL`, …: the values for `n = 2, 3`.
 
-## Implementation notes
+## History
 
-**The `_L` suffix** on the representatives (`repE_L`, etc.) indicates a
-**local copy** of the global `repE` (from `SubgroupClasses.lean`). The
-reason is that `native_decide` cannot access cross-module `def`s from its
-`meta` context (see ADR-0006). The local copies are `abbrev`, which forces
-inlining and makes `native_decide` work.
-
-**The `applyG'` function** is a **manual, computable** version of the
-group action, which avoids `MulAction` (which would drag in non-computable
-instances). It takes a `signFn` parameter (trivial for PL/BPL, `Token.sign`
-for BU/BBU), which allows the same `applyG'` to implement the planar and
-buckled actions. See ADR-0002 for the planar/buckled distinction.
-
-**The `signFn2` function** for BU/BBU is defined with an **inline `match`**
-on the 5 constructors of `Token`, not via `Token.sign`. The reason is
-that `Token.sign` is a `def` (not a native `match`), and `native_decide`
-cannot access it. See ADR-0006.
-
-**The 4 enumerations** `allFunsPL`, `allFunsBPL`, `allFunsBU`, `allFunsBBU`
-are defined as `allFunsQ n q` for `q = 3, 6, 6, 12` respectively (the
-`q` values are the cardinalities of the valid row sets, from
-`Instances/JAM/ValidRows.lean`).
-
-**The 48 verifications match the paper's `tab:fixed`** exactly. The
-expected values are:
-- PL: `e ↦ 3^n`, `v ↦ 3^⌈n/2⌉`, `τ ↦ 1`, `τv ↦ 3^⌈(n-1)/2⌉`,
-  `ω ↦ 0`, `ωv ↦ 0`.
-- BPL: `e ↦ 6^n`, `v ↦ 6^⌈n/2⌉`, `τ ↦ 0`, `τv ↦ 6^(n/2)` (n even) or 0
-  (n odd), `ω ↦ 0`, `ωv ↦ 0`.
-- BU: `e ↦ 6^n`, `v ↦ 6^(n/2)` (n even) or 0 (n odd), `τ ↦ 0`,
-  `τv ↦ 6^(n/2)` (n even) or `2 · 6^((n-1)/2)` (n odd), `ω ↦ 0`,
-  `ωv ↦ 0`.
-- BBU: `e ↦ 12^n`, `v ↦ 12^(n/2)` (n even) or 0 (n odd), `τ ↦ 0`,
-  `τv ↦ 12^(n/2)` (n even) or 0 (n odd), `ω ↦ 0`, `ωv ↦ 0`.
-
-**The `n = 4` case** is feasible but not included in this module, to
-keep the build time manageable. Extending to `n = 4` is a matter of
-adding more `example` lines with `native_decide`.
+Until 2026-12-01 this module checked the 48 values for `n = 2, 3` with
+`native_decide` on a separate hand-written enumeration of the chains
+(lists, a manual action `applyG'`, `K = Bool`; ADR-0006, ADR-0010). The
+values are now corollaries of the general count on the formal model.
 
 ## References
 
-- Paper §5, Lemma 5.4 (`lem:fixed`).
-- Paper §5, Table 4 (`tab:fixed`).
-- [ADR-0002](../../../docs/adr/0002-planar-buckled-distinction.md): the
-  planar/buckled distinction, implemented via `signFn2` vs trivial sign.
-- [ADR-0006](../../../docs/adr/0006-local-abbrev-for-native-decide.md):
-  the local `_L` abbreviations and the `signFn2` inline match.
-- [ADR-0009](../../../docs/adr/0009-subgroup-classes-explicit.md): the
-  explicit conjugacy classes.
-- [ADR-0010](../../../docs/adr/0010-marks-tab-fixed.md): the numerical
-  verification of `tab:fixed`.
-- Related: `Burnside/ElementClasses.lean`, `Burnside/Enumeration.lean`.
+- Paper §5, Lemma 5.4 (`lem:fixed`), Table 4 (`tab:fixed`).
+- [ADR-0010](../../../docs/adr/0010-marks-tab-fixed.md).
+- Related: `Instances/JAM/Enumeration.lean` (`card_fixed_jam`).
 -/
 
 @[expose] public section
 
 namespace ColumnarGSets.Burnside
 
-open ColumnarGSets
-open ColumnarGSets.Instances.JAM
+open ColumnarGSets ColumnarGSets.Framework ColumnarGSets.Instances.JAM
 
-abbrev mkRowL {A : Type} (a b c : Token A) : Fin 3 → Token A :=
-  fun i => if i = 0 then a else if i = 1 then b else c
+/-- The six conjugacy class representatives `e, v, τ, τv, ω, ωv` of
+`S₃ × ℤ/2`, with `τ = (0 1)` and `ω = (0 1)(0 2)`. -/
+def classRep {Atom : Type} {o : OptionType} (i : Fin 6) : Gs Atom o :=
+  ([(1, 1), (1, Z2.v), (Equiv.swap 0 1, 1), (Equiv.swap 0 1, Z2.v),
+    (Equiv.swap 0 1 * Equiv.swap 0 2, 1), (Equiv.swap 0 1 * Equiv.swap 0 2, Z2.v)] :
+      List (Equiv.Perm (Fin 3) × Multiplicative (ZMod 2))).getD i 1
 
-abbrev pIdL : Equiv.Perm (Fin 3) := 1
-abbrev pSwap01L : Equiv.Perm (Fin 3) := Equiv.swap 0 1
-abbrev pCycL : Equiv.Perm (Fin 3) := Equiv.swap 0 1 * Equiv.swap 0 2
+/-- The number of fixed chains from a profile `(keeps the layers?, a, b)`:
+`aⁿ`, or `b^(n/2) · a^(n%2)`. -/
+def tabFixed (t : Bool × ℕ × ℕ) (n : ℕ) : ℕ :=
+  if t.1 then t.2.1 ^ n else t.2.2 ^ (n / 2) * t.2.1 ^ (n % 2)
 
-abbrev GBool := JAMP × JAMK
+lemma fixCount_eq_tabFixed {Atom : Type} [Fintype Atom] [DecidableEq Atom] {o : OptionType}
+    (R : RowSystem (jamSpec Atom o)) [DecidablePred (· ∈ R)] (n : ℕ) (g : Gs Atom o) :
+    fixCount R n g = tabFixed (decide (g.2 = 1), fixRows R g, fixRows R (g * g)) n := by
+  unfold fixCount tabFixed
+  by_cases h : g.2 = 1 <;> simp [h]
 
-abbrev repE_L : GBool := (pIdL, false)
-abbrev repV_L : GBool := (pIdL, true)
-abbrev repTau_L : GBool := (pSwap01L, false)
-abbrev repTauV_L : GBool := (pSwap01L, true)
-abbrev repOmega_L : GBool := (pCycL, false)
-abbrev repOmegaV_L : GBool := (pCycL, true)
+/-- The profiles `(keeps the layers?, a, b)` of the six classes. -/
+def fixedProfilePL : Fin 6 → Bool × ℕ × ℕ :=
+  ![(true, 3, 3), (false, 3, 3), (true, 1, 3), (false, 1, 3), (true, 0, 0), (false, 0, 0)]
+/-- See `fixedProfilePL`. -/
+def fixedProfileBPL : Fin 6 → Bool × ℕ × ℕ :=
+  ![(true, 6, 6), (false, 6, 6), (true, 0, 6), (false, 0, 6), (true, 0, 0), (false, 0, 0)]
+/-- See `fixedProfilePL`. -/
+def fixedProfileBU : Fin 6 → Bool × ℕ × ℕ :=
+  ![(true, 6, 6), (false, 0, 6), (true, 0, 6), (false, 2, 6), (true, 0, 0), (false, 0, 0)]
+/-- See `fixedProfilePL`. -/
+def fixedProfileBBU : Fin 6 → Bool × ℕ × ℕ :=
+  ![(true, 12, 12), (false, 0, 12), (true, 0, 12), (false, 0, 12), (true, 0, 0), (false, 0, 0)]
 
-abbrev applyG' {A : Type}
-    (signFn : JAMK → Token A → Token A)
-    (g : GBool) (n : ℕ) (c : Core.Chain (Token A) 3 n) : Core.Chain (Token A) 3 n :=
-  ⟨fun i j =>
-    let σ := g.2
-    let π := g.1
-    let i' : Fin n := if σ = false then i else Fin.rev i
-    let j' : Fin 3 := π.symm j
-    signFn σ (c.rows i' j')⟩
+/-- **`tab:fixed`, PL, for every `n`.** -/
+theorem card_fixed_PL (n : ℕ) (i : Fin 6) :
+    Nat.card {c : (jamSpec Unit .planar).Chain n // c ∈ plRows.chains n ∧ (classRep i : Gs Unit .planar) • c = c} =
+      tabFixed (fixedProfilePL i) n := by
+  have h : ∀ i : Fin 6, (decide ((classRep i : Gs Unit .planar).2 = 1),
+      orbitFix (Atom := Unit) (o := .planar) (mkRow .zero (.pos ()) (.pos ()) : (jamSpec Unit .planar).Row) (classRep i),
+      orbitFix (Atom := Unit) (o := .planar) (mkRow .zero (.pos ()) (.pos ()) : (jamSpec Unit .planar).Row)
+        (classRep i * classRep i)) = fixedProfilePL i := by
+    decide +kernel
+  rw [card_fixed_jam, fixCount_eq_tabFixed, fixRows_eq_orbitFix plRows (mkRow .zero (.pos ()) (.pos ()) : (jamSpec Unit .planar).Row) (mem_generated_single _),
+    fixRows_eq_orbitFix plRows (mkRow .zero (.pos ()) (.pos ()) : (jamSpec Unit .planar).Row) (mem_generated_single _), h]
 
-abbrev tokenEqBool1 (a b : Token Unit) : Bool :=
-  match a, b with
-  | .zero, .zero => true
-  | .pos (), .pos () => true
-  | .neg (), .neg () => true
-  | .fixed (), .fixed () => true
-  | .pair () (), .pair () () => true
-  | _, _ => false
+/-- **`tab:fixed`, BPL, for every `n`.** -/
+theorem card_fixed_BPL (n : ℕ) (i : Fin 6) :
+    Nat.card {c : (jamSpec (Fin 2) .planar).Chain n // c ∈ bplRows.chains n ∧ (classRep i : Gs (Fin 2) .planar) • c = c} =
+      tabFixed (fixedProfileBPL i) n := by
+  have h : ∀ i : Fin 6, (decide ((classRep i : Gs (Fin 2) .planar).2 = 1),
+      orbitFix (Atom := (Fin 2)) (o := .planar) (mkRow .zero (.pos 0) (.pos 1) : (jamSpec (Fin 2) .planar).Row) (classRep i),
+      orbitFix (Atom := (Fin 2)) (o := .planar) (mkRow .zero (.pos 0) (.pos 1) : (jamSpec (Fin 2) .planar).Row)
+        (classRep i * classRep i)) = fixedProfileBPL i := by
+    decide +kernel
+  rw [card_fixed_jam, fixCount_eq_tabFixed, fixRows_eq_orbitFix bplRows (mkRow .zero (.pos 0) (.pos 1) : (jamSpec (Fin 2) .planar).Row) (mem_generated_single _),
+    fixRows_eq_orbitFix bplRows (mkRow .zero (.pos 0) (.pos 1) : (jamSpec (Fin 2) .planar).Row) (mem_generated_single _), h]
 
-abbrev tokenEqBool2 (a b : Token (Fin 2)) : Bool :=
-  match a, b with
-  | .zero, .zero => true
-  | .pos i, .pos j => i == j
-  | .neg i, .neg j => i == j
-  | .fixed i, .fixed j => i == j
-  | .pair i j, .pair i' j' => i == i' && j == j'
-  | _, _ => false
+/-- **`tab:fixed`, BU, for every `n`.** -/
+theorem card_fixed_BU (n : ℕ) (i : Fin 6) :
+    Nat.card {c : (jamSpec (Fin 2) .buckled).Chain n // c ∈ buRows.chains n ∧ (classRep i : Gs (Fin 2) .buckled) • c = c} =
+      tabFixed (fixedProfileBU i) n := by
+  have h : ∀ i : Fin 6, (decide ((classRep i : Gs (Fin 2) .buckled).2 = 1),
+      orbitFix (Atom := (Fin 2)) (o := .buckled) (mkRow .zero (.pos 0) (.neg 0) : (jamSpec (Fin 2) .buckled).Row) (classRep i),
+      orbitFix (Atom := (Fin 2)) (o := .buckled) (mkRow .zero (.pos 0) (.neg 0) : (jamSpec (Fin 2) .buckled).Row)
+        (classRep i * classRep i)) = fixedProfileBU i := by
+    decide +kernel
+  rw [card_fixed_jam, fixCount_eq_tabFixed, fixRows_eq_orbitFix buRows (mkRow .zero (.pos 0) (.neg 0) : (jamSpec (Fin 2) .buckled).Row) (mem_generated_single _),
+    fixRows_eq_orbitFix buRows (mkRow .zero (.pos 0) (.neg 0) : (jamSpec (Fin 2) .buckled).Row) (mem_generated_single _), h]
 
-abbrev chainEqBool1 (n : ℕ) (a b : Core.Chain (Token Unit) 3 n) : Bool :=
-  (List.finRange n).all (fun i =>
-    (List.finRange 3).all (fun j => tokenEqBool1 (a.rows i j) (b.rows i j)))
+/-- **`tab:fixed`, BBU, for every `n`.** -/
+theorem card_fixed_BBU (n : ℕ) (i : Fin 6) :
+    Nat.card {c : (jamSpec (Fin 2) .buckled).Chain n // c ∈ bbuRows.chains n ∧ (classRep i : Gs (Fin 2) .buckled) • c = c} =
+      tabFixed (fixedProfileBBU i) n := by
+  have h : ∀ i : Fin 6, (decide ((classRep i : Gs (Fin 2) .buckled).2 = 1),
+      orbitFix (Atom := (Fin 2)) (o := .buckled) (mkRow .zero (.pos 0) (.neg 1) : (jamSpec (Fin 2) .buckled).Row) (classRep i),
+      orbitFix (Atom := (Fin 2)) (o := .buckled) (mkRow .zero (.pos 0) (.neg 1) : (jamSpec (Fin 2) .buckled).Row)
+        (classRep i * classRep i)) = fixedProfileBBU i := by
+    decide +kernel
+  rw [card_fixed_jam, fixCount_eq_tabFixed, fixRows_eq_orbitFix bbuRows (mkRow .zero (.pos 0) (.neg 1) : (jamSpec (Fin 2) .buckled).Row) (mem_generated_single _),
+    fixRows_eq_orbitFix bbuRows (mkRow .zero (.pos 0) (.neg 1) : (jamSpec (Fin 2) .buckled).Row) (mem_generated_single _), h]
 
-abbrev chainEqBool2 (n : ℕ) (a b : Core.Chain (Token (Fin 2)) 3 n) : Bool :=
-  (List.finRange n).all (fun i =>
-    (List.finRange 3).all (fun j => tokenEqBool2 (a.rows i j) (b.rows i j)))
+/-! ## The paper's table, `n = 2, 3`
 
-abbrev allFunsQ : (n q : ℕ) → List (Fin n → Fin q)
-  | 0, _ => [fun i => i.elim0]
-  | n + 1, q =>
-    (allFunsQ n q).flatMap (fun f =>
-      (List.finRange q).map (fun k =>
-        fun i : Fin (n + 1) =>
-          if h : i.val < n then f ⟨i.val, h⟩ else k))
+Rows `e, v, τ, τv, ω, ωv`. -/
 
-abbrev plRowOld (e : Fin 3) : Fin 3 → Token Unit :=
-  fun i => if i = e then .zero else .pos ()
+theorem tabFixed_values_PL :
+    (List.finRange 6).map (fun i => tabFixed (fixedProfilePL i) 2) = [9, 3, 1, 3, 0, 0] ∧
+      (List.finRange 6).map (fun i => tabFixed (fixedProfilePL i) 3) = [27, 9, 1, 3, 0, 0] := by
+  decide +kernel
 
-abbrev allFunsPL (n : ℕ) : List (Core.Chain (Token Unit) 3 n) :=
-  (allFunsQ n 3).map (fun f => ⟨fun i => plRowOld (f i)⟩)
+theorem tabFixed_values_BPL :
+    (List.finRange 6).map (fun i => tabFixed (fixedProfileBPL i) 2) = [36, 6, 0, 6, 0, 0] ∧
+      (List.finRange 6).map (fun i => tabFixed (fixedProfileBPL i) 3) = [216, 36, 0, 0, 0, 0] := by
+  decide +kernel
 
-abbrev fixCountPL (g : GBool) (n : ℕ) : ℕ :=
-  ((allFunsPL n).filter
-    (fun c => chainEqBool1 n (applyG' (fun _ t => t) g n c) c)).length
+theorem tabFixed_values_BU :
+    (List.finRange 6).map (fun i => tabFixed (fixedProfileBU i) 2) = [36, 6, 0, 6, 0, 0] ∧
+      (List.finRange 6).map (fun i => tabFixed (fixedProfileBU i) 3) = [216, 0, 0, 12, 0, 0] := by
+  decide +kernel
 
-abbrev bplRow (k : Fin 6) : Fin 3 → Token (Fin 2) :=
-  if k = 0 then mkRowL .zero (.pos 0) (.pos 1)
-  else if k = 1 then mkRowL .zero (.pos 1) (.pos 0)
-  else if k = 2 then mkRowL (.pos 0) .zero (.pos 1)
-  else if k = 3 then mkRowL (.pos 1) .zero (.pos 0)
-  else if k = 4 then mkRowL (.pos 0) (.pos 1) .zero
-  else mkRowL (.pos 1) (.pos 0) .zero
-
-abbrev allFunsBPL (n : ℕ) : List (Core.Chain (Token (Fin 2)) 3 n) :=
-  (allFunsQ n 6).map (fun f => ⟨fun i => bplRow (f i)⟩)
-
-abbrev fixCountBPL (g : GBool) (n : ℕ) : ℕ :=
-  ((allFunsBPL n).filter
-    (fun c => chainEqBool2 n (applyG' (fun _ t => t) g n c) c)).length
-
-abbrev buRow (k : Fin 6) : Fin 3 → Token (Fin 2) :=
-  if k = 0 then mkRowL .zero (.pos 0) (.neg 0)
-  else if k = 1 then mkRowL .zero (.neg 0) (.pos 0)
-  else if k = 2 then mkRowL (.pos 0) .zero (.neg 0)
-  else if k = 3 then mkRowL (.neg 0) .zero (.pos 0)
-  else if k = 4 then mkRowL (.pos 0) (.neg 0) .zero
-  else mkRowL (.neg 0) (.pos 0) .zero
-
-abbrev allFunsBU (n : ℕ) : List (Core.Chain (Token (Fin 2)) 3 n) :=
-  (allFunsQ n 6).map (fun f => ⟨fun i => buRow (f i)⟩)
-
-abbrev signFn2 (c : JAMK) (t : Token (Fin 2)) : Token (Fin 2) :=
-  if c = false then t
-  else match t with
-    | .zero => .zero
-    | .pos i => .neg i
-    | .neg i => .pos i
-    | .fixed i => .fixed i
-    | .pair i j => .pair j i
-
-abbrev fixCountBU (g : GBool) (n : ℕ) : ℕ :=
-  ((allFunsBU n).filter
-    (fun c => chainEqBool2 n (applyG' signFn2 g n c) c)).length
-
-abbrev bbuRow (k : Fin 12) : Fin 3 → Token (Fin 2) :=
-  if k = 0 then mkRowL .zero (.pos 0) (.neg 1)
-  else if k = 1 then mkRowL .zero (.neg 1) (.pos 0)
-  else if k = 2 then mkRowL (.pos 0) .zero (.neg 1)
-  else if k = 3 then mkRowL (.neg 1) .zero (.pos 0)
-  else if k = 4 then mkRowL (.pos 0) (.neg 1) .zero
-  else if k = 5 then mkRowL (.neg 1) (.pos 0) .zero
-  else if k = 6 then mkRowL .zero (.neg 0) (.pos 1)
-  else if k = 7 then mkRowL .zero (.pos 1) (.neg 0)
-  else if k = 8 then mkRowL (.neg 0) .zero (.pos 1)
-  else if k = 9 then mkRowL (.pos 1) .zero (.neg 0)
-  else if k = 10 then mkRowL (.neg 0) (.pos 1) .zero
-  else mkRowL (.pos 1) (.neg 0) .zero
-
-abbrev allFunsBBU (n : ℕ) : List (Core.Chain (Token (Fin 2)) 3 n) :=
-  (allFunsQ n 12).map (fun f => ⟨fun i => bbuRow (f i)⟩)
-
-abbrev fixCountBBU (g : GBool) (n : ℕ) : ℕ :=
-  ((allFunsBBU n).filter
-    (fun c => chainEqBool2 n (applyG' signFn2 g n c) c)).length
-
-example : fixCountPL repE_L 2 = 9 := by native_decide
-example : fixCountPL repV_L 2 = 3 := by native_decide
-example : fixCountPL repTau_L 2 = 1 := by native_decide
-example : fixCountPL repTauV_L 2 = 3 := by native_decide
-example : fixCountPL repOmega_L 2 = 0 := by native_decide
-example : fixCountPL repOmegaV_L 2 = 0 := by native_decide
-
-example : fixCountPL repE_L 3 = 27 := by native_decide
-example : fixCountPL repV_L 3 = 9 := by native_decide
-example : fixCountPL repTau_L 3 = 1 := by native_decide
-example : fixCountPL repTauV_L 3 = 3 := by native_decide
-example : fixCountPL repOmega_L 3 = 0 := by native_decide
-example : fixCountPL repOmegaV_L 3 = 0 := by native_decide
-
-example : fixCountBPL repE_L 2 = 36 := by native_decide
-example : fixCountBPL repV_L 2 = 6 := by native_decide
-example : fixCountBPL repTau_L 2 = 0 := by native_decide
-example : fixCountBPL repTauV_L 2 = 6 := by native_decide
-example : fixCountBPL repOmega_L 2 = 0 := by native_decide
-example : fixCountBPL repOmegaV_L 2 = 0 := by native_decide
-
-example : fixCountBPL repE_L 3 = 216 := by native_decide
-example : fixCountBPL repV_L 3 = 36 := by native_decide
-example : fixCountBPL repTau_L 3 = 0 := by native_decide
-example : fixCountBPL repTauV_L 3 = 0 := by native_decide
-example : fixCountBPL repOmega_L 3 = 0 := by native_decide
-example : fixCountBPL repOmegaV_L 3 = 0 := by native_decide
-
-example : fixCountBU repE_L 2 = 36 := by native_decide
-example : fixCountBU repV_L 2 = 6 := by native_decide
-example : fixCountBU repTau_L 2 = 0 := by native_decide
-example : fixCountBU repTauV_L 2 = 6 := by native_decide
-example : fixCountBU repOmega_L 2 = 0 := by native_decide
-example : fixCountBU repOmegaV_L 2 = 0 := by native_decide
-
-example : fixCountBU repE_L 3 = 216 := by native_decide
-example : fixCountBU repV_L 3 = 0 := by native_decide
-example : fixCountBU repTau_L 3 = 0 := by native_decide
-example : fixCountBU repTauV_L 3 = 12 := by native_decide
-example : fixCountBU repOmega_L 3 = 0 := by native_decide
-example : fixCountBU repOmegaV_L 3 = 0 := by native_decide
-
-example : fixCountBBU repE_L 2 = 144 := by native_decide
-example : fixCountBBU repV_L 2 = 12 := by native_decide
-example : fixCountBBU repTau_L 2 = 0 := by native_decide
-example : fixCountBBU repTauV_L 2 = 12 := by native_decide
-example : fixCountBBU repOmega_L 2 = 0 := by native_decide
-example : fixCountBBU repOmegaV_L 2 = 0 := by native_decide
-
-example : fixCountBBU repE_L 3 = 1728 := by native_decide
-example : fixCountBBU repV_L 3 = 0 := by native_decide
-example : fixCountBBU repTau_L 3 = 0 := by native_decide
-example : fixCountBBU repTauV_L 3 = 0 := by native_decide
-example : fixCountBBU repOmega_L 3 = 0 := by native_decide
-example : fixCountBBU repOmegaV_L 3 = 0 := by native_decide
+theorem tabFixed_values_BBU :
+    (List.finRange 6).map (fun i => tabFixed (fixedProfileBBU i) 2) = [144, 12, 0, 12, 0, 0] ∧
+      (List.finRange 6).map (fun i => tabFixed (fixedProfileBBU i) 3) = [1728, 0, 0, 0, 0, 0] := by
+  decide +kernel
 
 end ColumnarGSets.Burnside

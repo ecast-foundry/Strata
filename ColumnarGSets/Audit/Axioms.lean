@@ -5,6 +5,8 @@ public import ColumnarGSets.Instances.JAM.Extended
 public import ColumnarGSets.Instances.JAM.Dichotomy
 public import ColumnarGSets.Instances.JAM.ChainMarks
 public import ColumnarGSets.Instances.JAM.Isomorphisms
+public import ColumnarGSets.Instances.JAM.ClosedForms
+public import ColumnarGSets.Burnside.Marks
 public import ColumnarGSets.Alphabets.VerticalSlots
 public import ColumnarGSets.Instances.JAM.Chirality
 public import ColumnarGSets.Instances.JAM.Slots
@@ -35,8 +37,10 @@ row counts and row marks on the group (`orbitFix`, `orbitMark`,
 Cayley models with bit masks (`Framework/SubgroupLattice.lean`).
 
 Each check below fails the build if the axioms of its theorem change.
-`native_decide` is still used elsewhere only for the numerical examples for
-fixed `n` (`Burnside/Marks`, `Burnside/Enumeration`, `JAM/ClosedForms`).
+No module of the library uses `native_decide` any more (since
+2026-12-01): every finite check is a kernel decision. The numerical values
+of `tab:fixed` and of the number of configurations are corollaries of the
+general counts (`card_fixed_*`, `numOrbits_*`).
 -/
 
 namespace ColumnarGSets.Audit
@@ -466,5 +470,57 @@ open ColumnarGSets.Instances.JAM
 /-- info: 'ColumnarGSets.Alphabets.card_height_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ColumnarGSets.Alphabets.card_height_two
+
+/-- info: 'ColumnarGSets.Burnside.card_fixed_PL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Burnside.card_fixed_PL
+
+/-- info: 'ColumnarGSets.Burnside.card_fixed_BPL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Burnside.card_fixed_BPL
+
+/-- info: 'ColumnarGSets.Burnside.card_fixed_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Burnside.card_fixed_BU
+
+/-- info: 'ColumnarGSets.Burnside.card_fixed_BBU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Burnside.card_fixed_BBU
+
+/-- info: 'ColumnarGSets.Burnside.burnsideSumPL_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Burnside.burnsideSumPL_eq
+
+/-- info: 'ColumnarGSets.Burnside.burnsideSumBPL_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Burnside.burnsideSumBPL_eq
+
+/-- info: 'ColumnarGSets.Burnside.burnsideSumBU_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Burnside.burnsideSumBU_eq
+
+/-- info: 'ColumnarGSets.Burnside.burnsideSumBBU_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Burnside.burnsideSumBBU_eq
+
+/-- info: 'ColumnarGSets.Instances.JAM.numOrbits_PL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.numOrbits_PL
+
+/-- info: 'ColumnarGSets.Instances.JAM.numOrbits_BPL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.numOrbits_BPL
+
+/-- info: 'ColumnarGSets.Instances.JAM.numOrbits_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.numOrbits_BU
+
+/-- info: 'ColumnarGSets.Instances.JAM.numOrbits_BBU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.numOrbits_BBU
+
+/-- info: 'ColumnarGSets.Instances.JAM.numOrbits_values' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.numOrbits_values
 
 end ColumnarGSets.Audit

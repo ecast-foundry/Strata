@@ -64,7 +64,7 @@ matches the paper's order for `κ` (see ADR-0003).
 - [ADR-0003](../../../docs/adr/0003-chain-lexicographic-order.md): the
   order used by `κ`.
 - Related: `Instances/JAM/ValidRows.lean` (the 4 binary options),
-  `Instances/JAM/ClosedForms.lean` (numerical validation of Theorem 5.7).
+  `Instances/JAM/ClosedForms.lean` (the number of configurations of Theorem 5.7).
 -/
 
 @[expose] public section
@@ -97,9 +97,8 @@ abbrev tokenUnitRank : Token Unit → ℕ
   | .pair _ _ => 4
 
 /-- `tokenUnitRank` is injective on `Token Unit`: the five constructors
-map to five distinct `ℕ` values. This is what justifies the encoding of
-`Token Unit` as `ℕ` in `chainToNatList` (ADR-0008), which is the
-workaround that makes `native_decide` work on `numOrbitsPL` (ADR-0005). -/
+map to five distinct `ℕ` values, so the order on `Token Unit` can be pulled
+back from `ℕ` (`LinearOrder.lift'` below). -/
 lemma tokenUnitRank_injective :
     Function.Injective (tokenUnitRank : Token Unit → ℕ) := by
   intro a b h

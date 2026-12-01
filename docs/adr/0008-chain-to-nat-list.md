@@ -93,3 +93,7 @@ Now `dedup` operates on `List ℕ`, which uses `DecidableEq ℕ` (native in
 - `ColumnarGSets/Instances/JAM/ClosedForms.lean` (implementation).
 - Related: [ADR-0001](0001-use-bool-for-jamk.md),
   [ADR-0006](0006-local-abbrev-for-native-decide.md).
+
+## Changelog
+
+- 2026-12-01: superseded. The `native_decide` enumeration of PL orbits (`numOrbitsPL`, `chainToNatList`, `allFuns`) was removed: the number of configurations is a corollary of Theorem 5.7 for every `n` (`numOrbits_*`, `Instances/JAM/ClosedForms.lean`). `tokenUnitRank` stays: it defines the order on `Token Unit`.
