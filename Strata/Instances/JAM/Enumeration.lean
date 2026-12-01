@@ -5,9 +5,9 @@ public import Strata.Framework.FixedPoints
 public import Strata.Burnside.Enumeration
 
 /-!
-# Theorem 5.7 for all `n`: closed forms of the JAM orbit counts
+# The Closed-Form Theorem for all `n`: closed forms of the JAM orbit counts
 
-The paper's Theorem 5.7 (`thm:closed`) for the four binary options, for
+The Closed-Form Theorem for the four binary options, for
 **every** number of layers `n ≥ 2`, as theorems about the number of orbits
 of valid chains. Until now it was verified numerically for `n ≤ 8`
 (`Burnside/Enumeration.lean`); here it follows from:
@@ -34,7 +34,6 @@ of valid chains. Until now it was verified numerically for `n ≤ 8`
 
 ## References
 
-- Paper §5, Lemma 5.2, `lem:fixed`, `tab:fixed`, Thm 5.7 (`thm:closed`).
 - [ADR-0011](../../../docs/adr/0011-burnside-numerical-vs-algebraic.md):
   numerical vs algebraic Burnside; this module is the algebraic side.
 - [ADR-0015](../../../docs/adr/0015-columnar-spec-general-site-group.md).
@@ -171,7 +170,7 @@ open Strata Strata.Framework
 /-! ## Closed forms from profiles
 
 The closed form depends only on the profile. Three profiles occur among
-the eight canonical options (paper `tab:option-summary`, `rem:option-5`):
+the eight canonical options:
 the PL one, the BPL one (shared by option 5), the BU one (shared by
 option 6) and the BBU one (shared by options 7 and 8). -/
 
@@ -289,25 +288,25 @@ theorem profile_BBU :
     (Finset.univ : Finset (Gs (Fin 2) .buckled)).val.map (profile bbuRows) = profileBBU :=
   (profile_eq_orbit bbuRows (mkRow .zero (.pos 0) (.neg 1) : (jamSpec (Fin 2) .buckled).Row) (mem_generated_single _)).trans (by decide +kernel)
 
-/-- **Theorem 5.7, PL, for all `n ≥ 2`.** -/
+/-- **The Closed-Form Theorem, PL, for all `n ≥ 2`.** -/
 theorem card_orbits_PL (n : ℕ) (hn : 2 ≤ n) :
     Nat.card (Quotient (MulAction.orbitRel (Gs Unit .planar) (plRows.chains n))) * 12 =
       Burnside.closedFormNumPL n :=
   card_orbits_of_profilePL _ profile_PL n hn
 
-/-- **Theorem 5.7, BPL, for all `n ≥ 2`.** -/
+/-- **The Closed-Form Theorem, BPL, for all `n ≥ 2`.** -/
 theorem card_orbits_BPL (n : ℕ) (hn : 2 ≤ n) :
     Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .planar) (bplRows.chains n))) * 12 =
       Burnside.closedFormNumBPL n :=
   card_orbits_of_profileBPL _ profile_BPL n hn
 
-/-- **Theorem 5.7, BU, for all `n ≥ 2`** (same closed form as BPL). -/
+/-- **The Closed-Form Theorem, BU, for all `n ≥ 2`** (same closed form as BPL). -/
 theorem card_orbits_BU (n : ℕ) (hn : 2 ≤ n) :
     Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .buckled) (buRows.chains n))) * 12 =
       Burnside.closedFormNumBU n :=
   card_orbits_of_profileBU _ profile_BU n hn
 
-/-- **Theorem 5.7, BBU, for all `n ≥ 2`.** -/
+/-- **The Closed-Form Theorem, BBU, for all `n ≥ 2`.** -/
 theorem card_orbits_BBU (n : ℕ) (hn : 2 ≤ n) :
     Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .buckled) (bbuRows.chains n))) * 12 =
       Burnside.closedFormNumBBU n :=

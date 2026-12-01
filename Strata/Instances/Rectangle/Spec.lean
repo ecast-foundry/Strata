@@ -34,11 +34,10 @@ The cell is built as a flip spec whose site group is the subgroup `D₂` of
 
 - `card_D2`: `|D₂| = 4`.
 - `rect_not_fullySymmetric`: `D₂` does not realize all of `S₄`.
-- **`rect_cols_not_complete`**: Theorem 3.10 fails for the rectangular cell.
+- **`rect_cols_not_complete`**: the Column Theorem fails for the rectangular cell.
 
 ## References
 
-- Paper §3 `subsec:further-instances` (rectangular lattices, `|G| = 8`).
 - `Instances/Square/Spec.lean` (the square cell, `P = D₄`).
 -/
 
@@ -98,7 +97,7 @@ instance {A : Type} [DecidableEq A] {σ hσ} : DecidableEq (rectSpec A σ hσ).A
 
 lemma card_P_rect {A σ hσ} : Nat.card (rectSpec A σ hσ).P = 4 := card_D2
 
-/-! ## Theorem 3.10 fails for the rectangle -/
+/-! ## the Column Theorem fails for the rectangle -/
 
 /-- **`D₂` does not realize all permutations of the corners**: `|D₂| = 4 < 24`. -/
 theorem rect_not_fullySymmetric {A σ hσ} : ¬ (rectSpec A σ hσ).toSpec.FullySymmetric := by
@@ -108,7 +107,7 @@ theorem rect_not_fullySymmetric {A σ hσ} : ¬ (rectSpec A σ hσ).toSpec.Fully
   rw [Nat.card_perm, card_D2, Nat.card_eq_fintype_card, Fintype.card_fin] at this
   exact absurd this (by decide)
 
-/-- **Theorem 3.10 fails for the rectangular cell**: chains with the same
+/-- **The Column Theorem fails for the rectangular cell**: chains with the same
 multiset of columns need not be related by a symmetry of the rectangle. -/
 theorem rect_cols_not_complete {A : Type} [DecidableEq A] {σ hσ} (e : Fin 4 → A)
     (he : Function.Injective e) :

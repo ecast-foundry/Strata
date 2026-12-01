@@ -4,21 +4,21 @@ public import Strata.Framework.Bridge
 public import Strata.Framework.Product
 
 /-!
-# Columns: the column multiset and Theorem 3.10 for any `r`
+# Columns: the column multiset and the Column Theorem for any `r`
 
 The multiset of columns of a chain is invariant under the column group
 `P`, whatever `P` is. It is a **complete** invariant of the `P`-action
 exactly when `P` realizes every permutation of the sites:
 
 - if `S` is fully symmetric (`P = S_r`), two chains are `G`-equivalent iff
-  some `t ∈ K` makes their column multisets equal (paper Thm 3.10,
-  `thm:colms`, for any `r`);
+  some `t ∈ K` makes their column multisets equal (the Column Theorem,
+  for any `r`);
 - conversely, if the column multiset is a complete `P`-invariant and the
   alphabet has `r` distinct atoms, then `S` is fully symmetric.
 
-So Theorem 3.10 is precisely the `P = S_r` statement; for a proper
+So the Column Theorem is precisely the `P = S_r` statement; for a proper
 subgroup (square or rectangular cells) the complete invariant is the
-`P`-orbit of the tuple of columns (paper `rem:P-general-thmcolms`).
+`P`-orbit of the tuple of columns.
 
 ## Main definitions
 
@@ -31,14 +31,13 @@ subgroup (square or rectangular cells) the complete invariant is the
   multisets up to some `t ∈ K` (any `P`; the necessary direction).
 - `exists_P_of_cols_eq`: for fully symmetric specs, equal column
   multisets come from some `p ∈ P`.
-- **`equiv_iff_cols`** (Thm 3.10, any `r`): for fully symmetric specs,
+- **`equiv_iff_cols`** (the Column Theorem, any `r`): for fully symmetric specs,
   `(∃ g, g • a = b) ↔ ∃ t ∈ K, cols (t • a) = cols b`.
 - **`fullySymmetric_iff_cols_complete`**: given `r` distinct atoms, the
   column multiset is a complete `P`-invariant iff `S` is fully symmetric.
 
 ## References
 
-- Paper §4, Thm 3.10 (`thm:colms`), `rem:P-general-thmcolms`.
 - [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md).
 - Replaced the legacy `ColumnMultisets.lean` (`r = 3`, removed,
   ADR-0012); `Framework/ListPermEquiv.lean` keeps the original `r = 3`
@@ -89,7 +88,7 @@ lemma exists_P_of_cols_eq (hS : S.FullySymmetric) {a b : S.Chain k}
   rw [Equiv.Perm.one_apply, Equiv.Perm.one_apply]
   exact this.symm
 
-/-- **Theorem 3.10 for any number of sites `r`**: in a fully symmetric
+/-- **The Column Theorem for any number of sites `r`**: in a fully symmetric
 columnar `G`-set, two chains are equivalent iff, after some `t ∈ K`,
 they have the same multiset of columns. -/
 theorem equiv_iff_cols (hS : S.FullySymmetric) (a b : S.Chain k) :

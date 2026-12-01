@@ -38,7 +38,6 @@ spec does not allow.
 
 ## References
 
-- Local notes `teoria-alfabetos.md` (Theorem A, slot models).
 -/
 
 @[expose] public section

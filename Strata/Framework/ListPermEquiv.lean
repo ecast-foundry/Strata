@@ -9,14 +9,14 @@ public import Mathlib.Tactic
 
 **Status**: **Original contribution**, not legacy. This module builds
 `exists_perm_of_list_perm_3`, the bridge from `List.Perm` to
-`Equiv.Perm (Fin 3)`, which is the key ingredient for the paper's
-Theorem 3.10 (`jamEquiv_iff_cols`). Mathlib4 does not have
+`Equiv.Perm (Fin 3)`, which is the key ingredient for the
+Column Theorem (`jamEquiv_iff_cols`). Mathlib4 does not have
 `List.Perm.equiv`, so we built it here. See
 [ADR-0007](../../../docs/adr/0007-list-perm-equiv-contribution.md).
 
-It was used by the original JAM-specific proof of Theorem 3.10
+It was used by the original JAM-specific proof of the Column Theorem
 (`ColumnMultisets.lean`, removed with the legacy layer, ADR-0012). The
-framework now proves Theorem 3.10 for any `r` through
+framework now proves the Column Theorem for any `r` through
 `Framework/Bridge.lean` (`exists_equiv_of_map_univ_eq`), which generalizes
 this lemma from `Fin 3` to any finite index type. This module is kept as a
 standalone result: it depends only on Mathlib and nothing imports it but
@@ -58,7 +58,6 @@ is reusable outside JAM. In the JAM context, `α = Column (Token Atom) k`.
 
 ## References
 
-- Paper §4, Theorem 3.10 (`jamEquiv_iff_cols`).
 - [ADR-0007](../../../docs/adr/0007-list-perm-equiv-contribution.md): the
   rationale and the 5-case proof strategy.
 - Related: `Framework/Bridge.lean` (the generalization to any finite index
@@ -106,7 +105,7 @@ multiplicity `1` in `[a 0, a 1, a 2]`, so the other two positions of `a`
 carry the duplicated value.
 
 Used in `ColumnMultisets.exists_perm_of_cols_eq` to prove the backward
-direction of Theorem 3.10 (`jamEquiv_iff_cols`): `cols a = cols b → a ∼ b`.
+direction of the Column Theorem (`jamEquiv_iff_cols`): `cols a = cols b → a ∼ b`.
 
 See `docs/adr/0007-list-perm-equiv-contribution.md` for the rationale. -/
 lemma exists_perm_of_list_perm_3 [DecidableEq α] (a b : Fin 3 → α)

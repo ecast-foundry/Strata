@@ -23,9 +23,8 @@ configurations, with its `K`-action, instead of being chosen by hand.
 (`zero`, `±a`, `*a`, `(+a−b)`) with its sign involution is exactly the
 configuration space of the slot model `{+, 0, −}` with `0` excluding `±`.
 
-This is Theorem A of the planned theory of alphabets (local notes,
-`teoria-alfabetos.md`): alphabet = configuration space of a slot model,
-equivariantly.
+This is Theorem A of the theory of alphabets: alphabet = configuration
+space of a slot model, equivariantly.
 
 ## Main definitions
 
@@ -42,7 +41,6 @@ equivariantly.
 
 ## References
 
-- Paper §6, `def:extended` (extended token alphabet), `rem:buckled`.
 - [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md).
 -/
 

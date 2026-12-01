@@ -9,7 +9,7 @@ public import Strata.Instances.JAM.Extended
 
 The table of marks of `X_n` (the marks `β_{X_n}(U)` of every subgroup
 `U ≤ G` on the valid `n`-layer chains), for every `n` and every option. It
-generalizes the paper's `tab:marks-k2` (BPL and BU, `n = 2`) and is the
+generalizes the marks of BPL and BU for `n = 2` and is the
 input of the orbit-type decomposition (USCI-CF).
 
 ## The formula
@@ -23,8 +23,7 @@ This is the generic `mark_chains_eq_chainMarkOf`
 (`Alphabets/SubgroupMarks.lean`), which holds for every spec whose layer
 group reverses the stack; JAM only supplies `jam_layerAct_rev`. So the whole
 table for every `n` is determined by finitely many marks on single rows,
-computed here for the ten subgroup classes `U₁, …, U₁₀` (paper
-`tab:subgroups`) and the eight options.
+computed here for the ten subgroup classes `U₁, …, U₁₀` and the eight options.
 
 ## Main definitions
 
@@ -41,7 +40,6 @@ computed here for the ten subgroup classes `U₁, …, U₁₀` (paper
 
 ## References
 
-- Paper §5.2, `tab:subgroups`, `tab:marks-k2`, `rem:usci-cf`.
 -/
 
 @[expose] public section
@@ -67,7 +65,7 @@ theorem subgroupOf_closed : ∀ i : Fin 10, (1 : GZ2) ∈ subgroupOf i ∧
     ∀ a ∈ subgroupOf i, a⁻¹ ∈ subgroupOf i := by
   decide +kernel
 
-/-- The subgroup `U_{i+1}` of `G` (paper `tab:subgroups`). -/
+/-- The subgroup `U_{i+1}` of `G`. -/
 def Usub (Atom : Type) (o : OptionType) (i : Fin 10) : Subgroup (Gs Atom o) :=
   finsetSubgroup (G := Gs Atom o) (subgroupOf i) (subgroupOf_closed i).1
     (subgroupOf_closed i).2.1 (subgroupOf_closed i).2.2

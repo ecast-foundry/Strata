@@ -19,7 +19,7 @@ irredundant.
 The **table of marks** (16 × 16, `M(G/Wᵢ, Wⱼ)`) is lower triangular with
 positive diagonal and, as for every abelian group, has a closed form:
 `M(G/Wᵢ, Wⱼ) = |G/Wᵢ| = 8 / |Wᵢ|` if `Wⱼ ≤ Wᵢ`, and `0` otherwise
-(`rectMarkTable_eq_ite`). With it, Lemma 4.5 applies to the rectangular
+(`rectMarkTable_eq_ite`). With it, the Marks Lemma applies to the rectangular
 cell as it does to JAM and to the square.
 
 ## Main results
@@ -30,7 +30,7 @@ cell as it does to JAM and to the square.
 - `rect_subgroup_classification`, `rect_classification_unique`.
 - `rectRep_one`, `rectRep_mul`, `rectRep_inv`: the representatives are
   subgroups.
-- `exists_equiv_of_tables_rect`: Lemma 4.5 with the 16 representatives.
+- `exists_equiv_of_tables_rect`: the Marks Lemma with the 16 representatives.
 - `rectModelMark_eq`: the table of marks; `rectMarkTable_triangular`;
   **`rectMarkTable_eq_ite`**: the abelian closed form.
 - `stabilizer_rectModel`, `mark_rectModel`: the link with marks of `G`-sets.
@@ -43,8 +43,6 @@ instances; see the ROADMAP gotchas. The whole module checks in seconds.
 
 ## References
 
-- Paper §5.1–5.2; `Instances/Square/Subgroups.lean` (`D₄ × ℤ/2`),
-  `Instances/JAM/SubgroupClassification.lean` (`S₃ × ℤ/2`).
 -/
 
 @[expose] public section
@@ -229,7 +227,7 @@ theorem rect_classification_unique {i j : Fin 16} {g : GR}
   rw [← mem_map_conj_RectU, h]
   rfl
 
-/-- **Lemma 4.5 for the rectangular cell**: two finite `G`-sets with the same
+/-- **The Marks Lemma for the rectangular cell**: two finite `G`-sets with the same
 marks on `W₀, …, W₁₅` are isomorphic. -/
 theorem exists_equiv_of_tables_rect (X Y : Type) [MulAction GR X] [MulAction GR Y] [Finite X]
     [Finite Y] (h : ∀ i, mark (RectU i) X = mark (RectU i) Y) :

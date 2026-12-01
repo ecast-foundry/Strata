@@ -15,7 +15,7 @@ number of orbits of type `Uᵢ`, the marks satisfy the Burnside-ring identity
 
 with `M` the table of marks of `MarksTable.lean`, which is triangular. With
 the marks of `X_n` known for every `n` (`ChainMarks.lean`), the
-multiplicities `aᵢ(n)` follow, and with them the paper's USCI-CF monomial
+multiplicities `aᵢ(n)` follow, and with them the USCI-CF monomial
 
   `USCI-CF(X_n) = ∏ᵢ σᵢ^{aᵢ(n)}`,   `σᵢ ∈ {a_{dᵢ}, c_{dᵢ}}`, `dᵢ = 12 / |Uᵢ|`,
 
@@ -25,7 +25,7 @@ whose sphericities `σᵢ` are given by `sphericity` (`Chirality.lean`).
 
 `G` acts on its own subsets by left translation; the subset `Uᵢ` has
 stabilizer exactly `Uᵢ` (`stabilizer_model`), so its orbit is a copy of
-`G/Uᵢ`. Its marks are computed and agree with the paper's table of marks
+`G/Uᵢ`. Its marks are computed and agree with the table of marks
 (`modelMark_eq`): this links `MarksTable.lean` (cosets as finite sets) with
 marks of `G`-sets.
 
@@ -46,9 +46,6 @@ inside `G⁺` other than the trivial one) and `U₈, U₉, U₁₀` never occur.
 
 ## References
 
-- Paper §5.1–5.2, `tab:marks`, `rem:usci-cf`, `rem:orbit-polynomial`,
-  `app:bijection` (the five `n = 2` BPL orbits: one of type `U₂`, three of
-  type `U₄`, one of type `U₁`).
 -/
 
 @[expose] public section
@@ -93,7 +90,7 @@ lemma mark_model (i j : Fin 10) :
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
 
-/-- **The model marks are the paper's table of marks.** -/
+/-- **The model marks are the table of marks.** -/
 theorem modelMark_eq (i j : Fin 10) : modelMark i j = Burnside.expectedMarks i j := by
   have h : modelMark i j = Burnside.marksTable i j := by
     rw [Burnside.marksTable, Burnside.mark_eq_cosetMark]

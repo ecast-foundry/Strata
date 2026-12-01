@@ -9,7 +9,7 @@ public import Mathlib.Data.Fintype.Pi
 /-!
 # Tokens: the JAM alphabet
 
-The token alphabet of JAM (paper Definition 3.2 and `def:extended`) and the
+The token alphabet of JAM (binary and extended tokens) and the
 planar/buckled distinction. These are the only definitions kept from the
 original `Basic.lean`; the legacy chain type and its action were removed in
 favour of `Framework/Spec.lean` (ADR-0012).
@@ -34,7 +34,6 @@ for no gain.
 
 ## References
 
-- Paper §3, Definition 3.2; §6, `def:extended`.
 - `Instances/JAM/Slots.lean`: the tokens are the configurations of the
   slots `{+, 0, −}` (Theorem A).
 -/

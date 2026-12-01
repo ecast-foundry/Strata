@@ -6,15 +6,15 @@ public import Mathlib.Data.Finset.Image
 public import Mathlib.GroupTheory.GroupAction.Quotient
 
 /-!
-# Filter: the canonical filtering algorithm (paper §7)
+# Filter: the canonical filtering algorithm
 
-The **canonical filtering problem** (paper `def:problem`): given a list `S`
+The **canonical filtering problem**: given a list `S`
 of candidates in a `G`-set, extract a sublist `S'` with
 
 - **completeness**: every candidate is equivalent to some element of `S'`;
 - **non-redundancy**: no two entries of `S'` are equivalent.
 
-The algorithm (paper `alg:filter`) keeps, for each canonical key `κ a`, the
+The algorithm keeps, for each canonical key `κ a`, the
 first candidate that produces it: a dictionary lookup instead of `m²`
 pairwise orbit tests. It is written here as a pure function on lists,
 for an arbitrary key, and then specialized to `κ`.
@@ -22,7 +22,7 @@ for an arbitrary key, and then specialized to `κ`.
 ## Main definitions
 
 - `filterByKey key l`: keep the first element of `l` with each value of
-  `key` (the dictionary of `alg:filter`).
+  `key` (a dictionary of seen keys).
 - `filterCanonical G l := filterByKey (κ G) l`.
 
 ## Main results
@@ -33,13 +33,12 @@ For any key:
 - `exists_mem_filterByKey`: every input has an output with the same key.
 - `mem_map_filterByKey`: the output realizes exactly the keys of the input.
 
-For `κ` (paper Theorem `thm:correct`):
+For `κ`:
 - **`filterCanonical_complete`**, **`filterCanonical_nonredundant`**:
   correctness, for any finite group acting on a linearly ordered set.
-- `filterByKey_κList`: the computable key (`κList`, paper `alg:key`) gives
+- `filterByKey_κList`: the computable key (`κList`) gives
   the same output when its list contains the whole group.
-- `filterByKey_fast`: the fast key `min_{t ∈ K} κ_P (t • a)` of Theorem 3.11
-  (paper `rem:fast-algorithm`) gives the same output, for `G = P × K`.
+- `filterByKey_fast`: the fast key `min_{t ∈ K} κ_P (t • a)` of the Product Theorem gives the same output, for `G = P × K`.
 - **`length_filterCanonical`**: when every element of `X` is a candidate,
   the output has exactly `|X / G|` elements (the number given by Burnside).
 
@@ -48,8 +47,6 @@ formalized; correctness is.
 
 ## References
 
-- Paper §7 (`def:problem`, `subsec:pairwise`), App. `app:algorithms`
-  (`alg:filter`, `alg:key`, `rem:fast-algorithm`), Thm `thm:correct`.
 - Replaced the placeholder `Algorithm.lean` (removed).
 -/
 
@@ -148,7 +145,7 @@ section Canonical
 
 variable (G : Type*) {X : Type*} [Group G] [Fintype G] [MulAction G X] [LinearOrder X]
 
-/-- **Canonical filtering** (paper `alg:filter`): one representative per
+/-- **Canonical filtering**: one representative per
 equivalence class present in the list. -/
 def filterCanonical (l : List X) : List X := filterByKey (κ G) l
 
@@ -171,7 +168,7 @@ theorem filterCanonical_nonredundant (l : List X) :
 theorem filterCanonical_sublist (l : List X) : (filterCanonical G l).Sublist l :=
   filterByKey_sublist _ l
 
-/-- **The computable key gives the same output** (paper `alg:key`), as soon
+/-- **The computable key gives the same output**, as soon
 as its list of group elements is complete. -/
 theorem filterByKey_κList (elems : List G) (helems : ∀ g : G, g ∈ elems) (l : List X) :
     filterByKey (κList elems) l = filterCanonical G l := by
@@ -216,14 +213,14 @@ theorem length_filterCanonical [Fintype X] {l : List X} (hl : ∀ x, x ∈ l) :
 
 end Canonical
 
-/-! ## The fast key of Theorem 3.11 -/
+/-! ## The fast key of the Product Theorem -/
 
 section Fast
 
 variable {P K X : Type*} [Group P] [Group K] [Fintype P] [Fintype K]
   [MulAction (P × K) X] [LinearOrder X]
 
-/-- **The fast key gives the same output** (paper `rem:fast-algorithm`):
+/-- **The fast key gives the same output**:
 `min_{t ∈ K} κ_P (t • a)`, `|K|` canonical forms under `P` instead of a
 scan of `P × K`. -/
 theorem filterByKey_fast (l : List X) :

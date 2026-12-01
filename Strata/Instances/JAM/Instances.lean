@@ -45,26 +45,24 @@ blocks `native_decide`, and `Bool` is isomorphic to `ZMod 2` while being
 fully native.
 
 **The action of `JAMK` on `Token Unit` is trivial** (`Z2.plSmul` is the
-identity). This encodes the **planar** case (options 1, 2, 5 in the paper).
+identity). This encodes the **planar** case (options 1, 2, 5).
 The buckled case (options 3, 4, 6, 7, 8), where `JAMK` sign-flips the
 tokens, is implemented separately in `Burnside/Marks.lean` via
 `signFn2`, to avoid polluting the base instance.
 
 **The `LinearOrder (Token Unit)`** is defined via `tokenUnitRank`, a
 bijection to `ℕ`. The order is `zero < pos < neg < fixed < pair`. This
-matches the paper's order for `κ` (see ADR-0003).
+matches the order for `κ` (see ADR-0003).
 
 ## References
 
-- Paper §3, Definition 3.2 (`G = S₃ × ℤ/2`).
-- Paper §3, Definition 3.3 (the `k × 3` array and its action).
 - [ADR-0001](../../../docs/adr/0001-use-bool-for-jamk.md): `JAMK = Bool`.
 - [ADR-0002](../../../docs/adr/0002-planar-buckled-distinction.md):
   planar vs buckled, handled via the choice of `MulAction JAMK (Token Unit)`.
 - [ADR-0003](../../../docs/adr/0003-chain-lexicographic-order.md): the
   order used by `κ`.
 - Related: `Instances/JAM/ValidRows.lean` (the 4 binary options),
-  `Instances/JAM/ClosedForms.lean` (the number of configurations of Theorem 5.7).
+  `Instances/JAM/ClosedForms.lean` (the number of configurations of the Closed-Form Theorem).
 -/
 
 @[expose] public section
@@ -162,8 +160,8 @@ lemma one_mem_allElems : ((1 : JAMP), false) ∈ allElems := by
   simp
 
 /-- `allElems` has exactly `12 = |G|` elements. This is the cardinality
-that makes `κComputable` iterate over all of `G`, matching the paper's
-`κ = argmin over Orb(a)` definition. -/
+that makes `κComputable` iterate over all of `G`, matching the definition
+`κ = argmin over Orb(a)`. -/
 lemma allElems_length : allElems.length = 12 := by
   unfold allElems allPerms allZ2
   simp

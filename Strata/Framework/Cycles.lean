@@ -20,7 +20,7 @@ of the cycle. Hence
 This is the combinatorial heart of the fixed-point formula for columnar
 `G`-sets (`Framework/FixedPoints.lean`): there `ι` is the set of layers,
 `τ` the action of `t ∈ K` on them, `Y` the valid rows, and `f` the action
-of `(p, t)` on a row. It is the route to the paper's Theorem 5.7 for all
+of `(p, t)` on a row. It is the route to the Closed-Form Theorem for all
 `n` (ROADMAP §A).
 
 ## Main definitions
@@ -37,7 +37,6 @@ of `(p, t)` on a row. It is the route to the paper's Theorem 5.7 for all
 
 ## References
 
-- Paper §5, `lem:fixed`, `tab:fixed`, Thm 5.7 (`thm:closed`).
 - [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md).
 -/
 

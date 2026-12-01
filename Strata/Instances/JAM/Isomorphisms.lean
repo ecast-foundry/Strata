@@ -22,8 +22,8 @@ level), the chain sets are then isomorphic for **every** number of layers:
 So, up to `G`-isomorphism, the eight canonical options are four
 configuration spaces: PL; BPL ≅ 5; BU ≅ 6; BBU ≅ 7 ≅ 8 (the last one,
 across different alphabets, in `Instances/JAM/SubgroupClassification.lean`
-via Lemma 4.5). Their USCI-CF monomials coincide accordingly. BPL and
-BU are moreover isomorphic for even `n` only (Proposition 5.10).
+via the Marks Lemma). Their USCI-CF monomials coincide accordingly. BPL and
+BU are moreover isomorphic for even `n` only (the BPL/BU Dichotomy).
 
 ## Main results
 
@@ -31,7 +31,6 @@ BU are moreover isomorphic for even `n` only (Proposition 5.10).
 
 ## References
 
-- Paper `tab:options`, `tab:option-summary`, `rem:option-5`, Prop. 5.10.
 -/
 
 @[expose] public section

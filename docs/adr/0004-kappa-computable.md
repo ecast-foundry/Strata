@@ -5,7 +5,7 @@ Accepted
 
 ## Context
 
-The canonical representative `κ(a)` (paper §4, Def. 4.7) is defined as
+The canonical representative `κ(a)` is defined as
 the minimum of the orbit of `a` under the total order `s`:
 
 $$
@@ -49,7 +49,7 @@ This function is computable if:
 - The group action is computable (see ADR-0001).
 
 The literal version `κ` remains available (using `Finset.min'`) for
-theoretical statements (Theorem 3.9, uniqueness). The computable version
+theoretical statements (the Canonical Form Theorem, uniqueness). The computable version
 `κComputable` is used for numerical computations.
 
 ## Consequences
@@ -79,7 +79,6 @@ theoretical statements (Theorem 3.9, uniqueness). The computable version
 
 ## References
 
-- Paper §4, Def. 4.7.
 - `Strata/Canonical.lean` (literal `κ`).
 - `Strata/Canonical/Computable.lean` (computable `κComputable`).
 - `Strata/Instances/JAM/Instances.lean` (`allElems`).

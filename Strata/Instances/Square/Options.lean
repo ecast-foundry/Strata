@@ -22,7 +22,7 @@ input): two atoms on **adjacent** or on **diagonal** corners, planar
 
 - `card_*`: the values of `q`.
 - **`diag_not_adj`**: the adjacent and diagonal planar rows have the same
-  multiset of tokens but lie in different orbits: Theorem 3.10 fails on a
+  multiset of tokens but lie in different orbits: the Column Theorem fails on a
   concrete row (cf. `square_cols_not_complete`). Under `S₄` they would be
   one orbit; under `D₄` "adjacent" and "diagonal" are distinct
   configurations.
@@ -35,7 +35,6 @@ input): two atoms on **adjacent** or on **diagonal** corners, planar
 
 ## References
 
-- Paper §3 `subsec:further-instances`.
 -/
 
 @[expose] public section
@@ -93,7 +92,7 @@ theorem card_diagB : (Finset.univ.filter (· ∈ diagB)).card = 4 :=
 /-- A plain row as a row of the planar square spec. -/
 def sqRow (w : Fin 4 → Token Unit) : (sqPlanar Unit).toSpec.Row := w
 
-/-- **Theorem 3.10 fails on a concrete row**: the diagonal row
+/-- **The Column Theorem fails on a concrete row**: the diagonal row
 `[+j, 0, +j, 0]` has the same tokens as the adjacent row `[+j, +j, 0, 0]`
 but is not in its orbit. -/
 theorem diag_not_adj :

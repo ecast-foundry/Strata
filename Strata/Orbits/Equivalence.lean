@@ -45,8 +45,6 @@ when working with orbits.
 
 ## References
 
-- Paper §4, Definition 4.1 (the equivalence relation `~`).
-- Paper §4, Lemma 4.2 (the relation is an equivalence).
 - [ADR-0001](../../docs/adr/0001-use-bool-for-jamk.md): `K = Bool` in the
   JAM instance.
 - [ADR-0002](../../docs/adr/0002-planar-buckled-distinction.md): the

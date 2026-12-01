@@ -5,7 +5,7 @@ Accepted
 
 ## Context
 
-The numerical validation of Theorem 5.7 (`numOrbitsPL n`) enumerates
+The numerical validation of the Closed-Form Theorem (`numOrbitsPL n`) enumerates
 `3^n` PL chains, applies `κJAM` to each, and counts the distinct results.
 The implementation uses `List.dedup` on `List (Token Unit)`:
 
@@ -65,7 +65,7 @@ Now `dedup` operates on `List ℕ`, which uses `DecidableEq ℕ` (native in
 
 ### Positive
 
-- `native_decide` works for `numOrbitsPL n` for all `n = 2..8` (Theorem 5.7).
+- `native_decide` works for `numOrbitsPL n` for all `n = 2..8` (the Closed-Form Theorem).
 - The encoding `tokenUnitRank` is a bijection between `Token Unit` and
   `Fin 5`, so `chainToNatList` is injective on chains. This preserves the
   semantics of `dedup`.
@@ -89,11 +89,10 @@ Now `dedup` operates on `List ℕ`, which uses `DecidableEq ℕ` (native in
 
 ## References
 
-- Paper §5, Theorem 5.7.
 - `Strata/Instances/JAM/ClosedForms.lean` (implementation).
 - Related: [ADR-0001](0001-use-bool-for-jamk.md),
   [ADR-0006](0006-local-abbrev-for-native-decide.md).
 
 ## Changelog
 
-- 2026-12-01: superseded. The `native_decide` enumeration of PL orbits (`numOrbitsPL`, `chainToNatList`, `allFuns`) was removed: the number of configurations is a corollary of Theorem 5.7 for every `n` (`numOrbits_*`, `Instances/JAM/ClosedForms.lean`). `tokenUnitRank` stays: it defines the order on `Token Unit`.
+- 2026-12-01: superseded. The `native_decide` enumeration of PL orbits (`numOrbitsPL`, `chainToNatList`, `allFuns`) was removed: the number of configurations is a corollary of the Closed-Form Theorem for every `n` (`numOrbits_*`, `Instances/JAM/ClosedForms.lean`). `tokenUnitRank` stays: it defines the order on `Token Unit`.

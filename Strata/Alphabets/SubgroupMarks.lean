@@ -7,7 +7,7 @@ public import Strata.Framework.FixedPoints
 /-!
 # Marks of subgroups on chains
 
-The marks of a subgroup `H ≤ G` on the valid chains (the input of Lemma 4.5)
+The marks of a subgroup `H ≤ G` on the valid chains (the input of the Marks Lemma)
 reduce to marks on single rows in the two situations that occur when the
 layer group acts by "keep" or "reverse":
 
@@ -43,7 +43,6 @@ from the layers to the `H₁`-fixed rows intertwining the reversal with
 
 ## References
 
-- Paper §5.2 (`tab:marks-k2`), Prop. 5.10 (`prop:bplbu`), Lemma 4.5.
 -/
 
 @[expose] public section

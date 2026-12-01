@@ -4,9 +4,9 @@ public import Strata.Instances.JAM.Canonical
 public import Strata.Framework.Columns
 
 /-!
-# JAM column multisets: Theorem 3.10 as a corollary of the framework
+# JAM column multisets: the Column Theorem as a corollary of the framework
 
-The paper's Theorem 3.10 (`thm:colms`) for JAM, in its original form
+The Column Theorem for JAM, in its original form
 
   `a ~ b ↔ cols a = cols b ∨ cols a = cols (v • b)`,
 
@@ -15,12 +15,11 @@ using that JAM is fully symmetric and that `K = ℤ/2 = {1, v}`.
 
 ## Main results
 
-- **`jamEquiv_iff_cols`**: Theorem 3.10 for JAM, for planar and buckled
+- **`jamEquiv_iff_cols`**: the Column Theorem for JAM, for planar and buckled
   options and any token alphabet with decidable equality.
 
 ## References
 
-- Paper §4, Thm 3.10 (`thm:colms`).
 - [ADR-0015](../../../docs/adr/0015-columnar-spec-general-site-group.md).
 -/
 
@@ -32,7 +31,7 @@ open Strata Strata.Framework Strata.Framework.ColumnarSpec
 
 variable {Atom : Type} {o : OptionType} {k : ℕ} [DecidableEq Atom]
 
-/-- **Theorem 3.10 for JAM**, from the framework: two chains are
+/-- **The Column Theorem for JAM**, from the framework: two chains are
 `JamEquiv` iff they have the same column multiset, or the first has the
 column multiset of `v` applied to the second. -/
 theorem jamEquiv_iff_cols (a b : (jamSpec Atom o).Chain k) :

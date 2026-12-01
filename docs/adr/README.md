@@ -1,7 +1,7 @@
 # Architecture Decision Records
 
 This directory contains the Architecture Decision Records (ADRs) for the
-Columnar G-Sets formalization. Each ADR documents a non-trivial design
+Strata formalization. Each ADR documents a non-trivial design
 decision, following the format proposed by Michael Nygard (2011).
 
 ## Convention
@@ -30,7 +30,7 @@ decision, following the format proposed by Michael Nygard (2011).
 | [0007](0007-list-perm-equiv-contribution.md) | `ListPermEquiv` (original contribution) | Accepted |
 | [0008](0008-chain-to-nat-list.md) | `chainToNatList` for `native_decide` | Accepted |
 | [0009](0009-element-classes-explicit.md) | Explicit **element** conjugacy classes as `Finset` literals | Accepted |
-| [0010](0010-marks-tab-fixed.md) | Marks table (`tab:fixed`) verified numerically | Accepted |
+| [0010](0010-marks-tab-fixed.md) | Fixed-Point Table verified numerically | Accepted |
 | [0011](0011-burnside-numerical-vs-algebraic.md) | Burnside numerical vs algebraic | Accepted |
 | [0012](0012-legacy-migration-pending.md) | Legacy files migration pending | Accepted, implemented 2026-12-01 |
 | [0013](0013-namespace-conventions.md) | Namespace conventions | Accepted |

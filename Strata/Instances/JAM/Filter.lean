@@ -7,11 +7,10 @@ public import Strata.Instances.JAM.Extended
 # The canonical filter on JAM chains
 
 Applied to the list of **all** valid `n`-layer chains of an option, the
-canonical filter (`Framework/Filter.lean`, paper `alg:filter`) keeps one
+canonical filter (`Framework/Filter.lean`) keeps one
 chain per equivalence class, and therefore returns exactly the number of
-inequivalent configurations given by the closed forms of Theorem 5.7.
-This ties together the two halves of the paper: the canonical filter
-(§4, §7) and the Burnside enumeration (§5).
+inequivalent configurations given by the closed forms of the Closed-Form Theorem.
+This ties together the canonical filter and the Burnside enumeration.
 
 Any linear order on the tokens can be used (`[LinearOrder (Token Atom)]`):
 the filter's output depends on the order, its size does not.
@@ -24,7 +23,6 @@ the filter's output depends on the order, its size does not.
 
 ## References
 
-- Paper §7, `thm:correct`, Thm 5.7 (`thm:closed`).
 -/
 
 @[expose] public section

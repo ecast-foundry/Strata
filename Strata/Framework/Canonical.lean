@@ -7,7 +7,7 @@ public import Mathlib.Data.Finset.Lattice.Fold
 /-!
 # Canonical: the canonical representative `κ` for any finite group action
 
-This module proves the paper's Theorem 3.9 (`thm:uniqueness`) in full
+This module proves the Canonical Form Theorem in full
 generality: for **any** finite group `G` acting on a linearly ordered type
 `X`, the minimum of the orbit, `κ G a`, is a complete invariant of the
 orbit. Nothing here depends on columns, layers or JAM; the framework
@@ -18,14 +18,14 @@ order.
 
 - `κ G a`: the minimum of `{g • a | g ∈ G}`, as `Finset.univ.inf'`.
 - `κList elems a`: a computable version, folding `min` over an explicit
-  list of group elements (paper Def. 4.7, ADR-0004).
+  list of group elements (the definition of `κ`, ADR-0004).
 
 ## Main results
 
 - `κ_le`, `exists_smul_eq_κ`, `κ_mem_orbit`: `κ G a` is in the orbit of
   `a` and below every element of it.
 - `κ_smul`: `κ` is constant on orbits.
-- **`κ_eq_iff`**: `κ G a = κ G b ↔ ∃ g, g • a = b` (Theorem 3.9).
+- **`κ_eq_iff`**: `κ G a = κ G b ↔ ∃ g, g • a = b` (the Canonical Form Theorem).
 - `κ_eq_iff_orbitRel`: the same, stated with Mathlib's `MulAction.orbitRel`.
 - `κ_κ`: `κ` is idempotent (it picks a representative).
 - **`κList_eq_κ`**: if `elems` contains every element of `G`, then
@@ -42,8 +42,6 @@ In a linear order `inf'` is the minimum.
 
 ## References
 
-- Paper §2 `subsec:canonical`; §4 Def. 4.7 (`def:kappa`), Thm 3.9
-  (`thm:uniqueness`).
 - [ADR-0004](../../docs/adr/0004-kappa-computable.md),
   [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md).
 - Replaced the legacy JAM-only `Canonical.lean` (removed, ADR-0012).
@@ -56,7 +54,7 @@ namespace Strata.Framework
 variable (G : Type*) {X : Type*} [Group G] [Fintype G] [MulAction G X] [LinearOrder X]
 
 /-- **The canonical representative**: the minimum of the orbit of `a`
-under `G` (paper Def. 4.7). -/
+under `G` (the definition of `κ`). -/
 def κ (a : X) : X :=
   Finset.univ.inf' Finset.univ_nonempty (fun g : G => g • a)
 
@@ -92,7 +90,7 @@ lemma κ_smul (g : G) (a : X) : κ G (g • a) = κ G a := by
     rw [← hh, smul_smul]
     exact κ_le _ _
 
-/-- **Theorem 3.9 (uniqueness of the canonical form)**: two elements have
+/-- **The Canonical Form Theorem (uniqueness of the canonical form)**: two elements have
 the same canonical representative if and only if they are in the same
 orbit. -/
 theorem κ_eq_iff (a b : X) : κ G a = κ G b ↔ ∃ g : G, g • a = b := by
@@ -105,7 +103,7 @@ theorem κ_eq_iff (a b : X) : κ G a = κ G b ↔ ∃ g : G, g • a = b := by
   · rintro ⟨g, rfl⟩
     exact (κ_smul g a).symm
 
-/-- Theorem 3.9, stated with Mathlib's orbit relation. -/
+/-- The Canonical Form Theorem, stated with Mathlib's orbit relation. -/
 theorem κ_eq_iff_orbitRel (a b : X) :
     κ G a = κ G b ↔ MulAction.orbitRel G X a b := by
   rw [MulAction.orbitRel_apply, κ_eq_iff, MulAction.mem_orbit_iff]

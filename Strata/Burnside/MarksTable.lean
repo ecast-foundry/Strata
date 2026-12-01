@@ -8,13 +8,12 @@ public import Mathlib.Tactic
 /-!
 # MarksTable: the 10×10 table of marks of `G = S₃ × ℤ/2`
 
-This module formalizes the paper's `App. tab:marks`: the table of marks
+This module formalizes the table of marks
 `M(G) = (β_{G/U_i}(U_j))_{i,j}` of the JAM group, where
 `β_{G/U_i}(U_j) = |Fix_{G/U_i}(U_j)|` is the number of cosets of `U_i`
 fixed by every element of `U_j`.
 
-The subgroups `U_1, ..., U_10` are those of `Burnside/SubgroupClasses.lean`
-(paper `tab:subgroups`). The table entries are computed via Pfeiffer's
+The subgroups `U_1, ..., U_10` are those of `Burnside/SubgroupClasses.lean`. The table entries are computed via Pfeiffer's
 formula, which for this group takes a particularly clean form.
 
 ## Main definitions
@@ -26,12 +25,12 @@ formula, which for this group takes a particularly clean form.
   every element of `V`.
 - `subgroupOf i`: the `i`-th subgroup representative `U_{i+1}`.
 - `marksTable i j`: the `(i,j)`-entry of `M(G)`, computed.
-- `expectedMarks i j`: the `(i,j)`-entry of `M(G)`, from the paper.
+- `expectedMarks i j`: the `(i,j)`-entry of `M(G)`, stated explicitly.
 
 ## Main results
 
-- `marksTable_eq_expected`: the computed table matches the paper's
-  `App. tab:marks` exactly (verified by `native_decide`).
+- `marksTable_eq_expected`: the computed table matches the expected
+  table exactly (checked by the kernel).
 
 ## Implementation notes
 
@@ -44,7 +43,7 @@ directly implements `β_{G/U}(V) = |{C ∈ G/U : ∀ v ∈ V, v·C = C}|`.
 readability; it is a function `Fin 10 → Fin 10 → ℕ`, applied as `M i j`.
 
 **Pfeiffer's multiplicity factor** affects exactly the entries
-`(3,1), (4,1), (6,1), (6,2)` of the table (1-indexed, as in the paper;
+`(3,1), (4,1), (6,1), (6,2)` of the table (1-indexed;
 `(2,0), (3,0), (5,0), (5,1)` 0-indexed). These are the entries where the
 subgroup `U_j` lies in every conjugate of `U_i`; the multiplicity factor
 `|{U_i^g : g ∈ G, U_j ≤ U_i^g}|` is then > 1 (equal to 3 for all four
@@ -52,10 +51,6 @@ cases).
 
 ## References
 
-- Paper `App. tab:marks` (the table of marks).
-- Paper §5.2, `prop:tables` (Pfeiffer's formula and the table).
-- Paper §5.2, `rem:burnside-matrix-row-sums` (Burnside matrix and row
-  sums).
 - [ADR-0014](../../docs/adr/0014-subgroup-classes-burnside-ring.md): the
   10 subgroup classes.
 - Related: `Burnside/SubgroupClasses.lean` (`U1..U10`).
@@ -98,9 +93,9 @@ def mark (U V : Finset GZ2) : ℕ :=
 def marksTable (i j : Fin 10) : ℕ :=
   mark (subgroupOf i) (subgroupOf j)
 
-/-! ## The expected table (paper `App. tab:marks`) -/
+/-! ## The expected table -/
 
-/-- The expected table of marks, as in the paper's `App. tab:marks`.
+/-- The expected table of marks, as in the `table of marks`.
 
 Rows are indexed by the subgroup `U_i` (the transitive `G`-set `G/U_i`);
 columns by `U_j` (the subgroup tested for fixed points). -/
@@ -129,7 +124,7 @@ theorem maskMark_eq_expected : ∀ i j,
     gz2Model.maskMark (subgroupMask i) (subgroupMask j) = expectedMarks i j := by
   decide +kernel
 
-/-- **The computed table of marks matches the paper's `App. tab:marks`**:
+/-- **The computed table of marks matches the `table of marks`**:
 the mark is counted on the group (`cosetMark_decode`) and the 100 entries
 are checked by the kernel on the Cayley model. -/
 theorem marksTable_eq_expected : marksTable = expectedMarks := by
@@ -139,14 +134,14 @@ theorem marksTable_eq_expected : marksTable = expectedMarks := by
 
 /-! ## Sanity checks -/
 
-/-- The first column is `|G : U_i|` (paper `tab:subgroups`, column
-"Index"), as predicted by the mark formula for `U_j = U_1 = {e}`. -/
+/-- The first column is `|G : U_i|` (column "Index" of the table of
+subgroup classes), as predicted by the mark formula for `U_j = U_1 = {e}`. -/
 theorem marksTable_col0 : ∀ i : Fin 10, marksTable i 0 = 12 / (subgroupOf i).card := by
   rw [marksTable_eq_expected]
   decide +kernel
 
-/-- The diagonal is `|N_G(U_i) : U_i|` (paper `tab:subgroups`, column
-`|N_G|` divided by "Order"), as predicted by Pfeiffer's formula. -/
+/-- The diagonal is `|N_G(U_i) : U_i|` (`|N_G|` divided by the order,
+in the table of subgroup classes), as predicted by Pfeiffer's formula. -/
 theorem marksTable_diag :
     ∀ i : Fin 10, marksTable i i = expectedMarks i i := by
   rw [marksTable_eq_expected]

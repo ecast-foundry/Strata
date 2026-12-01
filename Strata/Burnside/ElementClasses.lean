@@ -7,15 +7,15 @@ public import Mathlib.Tactic
 /-!
 # ElementClasses: the 6 conjugacy classes of elements of `G = S₃ × ℤ/2`
 
-This module formalizes the paper's Lemma 5.2 (`lem:subgroups`): the
+This module formalizes the Subgroup Classification: the
 12-element group `G = S₃ × ℤ/2` has exactly 6 conjugacy classes, with
 sizes 1, 1, 3, 3, 2, 2 (summing to 12).
 
 ## Main definitions
 
 - `GZ2 := Equiv.Perm (Fin 3) × Multiplicative (ZMod 2)`: the abstract
-  group `G` (using `ZMod 2`, not `Bool`, for compatibility with the
-  paper's notation and with the `Multiplicative` machinery).
+  group `G` (using `ZMod 2`, not `Bool`, for its cleaner notation
+  and the `Multiplicative` machinery).
 - `pId, pSwap01, pSwap02, pSwap12, pCyc, pCycInv`: the 6 permutations of
   `Fin 3` used as representatives.
 - `repE, repV, repTau, repTauV, repOmega, repOmegaV`: the 6 conjugacy
@@ -47,7 +47,7 @@ kernel** (`decide`); until 2026-12-01 some used `native_decide`, which
 needed an executable target with interpreter support (ADR-0005).
 
 **The distinction between `GZ2` and `JAMP × JAMK`**: `GZ2` uses
-`Multiplicative (ZMod 2)` because the paper's notation is cleaner with
+`Multiplicative (ZMod 2)` because the notation is cleaner with
 `ℤ/2`, and because the `MulAction` of `ZMod 2` on `Fin 3` is not needed
 here (we only need the group structure, not the action). The computational
 side (`Burnside/Marks.lean`, `Burnside/Enumeration.lean`) uses
@@ -64,9 +64,6 @@ handle (see ADR-0001).
 
 ## References
 
-- Paper §5, Lemma 5.2 (`lem:subgroups`: classification of conjugacy
-  classes).
-- Paper §5, Table 2 (the 6 classes with sizes and orders).
 - [ADR-0001](../../../docs/adr/0001-use-bool-for-jamk.md): the
   `JAMK = Bool` decision, which is *not* used in this file.
 - [ADR-0009](../../../docs/adr/0009-subgroup-classes-explicit.md): the

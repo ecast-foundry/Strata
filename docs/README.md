@@ -1,18 +1,13 @@
 # Documentation
 
-This directory contains the architectural documentation for the
-Columnar G-Sets formalization.
+Architectural documentation for Strata.
 
 ## Contents
 
 - [`adr/`](adr/): Architecture Decision Records. See [`adr/README.md`](adr/README.md)
   for the index and conventions.
-- [`architecture.md`](architecture.md): overview of the layered
-  structure of the codebase (`Core/` → `Orbits/` → `Canonical/` →
-  `Instances/JAM/` → `Burnside/`).
+- [`ROADMAP.md`](ROADMAP.md): what is formalized, the work log by area, and
+  known gotchas.
 
-## For contributors
-
-- For build instructions, see [`../CONTRIBUTING.md`](../CONTRIBUTING.md).
-- For Lean coding conventions, see [`../STYLE.md`](../STYLE.md).
-- For the high-level overview of the project, see [`../README.md`](../README.md).
+For the overview of the project and the build commands, see
+[`../README.md`](../README.md).

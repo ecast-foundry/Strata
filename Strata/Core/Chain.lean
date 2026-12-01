@@ -40,7 +40,6 @@ explicit `funext` and eliminating `Chain.ext`.
 
 ## References
 
-- Paper §3, Definition 3.1 (the `k × r` array of layer descriptors).
 - [ADR-0002](../../docs/adr/0002-planar-buckled-distinction.md): the
   planar/buckled distinction is handled in `Instances/JAM/`, not here;
   `Chain A r k` is `OptionType`-free.

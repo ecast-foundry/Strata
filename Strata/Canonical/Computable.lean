@@ -9,7 +9,7 @@ public import Mathlib.Tactic
 # Computable: a computable version of the canonical representative `κ`
 
 This module defines `κComputable`, a **computable** version of the canonical
-representative `κ` (paper §4, Def. 4.7), which is the minimum of the orbit
+representative `κ`, which is the minimum of the orbit
 under the lexicographic order `chainLexLe`.
 
 The literal `κ` (defined in `Framework/Canonical.lean` as a minimum) is
@@ -44,12 +44,11 @@ minimum of `{g • a : g ∈ elems} ∪ {a}`.
 The correctness of `κComputable` (i.e., that it equals the literal `κ`
 when `elems` enumerates all of `P × K`) is a separate lemma, planned for
 a future iteration. No proof in the project depends on it: until
-2026-12-01 the numerical checks of §5 ran `κComputable allElems` under
-`native_decide`; they are now corollaries of Theorem 5.7.
+2026-12-01 the numerical checks ran `κComputable allElems` under
+`native_decide`; they are now corollaries of the Closed-Form Theorem.
 
 ## References
 
-- Paper §4, Def. 4.7 (`κ` as the minimum of the orbit).
 - [ADR-0004](../../docs/adr/0004-kappa-computable.md): rationale for the
   `foldr`-based implementation and the equality with the literal `κ`.
 - [ADR-0003](../../docs/adr/0003-chain-lexicographic-order.md): the order

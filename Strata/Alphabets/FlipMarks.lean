@@ -19,7 +19,7 @@ statements about chains for every number of layers:
   stack must be fixed by `g`).
 - **Isomorphic for even `n`**: if every non-identity element that keeps
   the layers fixes no row of either system and `|R| = |R'|`, then all marks
-  coincide for even `n` (layers pair up), and Lemma 4.5 gives an
+  coincide for even `n` (layers pair up), and the Marks Lemma gives an
   isomorphism. This is the mechanism of the BPL/BU dichotomy
   (`Instances/JAM/Dichotomy.lean`), here for any flip spec.
 
@@ -35,7 +35,6 @@ statements about chains for every number of layers:
 
 ## References
 
-- Paper Prop. 5.10 (`prop:bplbu`), Lemma 4.5.
 -/
 
 @[expose] public section

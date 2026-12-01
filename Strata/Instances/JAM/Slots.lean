@@ -6,7 +6,7 @@ public import Strata.Instances.JAM.Spec
 /-!
 # The JAM alphabet is derived from a slot model
 
-The extended JAM token alphabet (paper `def:extended`) is the configuration
+The extended JAM token alphabet is the configuration
 space of the slot model with three slots per site,
 
 - `up` (`+`, above the plane), `mid` (`0`, in the plane), `down` (`−`, below),
@@ -40,8 +40,6 @@ the slot model (Theorem A of the theory of alphabets, for JAM).
 
 ## References
 
-- Paper §6, `def:extended`; §3, `rem:buckled`.
-- Local notes `teoria-alfabetos.md` (Theorem A).
 -/
 
 @[expose] public section

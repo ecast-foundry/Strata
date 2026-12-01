@@ -33,8 +33,6 @@ matter and the classes become `P`-orbits of token tuples.
 
 ## References
 
-- Paper Table 1 (the four binary options).
-- Local notes `teoria-alfabetos.md` (Theorem B).
 -/
 
 @[expose] public section

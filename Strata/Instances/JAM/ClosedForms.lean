@@ -3,11 +3,11 @@ module
 public import Strata.Instances.JAM.Enumeration
 
 /-!
-# ClosedForms: the number of configurations of Theorem 5.7
+# ClosedForms: the number of configurations of the Closed-Form Theorem
 
 The number of inequivalent `n`-layer configurations of each binary option
 is its closed form divided by `12` (`numOrbits_*`, for every `n ≥ 2`), a
-corollary of Theorem 5.7 (`card_orbits_*`, Burnside's lemma on the formal
+corollary of the Closed-Form Theorem (`card_orbits_*`, Burnside's lemma on the formal
 model). The values for `n = 2, …, 8` are `numOrbits_values`:
 
 | `n` | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
@@ -21,11 +21,10 @@ model). The values for `n = 2, …, 8` are `numOrbits_values`:
 Until 2026-12-01 this module counted the PL values for `n = 2, …, 8` with
 `native_decide`, running the canonical filter `κComputable` over the `3ⁿ`
 chains of a separate enumeration (`allFuns`, `chainToNatList`; ADR-0004,
-ADR-0008). They are now corollaries of Theorem 5.7.
+ADR-0008). They are now corollaries of the Closed-Form Theorem.
 
 ## References
 
-- Paper §5, Theorem 5.7 (`thm:closed`).
 - `Instances/JAM/Enumeration.lean` (`card_orbits_*`),
   `Burnside/Enumeration.lean` (the closed forms).
 -/

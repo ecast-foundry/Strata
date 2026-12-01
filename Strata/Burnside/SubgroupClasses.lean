@@ -7,8 +7,7 @@ public import Mathlib.Tactic
 /-!
 # SubgroupClasses: the 10 conjugacy classes of subgroups of `G = S₃ × ℤ/2`
 
-This module formalizes the paper's `lem:subgroups` and `tab:subgroups`
-(§5.1–5.2): the group `G = S₃ × ℤ/2` has exactly **10 conjugacy classes
+This module formalizes the subgroup classes of `G`: the group `G = S₃ × ℤ/2` has exactly **10 conjugacy classes
 of subgroups**, with orders `1, 2, 2, 2, 3, 4, 6, 6, 6, 12` and class
 sizes `1, 1, 3, 3, 1, 3, 1, 1, 1, 1` (summing to `16`, the total number
 of subgroups of `G`).
@@ -16,7 +15,7 @@ of subgroups of `G`).
 These are **distinct from** the 6 conjugacy classes of *elements* of `G`
 (handled in `ElementClasses.lean`, ADR-0009), which are the input to
 Burnside's lemma. The subgroup classes are the input to the Burnside
-ring and the table of marks (paper §5.1–5.2). See ADR-0014.
+ring and the table of marks. See ADR-0014.
 
 ## Main definitions
 
@@ -33,9 +32,9 @@ ring and the table of marks (paper §5.1–5.2). See ADR-0014.
 - `card_U1 = 1`, `card_U2 = 2`, ..., `card_U10 = 12`: the orders of the
   subgroups.
 - `card_C1 = 1`, `card_C2 = 1`, `card_C3 = 3`, ..., `card_C10 = 1`:
-  the class sizes (paper `tab:subgroups`).
+  the class sizes.
 - `sum_card_subgroup_classes = 16`: the total number of subgroups of
-  `G` (paper `tab:subgroups`).
+  `G`.
 - `subgroup_classes_pairwise_disjoint`: the 10 classes are pairwise
   disjoint (case analysis + `decide +kernel`).
 - `card_union_subgroup_classes = 16`: the union covers exactly the 16
@@ -66,7 +65,6 @@ collision.
 
 ## References
 
-- Paper §5, Lemma 5.2 (`lem:subgroups`) and Table 3 (`tab:subgroups`).
 - [ADR-0014](../../docs/adr/0014-subgroup-classes-burnside-ring.md).
 - [ADR-0009](../../docs/adr/0009-element-classes-explicit.md): the
   **element** classes (distinct from the subgroup classes here).
@@ -134,7 +132,7 @@ def U10 : Finset GZ2 :=
   {repE, repV, repTau, repTauV, pSwap02_1, pSwap12_1,
    pSwap02_v, pSwap12_v, repOmega, pCycInv_1, repOmegaV, pCycInv_v}
 
-/-! ## Subgroup orders (paper `tab:subgroups`, column "Order") -/
+/-! ## Subgroup orders (column "Order") -/
 
 lemma card_U1 : U1.card = 1 := by decide
 lemma card_U2 : U2.card = 2 := by decide
@@ -184,7 +182,7 @@ def C9 : Finset (Finset GZ2) := {U9}
 /-- `C10 = {U10}`: the whole group is normal. -/
 def C10 : Finset (Finset GZ2) := {U10}
 
-/-! ## Class sizes (paper `tab:subgroups`, column "Class size") -/
+/-! ## Class sizes (column "Class size") -/
 
 lemma card_C1 : C1.card = 1 := by decide
 lemma card_C2 : C2.card = 1 := by decide
@@ -209,7 +207,7 @@ lemma card_allSubgroupClasses : allSubgroupClasses.card = 10 := by decide
 /-! ## Verification: class sizes, disjointness, totality -/
 
 /-- The 10 class sizes sum to `16`, the total number of subgroups of
-`S₃ × ℤ/2` (paper `tab:subgroups`). This is arithmetic: it does not by
+`S₃ × ℤ/2`. This is arithmetic: it does not by
 itself prove disjointness. See `subgroup_classes_pairwise_disjoint`. -/
 lemma sum_card_subgroup_classes :
     C1.card + C2.card + C3.card + C4.card + C5.card +
@@ -234,8 +232,7 @@ lemma subgroup_classes_pairwise_disjoint :
     | exact absurd rfl hne
     | decide +kernel
 
-/-- **The union of the 10 classes covers exactly `16` subgroups** (paper
-`tab:subgroups`). Combined with `subgroup_classes_pairwise_disjoint`,
+/-- **The union of the 10 classes covers exactly `16` subgroups**. Combined with `subgroup_classes_pairwise_disjoint`,
 this says the 10 classes partition the 16 subgroups of `G`. -/
 lemma card_union_subgroup_classes :
     (C1 ∪ C2 ∪ C3 ∪ C4 ∪ C5 ∪ C6 ∪ C7 ∪ C8 ∪ C9 ∪ C10).card = 16 := by

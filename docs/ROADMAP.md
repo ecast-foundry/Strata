@@ -1,61 +1,56 @@
 # ROADMAP — Strata
 
-Living document. Last updated: 2026-11-15.
+Living document. Last updated: 2026-12-01.
 
 ## Context
 
-- Solo project, no collaborators, no remote.
-- The formalization is **in progress**, not finished. The paper
-  (`CG-Sets.tex`) describes more than what is currently formalized.
-- Current scope: the enumerative side of the paper (§3–§4 + §5.3
-  numerical) plus the 10 subgroup classes of the Burnside ring (§5.1–5.2,
-  first milestone). The algebraic side (§5.1–5.2 table of marks, §5.4
-  USCI-CF) is **not yet formalized**.
-- `.github/workflows/` files exist from initial commit but never run
-  (no remote). They are speculative.
+- Solo project. Public repository: https://github.com/ecast-foundry/Strata.
+- The CI (`.github/workflows/lean_action_ci.yml`) builds the library and
+  publishes the API documentation to GitHub Pages.
 
-## What is currently closed
+## What is closed
 
-| Paper result | File | Status |
+| Result | File | Status |
 |---|---|---|
-| §3, Def. 3.2 (G = S₃ × ℤ/2, \|G\| = 12) | `Instances/JAM/Spec.lean`, `Instances/JAM/Enumeration.lean` (`card_Gs`) | ✅ |
-| §3, Lemma 3.2 (G ≅ S₃ × ℤ/2) | `Instances/JAM/Canonical.lean` (`Gs`) | ✅ |
-| §4, Lemma 4.2 (~ is equivalence) | `Orbits/Equivalence.lean`; `JamEquiv` in `Instances/JAM/Canonical.lean` | ✅ |
-| §4, Thm 3.9 (κ uniqueness) | `Framework/Canonical.lean` (`κ_eq_iff`), `Instances/JAM/Canonical.lean` | ✅ |
-| §4, Thm 3.10 (column multisets) | `Framework/Columns.lean`, `Instances/JAM/Columns.lean` (`jamEquiv_iff_cols`) | ✅ |
-| §4, Thm 3.11 (κ optimal, structural) | `Framework/Product.lean`, `Instances/JAM/Canonical.lean` (`κ_eq_min_κP`) | ✅ |
-| `List.Perm → Equiv.Perm (Fin 3)` bridge | `ListPermEquiv.lean` (original contribution) | ✅ |
-| §5.3, Thm 5.7 (PL closed form, n = 2..8) | `Instances/JAM/ClosedForms.lean` (`numOrbitsPL`) | ✅ **numerical only** |
-| §5.3, Thm 5.7 (BPL/BU/BBU closed forms, n ≤ 7) | `Burnside/Enumeration.lean` | ✅ **numerical only** |
-| §5.3, `tab:fixed` (marks of 6 element classes) | `Burnside/Marks.lean` | ✅ **numerical only** |
-| §5.3, 6 conjugacy classes of **elements** of G | `Burnside/ElementClasses.lean` | ✅ |
-| §5.1–5.2, 10 conjugacy classes of **subgroups** of G | `Burnside/SubgroupClasses.lean` | ✅ |
+| `G = S₃ × ℤ/2`, `\|G\| = 12` | `Instances/JAM/Spec.lean`, `Instances/JAM/Enumeration.lean` (`card_Gs`) | DONE |
+| `G ≅ S₃ × ℤ/2` | `Instances/JAM/Canonical.lean` (`Gs`) | DONE |
+| `~` is an equivalence relation | `Orbits/Equivalence.lean`; `JamEquiv` in `Instances/JAM/Canonical.lean` | DONE |
+| Canonical Form Theorem (`κ` uniqueness) | `Framework/Canonical.lean` (`κ_eq_iff`), `Instances/JAM/Canonical.lean` | DONE |
+| Column Theorem (column multisets) | `Framework/Columns.lean`, `Instances/JAM/Columns.lean` (`jamEquiv_iff_cols`) | DONE |
+| Product Theorem (`κ` optimal, structural) | `Framework/Product.lean`, `Instances/JAM/Canonical.lean` (`κ_eq_min_κP`) | DONE |
+| `List.Perm → Equiv.Perm (Fin 3)` bridge | `Framework/ListPermEquiv.lean` | DONE |
+| Closed-Form Theorem, every `n ≥ 2`, 8 options | `Instances/JAM/Enumeration.lean`, `Instances/JAM/Extended.lean` | DONE |
+| Fixed-Point Table, every `n` | `Burnside/Marks.lean` | DONE |
+| 6 conjugacy classes of **elements** of `G` | `Burnside/ElementClasses.lean` | DONE |
+| 10 conjugacy classes of **subgroups** of `G` | `Burnside/SubgroupClasses.lean` | DONE |
 
-## What is **not** yet formalized (the real work)
+See `README.md` §2 for the names of the results.
+
+## Work log by area
 
 ### A. Algebraic Burnside
 
 **Reduced (2026-11-30):** `Framework/FixedPoints.lean` proves, for every
 columnar spec, `|X/G|·|G| = Σ_g ∏_{cycles O of t} #{w ∈ R | g^|O| • w = w}`
-(`burnside_cycles`). What remains for Thm 5.7 is instance data: the cycle
+(`burnside_cycles`). What remained for the Closed-Form Theorem was instance data: the cycle
 type of `Fin.revPerm` on `Fin n` and the row fixed-point counts per class.
 
-Current `Burnside/Enumeration.lean` verifies `burnsideSum* n =
-closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
-`native_decide` on `Nat`, not a proof.
+Until 2026-12-01, `Burnside/Enumeration.lean` checked `burnsideSum* n =
+closedFormNum* n` numerically for `n = 2..8` with `native_decide`; it is now
+proved for every `n`.
 
-- [x] Theorem 5.7 for **all n ≥ 2**, the four binary options:
+- [x] Closed-Form Theorem for **all n ≥ 2**, the four binary options:
       `Instances/JAM/Enumeration.lean` (`card_orbits_PL/BPL/BU/BBU`),
       stated on the number of orbits itself (`|X_n/G|·12 = closedFormNum* n`).
 - [x] Same for BPL, BU, BBU.
-- [x] Algebraic version of `tab:fixed` for arbitrary `n`:
+- [x] Algebraic version of the Fixed-Point Table for arbitrary `n`:
       `card_fixed_jam` (`|Fix(g)| = aⁿ` or `b^(n/2)·a^(n%2)`, by cycles of
       the layers), with `a`, `b` the fixed rows of `g`, `g²`.
-- [x] Thm 5.7 without `native_decide` (2026-12-01): the row counts are
+- [x] Closed-Form Theorem without `native_decide` (2026-12-01): the row counts are
       computed on the group, `#{fixed rows}·|Stab(b)| = #{x : (x⁻¹gx)•b = b}`
       (`Framework/FixedPoints.lean`, `card_fixed_orbit_mul`; JAM `orbitFix`),
-      and checked by the kernel (`decide +kernel`, ~1 s per profile). Thm
-      5.7 for the eight options and Prop. 5.10 depend only on `propext`,
+      and checked by the kernel (`decide +kernel`, ~1 s per profile). The
+      Closed-Form Theorem for the eight options and the BPL/BU Dichotomy depend only on `propext`,
       `Classical.choice`, `Quot.sound`; `Audit/Axioms.lean` guards it.
       Checking the profiles directly in the kernel (all `|Σ|³` rows) was
       tried and abandoned: minutes for options 7–8 (6859 rows).
@@ -63,7 +58,7 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
       `FlipSpec.orbitFix`, `fixRows_eq_orbitFix`, `profile_eq_orbit`,
       `card_filter_mem_eq_fixRows_one` (`Framework/Flip.lean`). The values
       of `q`, the profiles, the orbit counts for every `n`, the failure of
-      Theorem 3.10 on concrete rows and all (non-)isomorphism results of
+      the Column Theorem on concrete rows and all (non-)isomorphism results of
       `Square/NonIso.lean` and `Rectangle/NonIso.lean` use only the
       standard axioms.
 - [x] JAM marks of `Uᵢ` on `X_n` without `native_decide` (2026-12-01):
@@ -104,7 +99,7 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
       `Chirality`, `VerticalSlots`: plain `decide +kernel`.
       `Audit/Axioms.lean` guards 105 theorems. 
 - [x] **No `native_decide` left** (2026-12-01). The numerical examples are
-      corollaries: `tab:fixed` for every `n` (`Burnside/Marks.lean`,
+      corollaries: the Fixed-Point Table for every `n` (`Burnside/Marks.lean`,
       `card_fixed_*` from `card_fixed_jam` and the profiles of the six
       classes), the Burnside sums equal the closed forms for every `n`
       (`burnsideSum*_eq`, by parity and `ring`), and the number of
@@ -114,9 +109,7 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
       (`applyG'`, `allFuns`, `chainToNatList`, `K = Bool`) were removed.
       `Audit/Axioms.lean` guards 118 theorems.
 
-### B. BPL/BU dichotomy (paper §5, Prop 5.10)
-
-The paper states:
+### B. BPL/BU Dichotomy
 
 > For k ≥ 2, `X_k^BPL` and `X_k^BU` are isomorphic as G-sets iff k is
 > even.
@@ -127,32 +120,32 @@ The paper states:
       `fixed_BPL_eq_BU_even` (equal fixed-point counts of every `g` for
       even `k`).
 - [x] Even case ("if"): `Alphabets/SubgroupMarks.lean` (marks of subgroups
-      on chains) + `Lemma 4.5`; `prop_5_10` (the full dichotomy).
-- [x] The marks argument (`Lemma 4.5`) is available: `Alphabets/Marks.lean`.
+      on chains) + Marks Lemma; `bpl_bu_dichotomy` (the full dichotomy).
+- [x] The marks argument (Marks Lemma) is available: `Alphabets/Marks.lean`.
 
-### C. Extended options 5–8 (paper §6)
+### C. Extended options 5–8
 
 `Instances/JAM/ValidRows.lean` covers options 1–4 (PL, BPL, BU, BBU)
 only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
 
 - [x] Done (2026-11-30), `Instances/JAM/Extended.lean`: rows of options
       5–8 generated by one base row each, `q = 6, 6, 12, 12`, token
-      multisets of `tab:options`, `opt5Rows_sign` (`rem:option-5`),
-      profiles equal to those of BPL, BU, BBU, BBU, and Theorem 5.7 for all
+      multisets of each option, `opt5Rows_sign` (option 5 is sign-invariant),
+      profiles equal to those of BPL, BU, BBU, BBU, and the Closed-Form Theorem for all
       `n ≥ 2` (`card_orbits_opt5` … `card_orbits_opt8`).
 
-### D. The canonical filtering algorithm (paper §7)
+### D. The canonical filtering algorithm
 
 - [x] `Framework/Filter.lean`: `filterByKey` (keep the first element with
       each key), `filterCanonical`; completeness, non-redundancy, sublist;
       same output with the computable key (`κList`) and with the fast key
-      of Thm 3.11; `length_filterCanonical` (one element per orbit).
+      of the Product Theorem; `length_filterCanonical` (one element per orbit).
 - [x] `Instances/JAM/Filter.lean`: on all valid chains, the filter returns
-      the Theorem 5.7 count, for the eight options.
-- [ ] The paper's cost claim (`O(m · |K| · k)`) is not formalized (needs a
-      cost model); correctness is.
+      the Closed-Form count, for the eight options.
+- [ ] The cost bound `O(m · |K| · k)` is not formalized (needs a cost
+      model); correctness is.
 
-### E. USCI-CF and chiral/achiral split (paper §5.4)
+### E. USCI-CF and chiral/achiral split
 
 - [x] Sign-twisted Burnside, in general (any index-2 subgroup):
       `Alphabets/Chirality.lean` (`card_mul_numAchiral`,
@@ -161,16 +154,16 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
       four binary profiles; BPL and BU have the same split for all `n`;
       BBU with odd `n` has no achiral stacking).
 - [x] Homospheric / enantiospheric classification of the 10 subgroup
-      classes (`sphericity`, paper `rem:usci-cf`).
+      classes (`sphericity`).
 - [x] USCI-CF, phase 1: marks of all ten subgroup classes on `X_n` for
       every `n` and every option (`Instances/JAM/ChainMarks.lean`; generic
       `mark_chains_of_rev_all` for odd `n`). Four distinct tables; options
       5 ≅ BPL, 6 ≅ BU, 7 ≅ 8 as `G`-sets for every `n`
       (`Instances/JAM/Isomorphisms.lean`).
 - [x] USCI-CF, phase 2: `mark_map_conj` (marks are conjugation invariant),
-      `exists_equiv_of_marks_reps` (Lemma 4.5 with representatives);
+      `exists_equiv_of_marks_reps` (Marks Lemma with representatives);
       `Instances/JAM/SubgroupClassification.lean`: every subgroup of `G` is
-      conjugate to exactly one `Uᵢ` (completes `lem:subgroups`);
+      conjugate to exactly one `Uᵢ` (Subgroup Classification);
       `exists_equiv_of_tables`; BBU ≅ option 7 for every `n`.
 - [x] USCI-CF, phase 3: `Alphabets/OrbitTypes.lean` (marks add up over
       orbits; orbits with conjugate stabilizers have equal marks);
@@ -179,17 +172,17 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
       `marks_system` (`β_X(Uⱼ) = Σᵢ aᵢ(X) M(G/Uᵢ, Uⱼ)`), and the
       multiplicities for every `n ≥ 2` and the eight options (`usci_*`).
 
-### F. Burnside ring and table of marks (paper §5.1–5.2)
+### F. Burnside ring and table of marks
 
 - [x] Rename `Burnside/SubgroupClasses.lean` → `Burnside/ElementClasses.lean`.
 - [x] New `Burnside/SubgroupClasses.lean`: the 10 conjugacy classes of
-      **subgroups** of `G` (paper `tab:subgroups`). See
+      **subgroups** of `G`. See
       [ADR-0014](../adr/0014-subgroup-classes-burnside-ring.md).
-- [x] Compute the 10×10 table of marks (`paper App. tab:marks`):
+- [x] Compute the 10×10 table of marks:
       `Burnside/MarksTable.lean`, `marksTable_eq_expected` (kernel, on the
       Cayley model since 2026-12-01; the classification is complete:
       `subgroup_classification`).
-- [x] `Lemma 4.5` (classification of finite G-sets by marks), in general:
+- [x] Marks Lemma (classification of finite G-sets by marks), in general:
       `Alphabets/Marks.lean`, `exists_equiv_iff_marks`.
 - [x] Prerequisite for **B** and **E** (both closed).
 
@@ -225,9 +218,9 @@ equivalence; BPL/BU; table of marks).
 - [x] D, first part: `Alphabets/Equivalence.lean` (row-level ⇒ chain-level
       for every `k`; equivariant bijections preserve fixed-point counts)
       and the BPL/BU separation above.
-- [x] D, second part: Lemma 4.5 (`Alphabets/Marks.lean`).
+- [x] D, second part: Marks Lemma (`Alphabets/Marks.lean`).
 - [x] Marks of subgroups on chains (`Alphabets/SubgroupMarks.lean`);
-      Prop. 5.10 complete (`Instances/JAM/Dichotomy.lean`, `prop_5_10`).
+      BPL/BU Dichotomy complete (`Instances/JAM/Dichotomy.lean`, `bpl_bu_dichotomy`).
 - [x] C (minimal alphabet): `Alphabets/Minimal.lean` (syntactic
       congruence `≈`: validity depends only on classes, `≈` is the coarsest
       such relation, compatible with `K`; unused tokens form one class).
@@ -246,14 +239,14 @@ equivalence; BPL/BU; table of marks).
 - [x] `Alphabets/VerticalSlots.lean`: vertical buckling with `2L + 1` heights
       (`L = 1` is JAM), usable with any flip spec.
 - [x] Square cell (`P = D₄` on four corners, vertical buckling):
-      `Instances/Square/Spec.lean` (Theorem 3.10 fails:
+      `Instances/Square/Spec.lean` (the Column Theorem fails:
       `square_not_fullySymmetric`, `square_cols_not_complete`);
       `Instances/Square/Options.lean` (illustrative options: adjacent and
-      diagonal pairs, planar and buckled; `q`, a concrete failure of 3.10,
+      diagonal pairs, planar and buckled; `q`, a concrete failure of the Column Theorem,
       profiles, orbit counts for every `n`).
 - [ ] Physical options for the square cell (need input).
 - [x] Rectangular cell (`P = D₂ = {1, r², sr¹, sr³} ≤ D₄`, `|G| = 8`):
-      `Instances/Rectangle/Spec.lean` (Theorem 3.10 fails),
+      `Instances/Rectangle/Spec.lean` (the Column Theorem fails),
       `Instances/Rectangle/Options.lean` (long edge, short edge, diagonal,
       planar and buckled; `short_not_long`: adjacent pairs split into
       long-edge and short-edge orbits; one profile per family, so equal
@@ -266,7 +259,7 @@ equivalence; BPL/BU; table of marks).
 - [x] Subgroup classes and table of marks of `D₂ × ℤ/2`:
       `Instances/Rectangle/Subgroups.lean`. The group is abelian
       (`≅ (ℤ/2)³`): 16 subgroups in 16 classes (`rect_conj_trivial`),
-      Lemma 4.5 with the 16 representatives, the 16 × 16 table, lower
+      Marks Lemma with the 16 representatives, the 16 × 16 table, lower
       triangular, with the abelian closed form `M(G/Wᵢ, Wⱼ) = 8/|Wᵢ|` if
       `Wⱼ ≤ Wᵢ` else `0` (`rectMarkTable_eq_ite`). Checks in ~5 s.
 - [x] Orbit types of the six rectangular options, for every `n ≥ 2`:
@@ -286,7 +279,7 @@ equivalence; BPL/BU; table of marks).
       `marks_system_of_table`. Same statements (`marks_*`, `usci_*`).
 - [x] Subgroup classes and table of marks of `D₄ × ℤ/2` (order 16):
       `Instances/Square/Subgroups.lean` (35 subgroups in 27 classes,
-      classification and uniqueness, Lemma 4.5 with the 27 representatives,
+      classification and uniqueness, Marks Lemma with the 27 representatives,
       the 27 × 27 table of marks, lower triangular, linked to marks of
       `G`-sets). Builds in ~35 s (two 2¹⁶-subset enumerations, ~12 s each).
 - [x] Adjacent-planar and diagonal-buckled are **not** isomorphic for any
@@ -318,8 +311,8 @@ equivalence; BPL/BU; table of marks).
       implemented 2026-12-01).
 - [x] ADR-0007: aligned with actual implementation.
 - [x] ADR-0009: renamed to `element-classes-explicit`, corrected
-      citation and title (was incorrectly citing `lem:subgroups` for the
-      6 element classes; now cites `tab:fixed`).
+      citation and title (was incorrectly citing the Subgroup Classification for the
+      6 element classes; now cites the Fixed-Point Table).
 - [x] `Basic.lean`: `Token.sign` docstring added.
 - [x] Removed `gitlog.txt`.
 - [x] Warning migration in `Core/Order.lean`: `if_pos` → `ite_eq_left`,
@@ -329,11 +322,9 @@ equivalence; BPL/BU; table of marks).
 
 ## When (and only when) the formalization above is complete
 
-- [ ] Paper: rewrite to match the formalization scope, or extend the
-      formalization to match the paper. Decide when complete.
 - [ ] Resolve `canonJAM` vs `Strata`: different artifacts.
 - [ ] Zenodo DOI (direct upload, no GitHub required).
-- [ ] GitHub repo (activates the speculative `.github/workflows/`).
+- [x] GitHub repo (2026-12-01): https://github.com/ecast-foundry/Strata.
 - [ ] Mathlib PR for the multiset/permutation bridge
       (`Framework/Bridge.lean`, generalizing `ListPermEquiv`).
 - [ ] Theory of alphabets (Theorems A–D): in progress, see §I.
@@ -393,7 +384,6 @@ equivalence; BPL/BU; table of marks).
 - **Build memory**: `tools/build-capped.sh` runs `lake build` under a
   memory cap (8 GB by default), so a runaway build is killed instead of
   freezing the machine.
-- **`.github/workflows/`**: speculative — have never executed.
 
 ## Verification (before each commit)
 

@@ -5,7 +5,7 @@ Accepted
 
 ## Context
 
-The paper (§3, Def. 3.2) distinguishes two classes of JAM options:
+The JAM options fall into two classes of JAM options:
 
 - **Planar-type** (options 1, 2, 5): the `ℤ/2` factor of `G` acts only on the
   layer order (row flip). Tokens are unchanged.
@@ -77,7 +77,6 @@ indexed by `OptionType`: it is `Chain A r k` with `A`, `r`, `k` free. The
 
 ## References
 
-- Paper §3, Definition 3.2.
 - `Strata/Basic.lean` (legacy `Chain`).
 - `Strata/Core/Chain.lean` (general `Chain`).
 - Related: [ADR-0012](0012-legacy-migration-pending.md).

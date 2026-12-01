@@ -19,7 +19,7 @@ case-free proof: equal multisets means equal fiber sizes, and the
 permutation is glued from bijections between corresponding fibers
 (`Equiv.ofFiberEquiv`).
 
-It is the combinatorial core of the paper's Theorem 3.10 (`thm:colms`) for
+It is the combinatorial core of the Column Theorem for
 arbitrary `r`: with `ι = Fin r` and `f, g` the column maps of two chains,
 equal column multisets means that the columns of one chain are a
 rearrangement of the columns of the other.
@@ -34,7 +34,6 @@ rearrangement of the columns of the other.
 
 ## References
 
-- Paper §4, Thm 3.10 (`thm:colms`), `rem:P-general-thmcolms`.
 - [ADR-0007](../../docs/adr/0007-list-perm-equiv-contribution.md) (the
   `r = 3` bridge), [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md).
 - Candidate for upstreaming to Mathlib.

@@ -36,7 +36,6 @@ Whether options with equal counts are isomorphic `G`-sets is settled in
 
 ## References
 
-- Paper §3 `subsec:further-instances`; `Instances/Square/Options.lean`.
 -/
 
 @[expose] public section

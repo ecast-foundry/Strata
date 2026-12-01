@@ -14,7 +14,7 @@ listed below (ordered by size), and it is proved by computation that the
 list is complete and irredundant: every subgroup is conjugate to exactly
 one `Vᵢ`. Their **table of marks** (27 × 27, `M(G/Vᵢ, Vⱼ)`) is computed from
 the model orbits `G/Vᵢ` (subsets of `G` under left translation); it is
-lower triangular with positive diagonal. With these, Lemma 4.5 and the
+lower triangular with positive diagonal. With these, the Marks Lemma and the
 orbit-type decomposition apply to the square cell as they do to JAM.
 
 ## Main results
@@ -22,14 +22,12 @@ orbit-type decomposition apply to the square cell as they do to JAM.
 - `card_subgroups_sq`: 35 subgroups.
 - `sq_subgroup_classification`, `sq_classification_unique`.
 - `sqRep_one`, `sqRep_mul`, `sqRep_inv`: the representatives are subgroups.
-- `exists_equiv_of_tables_sq`: Lemma 4.5 with the 27 representatives.
+- `exists_equiv_of_tables_sq`: the Marks Lemma with the 27 representatives.
 - `sqModelMark_eq`: the table of marks; `sqMarkTable_triangular`.
 - `stabilizer_sqModel`, `mark_sqModel`: the link with marks of `G`-sets.
 
 ## References
 
-- Paper §5.1–5.2 (`lem:subgroups`, `tab:marks` for JAM); the square cell is
-  the paper's `subsec:further-instances`, worked out here.
 -/
 
 @[expose] public section
@@ -266,7 +264,7 @@ theorem sq_classification_unique {i j : Fin 27} {g : GS}
   rw [← mem_map_conj_SqU, h]
   rfl
 
-/-- **Lemma 4.5 for the square cell**: two finite `G`-sets with the same
+/-- **The Marks Lemma for the square cell**: two finite `G`-sets with the same
 marks on `V₀, …, V₂₆` are isomorphic. -/
 theorem exists_equiv_of_tables_sq (X Y : Type) [MulAction GS X] [MulAction GS Y] [Finite X]
     [Finite Y] (h : ∀ i, mark (SqU i) X = mark (SqU i) Y) :

@@ -15,12 +15,12 @@ two levels:
 
 Row level implies chain level for every `k` (`Layered.map_equivariant`,
 `chainsEquiv_of_rowsEquiv`). The converse fails: BPL and BU are not
-row-level equivalent, yet the paper's Proposition 5.10 makes them
+row-level equivalent, yet the BPL/BU Dichotomy makes them
 chain-level equivalent for even `k` (`Instances/JAM/Dichotomy.lean`).
 
 Any equivariant bijection preserves the number of fixed points of every
 group element (`natCard_fixed_eq`): these are the marks of the cyclic
-subgroups, the easy direction of the paper's Lemma 4.5 (a `G`-set is
+subgroups, the easy direction of the Marks Lemma (a `G`-set is
 determined up to isomorphism by its marks). They are the tool to prove
 that two encodings are **not** equivalent.
 
@@ -45,8 +45,6 @@ that two encodings are **not** equivalent.
 
 ## References
 
-- Paper §4, `lem:marks-class` (Lemma 4.5), Prop. 5.10 (`prop:bplbu`).
-- Local notes `teoria-alfabetos.md` (Theorem D).
 -/
 
 @[expose] public section

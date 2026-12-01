@@ -24,7 +24,7 @@ Since `d` keeps the layers, it fixes `0ⁿ = 0` adjacent-planar chains and
 the adjacent side the 2-row fixers are the reflections through edge
 midpoints, which are not conjugate to `d`.
 
-Compare with BPL/BU (`Instances/JAM/Dichotomy.lean`, Prop. 5.10), which are
+Compare with BPL/BU (`Instances/JAM/Dichotomy.lean`, the BPL/BU Dichotomy), which are
 isomorphic for even `n`: here equal counts never give an isomorphism.
 
 ## Main results
@@ -36,8 +36,6 @@ isomorphic for even `n`: here equal counts never give an isomorphism.
 
 ## References
 
-- Paper §3 `subsec:further-instances`, Prop. 5.10 (`prop:bplbu`) for the
-  JAM analogue, Lemma 4.5.
 -/
 
 @[expose] public section

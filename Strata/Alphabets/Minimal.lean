@@ -38,9 +38,6 @@ formal language (Myhill–Nerode).
 
 ## References
 
-- Local notes `teoria-alfabetos.md` (Theorem C).
-- Paper §3, `def:alphabet` (coordinate-consistency and the sub-alphabet
-  `Σ'`, which is the support).
 -/
 
 @[expose] public section

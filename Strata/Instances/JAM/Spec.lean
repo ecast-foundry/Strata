@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Group.TypeTags.Finite
 /-!
 # JAM as a `ColumnarSpec`
 
-This module expresses JAM (paper `subsec:jam-columnar`) as values of the
+This module expresses JAM as values of the
 general framework of `Framework/Spec.lean`, with nothing enumerated by
 hand:
 
@@ -20,7 +20,7 @@ hand:
   order); on the atoms `v ↦ id` (planar options) or `v ↦ Token.sign`
   (buckled options);
 - the valid rows of each binary option are **generated** by one base row
-  (paper Table 1) under `G`, via `RowSystem.generated`.
+  under `G`, via `RowSystem.generated`.
 
 ## Main definitions
 
@@ -39,7 +39,7 @@ hand:
 - `jamSpec_fullySymmetric`: `P = S₃` realizes every permutation of the
   sites.
 - `smul_v_apply`: `v` reverses the layers, and for buckled options also
-  sign-flips the tokens (paper `rem:buckled`).
+  sign-flips the tokens.
 - `plRows_eq`, …, `bbuRows_eq`: the generated row systems are exactly the
   explicit row sets of `ValidRows.lean` (cross-check on the orbit of the
   base row, by the kernel).
@@ -54,11 +54,10 @@ finite-type and decidability instances are therefore given for
 proofs. The `Fintype` instances name Mathlib's (`Equiv.instFintype`,
 `Multiplicative.fintype`), so that `native_decide` can run them (the
 removed legacy `GroupAction.lean` declared copies without IR).
-- `card_plRows`, …: `q = 3, 6, 6, 12` (paper Table 1).
+- `card_plRows`, …: `q = 3, 6, 6, 12` .
 
 ## References
 
-- Paper §3, `subsec:jam-columnar`, Table 1; `rem:buckled`.
 - [ADR-0015](../../../docs/adr/0015-columnar-spec-general-site-group.md).
 - Related: `Instances/JAM/ValidRows.lean` (the explicit row sets, kept as
   a cross-check).
@@ -81,7 +80,7 @@ def signPerm (Atom : Type) : Equiv.Perm (Token Atom) :=
   Function.Involutive.toPerm Token.sign Token.sign_sign
 
 /-- The action of `K = ℤ/2` on tokens: trivial for planar options, the
-sign flip for buckled options (paper `rem:buckled`). -/
+sign flip for buckled options. -/
 def atomAct (Atom : Type) : OptionType → Multiplicative (ZMod 2) →* Equiv.Perm (Token Atom)
   | .planar => 1
   | .buckled => involutionHom (signPerm Atom) (by ext t; exact Token.sign_sign t)
@@ -130,7 +129,7 @@ lemma jamSpec_fullySymmetric (Atom : Type) (o : OptionType) :
   simp [atomAct]
 
 /-- **The action of `v`** on a JAM chain: reverse the layers, and for
-buckled options sign-flip every token (paper `rem:buckled`). -/
+buckled options sign-flip every token. -/
 lemma smul_v_apply (c : (jamSpec Atom o).Chain k) (i : Fin k) (j : Fin 3) :
     (((1, Z2.v) : (jamSpec Atom o).P × (jamSpec Atom o).K) • c).rows i j =
       match o with
@@ -282,7 +281,7 @@ theorem buRows_eq : ∀ w : Fin 3 → Token (Fin 2), w ∈ validRowsBU ↔ jamRo
 theorem bbuRows_eq : ∀ w : Fin 3 → Token (Fin 2), w ∈ validRowsBBU ↔ jamRow (Fin 2) .buckled w ∈ bbuRows :=
   mem_iff_mem_generated_single _ _ (by decide +kernel) (by decide +kernel)
 
-/-! ## The number of valid rows `q` (paper Table 1) -/
+/-! ## The number of valid rows `q` -/
 
 theorem card_plRows : (Finset.univ.filter (· ∈ plRows)).card = 3 :=
   (card_filter_mem_generated_single _).trans (by decide +kernel)

@@ -10,7 +10,7 @@ For seven of the eight canonical options, the syntactic congruence `≈`
 separates every pair of tokens that occur in valid rows. With the generic
 results of `Alphabets/Minimal.lean` (the unused tokens form a single
 class), the minimal alphabet of those options is exactly their
-**support**, the tokens of `tab:options`. The exception is option 7
+**support**, the tokens its rows use. The exception is option 7
 (Janus 1H), whose rule cannot tell the two orientations of the Janus pair
 apart.
 
@@ -51,7 +51,6 @@ contexts.
 
 ## References
 
-- Local notes `teoria-alfabetos.md` (Theorem C); paper `tab:options`.
 -/
 
 @[expose] public section

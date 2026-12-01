@@ -18,8 +18,7 @@ Burnside-ring identity
   `β_X(Uⱼ) = Σᵢ aᵢ(X) · M(G/Uᵢ, Uⱼ)`,
 
 where `aᵢ(X)` is the number of orbits of type `Uᵢ` and `M` is the table of
-marks: the input of the USCI-CF monomial (paper `rem:usci-cf`,
-`rem:orbit-polynomial`).
+marks: the input of the USCI-CF monomial.
 
 ## Main results
 
@@ -35,7 +34,6 @@ marks: the input of the USCI-CF monomial (paper `rem:usci-cf`,
 
 ## References
 
-- Paper §5.1–5.2, `rem:usci-cf`, `rem:orbit-polynomial`.
 -/
 
 @[expose] public section

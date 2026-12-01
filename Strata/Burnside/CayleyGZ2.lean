@@ -36,7 +36,7 @@ open Strata.Framework.SubgroupLattice
 /-! ## The 10 subgroup representatives as a `Fin 10`-indexed family -/
 
 /-- The `i`-th subgroup representative `U_{i+1}` from
-`Burnside/SubgroupClasses.lean` (paper `tab:subgroups`). -/
+`Burnside/SubgroupClasses.lean`. -/
 def subgroupOf : Fin 10 → Finset GZ2
   | ⟨0, _⟩ => U1
   | ⟨1, _⟩ => U2

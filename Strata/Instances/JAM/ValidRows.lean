@@ -9,8 +9,8 @@ public import Mathlib.Tactic
 # ValidRows: valid single-layer rows for the 4 binary JAM options
 
 This module defines the valid single-layer rows for the four binary JAM
-options (PL, BPL, BU, BBU), as specified in the paper's §3 (options 1–4)
-and Appendix A (options 5–8, pending). Each option corresponds to a
+options (PL, BPL, BU, BBU), options 1–4; options 5–8 are in
+`Instances/JAM/Extended.lean`. Each option corresponds to a
 different choice of token alphabet and validity constraint.
 
 ## Main definitions
@@ -31,7 +31,7 @@ different choice of token alphabet and validity constraint.
 
 ## Implementation notes
 
-**The cardinalities** match the paper's `q` values:
+**The cardinalities** match the `q` values:
 - PL: `q = 3` (permutations of `[+0, +j, +j]`).
 - BPL: `q = 6` (permutations of `[+0, +j, +k]`).
 - BU: `q = 6` (permutations of `[+0, +j, -j]`).
@@ -43,8 +43,7 @@ different choice of token alphabet and validity constraint.
 - BU: `.buckled` (row flip + sign flip).
 - BBU: `.buckled` (row flip + sign flip).
 
-This is a key point: BPL is *planar*, not buckled. The paper's §3
-classifies BPL as planar-type, because the `ℤ/2` factor only flips the
+This is a key point: BPL is *planar*, not buckled, because the `ℤ/2` factor only flips the
 row order (the token content `{+j, +k}` is preserved under flip). See
 ADR-0002 for the full rationale.
 
@@ -55,9 +54,6 @@ The valid chains of each option are `RowSystem.chains` of its row system
 
 ## References
 
-- Paper §3, Table 1 (the four binary options and their single-layer rows).
-- Paper §3, `subsec:jam-columnar` (the JAM instantiation).
-- Paper Appendix A (the eight canonical options, of which 1–4 are here).
 - [ADR-0002](../../../docs/adr/0002-planar-buckled-distinction.md): the
   planar/buckled distinction.
 - Related: `Instances/JAM/Instances.lean` (the action on tokens),
@@ -122,17 +118,17 @@ def validRowsBBU : Finset (Fin 3 → Token (Fin 2)) :=
    mkRow (.neg 0) (.pos 1) .zero,
    mkRow (.pos 1) (.neg 0) .zero}
 
-/-- The PL valid-row set has cardinality `q = 3` (paper Table 1, option 1).
-This is the `q` used in the PL closed form of Theorem 5.7. -/
+/-- The PL valid-row set has cardinality `q = 3` (option 1).
+This is the `q` used in the PL closed form of the Closed-Form Theorem. -/
 lemma card_validRowsPL : validRowsPL.card = 3 := by decide
 
-/-- The BPL valid-row set has cardinality `q = 6` (paper Table 1, option 2). -/
+/-- The BPL valid-row set has cardinality `q = 6` (option 2). -/
 lemma card_validRowsBPL : validRowsBPL.card = 6 := by decide
 
-/-- The BU valid-row set has cardinality `q = 6` (paper Table 1, option 3). -/
+/-- The BU valid-row set has cardinality `q = 6` (option 3). -/
 lemma card_validRowsBU : validRowsBU.card = 6 := by decide
 
-/-- The BBU valid-row set has cardinality `q = 12` (paper Table 1, option 4). -/
+/-- The BBU valid-row set has cardinality `q = 12` (option 4). -/
 lemma card_validRowsBBU : validRowsBBU.card = 12 := by decide
 
 end Strata.Instances.JAM

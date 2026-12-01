@@ -42,7 +42,6 @@ from a slot model with several heights).
 
 ## References
 
-- Paper §3 (`subsec:further-instances`), §5 (Burnside, `lem:fixed`).
 - `Instances/JAM/Enumeration.lean` (the JAM case, proved first).
 -/
 

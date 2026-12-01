@@ -20,8 +20,8 @@ on the family:
   layers fixes a buckled row (flipping the sign is needed). The rows are
   told apart only by layer-reversing symmetries (`(s r³, v)`, `(s r¹, v)`,
   `(r², v)`), which matter only for the middle layer of an odd stack. For
-  even `n` all marks coincide and Lemma 4.5 gives an isomorphism: the same
-  dichotomy as BPL/BU in JAM (Prop. 5.10), now among three options.
+  even `n` all marks coincide and the Marks Lemma gives an isomorphism: the same
+  dichotomy as BPL/BU in JAM (the BPL/BU Dichotomy), now among three options.
 
 Compare with the square cell (`Instances/Square/NonIso.lean`), where the
 quarter turns already identify the long and short edges.
@@ -35,7 +35,6 @@ quarter turns already identify the long and short edges.
 
 ## References
 
-- Paper Prop. 5.10 (`prop:bplbu`), Lemma 4.5; `Alphabets/FlipMarks.lean`.
 -/
 
 @[expose] public section

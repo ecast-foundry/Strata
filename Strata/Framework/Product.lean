@@ -15,34 +15,31 @@ For a direct product `G = P × K`, the orbit of `a` is the union over
 
   `κ (P × K) a = min over t ∈ K of κ_P (t • a)`.
 
-This is the structural part of the paper's Theorem 3.11
-(`thm:kappa_optimal`), here for **any** `P` and `K`: it needs neither
+This is the structural part of the Product Theorem, here for **any** `P` and `K`: it needs neither
 `P = S_r` nor `K = ℤ/2`, nor that the factors commute. For `K = ℤ/2` it
 becomes `κ a = min (κ_P a) (κ_P (v • a))`.
 
 The cost of `κ` is then `|K|` times the cost of `κ_P`. For `P = S_r`
 (JAM) `κ_P` sorts the columns; for `P` cyclic or dihedral (square cells)
-it is a least-rotation problem (paper `rem:P-general-kappa`).
+it is a least-rotation problem.
 
 ## Main definitions
 
 - `κP P K a`: the canonical form under the first factor alone, the
   minimum of `{(p, 1) • a | p ∈ P}`.
 - `LinearOrder (S.Chain k)`: chains of a columnar spec are ordered
-  lexicographically (paper `def:serialization`), from `Core/Order.lean`.
+  lexicographically, from `Core/Order.lean`.
 
 ## Main results
 
 - **`κ_prod`**: `κ (P × K) a = univ.inf' (fun t => κP P K ((1, t) • a))`.
 - `Z2.inf'_eq_min`: an infimum over `ℤ/2` is `min (f 1) (f v)`.
 - **`κ_prod_Z2`**: for `K = ℤ/2`, `κ a = min (κP a) (κP (v • a))`.
-- `ColumnarSpec.κ_eq_iff`: Theorem 3.9 for the chains of any columnar
+- `ColumnarSpec.κ_eq_iff`: the Canonical Form Theorem for the chains of any columnar
   spec.
 
 ## References
 
-- Paper §4, Thm 3.11 (`thm:kappa_optimal`), `rem:P-general-kappa`,
-  `def:serialization`.
 - [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md).
 - Replaced the legacy JAM-only `KappaOptimal.lean` (removed, ADR-0012).
 -/
@@ -71,7 +68,7 @@ lemma smul_one_smul (p : P) (t : K) (a : X) :
     ((p, 1) : P × K) • (((1, t) : P × K) • a) = ((p, t) : P × K) • a := by
   rw [smul_smul, Prod.mk_mul_mk, mul_one, one_mul]
 
-/-- **Theorem 3.11 (structural form), for any `P` and `K`**: the
+/-- **The Product Theorem (structural form), for any `P` and `K`**: the
 canonical form under `P × K` is the minimum over `t ∈ K` of the
 canonical forms under `P` of the `t`-translates. -/
 theorem κ_prod (a : X) :
@@ -102,8 +99,8 @@ lemma Z2.inf'_eq_min {α : Type*} [LinearOrder α] (f : Multiplicative (ZMod 2) 
 variable {P X : Type*} [Group P] [Fintype P] [MulAction (P × Multiplicative (ZMod 2)) X]
   [LinearOrder X]
 
-/-- **Theorem 3.11 for `K = ℤ/2`**: `κ a = min (κ_P a) (κ_P (v • a))`.
-For JAM (`P = S₃`) this is the paper's
+/-- **The Product Theorem for `K = ℤ/2`**: `κ a = min (κ_P a) (κ_P (v • a))`.
+For JAM (`P = S₃`) this is
 `κ(a) = min(κ_{S₃}(a), κ_{S₃}(v · a))`. -/
 theorem κ_prod_Z2 (a : X) :
     κ (P × Multiplicative (ZMod 2)) a =
@@ -119,19 +116,19 @@ namespace ColumnarSpec
 variable (S : ColumnarSpec) {k : ℕ}
 
 /-- Chains of a columnar spec are ordered lexicographically, layer by
-layer and site by site (paper `def:serialization`, ADR-0003). -/
+layer and site by site (ADR-0003). -/
 instance [LinearOrder S.A] : LinearOrder (S.Chain k) :=
   inferInstanceAs (LinearOrder (Core.Chain S.A S.r k))
 
 variable {S} [Fintype S.P] [Fintype S.K] [LinearOrder S.A]
 
-/-- **Theorem 3.9 for any columnar spec**: two chains have the same
+/-- **The Canonical Form Theorem for any columnar spec**: two chains have the same
 canonical form iff they are equivalent under `G = P × K`. -/
 theorem κ_eq_iff (a b : S.Chain k) :
     κ (S.P × S.K) a = κ (S.P × S.K) b ↔ ∃ g : S.P × S.K, g • a = b :=
   Framework.κ_eq_iff a b
 
-/-- **Theorem 3.11 for any columnar spec**: the canonical form is the
+/-- **The Product Theorem for any columnar spec**: the canonical form is the
 minimum over the layer group of the canonical forms under the column
 group. -/
 theorem κ_eq_inf'_κP (a : S.Chain k) :

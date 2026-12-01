@@ -6,7 +6,7 @@ Proposed | Accepted | Deprecated | Superseded by ADR-NNNN
 ## Context
 
 What problem prompted this decision. Include:
-- The paper section or mathematical requirement.
+- The mathematical requirement.
 - The technical constraint (Mathlib4, Lean 4, tooling).
 - Alternatives considered and why they were rejected.
 
@@ -30,7 +30,6 @@ What we decided. Be specific:
 
 ## References
 
-- Paper section (with `\label` if available).
 - File paths.
 - Lean theorem names.
 - Related ADRs.

@@ -3,9 +3,9 @@ module
 public import Strata.Instances.JAM.Enumeration
 
 /-!
-# Marks: fixed-point counts for the four binary JAM options (`tab:fixed`)
+# Marks: fixed-point counts for the four binary JAM options
 
-The paper's Table 4 (`tab:fixed`): the number `|Fix(g)|` of valid
+The Fixed-Point Table: the number `|Fix(g)|` of valid
 `n`-layer chains fixed by each of the six conjugacy classes of
 `G = S₃ × ℤ/2`, for the four binary options, **for every `n`**.
 
@@ -23,7 +23,7 @@ group (`fixRows_eq_orbitFix`) and checked by the kernel; the table is
 | BU  | `6ⁿ`   | `6^(n/2)` (even), `0` (odd) | `0` | `6^(n/2)` (even), `2·6^⌊n/2⌋` (odd) | `0` | `0` |
 | BBU | `12ⁿ`  | `12^(n/2)` (even), `0` (odd) | `0` | `12^(n/2)` (even), `0` (odd) | `0` | `0` |
 
-The values for `n = 2, 3` (the paper's table) are `tabFixed_values_*`.
+The values for `n = 2, 3` (the table) are `tabFixed_values_*`.
 
 ## Main results
 
@@ -41,7 +41,6 @@ values are now corollaries of the general count on the formal model.
 
 ## References
 
-- Paper §5, Lemma 5.4 (`lem:fixed`), Table 4 (`tab:fixed`).
 - [ADR-0010](../../../docs/adr/0010-marks-tab-fixed.md).
 - Related: `Instances/JAM/Enumeration.lean` (`card_fixed_jam`).
 -/
@@ -83,7 +82,7 @@ def fixedProfileBU : Fin 6 → Bool × ℕ × ℕ :=
 def fixedProfileBBU : Fin 6 → Bool × ℕ × ℕ :=
   ![(true, 12, 12), (false, 0, 12), (true, 0, 12), (false, 0, 12), (true, 0, 0), (false, 0, 0)]
 
-/-- **`tab:fixed`, PL, for every `n`.** -/
+/-- **Fixed-Point Table, PL, for every `n`.** -/
 theorem card_fixed_PL (n : ℕ) (i : Fin 6) :
     Nat.card {c : (jamSpec Unit .planar).Chain n // c ∈ plRows.chains n ∧ (classRep i : Gs Unit .planar) • c = c} =
       tabFixed (fixedProfilePL i) n := by
@@ -95,7 +94,7 @@ theorem card_fixed_PL (n : ℕ) (i : Fin 6) :
   rw [card_fixed_jam, fixCount_eq_tabFixed, fixRows_eq_orbitFix plRows (mkRow .zero (.pos ()) (.pos ()) : (jamSpec Unit .planar).Row) (mem_generated_single _),
     fixRows_eq_orbitFix plRows (mkRow .zero (.pos ()) (.pos ()) : (jamSpec Unit .planar).Row) (mem_generated_single _), h]
 
-/-- **`tab:fixed`, BPL, for every `n`.** -/
+/-- **Fixed-Point Table, BPL, for every `n`.** -/
 theorem card_fixed_BPL (n : ℕ) (i : Fin 6) :
     Nat.card {c : (jamSpec (Fin 2) .planar).Chain n // c ∈ bplRows.chains n ∧ (classRep i : Gs (Fin 2) .planar) • c = c} =
       tabFixed (fixedProfileBPL i) n := by
@@ -107,7 +106,7 @@ theorem card_fixed_BPL (n : ℕ) (i : Fin 6) :
   rw [card_fixed_jam, fixCount_eq_tabFixed, fixRows_eq_orbitFix bplRows (mkRow .zero (.pos 0) (.pos 1) : (jamSpec (Fin 2) .planar).Row) (mem_generated_single _),
     fixRows_eq_orbitFix bplRows (mkRow .zero (.pos 0) (.pos 1) : (jamSpec (Fin 2) .planar).Row) (mem_generated_single _), h]
 
-/-- **`tab:fixed`, BU, for every `n`.** -/
+/-- **Fixed-Point Table, BU, for every `n`.** -/
 theorem card_fixed_BU (n : ℕ) (i : Fin 6) :
     Nat.card {c : (jamSpec (Fin 2) .buckled).Chain n // c ∈ buRows.chains n ∧ (classRep i : Gs (Fin 2) .buckled) • c = c} =
       tabFixed (fixedProfileBU i) n := by
@@ -119,7 +118,7 @@ theorem card_fixed_BU (n : ℕ) (i : Fin 6) :
   rw [card_fixed_jam, fixCount_eq_tabFixed, fixRows_eq_orbitFix buRows (mkRow .zero (.pos 0) (.neg 0) : (jamSpec (Fin 2) .buckled).Row) (mem_generated_single _),
     fixRows_eq_orbitFix buRows (mkRow .zero (.pos 0) (.neg 0) : (jamSpec (Fin 2) .buckled).Row) (mem_generated_single _), h]
 
-/-- **`tab:fixed`, BBU, for every `n`.** -/
+/-- **Fixed-Point Table, BBU, for every `n`.** -/
 theorem card_fixed_BBU (n : ℕ) (i : Fin 6) :
     Nat.card {c : (jamSpec (Fin 2) .buckled).Chain n // c ∈ bbuRows.chains n ∧ (classRep i : Gs (Fin 2) .buckled) • c = c} =
       tabFixed (fixedProfileBBU i) n := by
@@ -131,7 +130,7 @@ theorem card_fixed_BBU (n : ℕ) (i : Fin 6) :
   rw [card_fixed_jam, fixCount_eq_tabFixed, fixRows_eq_orbitFix bbuRows (mkRow .zero (.pos 0) (.neg 1) : (jamSpec (Fin 2) .buckled).Row) (mem_generated_single _),
     fixRows_eq_orbitFix bbuRows (mkRow .zero (.pos 0) (.neg 1) : (jamSpec (Fin 2) .buckled).Row) (mem_generated_single _), h]
 
-/-! ## The paper's table, `n = 2, 3`
+/-! ## The table for `n = 2, 3`
 
 Rows `e, v, τ, τv, ω, ωv`. -/
 

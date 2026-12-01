@@ -15,13 +15,13 @@ form). Yet they are different `G`-sets:
   layer order) and no BU row (it also flips the signs);
 - **not chain-level equivalent for odd `n`**: `v` fixes `6^((n+1)/2)` BPL
   chains (palindromes) and no BU chain (the middle layer would have to be
-  sign-invariant). This is the "only if" direction of the paper's
-  Proposition 5.10 (`prop:bplbu`).
+  sign-invariant). This is the "only if" direction of the
+  BPL/BU Dichotomy.
 - **isomorphic for even `n`**: the marks of all subgroups coincide
   (`chainMark_BPL_BU`, via `Alphabets/SubgroupMarks.lean`), and marks
-  determine the `G`-set (Lemma 4.5, `Alphabets/Marks.lean`).
+  determine the `G`-set (the Marks Lemma, `Alphabets/Marks.lean`).
 
-Together: **Proposition 5.10** (`prop_5_10`): for `n ≥ 2`,
+Together: **The BPL/BU Dichotomy** (`bpl_bu_dichotomy`): for `n ≥ 2`,
 `X_n^BPL ≅ X_n^BU` as `G`-sets iff `n` is even.
 
 So the orbit count does not determine the `G`-set, and row-level
@@ -35,12 +35,10 @@ equivalence is strictly stronger than equal counts (Theorem D).
   the chains for odd `n`.
 - `fixed_BPL_eq_BU_even`: equal fixed-point counts of every `g` for even `n`.
 - `rowMark_BPL_BU`, `chainMark_BPL_BU`: equal marks of every subgroup.
-- **`prop_5_10`**: the full dichotomy.
+- **`bpl_bu_dichotomy`**: the full dichotomy.
 
 ## References
 
-- Paper §4, Prop. 5.10 (`prop:bplbu`), `tab:marks-k2`, `lem:marks-class`.
-- Local notes `teoria-alfabetos.md` (Theorem D).
 -/
 
 @[expose] public section
@@ -130,7 +128,7 @@ theorem not_rowsEquiv_BPL_BU : ¬ ∃ e : bplRows ≃ buRows, IsEquivariant (G :
     (natCard_fixRows buRows vB).trans fixRows_BU_v
   omega
 
-/-- **Proposition 5.10, "only if"**: for an odd number of layers, the BPL
+/-- **The BPL/BU Dichotomy, "only if"**: for an odd number of layers, the BPL
 and BU chain sets are not isomorphic `G`-sets, although they have the same
 number of orbits: `v` fixes `6^(n/2) · 6` BPL chains and no BU chain. -/
 theorem not_chainsEquiv_BPL_BU_odd (n : ℕ) (hn : n % 2 = 1) :
@@ -155,7 +153,7 @@ theorem not_chainsEquiv_BPL_BU_odd (n : ℕ) (hn : n % 2 = 1) :
   omega
 
 /-- For an even number of layers, every `g ∈ G` fixes as many BPL chains
-as BU chains (equal permutation characters), consistent with the paper's
+as BU chains (equal permutation characters), consistent with
 `X_n^BPL ≅ X_n^BU` for even `n`. -/
 theorem fixed_BPL_eq_BU_even (n : ℕ) (hn : n % 2 = 0) (g : Gs (Fin 2) .planar) :
     Nat.card {x : bplRows.chains n // g • x = x} =
@@ -170,7 +168,7 @@ theorem fixed_BPL_eq_BU_even (n : ℕ) (hn : n % 2 = 0) (g : Gs (Fin 2) .planar)
   · rw [hn, pow_zero, pow_zero]
     exact congrArg (· ^ (n / 2) * 1) h2
 
-/-! ## The "if" direction: marks of all subgroups, and Lemma 4.5 -/
+/-! ## The "if" direction: marks of all subgroups, and the Marks Lemma -/
 
 instance {Atom : Type} {o : OptionType} : DecidableEq (jamSpec Atom o).P :=
   inferInstanceAs (DecidableEq (Equiv.Perm (Fin 3)))
@@ -248,12 +246,12 @@ theorem chainMark_BPL_BU (n : ℕ) (hn2 : 2 ≤ n) (hn : n % 2 = 0) (H : Subgrou
     have := rowMark_BPL_BU _ hL
     exact e1.trans ((congrArg (· ^ (n / 2)) this).trans e2.symm)
 
-/-- **Proposition 5.10 (BPL/BU dichotomy)**: for `n ≥ 2` layers, the BPL
+/-- **The BPL/BU Dichotomy**: for `n ≥ 2` layers, the BPL
 and BU chain sets are isomorphic `G`-sets **if and only if** `n` is even.
 "Only if": `v` fixes BPL chains and no BU chain for odd `n`. "If": the
 marks of all subgroups coincide for even `n`, and marks determine the
-`G`-set (Lemma 4.5). -/
-theorem prop_5_10 (n : ℕ) (hn : 2 ≤ n) :
+`G`-set (the Marks Lemma). -/
+theorem bpl_bu_dichotomy (n : ℕ) (hn : 2 ≤ n) :
     (∃ e : bplRows.chains n ≃ buRows.chains n, IsEquivariant (G := GJ) e) ↔ n % 2 = 0 := by
   constructor
   · intro he

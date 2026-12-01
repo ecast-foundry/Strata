@@ -8,14 +8,13 @@ irredundant (`Burnside/CayleyGZ2.lean`, `exists_conj_subgroupOf`; JAM
 
 ## Context
 
-The paper's Burnside ring / table of marks framework (§5.1–5.2) requires
+The Burnside ring / table of marks framework requires
 the **10 conjugacy classes of subgroups** of `G = S₃ × ℤ/2`. This is
 **distinct from** the 6 conjugacy classes of **elements** (which are
 handled in [ADR-0009](0009-element-classes-explicit.md) and are the input
 to Burnside's lemma).
 
-The 10 subgroup classes are listed in the paper's `tab:subgroups`
-(Table 3), with representatives, orders, indices, normalizer orders, and
+The 10 subgroup classes are listed below, with representatives, orders, indices, normalizer orders, and
 class sizes:
 
 | # | Representative | Order | Index | \|N_G\| | Class size |
@@ -48,17 +47,17 @@ Formalize the 10 subgroup classes in a new file
   - Class sizes: `card C_1 = 1`, `card C_3 = 3`, ...
   - Disjointness and union covering all subgroups.
   - Sum of class sizes = 16 (total number of subgroups of G).
-- Compute the 10×10 table of marks (paper `App. tab:marks`).
-- Formalize `Lemma 4.5` (`lem:marks-class`): two finite G-sets are
+- Compute the 10×10 table of marks.
+- Formalize the Marks Lemma: two finite G-sets are
   isomorphic iff they have the same marks.
 
 ## Consequences
 
 ### Positive
 
-- Unlocks the Burnside ring / table of marks framework (§5.1–5.2).
-- Prerequisite for the BPL/BU dichotomy (paper Prop. 5.10) and for
-  USCI-CF (§5.4).
+- Unlocks the Burnside ring / table of marks framework.
+- Prerequisite for the BPL/BU Dichotomy and for
+  USCI-CF.
 - Rename of `ElementClasses.lean` (ADR-0009) already freed the name.
 
 ### Negative
@@ -71,14 +70,11 @@ Formalize the 10 subgroup classes in a new file
 
 ### Neutral
 
-- The implementation is deferred until after the paper and the algebraic
+- The implementation is deferred until after the algebraic
   Burnside work (see ROADMAP §F).
 
 ## References
 
-- Paper §5, `lem:subgroups` and `tab:subgroups`.
-- Paper §5, `prop:tables` and `App. tab:marks`.
-- Paper §5.1–5.2, Burnside ring and table of marks.
 - [ADR-0009](0009-element-classes-explicit.md): the 6 **element** classes
   (for Burnside's lemma, distinct from the subgroup classes here).
 - Related: `Strata/Burnside/ElementClasses.lean` (pattern to

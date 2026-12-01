@@ -9,7 +9,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Logic.Equiv.Basic
 
 /-!
-# Chirality: the sign-twisted Burnside count (paper §5.4)
+# Chirality: the sign-twisted Burnside count
 
 Let `G⁺ ≤ G` be a subgroup of index 2 (the kernel of a sign map
 `ε : G → {±1}`): its elements are the *proper* symmetries, the others are
@@ -20,7 +20,7 @@ improper symmetry fixes it, i.e. its stabilizer is not contained in `G⁺`
 the two enantiomers. Being achiral depends only on the orbit.
 
 With `a` the number of achiral orbits and `c` the number of chiral ones
-(enantiomeric pairs), the paper's Theorem `thm:chiral-split`
+(enantiomeric pairs), the Chiral Split Theorem
 
   `a = (1/|G|) Σ_g (1 − ε(g)) |Fix(g)|`,   `c = (1/|G|) Σ_g ε(g) |Fix(g)|`
 
@@ -51,7 +51,6 @@ of achiral and chiral points turns stabilizer sums into orbit counts.
 
 ## References
 
-- Paper §5.4, Thm `thm:chiral-split`, `rem:usci-cf`.
 - Hässelbarth–Kerber; Fujita (sphericity).
 -/
 

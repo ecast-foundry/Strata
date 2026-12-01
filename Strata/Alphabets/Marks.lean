@@ -8,11 +8,10 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.Lattice
 
 /-!
-# Marks determine a finite `G`-set (paper Lemma 4.5)
+# Marks determine a finite `G`-set (the Marks Lemma)
 
 For a finite group `G`, the **mark** of a subgroup `H` on a `G`-set `X` is
-the number of points of `X` fixed by every element of `H`. The paper's
-Lemma 4.5 (`lem:marks-class`):
+the number of points of `X` fixed by every element of `H`. The Marks Lemma:
 
 > two finite `G`-sets are isomorphic iff they have the same marks for every
 > subgroup `H`.
@@ -46,12 +45,10 @@ By induction on `|X|`, peeling one orbit at a time:
 - `mark_add_compl`: marks are additive over `p` and its complement.
 - `orbitEquiv`: points with equal stabilizers have isomorphic orbits.
 - `glue`: isomorphisms on `p` and on its complement give one on the whole.
-- **`exists_equiv_of_marks`** and **`exists_equiv_iff_marks`**: Lemma 4.5.
+- **`exists_equiv_of_marks`** and **`exists_equiv_iff_marks`**: the Marks Lemma.
 
 ## References
 
-- Paper §2 `subsec:burnside`, Lemma 4.5 (`lem:marks-class`).
-- Local notes `teoria-alfabetos.md` (Theorem D).
 -/
 
 @[expose] public section
@@ -214,9 +211,9 @@ theorem glue (p : SubMulAction G X) (q : SubMulAction G Y)
     rw [e_neg _ hgz, e_neg _ hz]
     exact congrArg Subtype.val (he₂ g ⟨z, hz⟩)
 
-/-! ## Lemma 4.5 -/
+/-! ## the Marks Lemma -/
 
-/-- **Lemma 4.5 (marks determine the `G`-set)**: finite `G`-sets with the
+/-- **The Marks Lemma (marks determine the `G`-set)**: finite `G`-sets with the
 same marks for every subgroup are isomorphic. -/
 theorem exists_equiv_of_marks [Finite G] :
     ∀ (n : ℕ) (X Y : Type u) [MulAction G X] [MulAction G Y] [Finite X] [Finite Y],
@@ -276,7 +273,7 @@ theorem exists_equiv_of_marks [Finite G] :
     obtain ⟨e₂, he₂⟩ := ih _ hlt _ _ rfl hmarks'
     exact glue _ _ he₁ he₂
 
-/-- **Lemma 4.5**, both directions: finite `G`-sets are isomorphic iff they
+/-- **The Marks Lemma**, both directions: finite `G`-sets are isomorphic iff they
 have the same marks. -/
 theorem exists_equiv_iff_marks [Finite G] (X Y : Type u) [MulAction G X] [MulAction G Y]
     [Finite X] [Finite Y] :
@@ -314,7 +311,7 @@ theorem mark_map_conj (H : Subgroup G) (g : G) :
       left_inv := fun x => Subtype.ext (smul_inv_smul g x.1)
       right_inv := fun x => Subtype.ext (inv_smul_smul g x.1) }
 
-/-- **Lemma 4.5 with representatives**: if every subgroup is conjugate to one
+/-- **The Marks Lemma with representatives**: if every subgroup is conjugate to one
 of the `U i`, it suffices to compare the marks of the `U i`. -/
 theorem exists_equiv_of_marks_reps [Finite G] {ι : Type*} (U : ι → Subgroup G)
     (hU : ∀ H : Subgroup G, ∃ i g, H = (U i).map (MulAut.conj g).toMonoidHom)

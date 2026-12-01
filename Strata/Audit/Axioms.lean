@@ -20,13 +20,13 @@ public import Strata.Instances.Rectangle.NonIso
 /-!
 # Audit: the main theorems use only the standard axioms
 
-Theorem 5.7 (the eight JAM options, every `n ≥ 2`), Proposition 5.10, the
+The Closed-Form Theorem (the eight JAM options, every `n ≥ 2`), the BPL/BU Dichotomy, the
 marks of the ten subgroups `Uᵢ` on `X_n` for the eight JAM options (every
 `n`), the isomorphisms opt5 ≅ BPL, opt6 ≅ BU, opt7 ≅ opt8 ≅ BBU, the
 classification of the subgroups of `S₃ × ℤ/2`, `D₄ × ℤ/2` and `D₂ × ℤ/2`
 with their tables of marks, the orbit types (USCI-CF exponents) of JAM and
 of the rectangular cell, and the results on the square and rectangular
-cells (orbit counts for every `n`, failure of Theorem 3.10, the
+cells (orbit counts for every `n`, failure of the Column Theorem, the
 (non-)isomorphisms between options) depend only on `propext`,
 `Classical.choice` and `Quot.sound`: no `native_decide` (whose axiom
 `Lean.ofReduceBool` trusts the compiler).
@@ -39,7 +39,7 @@ Cayley models with bit masks (`Framework/SubgroupLattice.lean`).
 Each check below fails the build if the axioms of its theorem change.
 No module of the library uses `native_decide` any more (since
 2026-12-01): every finite check is a kernel decision. The numerical values
-of `tab:fixed` and of the number of configurations are corollaries of the
+of the Fixed-Point Table and of the number of configurations are corollaries of the
 general counts (`card_fixed_*`, `numOrbits_*`).
 -/
 
@@ -79,9 +79,9 @@ open Strata.Instances.JAM
 #guard_msgs in
 #print axioms card_orbits_opt8
 
-/-- info: 'Strata.Instances.JAM.prop_5_10' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Strata.Instances.JAM.bpl_bu_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms prop_5_10
+#print axioms bpl_bu_dichotomy
 
 /-! ## The square cell -/
 

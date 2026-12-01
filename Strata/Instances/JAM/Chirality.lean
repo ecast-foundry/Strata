@@ -5,7 +5,7 @@ public import Strata.Instances.JAM.Dichotomy
 public import Strata.Burnside.SubgroupClasses
 
 /-!
-# Chiral and achiral JAM configurations (paper §5.4)
+# Chiral and achiral JAM configurations
 
 The sign map of JAM is the projection onto `K = ℤ/2`: the proper
 symmetries `G⁺ = S₃ × {e}` keep the stacking order, the improper ones
@@ -26,22 +26,21 @@ achiral orbits is read off the improper part of the profile:
 - `achiral_PL`, `achiral_BPL`, `achiral_BU`, `achiral_BBU`: explicit
   formulas.
 - **`achiral_BPL_eq_BU`**, **`chiral_BPL_eq_BU`**: BPL and BU have the same
-  chiral/achiral split for every `n ≥ 2` (paper `rem:chiral-BPL-BU`), so
+  chiral/achiral split for every `n ≥ 2`, so
   the sign-twisted count does not detect their non-isomorphism for odd `n`.
 - **`achiral_BBU_odd`**: every BBU stacking with an odd number of layers is
   chiral.
-- **`sphericity`** (paper `rem:usci-cf`): of the ten subgroup classes,
+- **`sphericity`**: of the ten subgroup classes,
   `U₂, U₄, U₆, U₈, U₉, U₁₀` are homospheric (they contain an improper
   element: their orbits are achiral) and `U₁, U₃, U₅, U₇` are
   enantiospheric (contained in `G⁺ = U₇`: their orbits are chiral pairs).
 
 The full USCI-CF monomial also needs the number of orbits of each type
-`G/Uᵢ`, which the marks determine (Lemma 4.5); its closed form for every
-`n` is left open, as in the paper.
+`G/Uᵢ`, which the marks determine (the Marks Lemma); its closed form for every
+`n` is in `Instances/JAM/OrbitTypes.lean`.
 
 ## References
 
-- Paper §5.4, Thm `thm:chiral-split`, `rem:usci-cf`, `rem:chiral-BPL-BU`.
 -/
 
 @[expose] public section
@@ -170,9 +169,8 @@ theorem achiral_BPL_eq_BU (hn : 2 ≤ n) : numAch bplRows n = numAch buRows n :=
   have h2 := achiral_BU n hn
   rcases Nat.mod_two_eq_zero_or_one n with h | h <;> rw [h] at h1 h2 <;> simp at h1 h2 <;> omega
 
-/-- **BPL and BU have the same chiral/achiral split** for every `n ≥ 2`
-(paper `rem:chiral-BPL-BU`): the sign-twisted count does not see that the
-two are non-isomorphic `G`-sets for odd `n` (Prop. 5.10). -/
+/-- **BPL and BU have the same chiral/achiral split** for every `n ≥ 2`: the sign-twisted count does not see that the
+two are non-isomorphic `G`-sets for odd `n` (the BPL/BU Dichotomy). -/
 theorem chiral_BPL_eq_BU (hn : 2 ≤ n) : numCh bplRows n = numCh buRows n := by
   have h1 : numAch bplRows n + numCh bplRows n =
       Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .planar) (bplRows.chains n))) :=
@@ -193,7 +191,7 @@ theorem achiral_BBU_odd (hn : 2 ≤ n) (hodd : n % 2 = 1) : numAch bbuRows n = 0
 /-! ## Sphericity of the ten subgroup classes (USCI-CF) -/
 
 open Strata.Burnside in
-/-- **Sphericity** (paper `rem:usci-cf`): a subgroup class is homospheric
+/-- **Sphericity**: a subgroup class is homospheric
 (its orbits are achiral) iff it contains an improper element (`t = v`),
 and enantiospheric (its orbits come in chiral pairs) iff it lies in
 `G⁺ = S₃ × {e} = U₇`. -/

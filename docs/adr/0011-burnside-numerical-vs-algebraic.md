@@ -5,7 +5,7 @@ Accepted
 
 ## Context
 
-The paper's Theorem 5.7 (closed forms for the number of orbits) follows
+The Closed-Form Theorem (closed forms for the number of orbits) follows
 from Burnside's lemma:
 
 $$
@@ -14,7 +14,7 @@ S_n = \frac{1}{|G|} \sum_{g \in G} |\mathrm{Fix}(g)|
       + 3|\mathrm{Fix}(\tau v)| \right).
 $$
 
-Substituting the marks from `tab:fixed` (ADR-0010) and simplifying
+Substituting the marks from the Fixed-Point Table (ADR-0010) and simplifying
 algebraically yields closed forms:
 - PL: `(3^{n/2}+1)(3^{n/2}+3)/12` (n even), `(3^{(n-1)/2}+1)^2/4` (n odd).
 - BPL/BU: `(6^n + 4·6^{n/2})/12` (n even), `(6^n + 6^{(n+1)/2})/12` (n odd).
@@ -27,7 +27,7 @@ algebraically yields closed forms:
 1. **Algebraic**: prove `Burnside sum = closedForm` for arbitrary `n` by
    induction. This is the "real" proof, but requires:
    - Proving `|Fix(g)| = ...` for arbitrary `n` (the algebraic version of
-     `tab:fixed`, ADR-0010).
+     the Fixed-Point Table, ADR-0010).
    - Algebraic simplification of the Burnside sum.
    - Case analysis on parity of `n`.
    It is ~3-4 hours of work.
@@ -56,13 +56,13 @@ example : burnsideSumPL 2 = closedFormNumPL 2 := by native_decide
 
 The 4 options (PL, BPL, BU, BBU) are covered, with 26 verifications total.
 
-The algebraic version is documented as pending (see §7 of the README).
+The algebraic version is documented as pending (see the README).
 
 ## Consequences
 
 ### Positive
 
-- The numerical validation of Theorem 5.7 is complete for `n = 2..8`.
+- The numerical validation of the Closed-Form Theorem is complete for `n = 2..8`.
 - The `closedFormNum*` functions are the "numerators" of `12 · S_n`, so
   `S_n = closedFormNum n / 12` when `closedFormNum n` is divisible by 12
   (which is the case by Burnside).
@@ -76,25 +76,24 @@ The algebraic version is documented as pending (see §7 of the README).
   "does the formula hold for `n = 100`?" The numerical version only
   confirms it for `n ≤ 8`.
 - The algebraic version is planned, but it depends on the algebraic
-  version of `tab:fixed` (ADR-0010), which is also pending.
+  version of the Fixed-Point Table (ADR-0010), which is also pending.
 
 ### Neutral
 
 - The `burnsideSum*` functions encode the Burnside formula literally
   (as a sum of class contributions). The `closedFormNum*` functions encode
-  the paper's closed forms. The equivalence is what Theorem 5.7 asserts,
+  the closed forms. The equivalence is what the Closed-Form Theorem asserts,
   and the numerical verification confirms it for small `n`.
 
 ## References
 
-- Paper §5, Theorem 5.7.
 - `Strata/Burnside/Enumeration.lean` (implementation).
 - Related: [ADR-0010](0010-marks-tab-fixed.md).
 
 ## Changelog
 
 - 2026-11-30: the algebraic side is done for the four binary options:
-  `Instances/JAM/Enumeration.lean` proves Theorem 5.7 for all `n ≥ 2` from
+  `Instances/JAM/Enumeration.lean` proves the Closed-Form Theorem for all `n ≥ 2` from
   `Framework/FixedPoints.lean` (Burnside + fixed points by cycles).
   `native_decide` remains only for the finite profile of each option; the
   numerical checks of `Burnside/Enumeration.lean` are kept as a cross-check.

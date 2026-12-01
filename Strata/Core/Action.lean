@@ -45,7 +45,6 @@ any choice of `P`, `K`, `A`, `r`, `k`. The JAM instance (`P = S₃`,
 
 ## References
 
-- Paper §3, Definition 3.2 (the action of `G = S_r × K`).
 - [ADR-0001](../../docs/adr/0001-use-bool-for-jamk.md): `K = Bool` in the
   JAM instance, not `ZMod 2`.
 - [ADR-0002](../../docs/adr/0002-planar-buckled-distinction.md): the

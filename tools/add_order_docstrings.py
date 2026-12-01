@@ -30,7 +30,7 @@ DOCSTRINGS = [
      "/-- Unfolding lemma for `chainLexLe_go` at `m + 1`.\n\n  This is a `rfl`-lemma: the right-hand side is definitionally equal to\n  the left-hand side. It is registered separately so that `rw` can\n  rewrite `chainLexLe_go (m+1) a b` into the nested `if` expression. -/"),
 
     ("def chainLexLe [LinearOrder A]",
-     "/-- Computable lexicographic comparison on `Chain A r k`.\n\n  `chainLexLe a b = true` if and only if `a ≤ b` in the lexicographic\n  order on chains, induced by `piLexLe` on rows. This is the order `s`\n  of paper §4, Def. 4.7. -/"),
+     "/-- Computable lexicographic comparison on `Chain A r k`.\n\n  `chainLexLe a b = true` if and only if `a ≤ b` in the lexicographic\n  order on chains, induced by `piLexLe` on rows. This is the order used\n  in the definition of `κ`. -/"),
 
     ("lemma chainLexLe_refl [LinearOrder A]",
      "/-- `chainLexLe` is reflexive. -/"),

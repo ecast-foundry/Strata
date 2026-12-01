@@ -35,7 +35,6 @@ the multiplicative side by `AddMonoidHom.toMultiplicativeLeft`.
 
 ## References
 
-- Paper §3, `subsec:jam-columnar` (`K = ℤ/2 = {e, v}`, `v` an involution).
 - [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md).
 -/
 

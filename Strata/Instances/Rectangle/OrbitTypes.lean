@@ -70,9 +70,6 @@ occurs: `(s r³, v)` (long), `(s r¹, v)` (short), `(r², v)` (diagonal), with
 
 ## References
 
-- Paper §5.1–5.2, `rem:usci-cf`; `Instances/JAM/OrbitTypes.lean` (the JAM
-  analogue); `Alphabets/OrbitTypes.lean`, `Alphabets/FlipMarks.lean` (the
-  generic tools).
 -/
 
 @[expose] public section

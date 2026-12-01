@@ -1,11 +1,11 @@
-# ADR 0010: Marks table (`tab:fixed`) verified numerically
+# ADR 0010: Marks table verified numerically
 
 ## Status
 Accepted
 
 ## Context
 
-The paper (§5, `tab:fixed`) gives the fixed-point counts `|Fix(g)|` for
+The Fixed-Point Table gives the fixed-point counts `|Fix(g)|` for
 each conjugacy class of `G` and each of the 4 binary options (PL, BPL, BU,
 BBU):
 
@@ -53,8 +53,8 @@ The algebraic version (for arbitrary `n`) is documented as pending
 
 ### Positive
 
-- The 48 numerical verifications pass, confirming the paper's `tab:fixed`
-  for `n = 2, 3`.
+- The 48 numerical verifications pass, confirming the Fixed-Point
+  Table for `n = 2, 3`.
 - The implementation is reusable: extending to `n = 4` is just adding
   examples.
 - The numerical approach does not require induction or combinatorial
@@ -70,17 +70,16 @@ The algebraic version (for arbitrary `n`) is documented as pending
 
 ### Neutral
 
-- The table `tab:fixed` is a key input for Burnside's lemma (Theorem 5.7).
-  The numerical verification of `tab:fixed` and the numerical verification
+- The Fixed-Point Table is a key input for Burnside's lemma (the Closed-Form Theorem).
+  The numerical verification of the table and the numerical verification
   of `burnsideSum* = closedFormNum*` together give a complete numerical
-  validation of Theorem 5.7.
+  validation of the Closed-Form Theorem.
 
 ## References
 
-- Paper §5, Lemma 5.4, `tab:fixed`.
 - `Strata/Burnside/Marks.lean` (implementation).
 - Related: [ADR-0011](0011-burnside-numerical-vs-algebraic.md).
 
 ## Changelog
 
-- 2026-12-01: `tab:fixed` is now proved for every `n` on the formal model (`card_fixed_*`, `Burnside/Marks.lean`, from `card_fixed_jam` and the fixed-row profiles of the six classes, checked by the kernel). The separate enumeration (`applyG'`, `GBool`, `fixCount*`) and its 48 `native_decide` checks were removed.
+- 2026-12-01: the Fixed-Point Table is now proved for every `n` on the formal model (`card_fixed_*`, `Burnside/Marks.lean`, from `card_fixed_jam` and the fixed-row profiles of the six classes, checked by the kernel). The separate enumeration (`applyG'`, `GBool`, `fixCount*`) and its 48 `native_decide` checks were removed.

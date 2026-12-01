@@ -8,7 +8,7 @@ public import Mathlib.Order.Basic
 # Order: computable lexicographic order on chains
 
 This module defines a **computable** total order `≤` on `Chain A r k`,
-used to define the canonical representative `κ` (paper §4, Def. 4.7).
+used to define the canonical representative `κ`.
 
 The order is lexicographic: chains are compared row by row, and rows are
 compared component-wise. The key point is that the order is defined by
@@ -50,7 +50,6 @@ constructing the `LinearOrder` manually, we keep it computable.
 
 ## References
 
-- Paper §4, Def. 4.7 (the order `s`).
 - [ADR-0003](../../docs/adr/0003-chain-lexicographic-order.md): rationale
   for the two-layer definition and the `LinearOrder` construction.
 - [ADR-0004](../../docs/adr/0004-kappa-computable.md): why the order must
@@ -197,8 +196,8 @@ lemma chainLexLe_go_succ [LinearOrder A] {m : ℕ}
 /-- Computable lexicographic comparison on `Chain A r k`.
 
   `chainLexLe a b = true` if and only if `a ≤ b` in the lexicographic
-  order on chains, induced by `piLexLe` on rows. This is the order `s`
-  of paper §4, Def. 4.7. -/
+  order on chains, induced by `piLexLe` on rows. This is the order used
+  in the definition of `κ`. -/
 def chainLexLe [LinearOrder A] (a b : Chain A r k) : Bool :=
   chainLexLe_go k a.rows b.rows
 

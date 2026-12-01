@@ -23,7 +23,7 @@ instance**, to two finite data: the cycle type of each `t ∈ K` on the
 layers, and the number of valid rows fixed by each `g^L`. For JAM, `t = v`
 reverses the layers (`⌊k/2⌋` cycles of length 2, plus one fixed layer
 when `k` is odd), which yields the exponents `⌈k/2⌉`, `⌊k/2⌋` of the
-paper's `tab:fixed`; this is the route to Theorem 5.7 for all `k`
+Fixed-Point Table; this is the route to the Closed-Form Theorem for all `k`
 (ROADMAP §A).
 
 ## Main definitions
@@ -44,7 +44,6 @@ paper's `tab:fixed`; this is the route to Theorem 5.7 for all `k`
 
 ## References
 
-- Paper §5, Lemma 5.2 (Burnside), `lem:fixed`, `tab:fixed`, Thm 5.7.
 - [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md).
 -/
 

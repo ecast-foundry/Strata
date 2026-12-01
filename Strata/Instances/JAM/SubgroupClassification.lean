@@ -8,10 +8,10 @@ public import Strata.Burnside.CayleyGZ2
 # The subgroups of `G = S₃ × ℤ/2`, classified
 
 Every subgroup of `G` is conjugate to **exactly one** of the ten
-representatives `U₁, …, U₁₀` of the paper's `tab:subgroups`
+representatives `U₁, …, U₁₀` of `Burnside/SubgroupClasses.lean`
 (`subgroup_classification`, `classification_unique`). This completes the
-paper's `lem:subgroups` (the ten classes were listed; that the list is
-complete and irredundant is proved here), and lets Lemma 4.5 be applied
+Subgroup Classification (the ten classes are listed there; that the list
+is complete and irredundant is proved here), and lets the Marks Lemma be applied
 with the ten representatives only (`exists_equiv_of_tables`).
 
 ## Proof
@@ -38,7 +38,6 @@ conjugate of another `Uᵢ` (`classes_distinct`, 1200 comparisons).
 
 ## References
 
-- Paper §5.1, `lem:subgroups`, `tab:subgroups`; Lemma 4.5.
 -/
 
 @[expose] public section
@@ -88,7 +87,7 @@ theorem classification_unique {i j : Fin 10} {g : Gs (Fin 2) .buckled}
   rw [← mem_map_conj_Usub, h]
   rfl
 
-/-- **Lemma 4.5 with the ten representatives**: two finite `G`-sets with the
+/-- **The Marks Lemma with the ten representatives**: two finite `G`-sets with the
 same marks on `U₁, …, U₁₀` are isomorphic. -/
 theorem exists_equiv_of_tables (X Y : Type) [MulAction (Gs (Fin 2) .buckled) X]
     [MulAction (Gs (Fin 2) .buckled) Y] [Finite X] [Finite Y]

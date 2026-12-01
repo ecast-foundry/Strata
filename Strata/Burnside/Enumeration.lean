@@ -3,10 +3,9 @@ module
 public import Mathlib.Tactic
 
 /-!
-# Enumeration: Burnside's lemma and the closed forms of Theorem 5.7
+# Enumeration: Burnside's lemma and the closed forms of the Closed-Form Theorem
 
-This module defines the closed forms of the paper's Theorem 5.7
-(`thm:closed`) and proves, for every `n`, that they agree with the Burnside
+This module defines the closed forms of the Closed-Form Theorem and proves, for every `n`, that they agree with the Burnside
 sums grouped by conjugacy class (`burnsideSum*_eq`). The theorem itself,
 on the formal model, is `card_orbits_*` in `Instances/JAM/Enumeration.lean`;
 the number of configurations is `numOrbits_*` in
@@ -16,11 +15,11 @@ the number of configurations is `numOrbits_*` in
 
 - `burnsideSumPL, burnsideSumBPL, burnsideSumBU, burnsideSumBBU`: the
   Burnside sums `Σ_g |Fix(g)|` for each option, grouped by conjugacy class
-  (using the class sizes 1, 1, 3, 3, 2, 2 and the values of `tab:fixed`,
+  (using the class sizes 1, 1, 3, 3, 2, 2 and the values of the Fixed-Point Table,
   `Burnside/Marks.lean`).
 - `closedFormNumPL, closedFormNumBPL, closedFormNumBU, closedFormNumBBU`:
-  the numerators `12 · S_n^option` of the closed forms from the paper's
-  Theorem 5.7.
+  the numerators `12 · S_n^option` of the closed forms of the
+  Closed-Form Theorem.
 
 ## Main results
 
@@ -41,7 +40,7 @@ $$
 For PL, `burnsideSumPL n = 3^n + 3^⌈n/2⌉ + 3·1 + 3·3^⌈(n-1)/2⌉`
 (the `ω` and `ωv` classes contribute 0).
 
-**The closed forms** are the paper's Theorem 5.7, but expressed as
+**The closed forms** are the Closed-Form Theorem, but expressed as
 **numerators** (i.e., `12 · S_n`) rather than as `S_n` itself. The
 reason is that `S_n` involves division by 12 (Burnside's lemma), which
 is `Nat.div` (a partial operation). The numerators are always
@@ -61,21 +60,16 @@ For BBU:
 - `n` odd: `closedFormNumBBU n = 12^n`.
 
 **The BPL and BU closed forms are identical** (both are
-`closedFormNumBPL`). This is not a coincidence: the paper's Proposition
-5.10 (`prop:bplbu`) shows that the BPL and BU chain sets are isomorphic
+`closedFormNumBPL`). This is not a coincidence: the BPL/BU
+Dichotomy shows that the BPL and BU chain sets are isomorphic
 as `G`-sets when `n` is even, and the Burnside sums coincide for all `n`
-(by a computation, even when the `G`-sets are not isomorphic). The
-algebraic proof of the coincidence is in the paper's §5 (Remark
-`rem:bplbu`), and is left as future work in this formalization.
+(by a computation, even when the `G`-sets are not isomorphic). An
+algebraic proof of the coincidence is left as future work.
 
 ## References
 
-- Paper §5, Theorem 5.7 (`thm:closed`).
-- Paper §5, `tab:burnside-vs-recursive` (the comparison of Burnside
-  closed forms with the recursive formulas).
-- Paper §5, Proposition 5.10 (`prop:bplbu`, the BPL/BU isomorphism).
 - [ADR-0001](../../../docs/adr/0001-use-bool-for-jamk.md): `JAMK = Bool`.
-- [ADR-0010](../../../docs/adr/0010-marks-tab-fixed.md): `tab:fixed`,
+- [ADR-0010](../../../docs/adr/0010-marks-tab-fixed.md): the Fixed-Point Table,
   which feeds into the Burnside sums.
 - [ADR-0011](../../../docs/adr/0011-burnside-numerical-vs-algebraic.md):
   numerical vs algebraic Burnside.

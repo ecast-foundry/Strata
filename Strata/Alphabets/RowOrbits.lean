@@ -40,8 +40,6 @@ compute the row orbits, describe each one, and select.
 
 ## References
 
-- Paper §3, `def:alphabet`; `tab:workflow` step 2.
-- Local notes `teoria-alfabetos.md` (Theorem B).
 -/
 
 @[expose] public section

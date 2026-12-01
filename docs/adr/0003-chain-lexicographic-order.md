@@ -5,7 +5,7 @@ Accepted
 
 ## Context
 
-The canonical representative `κ` (paper §4, Def. 4.7) requires a **total
+The canonical representative `κ` requires a **total
 order** `s` on `Chain A r k`. The canonical form is defined as the
 minimum of the orbit under this order:
 
@@ -20,7 +20,7 @@ For `κ` to be well-defined, we need:
 - **Computability**: to use `κ` inside `native_decide` (e.g., in
   `numOrbitsPL`), the order must be natively computable.
 
-The paper (§4, Def. 4.7) defines `s` as the lexicographic order on the
+Mathematically, `s` is the lexicographic order on the
 serialized string of the chain. In Lean, we need a constructive
 definition.
 
@@ -123,8 +123,8 @@ instance [LinearOrder A] : LinearOrder (Chain A r k) where
 
 ### Neutral
 
-- The order is lexicographic (row-major), matching the paper's
-  Definition 4.7. It is not the same as the order used in Mathlib's
+- The order is lexicographic (row-major), matching the
+  definition of `κ`. It is not the same as the order used in Mathlib's
   `Pi.instLinearOrder` (which is component-wise). But for `κ`, any
   total order works: the choice of order only determines *which*
   representative is chosen per orbit, not the validity of the
@@ -132,7 +132,6 @@ instance [LinearOrder A] : LinearOrder (Chain A r k) where
 
 ## References
 
-- Paper §4, Def. 4.7 (order `s`).
 - `Strata/Core/Order.lean` (implementation).
 - Related: [ADR-0004](0004-kappa-computable.md) (`κ` uses this order).
 - Related: [ADR-0008](0008-chain-to-nat-list.md) (another workaround for

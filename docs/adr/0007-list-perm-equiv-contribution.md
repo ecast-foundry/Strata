@@ -5,7 +5,7 @@ Accepted
 
 ## Context
 
-The paper's Theorem 3.10 (`jamEquiv_iff_cols`) states:
+The Column Theorem (`jamEquiv_iff_cols`) states:
 
 $$
 a \sim b \iff \mathrm{cols}(a) = \mathrm{cols}(b) \lor
@@ -20,7 +20,7 @@ of the backward direction (`cols(a) = cols(b) → a ∼ b`) requires:
 
 This is the "bridge" lemma: from **multiset equality** to **existence of
 a permutation**. It is the key ingredient that makes the algorithmic
-side of the paper (Theorem 3.11, `κ = min(κS3 a, κS3 (v · a))`) work.
+side (the Product Theorem, `κ = min(κS3 a, κS3 (v · a))`) work.
 
 **The problem in Mathlib4**: there is no `List.Perm.equiv` or
 `Multiset.equiv` that extracts a `Equiv.Perm` from a `List.Perm` proof.
@@ -97,7 +97,7 @@ lemma exists_perm_of_cols_eq (a b : Chain o Atom k)
 ```
 
 This, in turn, closes the backward direction of `jamEquiv_iff_cols`
-(Theorem 3.10).
+(the Column Theorem).
 
 ## Consequences
 
@@ -118,7 +118,7 @@ This, in turn, closes the backward direction of `jamEquiv_iff_cols`
 
 - The proof is ~250 lines: 5 cases, several subcases, and considerable
   case analysis on `Fin 3` and `List.Perm`.
-- The lemma is restricted to `n = 3` (which is what the paper needs for
+- The lemma is restricted to `n = 3` (which is what JAM needs for
   `r = 3`). Generalization to `n` arbitrary would require a different
   approach (matching algorithm + correctness proof).
 
@@ -130,7 +130,6 @@ This, in turn, closes the backward direction of `jamEquiv_iff_cols`
 
 ## References
 
-- Paper §4, Theorem 3.10 (`jamEquiv_iff_cols`).
 - `Strata/ListPermEquiv.lean` (the bridge lemma and `perm012`).
 - `Strata/ColumnMultisets.lean` (`exists_perm_of_cols_eq`, which
   uses the bridge).
