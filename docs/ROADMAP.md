@@ -48,10 +48,17 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
       `Instances/JAM/Enumeration.lean` (`card_orbits_PL/BPL/BU/BBU`),
       stated on the number of orbits itself (`|X_n/G|·12 = closedFormNum* n`).
 - [x] Same for BPL, BU, BBU.
-- [ ] Algebraic version of `tab:fixed`: prove `|Fix(g)| = ...` for
-      arbitrary `n`, not just `n = 2, 3`.
-- [ ] Combine: derive `Thm 5.7` algebraically from `tab:fixed` +
-      Burnside's lemma, without `native_decide`.
+- [x] Algebraic version of `tab:fixed` for arbitrary `n`:
+      `card_fixed_jam` (`|Fix(g)| = aⁿ` or `b^(n/2)·a^(n%2)`, by cycles of
+      the layers), with `a`, `b` the fixed rows of `g`, `g²`.
+- [x] Thm 5.7 without `native_decide` (2026-12-01): the row counts are
+      computed on the group, `#{fixed rows}·|Stab(b)| = #{x : (x⁻¹gx)•b = b}`
+      (`Framework/FixedPoints.lean`, `card_fixed_orbit_mul`; JAM `orbitFix`),
+      and checked by the kernel (`decide +kernel`, ~1 s per profile). Thm
+      5.7 for the eight options and Prop. 5.10 depend only on `propext`,
+      `Classical.choice`, `Quot.sound`; `Audit/Axioms.lean` guards it.
+      Checking the profiles directly in the kernel (all `|Σ|³` rows) was
+      tried and abandoned: minutes for options 7–8 (6859 rows).
 
 ### B. BPL/BU dichotomy (paper §5, Prop 5.10)
 
@@ -296,6 +303,9 @@ equivalence; BPL/BU; table of marks).
   over the group of a spec may fail with "failed to synthesize Decidable"
   (instance term too large). Add shortcut `DecidableEq`/`Fintype`
   instances on the concrete group (as `GS` in `Square/Subgroups.lean`).
+- **Kernel `decide` over all rows is slow** for large alphabets (options
+  7–8: 19³ = 6859 rows, minutes). Count fixed rows of an orbit on the group
+  instead (`card_fixed_orbit_mul`, `orbitFix`): seconds.
 - **`.github/workflows/`**: speculative — have never executed.
 
 ## Verification (before each commit)

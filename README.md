@@ -22,7 +22,7 @@ Build completed successfully (6307 jobs).
 - 10 clases de conjugación de **subgrupos** de `G` formalizadas (ADR-0014).
 - Tabla de marcas 10×10 (`App. tab:marks`) verificada (`MarksTable.lean`).
 
-**Nota**: el Teorema 5.7 está demostrado para **todo** `n ≥ 2` en `Instances/JAM/Enumeration.lean` (`card_orbits_PL/BPL/BU/BBU`), vía Burnside y el conteo de puntos fijos por ciclos del marco general. `native_decide` solo interviene en el perfil finito de cada opción (12 elementos de `G`, sin dependencia de `n`). La verificación numérica de `Burnside/Enumeration.lean` (`n ≤ 8`) queda como comprobación cruzada.
+**Nota**: el Teorema 5.7 está demostrado para **todo** `n ≥ 2` en `Instances/JAM/Enumeration.lean` (`card_orbits_PL/BPL/BU/BBU`), vía Burnside y el conteo de puntos fijos por ciclos del marco general. El perfil finito de cada opción (12 elementos de `G`, sin dependencia de `n`) se calcula sobre el grupo (`orbitFix`) y lo verifica el kernel (`decide +kernel`): el Teorema 5.7 (8 opciones) y la Prop. 5.10 dependen **solo de los axiomas estándar**, sin `native_decide`, y `Audit/Axioms.lean` hace fallar el build si eso cambia. La verificación numérica de `Burnside/Enumeration.lean` (`n ≤ 8`) queda como comprobación cruzada.
 
 ---
 
@@ -53,6 +53,8 @@ ColumnarGSets/
     Chirality.lean      split quiral/achiral (Burnside torcido por el signo, sec. 5.4)
     OrbitTypes.lean     las marcas se descomponen por orbitas; tipo de orbita; identidad del anillo de Burnside (generica)
     VerticalSlots.lean  buckling vertical con 2L+1 alturas (L = 1 es JAM)
+  Audit/
+    Axioms.lean         Teo 5.7 (8 opciones) y Prop 5.10: solo axiomas estandar (falla el build si cambia)
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)

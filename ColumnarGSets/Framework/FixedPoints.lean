@@ -36,6 +36,11 @@ paper's `tab:fixed`; this is the route to Theorem 5.7 for all `k`
 - **`card_fixed_chains`**: the product formula for `|Fix(g)|`.
 - **`burnside_cycles`**: Burnside's lemma with the product formula
   plugged in.
+- **`card_fixed_orbit_mul`**: for rows forming one orbit (one base row `b`),
+  `#{valid rows fixed by g} · |Stab(b)| = #{x ∈ G : (x⁻¹ g x) • b = b}`.
+  The row counts behind the profiles become a computation on the group and
+  a single row, cheap enough for the kernel (`decide +kernel`) instead of
+  `native_decide`.
 
 ## References
 
@@ -141,6 +146,48 @@ theorem burnside_cycles [Finite S.A] [Fintype S.P] [Fintype S.K] :
           (cycleRep (S.layerAct k g.2) O)) • w = w} := by
   rw [burnside_fixed]
   exact Finset.sum_congr rfl fun g _ => card_fixed_chains R g
+
+/-! ## Fixed rows of one orbit, counted on the group -/
+
+section Orbit
+
+variable [Fintype S.A] [DecidableEq S.A] [Fintype S.P] [Fintype S.K] [DecidablePred (· ∈ R)]
+
+/-- **Fixed rows of one orbit, counted on the group.** If the valid rows are
+the orbit of a base row `b`, the rows fixed by `g`, times the size of the
+stabilizer of `b`, are the `x ∈ G` with `(x⁻¹ g x) • b = b`: the map
+`x ↦ x • b` sends these `x` onto the fixed rows, with fibres of size
+`|Stab(b)|`. -/
+theorem card_fixed_orbit_mul (b : S.Row) (hR : ∀ w, w ∈ R ↔ ∃ x : S.P × S.K, x • b = w) :
+    (Finset.univ.filter fun w : S.Row => w ∈ R ∧ g • w = w).card *
+      (Finset.univ.filter fun x : S.P × S.K => x • b = b).card =
+    (Finset.univ.filter fun x : S.P × S.K => (x⁻¹ * g * x) • b = b).card := by
+  have key : ∀ x : S.P × S.K, (x⁻¹ * g * x) • b = b ↔ g • (x • b) = x • b := by
+    intro x
+    rw [mul_smul, mul_smul, inv_smul_eq_iff, eq_comm]
+  have hmaps : ∀ x ∈ Finset.univ.filter fun x : S.P × S.K => (x⁻¹ * g * x) • b = b,
+      x • b ∈ Finset.univ.filter fun w : S.Row => w ∈ R ∧ g • w = w := by
+    intro x hx
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
+    exact ⟨(hR _).2 ⟨x, rfl⟩, (key x).1 hx⟩
+  rw [Finset.card_eq_sum_card_fiberwise hmaps, ← smul_eq_mul, ← Finset.sum_const]
+  refine Finset.sum_congr rfl fun w hw => ?_
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hw
+  obtain ⟨⟨x₀, hx₀⟩, hgw⟩ := And.intro ((hR w).1 hw.1) hw.2
+  refine Finset.card_nbij' (fun y => x₀ * y) (fun x => x₀⁻¹ * x) ?_ ?_ ?_ ?_
+  · intro y hy
+    simp only [Finset.coe_filter, Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hy ⊢
+    have hyb : (x₀ * y) • b = w := by rw [mul_smul, hy, hx₀]
+    exact ⟨(key _).2 (by rw [hyb, hgw]), hyb⟩
+  · intro x hx
+    simp only [Finset.coe_filter, Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hx ⊢
+    rw [mul_smul, hx.2, ← hx₀, inv_smul_smul]
+  · intro y _
+    simp
+  · intro x _
+    simp
+
+end Orbit
 
 end RowSystem
 

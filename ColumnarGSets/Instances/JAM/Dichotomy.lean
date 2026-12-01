@@ -75,9 +75,22 @@ lemma natCard_fixed_chains {Atom : Type} {o : OptionType} [Fintype Atom] [Decida
     Nat.card {x : R.chains n // g • x = x} = fixCount R n g :=
   (RowSystem.natCard_fixed_subtype R g).trans (card_fixed_jam R n g)
 
-theorem fixRows_BPL_v : fixRows bplRows vP = 6 := by native_decide
-theorem fixRows_BPL_vv : fixRows bplRows (vP * vP) = 6 := by native_decide
-theorem fixRows_BU_v : fixRows buRows vB = 0 := by native_decide
+/-! The row counts below are computed on the group (`orbitFix`), checked by
+the kernel: no `native_decide`. -/
+
+/-- The base rows of BPL and BU. -/
+abbrev baseBPL : (jamSpec (Fin 2) .planar).Row := mkRow .zero (.pos 0) (.pos 1)
+abbrev baseBU : (jamSpec (Fin 2) .buckled).Row := mkRow .zero (.pos 0) (.neg 0)
+
+lemma fixRows_BPL_eq (g : Gs (Fin 2) .planar) : fixRows bplRows g = orbitFix baseBPL g :=
+  fixRows_eq_orbitFix bplRows baseBPL (mem_generated_single _) g
+lemma fixRows_BU_eq (g : Gs (Fin 2) .buckled) : fixRows buRows g = orbitFix baseBU g :=
+  fixRows_eq_orbitFix buRows baseBU (mem_generated_single _) g
+
+theorem fixRows_BPL_v : fixRows bplRows vP = 6 := (fixRows_BPL_eq _).trans (by decide +kernel)
+theorem fixRows_BPL_vv : fixRows bplRows (vP * vP) = 6 :=
+  (fixRows_BPL_eq _).trans (by decide +kernel)
+theorem fixRows_BU_v : fixRows buRows vB = 0 := (fixRows_BU_eq _).trans (by decide +kernel)
 
 /-- The group of BPL as the group of BU (they are the same `S₃ × ℤ/2`). -/
 def toB (g : Gs (Fin 2) .planar) : Gs (Fin 2) .buckled := g
@@ -87,7 +100,10 @@ order) and of every `g²` coincide for BPL and BU. -/
 theorem fixRows_BPL_BU : ∀ g : Gs (Fin 2) .planar,
     (g.2 = 1 → fixRows bplRows g = fixRows buRows (toB g)) ∧
       fixRows bplRows (g * g) = fixRows buRows (toB (g * g)) := by
-  native_decide
+  have h : ∀ g : Gs (Fin 2) .planar,
+      (g.2 = 1 → orbitFix baseBPL g = orbitFix baseBU (toB g)) ∧
+        orbitFix baseBPL (g * g) = orbitFix baseBU (toB (g * g)) := by decide +kernel
+  simpa only [fixRows_BPL_eq, fixRows_BU_eq] using h
 
 lemma vP_ne : ¬ vP.2 = 1 := by decide
 lemma vB_ne : ¬ vB.2 = 1 := by decide
@@ -165,13 +181,21 @@ instance {Atom : Type} {o : OptionType} : DecidableEq (jamSpec Atom o).P :=
 identity fixes no row: the three tokens of every row are distinct. -/
 theorem fixRows_nontrivial : ∀ g : Gs (Fin 2) .planar, g.2 = 1 → g ≠ 1 →
     fixRows bplRows g = 0 ∧ fixRows buRows (toB g) = 0 := by
-  native_decide
+  have h : ∀ g : Gs (Fin 2) .planar, g.2 = 1 → g ≠ 1 →
+      orbitFix baseBPL g = 0 ∧ orbitFix baseBU (toB g) = 0 := by decide +kernel
+  simpa only [fixRows_BPL_eq, fixRows_BU_eq] using h
 
-theorem natCard_bplRows : Nat.card bplRows = 6 := by
-  rw [Nat.card_eq_fintype_card, Fintype.card_subtype]; exact card_bplRows
+/-- The number of valid rows is the number fixed by `1`. -/
+lemma natCard_eq_fixRows_one {Atom : Type} {o : OptionType} [Fintype Atom] [DecidableEq Atom]
+    (R : RowSystem (jamSpec Atom o)) [DecidablePred (· ∈ R)] : Nat.card R = fixRows R 1 := by
+  rw [← natCard_fixRows]
+  exact (Nat.card_congr (Equiv.subtypeUnivEquiv fun w => one_smul _ w)).symm
 
-theorem natCard_buRows : Nat.card buRows = 6 := by
-  rw [Nat.card_eq_fintype_card, Fintype.card_subtype]; exact card_buRows
+theorem natCard_bplRows : Nat.card bplRows = 6 :=
+  (natCard_eq_fixRows_one _).trans ((fixRows_BPL_eq _).trans (by decide +kernel))
+
+theorem natCard_buRows : Nat.card buRows = 6 :=
+  (natCard_eq_fixRows_one _).trans ((fixRows_BU_eq _).trans (by decide +kernel))
 
 /-- Marks on rows: every subgroup that keeps the layer order has the same
 mark on BPL rows as on BU rows (`6` if trivial, `0` otherwise). -/
