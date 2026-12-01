@@ -3,24 +3,30 @@ module
 public import ColumnarGSets.Instances.JAM.Enumeration
 public import ColumnarGSets.Instances.JAM.Extended
 public import ColumnarGSets.Instances.JAM.Dichotomy
+public import ColumnarGSets.Instances.JAM.ChainMarks
+public import ColumnarGSets.Instances.JAM.Isomorphisms
 public import ColumnarGSets.Instances.Square.NonIso
 public import ColumnarGSets.Instances.Rectangle.NonIso
 
 /-!
 # Audit: the main theorems use only the standard axioms
 
-Theorem 5.7 (the eight JAM options, every `n ≥ 2`), Proposition 5.10, and
+Theorem 5.7 (the eight JAM options, every `n ≥ 2`), Proposition 5.10, the
+marks of the ten subgroups `Uᵢ` on `X_n` for the eight JAM options (every
+`n`), the isomorphisms opt5 ≅ BPL, opt6 ≅ BU, opt7 ≅ opt8, and
 the results on the square and rectangular cells (orbit counts for every
 `n`, failure of Theorem 3.10, the (non-)isomorphisms between options)
 depend only on `propext`, `Classical.choice` and `Quot.sound`: no
 `native_decide` (whose axiom `Lean.ofReduceBool` trusts the compiler). The
-finite data they need (the profiles, the row counts) are computed on the
-group with `orbitFix` (JAM) or `FlipSpec.orbitFix` (flip specs) and checked
-by the kernel (`decide +kernel`).
+finite data they need (the profiles, the row counts, the row marks) are
+computed on the group with `orbitFix` and `orbitMark` (JAM) or
+`FlipSpec.orbitFix` (flip specs) and checked by the kernel
+(`decide +kernel`).
 
 Each check below fails the build if the axioms of its theorem change.
 `native_decide` is still used elsewhere for large finite checks (subgroup
-classifications, tables of marks), where the kernel would be too slow.
+classifications, the full tables of marks of `Burnside/` and of the
+square and rectangular cells, orbit types), where the kernel would be too slow.
 -/
 
 namespace ColumnarGSets.Audit
@@ -162,5 +168,49 @@ open ColumnarGSets.Instances.JAM
 /-- info: 'ColumnarGSets.Instances.Rectangle.chainsEquiv_shortB_diagB_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ColumnarGSets.Instances.Rectangle.chainsEquiv_shortB_diagB_iff
+
+/-- info: 'ColumnarGSets.Instances.JAM.marks_PL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.marks_PL
+
+/-- info: 'ColumnarGSets.Instances.JAM.marks_BPL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.marks_BPL
+
+/-- info: 'ColumnarGSets.Instances.JAM.marks_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.marks_BU
+
+/-- info: 'ColumnarGSets.Instances.JAM.marks_BBU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.marks_BBU
+
+/-- info: 'ColumnarGSets.Instances.JAM.marks_opt5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.marks_opt5
+
+/-- info: 'ColumnarGSets.Instances.JAM.marks_opt6' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.marks_opt6
+
+/-- info: 'ColumnarGSets.Instances.JAM.marks_opt7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.marks_opt7
+
+/-- info: 'ColumnarGSets.Instances.JAM.marks_opt8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.marks_opt8
+
+/-- info: 'ColumnarGSets.Instances.JAM.opt5_equiv_BPL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.opt5_equiv_BPL
+
+/-- info: 'ColumnarGSets.Instances.JAM.opt6_equiv_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.opt6_equiv_BU
+
+/-- info: 'ColumnarGSets.Instances.JAM.opt7_equiv_opt8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.opt7_equiv_opt8
 
 end ColumnarGSets.Audit

@@ -65,9 +65,18 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
       of `q`, the profiles, the orbit counts for every `n`, the failure of
       Theorem 3.10 on concrete rows and all (non-)isomorphism results of
       `Square/NonIso.lean` and `Rectangle/NonIso.lean` use only the
-      standard axioms; `Audit/Axioms.lean` guards 33 theorems.
-      `native_decide` remains only for subgroup classifications, tables
-      of marks and the orbit-type data built on them.
+      standard axioms.
+- [x] JAM marks of `Uᵢ` on `X_n` without `native_decide` (2026-12-01):
+      `card_fixedSet_orbit_mul` (`Framework/FixedPoints.lean`) counts the
+      rows fixed by a whole subgroup on the group; JAM `orbitMark`,
+      `rowTripleOf_eq_orbit`. The eight `rowTriple_*` tables,
+      `subgroupOf_closed` and the stabilizer checks of
+      `Isomorphisms.lean` are kernel decisions, so `marks_*` (eight
+      options, every `n`) and opt5 ≅ BPL, opt6 ≅ BU, opt7 ≅ opt8 use only
+      the standard axioms. `Audit/Axioms.lean` guards 44 theorems.
+      `native_decide` remains for subgroup classifications, the full
+      tables of marks (`Burnside/`, square, rectangle) and the orbit-type
+      data built on them.
 
 ### B. BPL/BU dichotomy (paper §5, Prop 5.10)
 

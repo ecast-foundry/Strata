@@ -54,7 +54,7 @@ ColumnarGSets/
     OrbitTypes.lean     las marcas se descomponen por orbitas; tipo de orbita; identidad del anillo de Burnside (generica)
     VerticalSlots.lean  buckling vertical con 2L+1 alturas (L = 1 es JAM)
   Audit/
-    Axioms.lean         Teo 5.7, Prop 5.10, celdas cuadrada y rectangular: solo axiomas estandar (falla el build si cambia)
+    Axioms.lean         Teo 5.7, Prop 5.10, marcas e isos JAM, celdas cuadrada y rectangular: solo axiomas estandar (falla el build si cambia)
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
