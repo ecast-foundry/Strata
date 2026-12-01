@@ -32,7 +32,8 @@ marks of `G`-sets.
 
 ## Main results
 
-- `marks_system`: the identity above, for any finite `G`-set.
+- `marks_system`: the identity above, for any finite `G`-set (the generic
+  `marks_system_of_table` of `Alphabets/OrbitTypes.lean`).
 - `orbitMult_of_tablePL`, `…BPL`, `…BU`, `…BBU`: the multiplicities for
   each of the four tables, for every `n ≥ 2`; `usci_*` for the eight options.
 
@@ -100,44 +101,17 @@ theorem modelMark_eq : ∀ i j, modelMark i j = Burnside.expectedMarks i j := by
 
 variable (X : Type) [MulAction GB X] [Finite X]
 
-/-- The type of an orbit: the representative its stabilizers are conjugate to. -/
-noncomputable def orbitType (O : Quotient (orbitRel GB X)) : Fin 10 :=
-  Classical.choose (subgroup_classification (stabilizer GB O.out))
+/-- **The multiplicity `aᵢ(X)`**: the number of orbits of type `Uᵢ` (the
+generic `classMult` of `Alphabets/OrbitTypes.lean` for the ten classes). -/
+noncomputable abbrev orbitMult (i : Fin 10) : ℕ :=
+  classMult X (Usub (Fin 2) .buckled) subgroup_classification i
 
-omit [Finite X] in
-lemma orbitType_spec (O : Quotient (orbitRel GB X)) :
-    ∃ g : GB, stabilizer GB O.out =
-      (Usub (Fin 2) .buckled (orbitType X O)).map (MulAut.conj g).toMonoidHom :=
-  Classical.choose_spec (subgroup_classification (stabilizer GB O.out))
-
-/-- **The multiplicity `aᵢ(X)`**: the number of orbits of type `Uᵢ`. -/
-noncomputable def orbitMult (i : Fin 10) : ℕ :=
-  Nat.card {O : Quotient (orbitRel GB X) // orbitType X O = i}
-
-omit [Finite X] in
-/-- The mark of `Uⱼ` on an orbit depends only on its type. -/
-lemma mark_orbit (O : Quotient (orbitRel GB X)) (j : Fin 10) :
-    mark (Usub (Fin 2) .buckled j) (orbitSub (G := GB) O.out) =
-      Burnside.expectedMarks (orbitType X O) j := by
-  obtain ⟨g, hg⟩ := orbitType_spec X O
-  have hstab : stabilizer GB (g⁻¹ • O.out) = stabilizer GB (subgroupOfB (orbitType X O)) := by
-    have hc : (MulAut.conj g⁻¹).toMonoidHom.comp (MulAut.conj g).toMonoidHom = MonoidHom.id GB :=
-      MonoidHom.ext fun h => by simp [mul_assoc]
-    rw [stabilizer_smul_eq_stabilizer_map_conj, hg, Subgroup.map_map, hc, Subgroup.map_id,
-      stabilizer_model]
-  rw [← orbitSub_smul g⁻¹ O.out, mark_orbitSub_of_stabilizer_eq hstab, mark_model, modelMark_eq]
-
-/-- **The Burnside-ring identity**: `β_X(Uⱼ) = Σᵢ aᵢ(X) · M(G/Uᵢ, Uⱼ)`. -/
+/-- **The Burnside-ring identity**: `β_X(Uⱼ) = Σᵢ aᵢ(X) · M(G/Uᵢ, Uⱼ)` (the
+generic `marks_system_of_table`, with the model orbits `G/Uᵢ`). -/
 theorem marks_system (j : Fin 10) :
-    mark (Usub (Fin 2) .buckled j) X = ∑ i, orbitMult X i * Burnside.expectedMarks i j := by
-  classical
-  let _ := Fintype.ofFinite (Quotient (orbitRel GB X))
-  rw [mark_eq_sum_orbits]
-  rw [Finset.sum_congr rfl fun O _ => mark_orbit X O j]
-  rw [← Finset.sum_fiberwise Finset.univ (orbitType X)]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.sum_congr rfl fun O hO => by rw [(Finset.mem_filter.1 hO).2], Finset.sum_const,
-    smul_eq_mul, orbitMult, Nat.card_eq_fintype_card, Fintype.card_subtype]
+    mark (Usub (Fin 2) .buckled j) X = ∑ i, orbitMult X i * Burnside.expectedMarks i j :=
+  marks_system_of_table X subgroupOfB stabilizer_model Burnside.expectedMarks
+    (fun i j => (mark_model i j).trans (modelMark_eq i j)) j
 
 lemma sum10 (f : Fin 10 → ℕ) :
     ∑ i, f i = f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 := by
@@ -173,53 +147,53 @@ lemma zero_pow_half : (0 : ℕ) ^ (n / 2) = 0 := zero_pow (by omega)
 /-- **Orbit types for the PL table**: one orbit of type `U₆`, and orbits of
 types `U₁, U₂, U₄` only otherwise. -/
 theorem orbitMult_of_tablePL
-    (h : ∀ j, mark (Usub (Fin 2) .buckled j) X = chainMark (tablePL j) n) :
+    (h : ∀ j, mark (Usub (Fin 2) .buckled j) X = chainMarkOf (tablePL j) n) :
     let a := orbitMult X
     a 2 = 0 ∧ a 4 = 0 ∧ a 6 = 0 ∧ a 7 = 0 ∧ a 8 = 0 ∧ a 9 = 0 ∧ a 5 = 1 ∧
     2 * a 3 + 1 = 3 ^ (n / 2) ∧ 6 * a 1 + 3 = 3 ^ (n / 2) * 3 ^ (n % 2) ∧
     12 * a 0 + 6 * a 1 + 6 * a 3 + 3 = 3 ^ n := by
   intro a
   obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9⟩ := marks_equations X
-  simp only [h, chainMark, tablePL] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9
+  simp only [h, chainMarkOf, tablePL] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9
   simp [zero_pow_n n hn, zero_pow_half n hn] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
 
 /-- **Orbit types for the BPL table** (BPL, option 5). -/
 theorem orbitMult_of_tableBPL
-    (h : ∀ j, mark (Usub (Fin 2) .buckled j) X = chainMark (tableBPL j) n) :
+    (h : ∀ j, mark (Usub (Fin 2) .buckled j) X = chainMarkOf (tableBPL j) n) :
     let a := orbitMult X
     a 2 = 0 ∧ a 4 = 0 ∧ a 5 = 0 ∧ a 6 = 0 ∧ a 7 = 0 ∧ a 8 = 0 ∧ a 9 = 0 ∧
     2 * a 3 = 6 ^ (n / 2) * 0 ^ (n % 2) ∧ 6 * a 1 = 6 ^ (n / 2) * 6 ^ (n % 2) ∧
     12 * a 0 + 6 * a 1 + 6 * a 3 = 6 ^ n := by
   intro a
   obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9⟩ := marks_equations X
-  simp only [h, chainMark, tableBPL] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9
+  simp only [h, chainMarkOf, tableBPL] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9
   simp [zero_pow_n n hn, zero_pow_half n hn] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
 
 /-- **Orbit types for the BU table** (BU, option 6). -/
 theorem orbitMult_of_tableBU
-    (h : ∀ j, mark (Usub (Fin 2) .buckled j) X = chainMark (tableBU j) n) :
+    (h : ∀ j, mark (Usub (Fin 2) .buckled j) X = chainMarkOf (tableBU j) n) :
     let a := orbitMult X
     a 2 = 0 ∧ a 4 = 0 ∧ a 5 = 0 ∧ a 6 = 0 ∧ a 7 = 0 ∧ a 8 = 0 ∧ a 9 = 0 ∧
     2 * a 3 = 6 ^ (n / 2) * 2 ^ (n % 2) ∧ 6 * a 1 = 6 ^ (n / 2) * 0 ^ (n % 2) ∧
     12 * a 0 + 6 * a 1 + 6 * a 3 = 6 ^ n := by
   intro a
   obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9⟩ := marks_equations X
-  simp only [h, chainMark, tableBU] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9
+  simp only [h, chainMarkOf, tableBU] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9
   simp [zero_pow_n n hn, zero_pow_half n hn] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
 
 /-- **Orbit types for the BBU table** (BBU, options 7, 8). -/
 theorem orbitMult_of_tableBBU
-    (h : ∀ j, mark (Usub (Fin 2) .buckled j) X = chainMark (tableBBU j) n) :
+    (h : ∀ j, mark (Usub (Fin 2) .buckled j) X = chainMarkOf (tableBBU j) n) :
     let a := orbitMult X
     a 2 = 0 ∧ a 4 = 0 ∧ a 5 = 0 ∧ a 6 = 0 ∧ a 7 = 0 ∧ a 8 = 0 ∧ a 9 = 0 ∧
     2 * a 3 = 12 ^ (n / 2) * 0 ^ (n % 2) ∧ 6 * a 1 = 12 ^ (n / 2) * 0 ^ (n % 2) ∧
     12 * a 0 + 6 * a 1 + 6 * a 3 = 12 ^ n := by
   intro a
   obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9⟩ := marks_equations X
-  simp only [h, chainMark, tableBBU] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9
+  simp only [h, chainMarkOf, tableBBU] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9
   simp [zero_pow_n n hn, zero_pow_half n hn] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
 

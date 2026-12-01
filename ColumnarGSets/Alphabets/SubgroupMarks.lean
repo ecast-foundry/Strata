@@ -34,6 +34,11 @@ from the layers to the `H₁`-fixed rows intertwining the reversal with
 - **`mark_chains_of_trivial`**: case (A).
 - **`mark_chains_of_rev_all`**: case (B), any number of layers;
   `mark_chains_of_rev`: its even case.
+- **`mark_chains_eq_chainMarkOf`**: both cases at once, for any spec whose
+  layer group reverses the stack (`v ↦ Fin.revPerm`, as in JAM and in every
+  flip spec): the mark of any subgroup `H` (given by the finite set `U` of
+  its elements) on the `n`-layer chains, for every `n`, from the row triple
+  `rowTripleOf R U = (H keeps the layers?, β_R(H), β_R(H ∩ G⁺))`.
 
 ## References
 
@@ -235,6 +240,72 @@ def finsetSubgroup {G : Type*} [Group G] (U : Finset G) (h1 : (1 : G) ∈ U)
 
 lemma mem_finsetSubgroup {G : Type*} [Group G] {U : Finset G} {h1 hmul hinv} {g : G} :
     g ∈ finsetSubgroup U h1 hmul hinv ↔ g ∈ U := Iff.rfl
+
+/-! ## Marks of any subgroup on chains, from a row triple -/
+
+section Triple
+
+variable [Fintype S.A] [DecidableEq S.A] [DecidableEq S.K] (R : RowSystem S) [DecidablePred (· ∈ R)]
+
+/-- The number of valid rows fixed by every element of `U`. -/
+def rowMarkOf (U : Finset (S.P × S.K)) : ℕ :=
+  (Finset.univ.filter fun w : S.Row => w ∈ R ∧ ∀ h ∈ U, h • w = w).card
+
+/-- The row data of a subgroup given by its elements `U`: whether it keeps
+the layers, its mark on rows, and the mark of its layer-keeping part. -/
+def rowTripleOf (U : Finset (S.P × S.K)) : Bool × ℕ × ℕ :=
+  (decide (∀ h ∈ U, h.2 = 1), rowMarkOf R U, rowMarkOf R (U.filter (·.2 = 1)))
+
+omit [Fintype S.A] [DecidableEq S.A] [DecidableEq S.K] in
+/-- The mark on `n`-layer chains from a row triple: `aⁿ` if the subgroup
+keeps the layers, `b^(n/2) · a^(n%2)` otherwise. -/
+def chainMarkOf (t : Bool × ℕ × ℕ) (n : ℕ) : ℕ :=
+  if t.1 then t.2.1 ^ n else t.2.2 ^ (n / 2) * t.2.1 ^ (n % 2)
+
+omit [DecidableEq S.K] in
+lemma mark_eq_rowMarkOf (H : Subgroup (S.P × S.K)) (U : Finset (S.P × S.K))
+    (hU : ∀ g, g ∈ H ↔ g ∈ U) : mark H R = rowMarkOf R U := by
+  rw [rowMarkOf, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
+  exact Nat.card_congr
+    { toFun := fun w => ⟨w.1.1, w.1.2, fun h hh => congrArg Subtype.val (w.2 h ((hU h).2 hh))⟩
+      invFun := fun w => ⟨⟨w.1, w.2.1⟩, fun h hh => Subtype.ext (w.2.2 h ((hU h).1 hh))⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+
+/-- **The mark of any subgroup on the chains, for every `n`**, from the row
+triple of its elements, for a spec whose layer group reverses the stack:
+every `t ≠ 1` of `K` acts on the layers by `Fin.revPerm`. -/
+theorem mark_chains_eq_chainMarkOf
+    (hrev : ∀ (k : ℕ) (t : S.K), t ≠ 1 → S.layerAct k t = Fin.revPerm)
+    (H : Subgroup (S.P × S.K)) (U : Finset (S.P × S.K)) (hU : ∀ g, g ∈ H ↔ g ∈ U) (n : ℕ) :
+    mark H (R.chains n) = chainMarkOf (rowTripleOf R U) n := by
+  have hdich : ∀ h ∈ H, S.layerAct n h.2 = 1 ∨ S.layerAct n h.2 = Fin.revPerm := by
+    intro h _
+    by_cases h1 : h.2 = 1
+    · exact Or.inl (by rw [h1, map_one])
+    · exact Or.inr (hrev n h.2 h1)
+  by_cases hp : ∀ h ∈ U, h.2 = 1
+  · rw [mark_chains_of_trivial R n H
+      (fun h hh => by rw [hp h ((hU h).1 hh), map_one]), mark_eq_rowMarkOf R H U hU]
+    unfold chainMarkOf rowTripleOf
+    simp [decide_eq_true hp]
+  · push Not at hp
+    obtain ⟨h₀, h₀U, hv⟩ := hp
+    rw [mark_chains_of_rev_all R ((hU h₀).2 h₀U) (hrev n h₀.2 hv) hdich,
+      mark_eq_rowMarkOf R H U hU]
+    have hd : decide (∀ h ∈ U, h.2 = 1) = false := decide_eq_false fun h => hv (h h₀ h₀U)
+    simp only [chainMarkOf, rowTripleOf, hd, Bool.false_eq_true, ite_false]
+    congr 1
+    rcases lt_or_ge n 2 with hn | hn
+    · rw [show n / 2 = 0 by omega, pow_zero, pow_zero]
+    · congr 1
+      refine mark_eq_rowMarkOf R _ _ fun g => ?_
+      rw [Subgroup.mem_inf, mem_layerKer, Finset.mem_filter, hU]
+      refine and_congr_right fun _ => ⟨fun hk => ?_, fun h1 => by rw [h1, map_one]⟩
+      by_contra h1
+      exact revPerm_ne_one hn ((hrev n g.2 h1).symm.trans hk)
+
+end Triple
 
 end ColumnarGSets.Alphabets
 

@@ -211,11 +211,15 @@ equivalence; BPL/BU; table of marks).
       `⟨m, v⟩` and (even `n`) one more type occur. Buckled: no symmetry or a
       single flip; for even `n` the three options have identical type
       counts, for odd `n` only the option's own flip occurs. Generic tools:
-      `Alphabets/FlipMarks.lean` (`mark_chains_eq_flipChainMark`: marks of
-      any subgroup on chains, any flip spec) and `Alphabets/OrbitTypes.lean`
-      (`marks_system_of_table`: the Burnside-ring identity for any finite
-      group and any classification). JAM's `ChainMarks`/`OrbitTypes` predate
-      them and could be rewritten on top of them.
+      `Alphabets/SubgroupMarks.lean` (`mark_chains_eq_chainMarkOf`: marks
+      of any subgroup on chains, for any spec whose layer group reverses
+      the stack; `mark_chains_flip` in `FlipMarks.lean` for flip specs) and
+      `Alphabets/OrbitTypes.lean` (`marks_system_of_table`: the
+      Burnside-ring identity for any finite group and any classification).
+- [x] JAM's `ChainMarks`/`OrbitTypes` rewritten on the generic tools
+      (2026-12-01): `mark_Usub` is `mark_chains_eq_chainMarkOf` with
+      `jam_layerAct_rev`; `orbitMult`/`marks_system` are `classMult`/
+      `marks_system_of_table`. Same statements (`marks_*`, `usci_*`).
 - [x] Subgroup classes and table of marks of `D₄ × ℤ/2` (order 16):
       `Instances/Square/Subgroups.lean` (35 subgroups in 27 classes,
       classification and uniqueness, Lemma 4.5 with the 27 representatives,

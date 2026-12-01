@@ -47,7 +47,7 @@ ColumnarGSets/
     RowOrbits.lean      filas validas = conjuntos de orbitas de filas; S_r: K-clases de multiconjuntos (Teorema B)
     Equivalence.lean    equivalencia por filas => por cadenas; las marcas ciclicas son invariantes (Teorema D)
     Marks.lean          Lema 4.5: dos G-conjuntos finitos son isomorfos syss tienen las mismas marcas
-    SubgroupMarks.lean  marcas de subgrupos sobre cadenas (capas fijas o invertidas)
+    SubgroupMarks.lean  marcas de subgrupos sobre cadenas (capas fijas o invertidas); formula general desde ternas de filas
     FlipMarks.lean      pruebas de (no) isomorfia para flip specs; dicotomia "iso syss n par"
     Minimal.lean        congruencia sintactica: alfabeto minimo de descripcion (Teorema C)
     Chirality.lean      split quiral/achiral (Burnside torcido por el signo, sec. 5.4)

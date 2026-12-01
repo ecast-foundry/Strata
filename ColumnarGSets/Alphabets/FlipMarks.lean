@@ -29,10 +29,9 @@ statements about chains for every number of layers:
 - `rowMark_eq_of_free`, `chainMark_eq_of_free`.
 - **`chainsEquiv_iff_even_of_free`**: the dichotomy "isomorphic iff `n` is
   even", from finite row data.
-- **`mark_chains_eq_flipChainMark`**: the mark of any subgroup `H` (given by
-  the finite set `U` of its elements) on the `n`-layer chains, for every
-  `n`, from the row triple `(H keeps the layers?, β_R(H), β_R(H ∩ G⁺))`. The
-  generic form of `Instances/JAM/ChainMarks.lean`.
+- `mark_chains_flip`: the mark of any subgroup on the `n`-layer chains,
+  for every `n`, from a row triple (`mark_chains_eq_chainMarkOf` for flip
+  specs).
 
 ## References
 
@@ -137,64 +136,19 @@ theorem chainsEquiv_iff_even_of_free [Fintype F.P] (hR : FreeRows F R) (hR' : Fr
     exact (exists_equiv_iff_marks (G := F.G) _ _).2
       (chainMark_eq_of_free hR hR' hc n hn heven)
 
-/-! ## Marks of any subgroup on chains, from a row triple -/
+/-! ## Marks of any subgroup on chains -/
 
-section Triple
+/-- In a flip spec, every `t ≠ 1` of `K = ℤ/2` reverses the layers. -/
+lemma flip_layerAct_rev (F : FlipSpec) :
+    ∀ (k : ℕ) (t : F.toSpec.K), t ≠ 1 → F.toSpec.layerAct k t = Fin.revPerm :=
+  fun _ t ht => F.layerAct_of_eq_v ((Z2.eq_one_or_eq_v t).resolve_left ht)
 
-variable (R)
-
-/-- The number of valid rows fixed by every element of `U`. -/
-def flipRowMark (U : Finset F.G) : ℕ :=
-  (Finset.univ.filter fun w : F.toSpec.Row => w ∈ R ∧ ∀ h ∈ U, h • w = w).card
-
-/-- The row data of a subgroup given by its elements `U`: whether it keeps
-the layers, its mark on rows, and the mark of its layer-keeping part. -/
-def flipRowTriple (U : Finset F.G) : Bool × ℕ × ℕ :=
-  (decide (∀ h ∈ U, h.2 = 1), flipRowMark R U, flipRowMark R (U.filter (·.2 = 1)))
-
-/-- The mark on `n`-layer chains from a row triple: `aⁿ` if the subgroup
-keeps the layers, `b^(n/2) · a^(n%2)` otherwise. -/
-def flipChainMark (t : Bool × ℕ × ℕ) (n : ℕ) : ℕ :=
-  if t.1 then t.2.1 ^ n else t.2.2 ^ (n / 2) * t.2.1 ^ (n % 2)
-
-lemma mark_eq_flipRowMark (H : Subgroup F.G) (U : Finset F.G) (hU : ∀ g, g ∈ H ↔ g ∈ U) :
-    mark H R = flipRowMark R U := by
-  rw [flipRowMark, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
-  exact Nat.card_congr
-    { toFun := fun w => ⟨w.1.1, w.1.2, fun h hh => congrArg Subtype.val (w.2 h ((hU h).2 hh))⟩
-      invFun := fun w => ⟨⟨w.1, w.2.1⟩, fun h hh => Subtype.ext (w.2.2 h ((hU h).1 hh))⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl }
-
-/-- **The mark of any subgroup on the chains, for every `n`**, from the row
-triple of its elements. -/
-theorem mark_chains_eq_flipChainMark (H : Subgroup F.G) (U : Finset F.G)
-    (hU : ∀ g, g ∈ H ↔ g ∈ U) (n : ℕ) :
-    mark H (R.chains n) = flipChainMark (flipRowTriple R U) n := by
-  by_cases hp : ∀ h ∈ U, h.2 = 1
-  · rw [mark_chains_of_trivial (S := F.toSpec) R n H
-      (fun h hh => F.layerAct_of_eq_one (hp h ((hU h).1 hh))), mark_eq_flipRowMark R H U hU]
-    unfold flipChainMark flipRowTriple
-    simp [decide_eq_true hp]
-  · push Not at hp
-    obtain ⟨h₀, h₀U, hv⟩ := hp
-    have hv' : h₀.2 = Z2.v := (Z2.eq_one_or_eq_v h₀.2).resolve_left hv
-    rw [mark_chains_of_rev_all (S := F.toSpec) R ((hU h₀).2 h₀U) (F.layerAct_of_eq_v hv')
-      (fun h _ => (Z2.eq_one_or_eq_v h.2).imp F.layerAct_of_eq_one F.layerAct_of_eq_v),
-      mark_eq_flipRowMark R H U hU]
-    have hd : decide (∀ h ∈ U, h.2 = 1) = false := decide_eq_false fun h => hv (h h₀ h₀U)
-    simp only [flipChainMark, flipRowTriple, hd, Bool.false_eq_true, ite_false]
-    congr 1
-    rcases lt_or_ge n 2 with hn | hn
-    · rw [show n / 2 = 0 by omega, pow_zero, pow_zero]
-    · congr 1
-      refine mark_eq_flipRowMark R _ _ fun g => ?_
-      rw [Subgroup.mem_inf, mem_layerKer, Finset.mem_filter, hU]
-      refine and_congr_right fun _ => ⟨fun hk => ?_, F.layerAct_of_eq_one⟩
-      rcases Z2.eq_one_or_eq_v g.2 with h1 | hv''
-      · exact h1
-      · exact absurd ((F.layerAct_of_eq_v hv'').symm.trans hk) (revPerm_ne_one hn)
-
-end Triple
+/-- **The mark of any subgroup on the chains of a flip spec, for every
+`n`**, from the row triple of its elements: `mark_chains_eq_chainMarkOf`
+(`Alphabets/SubgroupMarks.lean`) for flip specs. -/
+theorem mark_chains_flip (R : RowSystem F.toSpec) [DecidablePred (· ∈ R)] (H : Subgroup F.G)
+    (U : Finset F.G) (hU : ∀ g, g ∈ H ↔ g ∈ U) (n : ℕ) :
+    mark H (R.chains n) = chainMarkOf (rowTripleOf R U) n :=
+  mark_chains_eq_chainMarkOf R (flip_layerAct_rev F) H U hU n
 
 end ColumnarGSets.Alphabets

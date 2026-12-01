@@ -135,57 +135,57 @@ def tableDiagB : List (Bool × ℕ × ℕ) :=
   [(true, 4, 4), (false, 0, 4), (true, 0, 0), (false, 4, 4), (true, 0, 0), (false, 0, 4), (true, 0, 0), (false, 0, 4), (false, 0, 0), (false, 0, 0), (true, 0, 0), (false, 0, 0), (false, 0, 0), (false, 0, 0), (false, 0, 0), (false, 0, 0)]
 
 theorem rowTriple_longP : ∀ j : Fin 16,
-    flipRowTriple longP (rectRep j : Finset (rectPlanar Unit).G) = tableLongP.getD j (false, 0, 0) := by
+    rowTripleOf longP (rectRep j : Finset (rectPlanar Unit).G) = tableLongP.getD j (false, 0, 0) := by
   native_decide
 
 theorem rowTriple_shortP : ∀ j : Fin 16,
-    flipRowTriple shortP (rectRep j : Finset (rectPlanar Unit).G) = tableShortP.getD j (false, 0, 0) := by
+    rowTripleOf shortP (rectRep j : Finset (rectPlanar Unit).G) = tableShortP.getD j (false, 0, 0) := by
   native_decide
 
 theorem rowTriple_diagP : ∀ j : Fin 16,
-    flipRowTriple diagP (rectRep j : Finset (rectPlanar Unit).G) = tableDiagP.getD j (false, 0, 0) := by
+    rowTripleOf diagP (rectRep j : Finset (rectPlanar Unit).G) = tableDiagP.getD j (false, 0, 0) := by
   native_decide
 
 theorem rowTriple_longB : ∀ j : Fin 16,
-    flipRowTriple longB (rectRep j : Finset (rectBuckled Unit).G) = tableLongB.getD j (false, 0, 0) := by
+    rowTripleOf longB (rectRep j : Finset (rectBuckled Unit).G) = tableLongB.getD j (false, 0, 0) := by
   native_decide
 
 theorem rowTriple_shortB : ∀ j : Fin 16,
-    flipRowTriple shortB (rectRep j : Finset (rectBuckled Unit).G) = tableShortB.getD j (false, 0, 0) := by
+    rowTripleOf shortB (rectRep j : Finset (rectBuckled Unit).G) = tableShortB.getD j (false, 0, 0) := by
   native_decide
 
 theorem rowTriple_diagB : ∀ j : Fin 16,
-    flipRowTriple diagB (rectRep j : Finset (rectBuckled Unit).G) = tableDiagB.getD j (false, 0, 0) := by
+    rowTripleOf diagB (rectRep j : Finset (rectBuckled Unit).G) = tableDiagB.getD j (false, 0, 0) := by
   native_decide
 
 theorem marks_longP (j : Fin 16) (n : ℕ) :
-    mark (RectU j) (longP.chains n) = flipChainMark (tableLongP.getD j (false, 0, 0)) n :=
-  (mark_chains_eq_flipChainMark (F := rectPlanar Unit) longP (RectU j) (rectRep j) (fun _ => Iff.rfl) n).trans
+    mark (RectU j) (longP.chains n) = chainMarkOf (tableLongP.getD j (false, 0, 0)) n :=
+  (mark_chains_flip (F := rectPlanar Unit) longP (RectU j) (rectRep j) (fun _ => Iff.rfl) n).trans
     (by rw [rowTriple_longP])
 
 theorem marks_shortP (j : Fin 16) (n : ℕ) :
-    mark (RectU j) (shortP.chains n) = flipChainMark (tableShortP.getD j (false, 0, 0)) n :=
-  (mark_chains_eq_flipChainMark (F := rectPlanar Unit) shortP (RectU j) (rectRep j) (fun _ => Iff.rfl) n).trans
+    mark (RectU j) (shortP.chains n) = chainMarkOf (tableShortP.getD j (false, 0, 0)) n :=
+  (mark_chains_flip (F := rectPlanar Unit) shortP (RectU j) (rectRep j) (fun _ => Iff.rfl) n).trans
     (by rw [rowTriple_shortP])
 
 theorem marks_diagP (j : Fin 16) (n : ℕ) :
-    mark (RectU j) (diagP.chains n) = flipChainMark (tableDiagP.getD j (false, 0, 0)) n :=
-  (mark_chains_eq_flipChainMark (F := rectPlanar Unit) diagP (RectU j) (rectRep j) (fun _ => Iff.rfl) n).trans
+    mark (RectU j) (diagP.chains n) = chainMarkOf (tableDiagP.getD j (false, 0, 0)) n :=
+  (mark_chains_flip (F := rectPlanar Unit) diagP (RectU j) (rectRep j) (fun _ => Iff.rfl) n).trans
     (by rw [rowTriple_diagP])
 
 theorem marks_longB (j : Fin 16) (n : ℕ) :
-    mark (RectU j) (longB.chains n) = flipChainMark (tableLongB.getD j (false, 0, 0)) n :=
-  (mark_chains_eq_flipChainMark (F := rectBuckled Unit) longB (RectU j) (rectRep j) (fun _ => Iff.rfl) n).trans
+    mark (RectU j) (longB.chains n) = chainMarkOf (tableLongB.getD j (false, 0, 0)) n :=
+  (mark_chains_flip (F := rectBuckled Unit) longB (RectU j) (rectRep j) (fun _ => Iff.rfl) n).trans
     (by rw [rowTriple_longB])
 
 theorem marks_shortB (j : Fin 16) (n : ℕ) :
-    mark (RectU j) (shortB.chains n) = flipChainMark (tableShortB.getD j (false, 0, 0)) n :=
-  (mark_chains_eq_flipChainMark (F := rectBuckled Unit) shortB (RectU j) (rectRep j) (fun _ => Iff.rfl) n).trans
+    mark (RectU j) (shortB.chains n) = chainMarkOf (tableShortB.getD j (false, 0, 0)) n :=
+  (mark_chains_flip (F := rectBuckled Unit) shortB (RectU j) (rectRep j) (fun _ => Iff.rfl) n).trans
     (by rw [rowTriple_shortB])
 
 theorem marks_diagB (j : Fin 16) (n : ℕ) :
-    mark (RectU j) (diagB.chains n) = flipChainMark (tableDiagB.getD j (false, 0, 0)) n :=
-  (mark_chains_eq_flipChainMark (F := rectBuckled Unit) diagB (RectU j) (rectRep j) (fun _ => Iff.rfl) n).trans
+    mark (RectU j) (diagB.chains n) = chainMarkOf (tableDiagB.getD j (false, 0, 0)) n :=
+  (mark_chains_flip (F := rectBuckled Unit) diagB (RectU j) (rectRep j) (fun _ => Iff.rfl) n).trans
     (by rw [rowTriple_diagB])
 
 /-! ## Types for every `n` -/
@@ -206,13 +206,13 @@ theorem types_longP :
     2 * a 14 = 2 ^ (n / 2) * 2 ^ (n % 2) ∧ 2 * a 11 = 2 ^ (n / 2) * 0 ^ (n % 2) ∧
     4 * a 6 + 2 * a 14 + 2 * a 11 = 2 ^ n := by
   intro a
-  have e : ∀ j : Fin 16, flipChainMark (tableLongP.getD j (false, 0, 0)) n = ∑ i, a i * rectMarkTable i j :=
+  have e : ∀ j : Fin 16, chainMarkOf (tableLongP.getD j (false, 0, 0)) n = ∑ i, a i * rectMarkTable i j :=
     fun j => (marks_longP j n).symm.trans (rect_marks_system _ j)
   have e0 := e 0; have e1 := e 1; have e2 := e 2; have e3 := e 3; have e4 := e 4
   have e5 := e 5; have e6 := e 6; have e7 := e 7; have e8 := e 8; have e9 := e 9
   have e10 := e 10; have e11 := e 11; have e12 := e 12; have e13 := e 13; have e14 := e 14
   have e15 := e 15
-  simp [Fin.sum_univ_succ, rectMarkTable, rectMarkTableList, flipChainMark, tableLongP,
+  simp [Fin.sum_univ_succ, rectMarkTable, rectMarkTableList, chainMarkOf, tableLongP,
     zpow_n n hn, zpow_half n hn] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 e15
   clear_value a
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
@@ -225,13 +225,13 @@ theorem types_shortP :
     2 * a 9 = 2 ^ (n / 2) * 2 ^ (n % 2) ∧ 2 * a 12 = 2 ^ (n / 2) * 0 ^ (n % 2) ∧
     4 * a 4 + 2 * a 9 + 2 * a 12 = 2 ^ n := by
   intro a
-  have e : ∀ j : Fin 16, flipChainMark (tableShortP.getD j (false, 0, 0)) n = ∑ i, a i * rectMarkTable i j :=
+  have e : ∀ j : Fin 16, chainMarkOf (tableShortP.getD j (false, 0, 0)) n = ∑ i, a i * rectMarkTable i j :=
     fun j => (marks_shortP j n).symm.trans (rect_marks_system _ j)
   have e0 := e 0; have e1 := e 1; have e2 := e 2; have e3 := e 3; have e4 := e 4
   have e5 := e 5; have e6 := e 6; have e7 := e 7; have e8 := e 8; have e9 := e 9
   have e10 := e 10; have e11 := e 11; have e12 := e 12; have e13 := e 13; have e14 := e 14
   have e15 := e 15
-  simp [Fin.sum_univ_succ, rectMarkTable, rectMarkTableList, flipChainMark, tableShortP,
+  simp [Fin.sum_univ_succ, rectMarkTable, rectMarkTableList, chainMarkOf, tableShortP,
     zpow_n n hn, zpow_half n hn] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 e15
   clear_value a
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
@@ -244,13 +244,13 @@ theorem types_diagP :
     2 * a 8 = 2 ^ (n / 2) * 2 ^ (n % 2) ∧ 2 * a 13 = 2 ^ (n / 2) * 0 ^ (n % 2) ∧
     4 * a 2 + 2 * a 8 + 2 * a 13 = 2 ^ n := by
   intro a
-  have e : ∀ j : Fin 16, flipChainMark (tableDiagP.getD j (false, 0, 0)) n = ∑ i, a i * rectMarkTable i j :=
+  have e : ∀ j : Fin 16, chainMarkOf (tableDiagP.getD j (false, 0, 0)) n = ∑ i, a i * rectMarkTable i j :=
     fun j => (marks_diagP j n).symm.trans (rect_marks_system _ j)
   have e0 := e 0; have e1 := e 1; have e2 := e 2; have e3 := e 3; have e4 := e 4
   have e5 := e 5; have e6 := e 6; have e7 := e 7; have e8 := e 8; have e9 := e 9
   have e10 := e 10; have e11 := e 11; have e12 := e 12; have e13 := e 13; have e14 := e 14
   have e15 := e 15
-  simp [Fin.sum_univ_succ, rectMarkTable, rectMarkTableList, flipChainMark, tableDiagP,
+  simp [Fin.sum_univ_succ, rectMarkTable, rectMarkTableList, chainMarkOf, tableDiagP,
     zpow_n n hn, zpow_half n hn] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 e15
   clear_value a
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
@@ -264,13 +264,13 @@ theorem types_longB :
     4 * a 7 = 4 ^ (n / 2) * 4 ^ (n % 2) ∧
     8 * a 0 + 4 * (a 1 + a 3 + a 5 + a 7) = 4 ^ n := by
   intro a
-  have e : ∀ j : Fin 16, flipChainMark (tableLongB.getD j (false, 0, 0)) n = ∑ i, a i * rectMarkTable i j :=
+  have e : ∀ j : Fin 16, chainMarkOf (tableLongB.getD j (false, 0, 0)) n = ∑ i, a i * rectMarkTable i j :=
     fun j => (marks_longB j n).symm.trans (rect_marks_system _ j)
   have e0 := e 0; have e1 := e 1; have e2 := e 2; have e3 := e 3; have e4 := e 4
   have e5 := e 5; have e6 := e 6; have e7 := e 7; have e8 := e 8; have e9 := e 9
   have e10 := e 10; have e11 := e 11; have e12 := e 12; have e13 := e 13; have e14 := e 14
   have e15 := e 15
-  simp [Fin.sum_univ_succ, rectMarkTable, rectMarkTableList, flipChainMark, tableLongB,
+  simp [Fin.sum_univ_succ, rectMarkTable, rectMarkTableList, chainMarkOf, tableLongB,
     zpow_n n hn, zpow_half n hn] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 e15
   clear_value a
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
@@ -284,13 +284,13 @@ theorem types_shortB :
     4 * a 5 = 4 ^ (n / 2) * 4 ^ (n % 2) ∧
     8 * a 0 + 4 * (a 1 + a 3 + a 5 + a 7) = 4 ^ n := by
   intro a
-  have e : ∀ j : Fin 16, flipChainMark (tableShortB.getD j (false, 0, 0)) n = ∑ i, a i * rectMarkTable i j :=
+  have e : ∀ j : Fin 16, chainMarkOf (tableShortB.getD j (false, 0, 0)) n = ∑ i, a i * rectMarkTable i j :=
     fun j => (marks_shortB j n).symm.trans (rect_marks_system _ j)
   have e0 := e 0; have e1 := e 1; have e2 := e 2; have e3 := e 3; have e4 := e 4
   have e5 := e 5; have e6 := e 6; have e7 := e 7; have e8 := e 8; have e9 := e 9
   have e10 := e 10; have e11 := e 11; have e12 := e 12; have e13 := e 13; have e14 := e 14
   have e15 := e 15
-  simp [Fin.sum_univ_succ, rectMarkTable, rectMarkTableList, flipChainMark, tableShortB,
+  simp [Fin.sum_univ_succ, rectMarkTable, rectMarkTableList, chainMarkOf, tableShortB,
     zpow_n n hn, zpow_half n hn] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 e15
   clear_value a
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
@@ -304,13 +304,13 @@ theorem types_diagB :
     4 * a 3 = 4 ^ (n / 2) * 4 ^ (n % 2) ∧
     8 * a 0 + 4 * (a 1 + a 3 + a 5 + a 7) = 4 ^ n := by
   intro a
-  have e : ∀ j : Fin 16, flipChainMark (tableDiagB.getD j (false, 0, 0)) n = ∑ i, a i * rectMarkTable i j :=
+  have e : ∀ j : Fin 16, chainMarkOf (tableDiagB.getD j (false, 0, 0)) n = ∑ i, a i * rectMarkTable i j :=
     fun j => (marks_diagB j n).symm.trans (rect_marks_system _ j)
   have e0 := e 0; have e1 := e 1; have e2 := e 2; have e3 := e 3; have e4 := e 4
   have e5 := e 5; have e6 := e 6; have e7 := e 7; have e8 := e 8; have e9 := e 9
   have e10 := e 10; have e11 := e 11; have e12 := e 12; have e13 := e 13; have e14 := e 14
   have e15 := e 15
-  simp [Fin.sum_univ_succ, rectMarkTable, rectMarkTableList, flipChainMark, tableDiagB,
+  simp [Fin.sum_univ_succ, rectMarkTable, rectMarkTableList, chainMarkOf, tableDiagB,
     zpow_n n hn, zpow_half n hn] at e0 e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 e15
   clear_value a
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
