@@ -1,12 +1,34 @@
 # Strata: columnar G-sets in Lean 4
 
-Strata is a Lean 4 + Mathlib formalization of **columnar G-sets**: arrays of
-`k` layers by `r` sites over an alphabet `A`, acted on by a site group `P`
-(permuting the columns) and a layer group `K` (permuting the layers and,
-optionally, the alphabet). It covers canonical forms, Burnside enumeration
-with closed forms for every size, tables of marks and isomorphism criteria,
-and applies them to the JAM case study (`G = S₃ × ℤ/2`) and to square and
-rectangular cells.
+Strata is the foundational repository for the theory of **columnar
+G-sets**, a framework introduced here and not yet described elsewhere. The
+theory is being developed and machine-checked in Lean 4 + Mathlib first;
+the formalization leads naturally to an article, in preparation, that will
+present it.
+
+## What is a columnar G-set?
+
+Picture a stack of `k` layers, each layer a row of `r` sites, and each site
+holding a token from an alphabet `A`. A **chain** is such a `k × r` array.
+Two chains describe the same object when a symmetry carries one to the
+other:
+
+- a **site group** `P` permutes the columns (for example, the symmetries of
+  a unit cell);
+- a **layer group** `K` acts on the stack (for example, `ℤ/2` turning it
+  upside down) and, optionally, on the tokens (a sign flip, for buckled
+  layers).
+
+Only some rows are allowed (the **valid rows**, closed under `P × K`), and
+the valid chains form a `G`-set for `G = P × K`. The questions are the
+classical ones, asked for this layered shape: how to pick one canonical
+chain per orbit, how many orbits there are for each `k`, and when two
+choices of rows give isomorphic `G`-sets.
+
+Strata answers them in general (canonical forms, Burnside enumeration with
+closed forms for every `k`, tables of marks and isomorphism criteria) and
+works them out for the JAM case study (`G = S₃ × ℤ/2`, three sites, eight
+options) and for square and rectangular cells.
 
 ---
 

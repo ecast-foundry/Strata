@@ -1,5 +1,6 @@
 name = "Strata"
 version = "0.1.0"
+defaultTargets = ["Strata"]
 
 [[require]]
 name = "mathlib"
