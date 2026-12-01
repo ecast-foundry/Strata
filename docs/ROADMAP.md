@@ -82,16 +82,14 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
 
 ### D. The canonical filtering algorithm (paper §7)
 
-`Algorithm.lean` is a placeholder.
-
-- [ ] Define `filterCanonical : List (Chain A r k) → List (Chain A r k)`
-      (or `Finset` variant) using `κComputable`.
-- [ ] Correctness theorem:
-      - Completeness: every equivalence class in the input is
-        represented.
-      - Non-redundancy: no two distinct representatives are equivalent.
-- [ ] The paper's cost claim (`O(m · |K| · k)`) is not formalizable
-      without a cost model; do correctness only.
+- [x] `Framework/Filter.lean`: `filterByKey` (keep the first element with
+      each key), `filterCanonical`; completeness, non-redundancy, sublist;
+      same output with the computable key (`κList`) and with the fast key
+      of Thm 3.11; `length_filterCanonical` (one element per orbit).
+- [x] `Instances/JAM/Filter.lean`: on all valid chains, the filter returns
+      the Theorem 5.7 count, for the eight options.
+- [ ] The paper's cost claim (`O(m · |K| · k)`) is not formalized (needs a
+      cost model); correctness is.
 
 ### E. USCI-CF and chiral/achiral split (paper §5.4)
 

@@ -1,7 +1,10 @@
 /-!
 # Algorithm: the canonical filtering algorithm (paper §7)
 
-**Status**: placeholder. This module is reserved for the formalization of
+**Status**: superseded. The filter is formalized in `Framework/Filter.lean`
+(`filterCanonical`, `filterCanonical_complete`, `filterCanonical_nonredundant`,
+`length_filterCanonical`) and applied to JAM in `Instances/JAM/Filter.lean`.
+Former status: placeholder, reserved for the formalization of
 the paper's §7: the linear-time canonical filtering algorithm
 (`filterCanonical`) and its correctness theorem
 (`filterCanonical_spec`: the filter is complete and non-redundant).

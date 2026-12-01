@@ -23,6 +23,8 @@ public import ColumnarGSets.Alphabets.Marks
 public import ColumnarGSets.Alphabets.SubgroupMarks
 public import ColumnarGSets.Alphabets.Minimal
 public import ColumnarGSets.Instances.JAM.Minimal
+public import ColumnarGSets.Framework.Filter
+public import ColumnarGSets.Instances.JAM.Filter
 public import ColumnarGSets.Instances.JAM.Dichotomy
 public import ColumnarGSets.Core.Action
 public import ColumnarGSets.Core.Order

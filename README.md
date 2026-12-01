@@ -37,6 +37,7 @@ ColumnarGSets/
     Product.lean        kappa para P x K = min sobre K de kappa_P (Teo 3.11, cualquier P)
     Bridge.lean         multiconjuntos iguales <-> permutacion (cualquier dominio finito)
     Columns.lean        Teo 3.10 para cualquier r; multiconjunto completo <-> P = S_r
+    Filter.lean         filtro canonico (sec. 7): completo, no redundante; cuenta = numero de orbitas
     Cycles.lean         conteo de aplicaciones c . tau = f . c por ciclos de tau
     FixedPoints.lean    |Fix(g)| por ciclos de capas; Burnside para cualquier spec
   Alphabets/
@@ -66,6 +67,7 @@ ColumnarGSets/
       Extended.lean     opciones 5-8 (1H, 1T, Janus 1H, Janus 1T): filas, q, Teo 5.7
       Dichotomy.lean    Prop 5.10 completa: BPL ~ BU syss n par
       Minimal.lean      alfabetos minimos: 7 opciones minimas; en la 7 los pares Janus son intercambiables
+      Filter.lean       el filtro sobre todas las cadenas validas devuelve el conteo del Teo 5.7
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
@@ -209,7 +211,7 @@ que el contexto `meta` de `native_decide` vea las instancias
 | `Lemma 4.5` (clasificación por marks) | `Alphabets/Marks.lean` | ✅ **general** (cualquier grupo finito y G-conjuntos finitos) |
 | Prop. 5.10 (BPL/BU dichotomy) | `Instances/JAM/Dichotomy.lean` (`prop_5_10`) | ✅ **completa**: isomorfos syss `n` par |
 | Opciones 5–8 (extendidas: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | ✅ **filas, q, Teo 5.7 para todo `n ≥ 2`** |
-| Algoritmo de filtrado (§7) | `Algorithm.lean` | ❌ **placeholder** |
+| Algoritmo de filtrado (§7) | `Framework/Filter.lean`, `Instances/JAM/Filter.lean` | ✅ **corrección general** (completo, no redundante, mismo resultado con κ computable y rápida; cuenta = |X/G|) |
 | **Puente `List.Perm → Equiv.Perm`** | `ListPermEquiv.lean` | ✅ **contribución** |
 
 ### Validación numérica (Teorema 5.7)
@@ -296,7 +298,8 @@ y `Orbits/` reemplazando sus partes generales).
 
 ### 7.7. `Algorithm.lean`, `BPLBU.lean`
 
-Placeholders. Ver `docs/ROADMAP.md` §D y §B.
+✅ Resuelto. Ambos quedan como notas de redirección: el filtro está en
+`Framework/Filter.lean` y la Prop. 5.10 en `Instances/JAM/Dichotomy.lean`.
 
 ---
 
@@ -337,4 +340,3 @@ Ver `docs/ROADMAP.md` para el plan detallado. En orden de prioridad:
 3. **BPL/BU dichotomy** (§B): Prop. 5.10 del paper.
 4. **Teoría de alfabetos** (§I): teoremas C y D; celda cuadrada.
 5. **USCI-CF** (§E).
-6. **Algoritmo de filtrado** (§D): `Algorithm.lean`.
