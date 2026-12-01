@@ -187,8 +187,21 @@ equivalence; BPL/BU; table of marks).
       `Instances/Square/Options.lean` (illustrative options: adjacent and
       diagonal pairs, planar and buckled; `q`, a concrete failure of 3.10,
       profiles, orbit counts for every `n`).
-- [ ] Physical options for the square cell (need input), rectangular cell
-      (`D₂`), subgroup classes and table of marks of `D₄ × ℤ/2`.
+- [ ] Physical options for the square cell (need input).
+- [ ] Rectangular cell (`P = D₂ = {1, r², sr¹, sr³} ≤ D₄`, closed as a
+      subgroup; adjacent pairs split into long-edge and short-edge orbits).
+      Not started.
+- [ ] Subgroup classes and table of marks of `D₄ × ℤ/2` (order 16): work in
+      progress in `Instances/Square/Subgroups.lean` (not imported). Known
+      (Python exploration, to be checked in Lean): 35 subgroups in 27
+      classes; the 27 × 27 table is lower triangular with diagonal
+      `|N(V)/V|`. The subset enumeration takes ~11 s; the full module did not
+      finish in > 20 min, slow part not yet isolated. Profile each theorem
+      separately before going on.
+- [ ] Expected consequence (Python, to be proved): adjacent-planar and
+      diagonal-buckled are **not** isomorphic for any `n ≥ 1` despite equal
+      orbit counts: the proper diagonal reflection `(sr 0, 1)` fixes 2
+      diagonal rows and no adjacent row, so their marks differ.
 - [ ] Lateral buckling: atoms acted on by `P` too (one group `G` with three
       homomorphisms), pending physical confirmation.
 - [ ] Constraints between adjacent layers (transfer matrices), periodic
