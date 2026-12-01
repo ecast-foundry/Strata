@@ -60,10 +60,14 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
 > For k ≥ 2, `X_k^BPL` and `X_k^BU` are isomorphic as G-sets iff k is
 > even.
 
-- [ ] Formalize the `k = 2` case (marks of `X_2^BPL` and `X_2^BU`
-      coincide, table `tab:marks-k2`).
-- [ ] Lift to `k = 2m` via block decomposition.
-- [ ] Odd case: `|Fix(v)|` differs (use `tab:fixed`).
+- [x] Odd case ("only if"): `Instances/JAM/Dichotomy.lean`,
+      `not_chainsEquiv_BPL_BU_odd` (`|Fix(v)|` = `6^(k/2)·6` vs `0`). Also
+      `not_rowsEquiv_BPL_BU`, `card_orbits_BPL_eq_BU`,
+      `fixed_BPL_eq_BU_even` (equal fixed-point counts of every `g` for
+      even `k`).
+- [ ] Even case ("if"): marks of all 16 subgroups for even `k` (only the
+      cyclic ones are done), then `Lemma 4.5`; or an explicit bijection
+      (`app:bijection`) lifted blockwise.
 - [ ] Requires the marks argument (`Lemma 4.5`).
 
 ### C. Extended options 5–8 (paper §6)
@@ -138,7 +142,11 @@ equivalence; BPL/BU; table of marks).
       options as classes of token multisets.
 - [ ] Annotated enumeration of all row orbits for new geometries (likely
       in Laminar).
-- [ ] C, D.
+- [x] D, first part: `Alphabets/Equivalence.lean` (row-level ⇒ chain-level
+      for every `k`; equivariant bijections preserve fixed-point counts)
+      and the BPL/BU separation above.
+- [ ] D, second part: Lemma 4.5 (marks determine the `G`-set).
+- [ ] C (minimal alphabet).
 - [ ] Square cell: pending confirmation of the "double buckling"; may
       require generalizing `ColumnarSpec` to one group `G` with three
       homomorphisms (sites, layers, atoms).

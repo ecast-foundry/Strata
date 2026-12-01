@@ -42,6 +42,7 @@ ColumnarGSets/
   Alphabets/
     Slots.lean          modelo de ranuras: alfabeto = configuraciones locales (Teorema A)
     RowOrbits.lean      filas validas = conjuntos de orbitas de filas; S_r: K-clases de multiconjuntos (Teorema B)
+    Equivalence.lean    equivalencia por filas => por cadenas; las marcas ciclicas son invariantes (Teorema D)
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
@@ -60,6 +61,7 @@ ColumnarGSets/
       Slots.lean        el alfabeto JAM es el de las ranuras {+, 0, -}, con 0 excluyendo +-
       RowOrbits.lean    las 4 opciones binarias como clases de multiconjuntos de tokens
       Extended.lean     opciones 5-8 (1H, 1T, Janus 1H, Janus 1T): filas, q, Teo 5.7
+      Dichotomy.lean    BPL/BU: mismo conteo, distintos G-conjuntos (Prop 5.10, "solo si")
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
@@ -201,7 +203,7 @@ que el contexto `meta` de `native_decide` vea las instancias
 | 10 clases de conjugación de **subgrupos** de `G` | `SubgroupClasses.lean` | ✅ |
 | Tabla de marcas 10×10 (`App. tab:marks`) | `MarksTable.lean` | ✅ **numérico** |
 | `Lemma 4.5` (clasificación por marks) | — | ❌ **pendiente** |
-| Prop. 5.10 (BPL/BU dichotomy) | `BPLBU.lean` | ❌ **placeholder** |
+| Prop. 5.10 (BPL/BU dichotomy) | `Instances/JAM/Dichotomy.lean` | 🟡 **"solo si" demostrado** (impar ⇒ no isomorfos); "si" pendiente del Lema 4.5 |
 | Opciones 5–8 (extendidas: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | ✅ **filas, q, Teo 5.7 para todo `n ≥ 2`** |
 | Algoritmo de filtrado (§7) | `Algorithm.lean` | ❌ **placeholder** |
 | **Puente `List.Perm → Equiv.Perm`** | `ListPermEquiv.lean` | ✅ **contribución** |
@@ -254,16 +256,19 @@ generada por una fila base. El Teorema 5.7 vale para todo `n ≥ 2` en las
 
 ### 7.2. Apéndice B (biyección BPL/BU)
 
-La proposición 5.10 del paper (BPL ≅ BU syss `n` par) está pendiente de
-formalizar. Requiere la biyección explícita entre orbitas de BPL y BU para
-`n` par. `BPLBU.lean` es placeholder.
+La dirección "solo si" de la proposición 5.10 (BPL ≅ BU syss `n` par) está
+demostrada en `Instances/JAM/Dichotomy.lean`: para `n` impar no hay biyección
+equivariante, aunque el número de órbitas coincide para todo `n`. La dirección
+"si" (`n` par) sigue pendiente: requiere las marcas de todos los subgrupos y el
+Lema 4.5, o la biyección explícita de `app:bijection`. `BPLBU.lean` queda
+reservado para ella.
 
 ### 7.3. Formas cerradas algebraicas (para `n` arbitrario)
 
-`Enumeration.lean` verifica `burnsideSum = closedFormNum` numéricamente para
-`n = 2..8`. La **derivación algebraica** (para todo `n`) está pendiente:
-requiere inducción sobre `n` y manipulación de las sumas de Burnside con
-las fórmulas de `Fix(g)`.
+✅ Resuelto: `Instances/JAM/Enumeration.lean` y `Instances/JAM/Extended.lean`
+demuestran el Teorema 5.7 para todo `n ≥ 2` en las 8 opciones.
+`Burnside/Enumeration.lean` (numérico, `n ≤ 8`) queda como comprobación
+cruzada.
 
 ### 7.4. Burnside ring y tabla de marcas
 

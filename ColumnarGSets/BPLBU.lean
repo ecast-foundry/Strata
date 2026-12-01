@@ -1,8 +1,14 @@
 /-!
 # BPLBU: the BPL/BU dichotomy (paper §5, Prop. 5.10)
 
-**Status**: placeholder. This module is reserved for the formalization of
-the paper's Proposition 5.10 (`prop:bplbu`): the BPL and BU chain sets
+**Status**: the "only if" direction is proved in
+`Instances/JAM/Dichotomy.lean` (`not_chainsEquiv_BPL_BU_odd`: for odd `k`
+there is no `G`-equivariant bijection, since `v` fixes BPL chains and no BU
+chain), together with `card_orbits_BPL_eq_BU` (equal counts for all `k`)
+and `fixed_BPL_eq_BU_even` (equal fixed-point counts of every `g` for even
+`k`). The "if" direction (isomorphism for even `k`) is still pending; it
+needs the marks of all subgroups and Lemma 4.5. This module stays reserved
+for it. Paper's Proposition 5.10 (`prop:bplbu`): the BPL and BU chain sets
 are `G`-isomorphic if and only if `k` is even.
 
 The current version of the proof is in the paper (§5.4), and the

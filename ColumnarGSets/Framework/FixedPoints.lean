@@ -106,6 +106,17 @@ lemma card_fixed_chains_eq_semiconj :
       Nat.card {d : Fin k → R // Semiconj d (S.layerAct k g.2) (fun w => g • w)} :=
   Nat.card_congr (fixedChainsEquiv R g)
 
+/-- Fixed points of `g` in the valid chains, seen inside the `SubMulAction`
+or as chains satisfying two conditions. -/
+lemma natCard_fixed_subtype :
+    Nat.card {x : R.chains k // g • x = x} =
+      Nat.card {c : S.Chain k // c ∈ R.chains k ∧ g • c = c} :=
+  Nat.card_congr
+    { toFun := fun x => ⟨x.1.1, x.1.2, congrArg Subtype.val x.2⟩
+      invFun := fun c => ⟨⟨c.1, c.2.1⟩, Subtype.ext c.2.2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+
 /-- **Burnside's lemma for the valid chains of any columnar `G`-set**:
 `|X_k / G| · |G| = Σ_g |Fix(g)|`. -/
 theorem burnside_fixed [Finite S.A] [Fintype S.P] [Fintype S.K] :
@@ -119,11 +130,7 @@ theorem burnside_fixed [Finite S.A] [Fintype S.P] [Fintype S.K] :
     ← MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group]
   refine Finset.sum_congr rfl fun g _ => ?_
   rw [← Nat.card_eq_fintype_card]
-  exact Nat.card_congr
-    { toFun := fun x => ⟨x.1.1, x.1.2, congrArg Subtype.val x.2⟩
-      invFun := fun c => ⟨⟨c.1, c.2.1⟩, Subtype.ext c.2.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl }
+  exact natCard_fixed_subtype R g
 
 /-- **Burnside's lemma for any columnar `G`-set**, with the cycle formula:
 `|X_k / G| · |G| = Σ_g ∏_O #{w ∈ R | g^|O| • w = w}`. -/
