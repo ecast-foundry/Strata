@@ -78,6 +78,6 @@ indexed by `OptionType`: it is `Chain A r k` with `A`, `r`, `k` free. The
 ## References
 
 - Paper §3, Definition 3.2.
-- `ColumnarGSets/Basic.lean` (legacy `Chain`).
-- `ColumnarGSets/Core/Chain.lean` (general `Chain`).
+- `Strata/Basic.lean` (legacy `Chain`).
+- `Strata/Core/Chain.lean` (general `Chain`).
 - Related: [ADR-0012](0012-legacy-migration-pending.md).

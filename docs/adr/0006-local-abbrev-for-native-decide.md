@@ -85,9 +85,9 @@ The `burnsideSum*` and `closedFormNum*` functions are defined locally
 ## References
 
 - Lean 4 issue tracker (cross-module `native_decide`).
-- `ColumnarGSets/Burnside/Marks.lean` (local `allFunsLocal`, `mkRowL`,
+- `Strata/Burnside/Marks.lean` (local `allFunsLocal`, `mkRowL`,
   `repE_L`, etc.).
-- `ColumnarGSets/Burnside/Enumeration.lean` (local `burnsideSum*`).
+- `Strata/Burnside/Enumeration.lean` (local `burnsideSum*`).
 - Related: [ADR-0005](0005-support-interpreter.md).
 
 ## Changelog

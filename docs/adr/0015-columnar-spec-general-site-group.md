@@ -56,7 +56,7 @@ The formalization has, so far, only treated `P = S_r` in substance:
 
 ### 1. The specification
 
-New layer `ColumnarGSets/Framework/`, namespace `ColumnarGSets.Framework`.
+New layer `Strata/Framework/`, namespace `Strata.Framework`.
 
 ```lean
 structure ColumnarSpec where
@@ -210,7 +210,7 @@ standalone computations.
 - Paper §4, Thms 3.9, 3.10, 3.11.
 - Paper §5, Thm 5.7, `tab:fixed`.
 - N. G. de Bruijn, *Pólya's theory of counting* (power-group enumeration).
-- `ColumnarGSets/Core/Action.lean`, `ColumnMultisets.lean`,
+- `Strata/Core/Action.lean`, `ColumnMultisets.lean`,
   `KappaOptimal.lean`, `ListPermEquiv.lean`.
 - Related: [ADR-0002](0002-planar-buckled-distinction.md),
   [ADR-0006](0006-local-abbrev-for-native-decide.md),

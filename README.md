@@ -1,6 +1,6 @@
-# Columnar G-Sets — Formalización en Lean 4
+# Strata — Columnar G-Sets formalizados en Lean 4
 
-Formalización en Lean 4 + Mathlib del artículo **`CG-Sets.tex`**
+Strata es la formalización en Lean 4 + Mathlib del artículo **`CG-Sets.tex`**
 (*Orbits of Columnar G-Sets: Canonical Forms, Burnside Enumeration, and the JAM Case Study*, Castillo).
 
 ---
@@ -10,11 +10,11 @@ Formalización en Lean 4 + Mathlib del artículo **`CG-Sets.tex`**
 **Cero `sorry`. Teorema 5.7 demostrado para todo `n ≥ 2` (las 4 opciones binarias) + marco general `ColumnarSpec` (P arbitrario) + 10 subgroup classes + tabla de marcas 10×10.**
 
 ```
-$ lake build ColumnarGSets
+$ lake build Strata
 Build completed successfully.
 ```
 
-- `grep -rn "sorry" ColumnarGSets/` devuelve vacío.
+- `grep -rn "sorry" Strata/` devuelve vacío.
 - Teorema 3.10 (unicidad de `κ`, caracterización por columnas).
 - Teorema 5.7 para todo `n ≥ 2` (8 opciones); número de configuraciones para todo `n` (`ClosedForms.lean`).
 - Tabla de marcas del paper (`tab:fixed`) demostrada para todo `n` (`Burnside/Marks.lean`).
@@ -29,7 +29,7 @@ Build completed successfully.
 ## 2. Estructura del proyecto
 
 ```
-ColumnarGSets/
+Strata/
   Framework/
     Flip.lean           specs con inversion de capas (K = Z/2): Burnside y perfiles genericos
     Spec.lean           ColumnarSpec: P general (S_r como caso), K, filas validas (ADR-0015)
@@ -104,7 +104,7 @@ ColumnarGSets/
     NonIso.lean         planares: distintas dos a dos; buckled: isomorfas syss n par
     Subgroups.lean      16 subgrupos de D2 x Z/2 (abeliano, 16 clases) y su tabla de marcas
     OrbitTypes.lean     tipos de simetria de las 6 opciones y cuantas pilas hay de cada uno, todo n
-ColumnarGSets.lean      Raiz del modulo
+Strata.lean      Raiz del modulo
 ```
 
 **Nota**: las 6 clases de conjugación de **elementos** son la entrada de
@@ -198,7 +198,7 @@ y hacer `dedup` sobre `List ℕ` (que usa `DecidableEq ℕ` nativo). Desbloquea
 
 Hasta 2026-12-01, `lakefile.toml` incluía un `lean_exe` con
 `supportInterpreter := true` (y `Main.lean`), necesario para
-`native_decide`. Sin `native_decide`, se eliminó: basta `lake build ColumnarGSets`.
+`native_decide`. Sin `native_decide`, se eliminó: basta `lake build Strata`.
 
 ### 4.7. Reps locales en `Marks.lean` y `Enumeration.lean` (histórico)
 
@@ -268,15 +268,15 @@ Burnside coinciden con las formas cerradas para todo `n`
 
 ```bash
 # Build completo
-lake build ColumnarGSets
+lake build Strata
 
 # Build con tope de memoria (8G por defecto; MEM_MAX=10G para cambiarlo):
 # si se pasa, se mata el build en vez de congelar la máquina
-tools/build-capped.sh                       # = lake build ColumnarGSets
-tools/build-capped.sh ColumnarGSets.Foo.Bar # cualquier target
+tools/build-capped.sh                       # = lake build Strata
+tools/build-capped.sh Strata.Foo.Bar # cualquier target
 
 # Verificar que no hay sorry
-grep -rn "sorry" ColumnarGSets/
+grep -rn "sorry" Strata/
 ```
 
 ---

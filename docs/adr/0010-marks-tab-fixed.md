@@ -66,7 +66,7 @@ The algebraic version (for arbitrary `n`) is documented as pending
   It only confirms them for small `n`. The algebraic version (induction
   + combinatorics) is needed for a full formalization.
 - The 48 examples use `native_decide`, so they require the full build
-  (`lake build ColumnarGSets columnar_gsets_main`).
+  (`lake build Strata columnar_gsets_main`).
 
 ### Neutral
 
@@ -78,7 +78,7 @@ The algebraic version (for arbitrary `n`) is documented as pending
 ## References
 
 - Paper §5, Lemma 5.4, `tab:fixed`.
-- `ColumnarGSets/Burnside/Marks.lean` (implementation).
+- `Strata/Burnside/Marks.lean` (implementation).
 - Related: [ADR-0011](0011-burnside-numerical-vs-algebraic.md).
 
 ## Changelog

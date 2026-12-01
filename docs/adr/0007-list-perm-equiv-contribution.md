@@ -131,8 +131,8 @@ This, in turn, closes the backward direction of `jamEquiv_iff_cols`
 ## References
 
 - Paper §4, Theorem 3.10 (`jamEquiv_iff_cols`).
-- `ColumnarGSets/ListPermEquiv.lean` (the bridge lemma and `perm012`).
-- `ColumnarGSets/ColumnMultisets.lean` (`exists_perm_of_cols_eq`, which
+- `Strata/ListPermEquiv.lean` (the bridge lemma and `perm012`).
+- `Strata/ColumnMultisets.lean` (`exists_perm_of_cols_eq`, which
   uses the bridge).
 - Related: [ADR-0013](0013-namespace-conventions.md) (namespace layout
   for `ListPermEquiv`).

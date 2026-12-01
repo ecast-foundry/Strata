@@ -133,7 +133,7 @@ instance [LinearOrder A] : LinearOrder (Chain A r k) where
 ## References
 
 - Paper §4, Def. 4.7 (order `s`).
-- `ColumnarGSets/Core/Order.lean` (implementation).
+- `Strata/Core/Order.lean` (implementation).
 - Related: [ADR-0004](0004-kappa-computable.md) (`κ` uses this order).
 - Related: [ADR-0008](0008-chain-to-nat-list.md) (another workaround for
   the same class of computability problems).

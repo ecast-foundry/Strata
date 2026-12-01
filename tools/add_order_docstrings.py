@@ -57,7 +57,7 @@ DOCSTRINGS = [
      "/-- The `LinearOrder (Chain A r k)` instance, induced by `chainLexLe`.\n\n  This instance is **computable** (unlike `LinearOrder.lift'` via\n  `Fintype.equivFin`, which is `noncomputable`). It is what allows\n  `native_decide` to be used on `κ` and on downstream computations. -/"),
 ]
 
-path = Path("ColumnarGSets/Core/Order.lean")
+path = Path("Strata/Core/Order.lean")
 if not path.exists():
     sys.exit(f"Error: {path} not found. Run from repo root.")
 

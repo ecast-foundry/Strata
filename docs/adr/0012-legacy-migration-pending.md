@@ -15,7 +15,7 @@ The repository has two layers of files:
    with `P = S₃`, `K = Bool`, `A = Token Unit` or `Token (Fin 2)`,
    `r = 3`.
 
-3. **Legacy** (root of `ColumnarGSets/`): `Basic.lean`, `GroupAction.lean`,
+3. **Legacy** (root of `Strata/`): `Basic.lean`, `GroupAction.lean`,
    `Equivalence.lean`, `Canonical.lean`, `ColumnMultisets.lean`,
    `KappaOptimal.lean`, `Valid.lean`, `Burnside.lean`, `ListPermEquiv.lean`.
 
@@ -25,7 +25,7 @@ They are now **duplicated** by the general + JAM-specific layers:
 `Core/Action.lean`, etc.
 
 **The problem**: the legacy files are still in the root, and they are
-still imported by `ColumnarGSets.lean`. This creates confusion: which
+still imported by `Strata.lean`. This creates confusion: which
 `Chain` should a reader use?
 
 **Alternatives considered**:
@@ -69,7 +69,7 @@ Keep the legacy files in the root, **with the following plan**:
 - **Confusion**: a reader might not know which `Chain` to use (`Basic.Chain`
   vs `Core.Chain`).
 - **Code duplication**: the same concepts are formalized twice.
-- **Imports**: `ColumnarGSets.lean` imports both the legacy files and the
+- **Imports**: `Strata.lean` imports both the legacy files and the
   new layers, which increases build time and makes the dependency graph
   harder to follow.
 
@@ -83,8 +83,8 @@ Keep the legacy files in the root, **with the following plan**:
 
 ## References
 
-- `ColumnarGSets/` (root, legacy files).
-- `ColumnarGSets/Core/`, `Orbits/`, `Canonical/`, `Instances/JAM/`,
+- `Strata/` (root, legacy files).
+- `Strata/Core/`, `Orbits/`, `Canonical/`, `Instances/JAM/`,
   `Burnside/` (new layers).
 - Related: [ADR-0013](0013-namespace-conventions.md).
 
@@ -99,9 +99,9 @@ and the backup branches):
   placeholders `Algorithm`, `BPLBU`.
 - Kept: the token alphabet of `Basic.lean` (`Token`, `OptionType`,
   `Token.sign`), now `Instances/JAM/Tokens.lean`, still in the root
-  namespace `ColumnarGSets` to avoid renaming every use.
+  namespace `Strata` to avoid renaming every use.
 - Moved: `ListPermEquiv.lean` to `Framework/ListPermEquiv.lean`
-  (namespace `ColumnarGSets.Framework`), as a standalone result,
+  (namespace `Strata.Framework`), as a standalone result,
   generalized by `Framework/Bridge.lean`.
 - Rewritten: `Instances/JAM/Spec.lean` (no `toLegacy` bridge),
   `Instances/JAM/Canonical.lean` (`JamEquiv` defined on `jamSpec` chains),

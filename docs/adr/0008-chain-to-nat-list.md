@@ -26,7 +26,7 @@ So `native_decide` on `numOrbitsPL` fails with:
 
 ```
 Could not find native implementation of external declaration
-'ColumnarGSets.instDecidableEqToken.decEq._redArg'
+'Strata.instDecidableEqToken.decEq._redArg'
 ```
 
 **Alternatives considered**:
@@ -90,7 +90,7 @@ Now `dedup` operates on `List ℕ`, which uses `DecidableEq ℕ` (native in
 ## References
 
 - Paper §5, Theorem 5.7.
-- `ColumnarGSets/Instances/JAM/ClosedForms.lean` (implementation).
+- `Strata/Instances/JAM/ClosedForms.lean` (implementation).
 - Related: [ADR-0001](0001-use-bool-for-jamk.md),
   [ADR-0006](0006-local-abbrev-for-native-decide.md).
 

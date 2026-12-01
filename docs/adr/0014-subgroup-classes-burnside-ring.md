@@ -81,5 +81,5 @@ Formalize the 10 subgroup classes in a new file
 - Paper §5.1–5.2, Burnside ring and table of marks.
 - [ADR-0009](0009-element-classes-explicit.md): the 6 **element** classes
   (for Burnside's lemma, distinct from the subgroup classes here).
-- Related: `ColumnarGSets/Burnside/ElementClasses.lean` (pattern to
+- Related: `Strata/Burnside/ElementClasses.lean` (pattern to
   follow).

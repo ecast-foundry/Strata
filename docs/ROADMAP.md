@@ -1,4 +1,4 @@
-# ROADMAP — ColumnarGSets
+# ROADMAP — Strata
 
 Living document. Last updated: 2026-11-15.
 
@@ -325,13 +325,13 @@ equivalence; BPL/BU; table of marks).
 - [x] Warning migration in `Core/Order.lean`: `if_pos` → `ite_eq_left`,
       `if_neg` → `ite_eq_right` (migrated in a separate commit).
 - [x] `Theory/Alphabets/` removed: the theory of alphabets lives in
-      `ColumnarGSets/Alphabets/` (§I).
+      `Strata/Alphabets/` (§I).
 
 ## When (and only when) the formalization above is complete
 
 - [ ] Paper: rewrite to match the formalization scope, or extend the
       formalization to match the paper. Decide when complete.
-- [ ] Resolve `canonJAM` vs `ColumnarGSets`: different artifacts.
+- [ ] Resolve `canonJAM` vs `Strata`: different artifacts.
 - [ ] Zenodo DOI (direct upload, no GitHub required).
 - [ ] GitHub repo (activates the speculative `.github/workflows/`).
 - [ ] Mathlib PR for the multiset/permutation bridge
@@ -398,8 +398,8 @@ equivalence; BPL/BU; table of marks).
 ## Verification (before each commit)
 
 ```bash
-tools/build-capped.sh            # lake build ColumnarGSets, memory-capped
-grep -rn "sorry" ColumnarGSets/
+tools/build-capped.sh            # lake build Strata, memory-capped
+grep -rn "sorry" Strata/
 git status --short
 ```
 

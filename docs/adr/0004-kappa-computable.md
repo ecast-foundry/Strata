@@ -80,7 +80,7 @@ theoretical statements (Theorem 3.9, uniqueness). The computable version
 ## References
 
 - Paper §4, Def. 4.7.
-- `ColumnarGSets/Canonical.lean` (literal `κ`).
-- `ColumnarGSets/Canonical/Computable.lean` (computable `κComputable`).
-- `ColumnarGSets/Instances/JAM/Instances.lean` (`allElems`).
+- `Strata/Canonical.lean` (literal `κ`).
+- `Strata/Canonical/Computable.lean` (computable `κComputable`).
+- `Strata/Instances/JAM/Instances.lean` (`allElems`).
 - Related: [ADR-0003](0003-chain-lexicographic-order.md) (order used by `κ`).

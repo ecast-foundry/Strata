@@ -13,7 +13,7 @@ needs a namespace that reflects its role.
 
 **Alternatives considered**:
 
-1. **Single `ColumnarGSets` namespace.** Rejected: all names in one
+1. **Single `Strata` namespace.** Rejected: all names in one
    namespace, with no layer separation. Makes it hard to know which
    theorem belongs to which layer.
 2. **Namespaces per file.** Rejected: too granular; `Core.Chain`,
@@ -27,21 +27,21 @@ Use **one namespace per layer**:
 
 | Layer | Namespace |
 |---|---|
-| `Framework/` | `ColumnarGSets.Framework` (ADR-0015) |
-| `Core/` | `ColumnarGSets.Core` |
-| `Orbits/` | `ColumnarGSets.Orbits` |
-| `Canonical/` | `ColumnarGSets.Canonical` |
-| `Instances/JAM/` | `ColumnarGSets.Instances.JAM` |
-| `Burnside/` | `ColumnarGSets.Burnside` |
-| Legacy (root) | `ColumnarGSets` |
+| `Framework/` | `Strata.Framework` (ADR-0015) |
+| `Core/` | `Strata.Core` |
+| `Orbits/` | `Strata.Orbits` |
+| `Canonical/` | `Strata.Canonical` |
+| `Instances/JAM/` | `Strata.Instances.JAM` |
+| `Burnside/` | `Strata.Burnside` |
+| Legacy (root) | `Strata` |
 
-The legacy files use the root namespace `ColumnarGSets`. New files use
+The legacy files use the root namespace `Strata`. New files use
 the layer namespaces. This is temporary (see ADR-0012 for the migration
 plan).
 
 Inside each namespace, definitions and lemmas are not further grouped by
 sub-namespace (except for the legacy files, which use namespaces like
-`ColumnarGSets.Chain`).
+`Strata.Chain`).
 
 ## Consequences
 
@@ -52,13 +52,13 @@ sub-namespace (except for the legacy files, which use namespaces like
 - **Efficient imports**: `Core/` does not import `Instances/JAM/` or
   `Burnside/`, so the dependency graph is acyclic and the build is
   parallelizable.
-- **Predictable naming**: `ColumnarGSets.Core.chainLexLe`,
-  `ColumnarGSets.Canonical.κ`, etc.
+- **Predictable naming**: `Strata.Core.chainLexLe`,
+  `Strata.Canonical.κ`, etc.
 
 ### Negative
 
-- **Verbose names**: `ColumnarGSets.Core.chainLexLe` is long. Mitigated by
-  `open ColumnarGSets.Core` at the top of files that use it.
+- **Verbose names**: `Strata.Core.chainLexLe` is long. Mitigated by
+  `open Strata.Core` at the top of files that use it.
 - **Legacy files use the root namespace**, which is inconsistent with the
   new layers. This is documented and will be fixed by ADR-0012's migration.
 
@@ -70,12 +70,12 @@ sub-namespace (except for the legacy files, which use namespaces like
 
 ## References
 
-- `ColumnarGSets/Core/`, `Orbits/`, `Canonical/`, `Instances/JAM/`,
+- `Strata/Core/`, `Orbits/`, `Canonical/`, `Instances/JAM/`,
   `Burnside/` (layer namespaces).
-- `ColumnarGSets/` (root, legacy namespace).
+- `Strata/` (root, legacy namespace).
 - Related: [ADR-0012](0012-legacy-migration-pending.md).
 
 ## Changelog
 
-- 2026-11-30: added the `Framework/` layer (`ColumnarGSets.Framework`),
+- 2026-11-30: added the `Framework/` layer (`Strata.Framework`),
   introduced by ADR-0015.

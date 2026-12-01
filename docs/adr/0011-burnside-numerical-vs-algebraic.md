@@ -88,7 +88,7 @@ The algebraic version is documented as pending (see §7 of the README).
 ## References
 
 - Paper §5, Theorem 5.7.
-- `ColumnarGSets/Burnside/Enumeration.lean` (implementation).
+- `Strata/Burnside/Enumeration.lean` (implementation).
 - Related: [ADR-0010](0010-marks-tab-fixed.md).
 
 ## Changelog

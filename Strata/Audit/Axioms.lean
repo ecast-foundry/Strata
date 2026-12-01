@@ -1,0 +1,526 @@
+module
+
+public import Strata.Instances.JAM.Enumeration
+public import Strata.Instances.JAM.Extended
+public import Strata.Instances.JAM.Dichotomy
+public import Strata.Instances.JAM.ChainMarks
+public import Strata.Instances.JAM.Isomorphisms
+public import Strata.Instances.JAM.ClosedForms
+public import Strata.Burnside.Marks
+public import Strata.Alphabets.VerticalSlots
+public import Strata.Instances.JAM.Chirality
+public import Strata.Instances.JAM.Slots
+public import Strata.Instances.JAM.Minimal
+public import Strata.Instances.JAM.OrbitTypes
+public import Strata.Instances.Square.Subgroups
+public import Strata.Instances.Rectangle.OrbitTypes
+public import Strata.Instances.Square.NonIso
+public import Strata.Instances.Rectangle.NonIso
+
+/-!
+# Audit: the main theorems use only the standard axioms
+
+Theorem 5.7 (the eight JAM options, every `n ≥ 2`), Proposition 5.10, the
+marks of the ten subgroups `Uᵢ` on `X_n` for the eight JAM options (every
+`n`), the isomorphisms opt5 ≅ BPL, opt6 ≅ BU, opt7 ≅ opt8 ≅ BBU, the
+classification of the subgroups of `S₃ × ℤ/2`, `D₄ × ℤ/2` and `D₂ × ℤ/2`
+with their tables of marks, the orbit types (USCI-CF exponents) of JAM and
+of the rectangular cell, and the results on the square and rectangular
+cells (orbit counts for every `n`, failure of Theorem 3.10, the
+(non-)isomorphisms between options) depend only on `propext`,
+`Classical.choice` and `Quot.sound`: no `native_decide` (whose axiom
+`Lean.ofReduceBool` trusts the compiler).
+
+The finite data they need are checked by the kernel (`decide +kernel`):
+row counts and row marks on the group (`orbitFix`, `orbitMark`,
+`FlipSpec.orbitFix`), subgroup classifications and tables of marks on
+Cayley models with bit masks (`Framework/SubgroupLattice.lean`).
+
+Each check below fails the build if the axioms of its theorem change.
+No module of the library uses `native_decide` any more (since
+2026-12-01): every finite check is a kernel decision. The numerical values
+of `tab:fixed` and of the number of configurations are corollaries of the
+general counts (`card_fixed_*`, `numOrbits_*`).
+-/
+
+namespace Strata.Audit
+
+open Strata.Instances.JAM
+
+/-- info: 'Strata.Instances.JAM.card_orbits_PL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms card_orbits_PL
+
+/-- info: 'Strata.Instances.JAM.card_orbits_BPL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms card_orbits_BPL
+
+/-- info: 'Strata.Instances.JAM.card_orbits_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms card_orbits_BU
+
+/-- info: 'Strata.Instances.JAM.card_orbits_BBU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms card_orbits_BBU
+
+/-- info: 'Strata.Instances.JAM.card_orbits_opt5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms card_orbits_opt5
+
+/-- info: 'Strata.Instances.JAM.card_orbits_opt6' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms card_orbits_opt6
+
+/-- info: 'Strata.Instances.JAM.card_orbits_opt7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms card_orbits_opt7
+
+/-- info: 'Strata.Instances.JAM.card_orbits_opt8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms card_orbits_opt8
+
+/-- info: 'Strata.Instances.JAM.prop_5_10' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms prop_5_10
+
+/-! ## The square cell -/
+
+/-- info: 'Strata.Instances.Square.square_cols_not_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Square.square_cols_not_complete
+
+/-- info: 'Strata.Instances.Square.diag_not_adj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Square.diag_not_adj
+
+/-- info: 'Strata.Instances.Square.orbits_adjP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Square.orbits_adjP
+
+/-- info: 'Strata.Instances.Square.orbits_diagB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Square.orbits_diagB
+
+/-- info: 'Strata.Instances.Square.orbits_diagP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Square.orbits_diagP
+
+/-- info: 'Strata.Instances.Square.orbits_adjB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Square.orbits_adjB
+
+/-- info: 'Strata.Instances.Square.not_rowsEquiv_adjP_diagB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Square.not_rowsEquiv_adjP_diagB
+
+/-- info: 'Strata.Instances.Square.not_chainsEquiv_adjP_diagB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Square.not_chainsEquiv_adjP_diagB
+
+/-! ## The rectangular cell -/
+
+/-- info: 'Strata.Instances.Rectangle.rect_cols_not_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.rect_cols_not_complete
+
+/-- info: 'Strata.Instances.Rectangle.short_not_long' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.short_not_long
+
+/-- info: 'Strata.Instances.Rectangle.profile_longP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.profile_longP
+
+/-- info: 'Strata.Instances.Rectangle.profile_shortP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.profile_shortP
+
+/-- info: 'Strata.Instances.Rectangle.profile_diagP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.profile_diagP
+
+/-- info: 'Strata.Instances.Rectangle.profile_longB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.profile_longB
+
+/-- info: 'Strata.Instances.Rectangle.profile_shortB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.profile_shortB
+
+/-- info: 'Strata.Instances.Rectangle.profile_diagB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.profile_diagB
+
+/-- info: 'Strata.Instances.Rectangle.orbits_rectP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.orbits_rectP
+
+/-- info: 'Strata.Instances.Rectangle.orbits_rectB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.orbits_rectB
+
+/-- info: 'Strata.Instances.Rectangle.not_chainsEquiv_longP_shortP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.not_chainsEquiv_longP_shortP
+
+/-- info: 'Strata.Instances.Rectangle.not_chainsEquiv_longP_diagP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.not_chainsEquiv_longP_diagP
+
+/-- info: 'Strata.Instances.Rectangle.not_chainsEquiv_shortP_diagP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.not_chainsEquiv_shortP_diagP
+
+/-- info: 'Strata.Instances.Rectangle.chainsEquiv_longB_shortB_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.chainsEquiv_longB_shortB_iff
+
+/-- info: 'Strata.Instances.Rectangle.chainsEquiv_longB_diagB_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.chainsEquiv_longB_diagB_iff
+
+/-- info: 'Strata.Instances.Rectangle.chainsEquiv_shortB_diagB_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.chainsEquiv_shortB_diagB_iff
+
+/-- info: 'Strata.Instances.JAM.marks_PL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.marks_PL
+
+/-- info: 'Strata.Instances.JAM.marks_BPL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.marks_BPL
+
+/-- info: 'Strata.Instances.JAM.marks_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.marks_BU
+
+/-- info: 'Strata.Instances.JAM.marks_BBU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.marks_BBU
+
+/-- info: 'Strata.Instances.JAM.marks_opt5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.marks_opt5
+
+/-- info: 'Strata.Instances.JAM.marks_opt6' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.marks_opt6
+
+/-- info: 'Strata.Instances.JAM.marks_opt7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.marks_opt7
+
+/-- info: 'Strata.Instances.JAM.marks_opt8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.marks_opt8
+
+/-- info: 'Strata.Instances.JAM.opt5_equiv_BPL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.opt5_equiv_BPL
+
+/-- info: 'Strata.Instances.JAM.opt6_equiv_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.opt6_equiv_BU
+
+/-- info: 'Strata.Instances.JAM.opt7_equiv_opt8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.opt7_equiv_opt8
+
+/-- info: 'Strata.Burnside.marksTable_eq_expected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Burnside.marksTable_eq_expected
+
+/-- info: 'Strata.Instances.JAM.subgroup_classification' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.subgroup_classification
+
+/-- info: 'Strata.Instances.JAM.classification_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.classification_unique
+
+/-- info: 'Strata.Instances.JAM.BBU_equiv_opt7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.BBU_equiv_opt7
+
+/-- info: 'Strata.Instances.JAM.marks_system' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.marks_system
+
+/-- info: 'Strata.Instances.JAM.usci_PL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.usci_PL
+
+/-- info: 'Strata.Instances.JAM.usci_BPL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.usci_BPL
+
+/-- info: 'Strata.Instances.JAM.usci_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.usci_BU
+
+/-- info: 'Strata.Instances.JAM.usci_BBU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.usci_BBU
+
+/-- info: 'Strata.Instances.JAM.usci_opt5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.usci_opt5
+
+/-- info: 'Strata.Instances.JAM.usci_opt6' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.usci_opt6
+
+/-- info: 'Strata.Instances.JAM.usci_opt7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.usci_opt7
+
+/-- info: 'Strata.Instances.JAM.usci_opt8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.usci_opt8
+
+/-- info: 'Strata.Instances.Square.card_subgroups_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Square.card_subgroups_sq
+
+/-- info: 'Strata.Instances.Square.sq_subgroup_classification' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Square.sq_subgroup_classification
+
+/-- info: 'Strata.Instances.Square.sq_classification_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Square.sq_classification_unique
+
+/-- info: 'Strata.Instances.Square.mark_sqModel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Square.mark_sqModel
+
+/-- info: 'Strata.Instances.Rectangle.card_subgroups_rect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.card_subgroups_rect
+
+/-- info: 'Strata.Instances.Rectangle.rect_subgroup_classification' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.rect_subgroup_classification
+
+/-- info: 'Strata.Instances.Rectangle.rect_classification_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.rect_classification_unique
+
+/-- info: 'Strata.Instances.Rectangle.rect_marks_system' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.rect_marks_system
+
+/-- info: 'Strata.Instances.Rectangle.types_longP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.types_longP
+
+/-- info: 'Strata.Instances.Rectangle.types_shortP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.types_shortP
+
+/-- info: 'Strata.Instances.Rectangle.types_diagP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.types_diagP
+
+/-- info: 'Strata.Instances.Rectangle.types_longB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.types_longB
+
+/-- info: 'Strata.Instances.Rectangle.types_shortB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.types_shortB
+
+/-- info: 'Strata.Instances.Rectangle.types_diagB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.Rectangle.types_diagB
+
+/-- info: 'Strata.Instances.JAM.plRows_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.plRows_eq
+
+/-- info: 'Strata.Instances.JAM.bplRows_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.bplRows_eq
+
+/-- info: 'Strata.Instances.JAM.buRows_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.buRows_eq
+
+/-- info: 'Strata.Instances.JAM.bbuRows_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.bbuRows_eq
+
+/-- info: 'Strata.Instances.JAM.card_plRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.card_plRows
+
+/-- info: 'Strata.Instances.JAM.card_bplRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.card_bplRows
+
+/-- info: 'Strata.Instances.JAM.card_buRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.card_buRows
+
+/-- info: 'Strata.Instances.JAM.card_bbuRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.card_bbuRows
+
+/-- info: 'Strata.Instances.JAM.card_opt5Rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.card_opt5Rows
+
+/-- info: 'Strata.Instances.JAM.card_opt6Rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.card_opt6Rows
+
+/-- info: 'Strata.Instances.JAM.card_opt7Rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.card_opt7Rows
+
+/-- info: 'Strata.Instances.JAM.card_opt8Rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.card_opt8Rows
+
+/-- info: 'Strata.Instances.JAM.plRows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.plRows_tokens
+
+/-- info: 'Strata.Instances.JAM.bplRows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.bplRows_tokens
+
+/-- info: 'Strata.Instances.JAM.buRows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.buRows_tokens
+
+/-- info: 'Strata.Instances.JAM.bbuRows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.bbuRows_tokens
+
+/-- info: 'Strata.Instances.JAM.opt5Rows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.opt5Rows_tokens
+
+/-- info: 'Strata.Instances.JAM.opt6Rows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.opt6Rows_tokens
+
+/-- info: 'Strata.Instances.JAM.opt7Rows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.opt7Rows_tokens
+
+/-- info: 'Strata.Instances.JAM.opt8Rows_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.opt8Rows_tokens
+
+/-- info: 'Strata.Instances.JAM.opt5Rows_sign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.opt5Rows_sign
+
+/-- info: 'Strata.Instances.JAM.synEquiv_PL_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.synEquiv_PL_iff
+
+/-- info: 'Strata.Instances.JAM.synEquiv_BPL_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.synEquiv_BPL_iff
+
+/-- info: 'Strata.Instances.JAM.synEquiv_BU_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.synEquiv_BU_iff
+
+/-- info: 'Strata.Instances.JAM.synEquiv_BBU_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.synEquiv_BBU_iff
+
+/-- info: 'Strata.Instances.JAM.synEquiv_opt5_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.synEquiv_opt5_iff
+
+/-- info: 'Strata.Instances.JAM.synEquiv_opt6_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.synEquiv_opt6_iff
+
+/-- info: 'Strata.Instances.JAM.synEquiv_opt8_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.synEquiv_opt8_iff
+
+/-- info: 'Strata.Instances.JAM.synEquiv_opt7_janus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.synEquiv_opt7_janus
+
+/-- info: 'Strata.Instances.JAM.minimal_opt7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.minimal_opt7
+
+/-- info: 'Strata.Instances.JAM.sphericity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.sphericity
+
+/-- info: 'Strata.Instances.JAM.card_config_fin2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.card_config_fin2
+
+/-- info: 'Strata.Alphabets.card_height_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Alphabets.card_height_one
+
+/-- info: 'Strata.Alphabets.card_height_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Alphabets.card_height_two
+
+/-- info: 'Strata.Burnside.card_fixed_PL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Burnside.card_fixed_PL
+
+/-- info: 'Strata.Burnside.card_fixed_BPL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Burnside.card_fixed_BPL
+
+/-- info: 'Strata.Burnside.card_fixed_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Burnside.card_fixed_BU
+
+/-- info: 'Strata.Burnside.card_fixed_BBU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Burnside.card_fixed_BBU
+
+/-- info: 'Strata.Burnside.burnsideSumPL_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Burnside.burnsideSumPL_eq
+
+/-- info: 'Strata.Burnside.burnsideSumBPL_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Burnside.burnsideSumBPL_eq
+
+/-- info: 'Strata.Burnside.burnsideSumBU_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Burnside.burnsideSumBU_eq
+
+/-- info: 'Strata.Burnside.burnsideSumBBU_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Burnside.burnsideSumBBU_eq
+
+/-- info: 'Strata.Instances.JAM.numOrbits_PL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.numOrbits_PL
+
+/-- info: 'Strata.Instances.JAM.numOrbits_BPL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.numOrbits_BPL
+
+/-- info: 'Strata.Instances.JAM.numOrbits_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.numOrbits_BU
+
+/-- info: 'Strata.Instances.JAM.numOrbits_BBU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.numOrbits_BBU
+
+/-- info: 'Strata.Instances.JAM.numOrbits_values' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Strata.Instances.JAM.numOrbits_values
+
+end Strata.Audit

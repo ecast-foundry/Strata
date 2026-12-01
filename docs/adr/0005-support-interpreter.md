@@ -42,21 +42,21 @@ supportInterpreter = true
 And `Main.lean` in the root:
 
 ```lean
-import ColumnarGSets
+import Strata
 
 def main : IO Unit := pure ()
 ```
 
-The `import ColumnarGSets` is what forces the entire library (and its
+The `import Strata` is what forces the entire library (and its
 dependencies) to be compiled with interpreter support.
 
 Build command:
 
 ```bash
-lake build ColumnarGSets columnar_gsets_main
+lake build Strata columnar_gsets_main
 ```
 
-(Not just `lake build ColumnarGSets`: the `lean_exe` target is what enables
+(Not just `lake build Strata`: the `lean_exe` target is what enables
 the interpreter.)
 
 ## Consequences
@@ -64,7 +64,7 @@ the interpreter.)
 ### Positive
 
 - `native_decide` works for all numerical computations.
-- The build is reproducible: anyone running `lake build ColumnarGSets columnar_gsets_main`
+- The build is reproducible: anyone running `lake build Strata columnar_gsets_main`
   gets the same result.
 - `Main.lean` is a 3-line file; negligible overhead.
 
@@ -73,14 +73,14 @@ the interpreter.)
 - The build is **slower** the first time (compiles Mathlib with IR, ~5-15 min).
   Subsequent builds are cached.
 - The `lean_exe` target is required for `native_decide`. Running only
-  `lake build ColumnarGSets` will fail on `native_decide` calls.
+  `lake build Strata` will fail on `native_decide` calls.
 - The `supportInterpreter` flag is a Lean 4 feature; it is not portable to
   Lean 3.
 
 ### Neutral
 
-- CI must use the full target (`ColumnarGSets columnar_gsets_main`), not
-  just `ColumnarGSets`. See `.github/workflows/`.
+- CI must use the full target (`Strata columnar_gsets_main`), not
+  just `Strata`. See `.github/workflows/`.
 
 ## References
 
@@ -95,4 +95,4 @@ the interpreter.)
 
 - 2026-12-01: superseded. The library no longer uses `native_decide`, so the
   interpreter target is not needed; `[[lean_exe]]` and `Main.lean` were
-  removed and the build command is `lake build ColumnarGSets`.
+  removed and the build command is `lake build Strata`.

@@ -101,7 +101,7 @@ lemma union_classes_eq_univ :
 - Paper §5, `tab:fixed` (Table 4: fixed points of the 6 element classes).
 - Paper §5, `lem:subgroups` + `tab:subgroups` (the 10 **subgroup**
   classes, distinct from the element classes here; see ADR-0014).
-- `ColumnarGSets/Burnside/ElementClasses.lean` (implementation).
+- `Strata/Burnside/ElementClasses.lean` (implementation).
 - Related: [ADR-0010](0010-marks-tab-fixed.md).
 - Related: [ADR-0014](0014-subgroup-classes-burnside-ring.md) (pending).
 
