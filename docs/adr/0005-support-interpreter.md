@@ -1,7 +1,9 @@
 # ADR 0005: `lean_exe` with `supportInterpreter := true`
 
 ## Status
-Accepted
+Superseded (2026-12-01): no `native_decide` is left, the `lean_exe` and `Main.lean` were removed.
+
+Originally: Accepted
 
 ## Context
 
@@ -88,3 +90,9 @@ the interpreter.)
 - Related: [ADR-0001](0001-use-bool-for-jamk.md),
   [ADR-0004](0004-kappa-computable.md),
   [ADR-0008](0008-chain-to-nat-list.md).
+
+## Changelog
+
+- 2026-12-01: superseded. The library no longer uses `native_decide`, so the
+  interpreter target is not needed; `[[lean_exe]]` and `Main.lean` were
+  removed and the build command is `lake build ColumnarGSets`.

@@ -42,9 +42,9 @@ via `Finset.univ.image (fun h => h * g * h⁻¹)`. The reason is
 computability: `Finset.univ.image` is `noncomputable`, which would block
 `native_decide` on the class sizes. See ADR-0009 for the full rationale.
 
-**The cardinalities and structural properties are verified with
-`native_decide`**, which requires the full build (`lake build
-ColumnarGSets columnar_gsets_main`, see ADR-0005).
+**The cardinalities and structural properties are checked by the
+kernel** (`decide`); until 2026-12-01 some used `native_decide`, which
+needed an executable target with interpreter support (ADR-0005).
 
 **The distinction between `GZ2` and `JAMP × JAMK`**: `GZ2` uses
 `Multiplicative (ZMod 2)` because the paper's notation is cleaner with

@@ -25,7 +25,7 @@ decision, following the format proposed by Michael Nygard (2011).
 | [0002](0002-planar-buckled-distinction.md) | Planar/Buckled distinction via `OptionType` | Accepted |
 | [0003](0003-chain-lexicographic-order.md) | Chain lexicographic order via `piLexLe` composition | Accepted |
 | [0004](0004-kappa-computable.md) | Computable `kappa` with `foldr` over explicit list | Accepted |
-| [0005](0005-support-interpreter.md) | `lean_exe` with `supportInterpreter := true` | Accepted |
+| [0005](0005-support-interpreter.md) | `lean_exe` with `supportInterpreter := true` | Superseded (2026-12-01) |
 | [0006](0006-local-abbrev-for-native-decide.md) | Local `abbrev` for `native_decide` cross-module access | Accepted |
 | [0007](0007-list-perm-equiv-contribution.md) | `ListPermEquiv` (original contribution) | Accepted |
 | [0008](0008-chain-to-nat-list.md) | `chainToNatList` for `native_decide` | Accepted |
@@ -34,8 +34,8 @@ decision, following the format proposed by Michael Nygard (2011).
 | [0011](0011-burnside-numerical-vs-algebraic.md) | Burnside numerical vs algebraic | Accepted |
 | [0012](0012-legacy-migration-pending.md) | Legacy files migration pending | Accepted, implemented 2026-12-01 |
 | [0013](0013-namespace-conventions.md) | Namespace conventions | Accepted |
-| [0014](0014-subgroup-classes-burnside-ring.md) | The 10 **subgroup** conjugacy classes (Burnside ring) | Proposed |
-| [0015](0015-columnar-spec-general-site-group.md) | `ColumnarSpec`: a general site group `P` (with `S_r` as a special case) | Proposed |
+| [0014](0014-subgroup-classes-burnside-ring.md) | The 10 **subgroup** conjugacy classes (Burnside ring) | Accepted (implemented) |
+| [0015](0015-columnar-spec-general-site-group.md) | `ColumnarSpec`: a general site group `P` (with `S_r` as a special case) | Accepted (implemented 2026-12-01) |
 
 ## Template
 

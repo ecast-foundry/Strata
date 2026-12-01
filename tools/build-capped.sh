@@ -3,7 +3,7 @@
 # instead of freezing the machine.
 #
 # Usage:
-#   tools/build-capped.sh                          # lake build ColumnarGSets columnar_gsets_main
+#   tools/build-capped.sh                          # lake build ColumnarGSets
 #   tools/build-capped.sh ColumnarGSets.Foo.Bar    # any lake build targets
 #   MEM_MAX=10G tools/build-capped.sh              # change the cap (default 8G)
 #
@@ -16,7 +16,7 @@ cd "$(dirname "$0")/.."
 
 MEM_MAX="${MEM_MAX:-8G}"
 if [ "$#" -eq 0 ]; then
-  set -- ColumnarGSets columnar_gsets_main
+  set -- ColumnarGSets
 fi
 
 if ! command -v systemd-run >/dev/null 2>&1; then

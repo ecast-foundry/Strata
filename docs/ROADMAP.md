@@ -186,19 +186,22 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
       **subgroups** of `G` (paper `tab:subgroups`). See
       [ADR-0014](../adr/0014-subgroup-classes-burnside-ring.md).
 - [x] Compute the 10×10 table of marks (`paper App. tab:marks`):
-      `Burnside/MarksTable.lean`, `marksTable_eq_expected`
-      (`native_decide`).
+      `Burnside/MarksTable.lean`, `marksTable_eq_expected` (kernel, on the
+      Cayley model since 2026-12-01; the classification is complete:
+      `subgroup_classification`).
 - [x] `Lemma 4.5` (classification of finite G-sets by marks), in general:
       `Alphabets/Marks.lean`, `exists_equiv_iff_marks`.
-- [ ] Prerequisite for **B** and **E**.
+- [x] Prerequisite for **B** and **E** (both closed).
 
-### H. General site group `P ≤ S_r` (ADR-0015, proposed)
+### H. General site group `P ≤ S_r` (ADR-0015, implemented)
 
-Make JAM one instance of a general framework in which `P` is any group
-acting on the sites (square cells: `D₄ ≤ S₄`; rectangular: `V₄ ≤ S₄`).
-See [ADR-0015](adr/0015-columnar-spec-general-site-group.md) for the
-design and the step-by-step migration plan. Supersedes the target of
-**G** below.
+- [x] JAM is one instance of a general framework in which `P` is any group
+      acting on the sites (`Framework/Spec.lean`, `ColumnarSpec`); square
+      cells (`D₄ ≤ S₄`) and rectangular cells (`D₂ ≤ S₄`) are the first
+      `P < S_r` instances (`Framework/Flip.lean`, `Instances/Square/`,
+      `Instances/Rectangle/`). All steps of the migration plan of
+      [ADR-0015](adr/0015-columnar-spec-general-site-group.md) are done
+      (2026-12-01). Supersedes the target of **G** below.
 
 ### I. Theory of alphabets (started 2026-11-30)
 
@@ -311,7 +314,8 @@ equivalence; BPL/BU; table of marks).
 
 ## Technical debt (non-mathematical)
 
-- [x] `docs/adr/README.md`: full index (13 accepted + 1 proposed).
+- [x] `docs/adr/README.md`: full index (15 accepted; ADR-0014 and ADR-0015
+      implemented 2026-12-01).
 - [x] ADR-0007: aligned with actual implementation.
 - [x] ADR-0009: renamed to `element-classes-explicit`, corrected
       citation and title (was incorrectly citing `lem:subgroups` for the
@@ -344,9 +348,10 @@ equivalence; BPL/BU; table of marks).
   until 2026-11-15 (ADR-0009 Changelog). Implements the 6 **element**
   classes; the 10 **subgroup** classes are in the new
   `Burnside/SubgroupClasses.lean` (ADR-0014).
-- **Zero-warnings claim**: not verified from a clean build. Verify with
-  `lake clean && lake build ColumnarGSets columnar_gsets_main` before
-  publishing anything.
+- **Zero-warnings claim**: verified from a clean build on 2026-12-01
+  (`lake clean`, then `lake exe cache get` to restore Mathlib, which
+  `lake clean` also removes, then `tools/build-capped.sh`): no errors, no
+  warnings, 6 min. Repeat before publishing.
 - **`![…]` under `native_decide`**: data indexed by `native_decide` run in
   the IR interpreter, where `![…]` (`Matrix.vecCons`/`Fin.cons`) is
   pathologically slow: one access to a 27-entry `![…]` of naturals takes
@@ -393,7 +398,7 @@ equivalence; BPL/BU; table of marks).
 ## Verification (before each commit)
 
 ```bash
-lake build ColumnarGSets columnar_gsets_main
+tools/build-capped.sh            # lake build ColumnarGSets, memory-capped
 grep -rn "sorry" ColumnarGSets/
 git status --short
 ```

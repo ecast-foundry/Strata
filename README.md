@@ -10,8 +10,8 @@ Formalización en Lean 4 + Mathlib del artículo **`CG-Sets.tex`**
 **Cero `sorry`. Teorema 5.7 demostrado para todo `n ≥ 2` (las 4 opciones binarias) + marco general `ColumnarSpec` (P arbitrario) + 10 subgroup classes + tabla de marcas 10×10.**
 
 ```
-$ lake build ColumnarGSets columnar_gsets_main
-Build completed successfully (6307 jobs).
+$ lake build ColumnarGSets
+Build completed successfully.
 ```
 
 - `grep -rn "sorry" ColumnarGSets/` devuelve vacío.
@@ -104,7 +104,6 @@ ColumnarGSets/
     NonIso.lean         planares: distintas dos a dos; buckled: isomorfas syss n par
     Subgroups.lean      16 subgrupos de D2 x Z/2 (abeliano, 16 clases) y su tabla de marcas
     OrbitTypes.lean     tipos de simetria de las 6 opciones y cuantas pilas hay de cada uno, todo n
-Main.lean               Para lean_exe con supportInterpreter
 ColumnarGSets.lean      Raiz del modulo
 ```
 
@@ -195,11 +194,11 @@ derivada. Solución: codificar cada cadena a `List ℕ` vía `tokenUnitRank`,
 y hacer `dedup` sobre `List ℕ` (que usa `DecidableEq ℕ` nativo). Desbloquea
 `native_decide` para `n = 5..8`.
 
-### 4.6. `lean_exe` con `supportInterpreter := true`
+### 4.6. `lean_exe` con `supportInterpreter := true` (histórico)
 
-`lakefile.toml` incluye un `lean_exe` con `supportInterpreter := true`,
-que compila toda la librería con IR de intérprete, necesario para
-`native_decide`.
+Hasta 2026-12-01, `lakefile.toml` incluía un `lean_exe` con
+`supportInterpreter := true` (y `Main.lean`), necesario para
+`native_decide`. Sin `native_decide`, se eliminó: basta `lake build ColumnarGSets`.
 
 ### 4.7. Reps locales en `Marks.lean` y `Enumeration.lean` (histórico)
 
@@ -268,15 +267,12 @@ Burnside coinciden con las formas cerradas para todo `n`
 ## 6. Comandos
 
 ```bash
-# Build completo (librería y ejecutable)
-lake build ColumnarGSets columnar_gsets_main
-
-# Solo la librería
+# Build completo
 lake build ColumnarGSets
 
 # Build con tope de memoria (8G por defecto; MEM_MAX=10G para cambiarlo):
 # si se pasa, se mata el build en vez de congelar la máquina
-tools/build-capped.sh                       # = ColumnarGSets columnar_gsets_main
+tools/build-capped.sh                       # = lake build ColumnarGSets
 tools/build-capped.sh ColumnarGSets.Foo.Bar # cualquier target
 
 # Verificar que no hay sorry

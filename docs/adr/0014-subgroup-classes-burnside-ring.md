@@ -1,7 +1,10 @@
 # ADR 0014: The 10 conjugacy classes of subgroups of `G = S₃ × ℤ/2`
 
 ## Status
-Proposed. Implementation pending (see ROADMAP §F).
+Accepted; **implemented** (ROADMAP §F). On 2026-12-01 the checks moved from
+`native_decide` to the kernel, and the list was proved complete and
+irredundant (`Burnside/CayleyGZ2.lean`, `exists_conj_subgroupOf`; JAM
+`subgroup_classification`, `classification_unique`).
 
 ## Context
 

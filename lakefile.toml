@@ -8,8 +8,3 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "ColumnarGSets"
-
-[[lean_exe]]
-name = "columnar_gsets_main"
-root = "Main"
-supportInterpreter = true
