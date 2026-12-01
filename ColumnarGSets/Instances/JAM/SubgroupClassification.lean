@@ -1,7 +1,8 @@
 module
 
 public import ColumnarGSets.Instances.JAM.Isomorphisms
-public meta import ColumnarGSets.Instances.JAM.ChainMarks
+public import ColumnarGSets.Instances.JAM.ChainMarks
+public import ColumnarGSets.Burnside.CayleyGZ2
 
 /-!
 # The subgroups of `G = S₃ × ℤ/2`, classified
@@ -18,14 +19,13 @@ with the ten representatives only (`exists_equiv_of_tables`).
 The classification is stated for the group of the BBU spec,
 `Gs (Fin 2) .buckled`; every JAM spec has the same group `S₃ × ℤ/2`.
 
-By computation: among the `2¹² = 4096` subsets of `G`, every one that
-contains `1` and is closed under products is a conjugate of some `Uᵢ`
-(`subsets_classified`), and no `Uⱼ` is a conjugate of another `Uᵢ`
-(`classes_distinct`). The check quantifies over the type `Finset G` (whose
-enumeration is the power set, computed once); quantifying over
-`S ∈ univ.powerset` instead recomputes the power set for every candidate
-and does not finish in reasonable time. A finite subset closed under products is a subgroup,
-and conversely the elements of a subgroup form such a subset.
+By generation (`Framework/SubgroupLattice.lean`): the conjugates of the ten
+representatives (16 subgroups) contain `{1}` and are closed under adjoining
+one element, so every subgroup, built from `{1}` one element at a time, is
+among them (`Burnside.exists_conj_subgroupOf`). The kernel checks this on
+the Cayley model of `G` (`Burnside/CayleyGZ2.lean`): 16 · 12 generations on
+bit masks, instead of the `2¹² = 4096` subsets of `G`. No `Uⱼ` is a
+conjugate of another `Uᵢ` (`classes_distinct`, 1200 comparisons).
 
 ## Main results
 
@@ -47,27 +47,15 @@ namespace ColumnarGSets.Instances.JAM
 
 open ColumnarGSets ColumnarGSets.Framework ColumnarGSets.Alphabets ColumnarGSets.Burnside
 
-/-- The conjugate `g S g⁻¹` of a finite subset. -/
-def conjFinset {G : Type*} [Group G] [DecidableEq G] (g : G) (S : Finset G) : Finset G :=
-  S.image fun x => g * x * g⁻¹
-
-/-! ## The computation -/
+export ColumnarGSets.Framework.SubgroupLattice (conjFinset)
 
 /-- The representative `U_{i+1}` as a finite subset of the group of BBU. -/
 def subgroupOfB (i : Fin 10) : Finset (Gs (Fin 2) .buckled) := subgroupOf i
 
-/-- Every subset of `G` containing `1` and closed under products is a
-conjugate of one of the ten representatives. -/
-theorem subsets_classified : ∀ S : Finset (Gs (Fin 2) .buckled),
-    ((1 : Gs (Fin 2) .buckled) ∈ S ∧ ∀ a ∈ S, ∀ b ∈ S, a * b ∈ S) →
-      ∃ i : Fin 10, ∃ g : Gs (Fin 2) .buckled,
-        S = conjFinset g (subgroupOfB i) := by
-  native_decide
-
 /-- No representative is conjugate to another one. -/
 theorem classes_distinct : ∀ i j : Fin 10, ∀ g : Gs (Fin 2) .buckled,
     subgroupOfB j = conjFinset g (subgroupOfB i) → i = j := by
-  native_decide
+  decide +kernel
 
 /-! ## Every subgroup is conjugate to exactly one `Uᵢ` -/
 
@@ -83,10 +71,9 @@ theorem subgroup_classification (H : Subgroup (Gs (Fin 2) .buckled)) :
     ∃ i g, H = (Usub (Fin 2) .buckled i).map (MulAut.conj g).toMonoidHom := by
   classical
   set S := Finset.univ.filter (· ∈ H) with hS
-  obtain ⟨i, g, hSi⟩ := subsets_classified S
-    ⟨by simp [S, H.one_mem], fun a ha b hb => by
-      simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at ha hb ⊢
-      exact H.mul_mem ha hb⟩
+  -- `Gs (Fin 2) .buckled` is `GZ2`.
+  obtain ⟨i, g, hSi⟩ : ∃ i, ∃ g : Gs (Fin 2) .buckled, S = conjFinset g (subgroupOfB i) :=
+    Burnside.exists_conj_subgroupOf H
   refine ⟨i, g, ?_⟩
   ext h
   rw [mem_map_conj_Usub, ← hSi]

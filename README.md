@@ -42,6 +42,7 @@ ColumnarGSets/
     Filter.lean         filtro canonico (sec. 7): completo, no redundante; cuenta = numero de orbitas
     Cycles.lean         conteo de aplicaciones c . tau = f . c por ciclos de tau
     FixedPoints.lean    |Fix(g)| por ciclos de capas; Burnside para cualquier spec
+    SubgroupLattice.lean subgrupos por generacion sobre un modelo de Cayley (mascaras de bits); marcas de G/S en el grupo
   Alphabets/
     Slots.lean          modelo de ranuras: alfabeto = configuraciones locales (Teorema A)
     RowOrbits.lean      filas validas = conjuntos de orbitas de filas; S_r: K-clases de multiconjuntos (Teorema B)
@@ -54,7 +55,7 @@ ColumnarGSets/
     OrbitTypes.lean     las marcas se descomponen por orbitas; tipo de orbita; identidad del anillo de Burnside (generica)
     VerticalSlots.lean  buckling vertical con 2L+1 alturas (L = 1 es JAM)
   Audit/
-    Axioms.lean         Teo 5.7, Prop 5.10, marcas e isos JAM, celdas cuadrada y rectangular: solo axiomas estandar (falla el build si cambia)
+    Axioms.lean         Teo 5.7, Prop 5.10, marcas, isos y tipos de orbita JAM, subgrupos y tablas de marcas, celdas cuadrada y rectangular: solo axiomas estandar (falla el build si cambia)
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
@@ -88,6 +89,7 @@ ColumnarGSets/
   Burnside/
     ElementClasses.lean   6 clases de conjugacion de **elementos** de G = S3 x Z/2
     SubgroupClasses.lean  10 clases de conjugacion de **subgrupos** de G (Burnside ring)
+    CayleyGZ2.lean        modelo de Cayley de G; clasificacion de subgrupos por generacion
     Marks.lean            48 verificaciones de tab:fixed (4 opciones)
     MarksTable.lean       Tabla de marcas 10x10 (App. tab:marks)
     Enumeration.lean      Burnside numerico (Teorema 5.7)
@@ -204,8 +206,7 @@ inlinización y evita la dependencia de IR cross-module.
 
 ### 4.8. `public meta import` para `native_decide`
 
-En `Burnside/SubgroupClasses.lean` (y en general donde `native_decide`
-acceda a instancias de otro módulo), se usa `public meta import` para
+Donde `native_decide` acceda a instancias de otro módulo, se usa `public meta import` para
 que el contexto `meta` de `native_decide` vea las instancias
 (`DecidableEq GZ2`, etc.). Mismo patrón que ADR-0006.
 
@@ -226,7 +227,7 @@ que el contexto `meta` de `native_decide` vea las instancias
 | Tabla de marcas (`tab:fixed`) | `Marks.lean` | ✅ **4 opciones** |
 | 6 clases de conjugación de **elementos** de `G` | `ElementClasses.lean` | ✅ |
 | 10 clases de conjugación de **subgrupos** de `G` | `SubgroupClasses.lean` | ✅ |
-| Tabla de marcas 10×10 (`App. tab:marks`) | `MarksTable.lean` | ✅ **numérico** |
+| Tabla de marcas 10×10 (`App. tab:marks`) | `MarksTable.lean` | ✅ (kernel, modelo de Cayley) |
 | `Lemma 4.5` (clasificación por marks) | `Alphabets/Marks.lean` | ✅ **general** (cualquier grupo finito y G-conjuntos finitos) |
 | Prop. 5.10 (BPL/BU dichotomy) | `Instances/JAM/Dichotomy.lean` (`prop_5_10`) | ✅ **completa**: isomorfos syss `n` par |
 | Tabla de marcas de `X_n` (todos los subgrupos, todo `n`, 8 opciones) | `Instances/JAM/ChainMarks.lean` | ✅ (generaliza `tab:marks-k2`) |

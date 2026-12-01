@@ -5,6 +5,9 @@ public import ColumnarGSets.Instances.JAM.Extended
 public import ColumnarGSets.Instances.JAM.Dichotomy
 public import ColumnarGSets.Instances.JAM.ChainMarks
 public import ColumnarGSets.Instances.JAM.Isomorphisms
+public import ColumnarGSets.Instances.JAM.OrbitTypes
+public import ColumnarGSets.Instances.Square.Subgroups
+public import ColumnarGSets.Instances.Rectangle.OrbitTypes
 public import ColumnarGSets.Instances.Square.NonIso
 public import ColumnarGSets.Instances.Rectangle.NonIso
 
@@ -13,20 +16,25 @@ public import ColumnarGSets.Instances.Rectangle.NonIso
 
 Theorem 5.7 (the eight JAM options, every `n ≥ 2`), Proposition 5.10, the
 marks of the ten subgroups `Uᵢ` on `X_n` for the eight JAM options (every
-`n`), the isomorphisms opt5 ≅ BPL, opt6 ≅ BU, opt7 ≅ opt8, and
-the results on the square and rectangular cells (orbit counts for every
-`n`, failure of Theorem 3.10, the (non-)isomorphisms between options)
-depend only on `propext`, `Classical.choice` and `Quot.sound`: no
-`native_decide` (whose axiom `Lean.ofReduceBool` trusts the compiler). The
-finite data they need (the profiles, the row counts, the row marks) are
-computed on the group with `orbitFix` and `orbitMark` (JAM) or
-`FlipSpec.orbitFix` (flip specs) and checked by the kernel
-(`decide +kernel`).
+`n`), the isomorphisms opt5 ≅ BPL, opt6 ≅ BU, opt7 ≅ opt8 ≅ BBU, the
+classification of the subgroups of `S₃ × ℤ/2`, `D₄ × ℤ/2` and `D₂ × ℤ/2`
+with their tables of marks, the orbit types (USCI-CF exponents) of JAM and
+of the rectangular cell, and the results on the square and rectangular
+cells (orbit counts for every `n`, failure of Theorem 3.10, the
+(non-)isomorphisms between options) depend only on `propext`,
+`Classical.choice` and `Quot.sound`: no `native_decide` (whose axiom
+`Lean.ofReduceBool` trusts the compiler).
+
+The finite data they need are checked by the kernel (`decide +kernel`):
+row counts and row marks on the group (`orbitFix`, `orbitMark`,
+`FlipSpec.orbitFix`), subgroup classifications and tables of marks on
+Cayley models with bit masks (`Framework/SubgroupLattice.lean`).
 
 Each check below fails the build if the axioms of its theorem change.
-`native_decide` is still used elsewhere for large finite checks (subgroup
-classifications, the full tables of marks of `Burnside/` and of the
-square and rectangular cells, orbit types), where the kernel would be too slow.
+`native_decide` is still used elsewhere: the row-level cross-checks of
+JAM (`Spec`, `Extended`, `RowOrbits`, `Minimal`) and the numerical
+examples for fixed `n` (`Burnside/Marks`, `Burnside/Enumeration`,
+`JAM/ClosedForms`).
 -/
 
 namespace ColumnarGSets.Audit
@@ -212,5 +220,113 @@ open ColumnarGSets.Instances.JAM
 /-- info: 'ColumnarGSets.Instances.JAM.opt7_equiv_opt8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ColumnarGSets.Instances.JAM.opt7_equiv_opt8
+
+/-- info: 'ColumnarGSets.Burnside.marksTable_eq_expected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Burnside.marksTable_eq_expected
+
+/-- info: 'ColumnarGSets.Instances.JAM.subgroup_classification' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.subgroup_classification
+
+/-- info: 'ColumnarGSets.Instances.JAM.classification_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.classification_unique
+
+/-- info: 'ColumnarGSets.Instances.JAM.BBU_equiv_opt7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.BBU_equiv_opt7
+
+/-- info: 'ColumnarGSets.Instances.JAM.marks_system' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.marks_system
+
+/-- info: 'ColumnarGSets.Instances.JAM.usci_PL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.usci_PL
+
+/-- info: 'ColumnarGSets.Instances.JAM.usci_BPL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.usci_BPL
+
+/-- info: 'ColumnarGSets.Instances.JAM.usci_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.usci_BU
+
+/-- info: 'ColumnarGSets.Instances.JAM.usci_BBU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.usci_BBU
+
+/-- info: 'ColumnarGSets.Instances.JAM.usci_opt5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.usci_opt5
+
+/-- info: 'ColumnarGSets.Instances.JAM.usci_opt6' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.usci_opt6
+
+/-- info: 'ColumnarGSets.Instances.JAM.usci_opt7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.usci_opt7
+
+/-- info: 'ColumnarGSets.Instances.JAM.usci_opt8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.JAM.usci_opt8
+
+/-- info: 'ColumnarGSets.Instances.Square.card_subgroups_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Square.card_subgroups_sq
+
+/-- info: 'ColumnarGSets.Instances.Square.sq_subgroup_classification' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Square.sq_subgroup_classification
+
+/-- info: 'ColumnarGSets.Instances.Square.sq_classification_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Square.sq_classification_unique
+
+/-- info: 'ColumnarGSets.Instances.Square.mark_sqModel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Square.mark_sqModel
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.card_subgroups_rect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.card_subgroups_rect
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.rect_subgroup_classification' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.rect_subgroup_classification
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.rect_classification_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.rect_classification_unique
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.rect_marks_system' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.rect_marks_system
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.types_longP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.types_longP
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.types_shortP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.types_shortP
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.types_diagP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.types_diagP
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.types_longB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.types_longB
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.types_shortB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.types_shortB
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.types_diagB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.types_diagB
 
 end ColumnarGSets.Audit

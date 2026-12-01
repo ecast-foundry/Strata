@@ -1,7 +1,6 @@
 module
 
 public import ColumnarGSets.Burnside.ElementClasses
-public meta import ColumnarGSets.Burnside.ElementClasses
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Tactic
 
@@ -38,7 +37,7 @@ ring and the table of marks (paper §5.1–5.2). See ADR-0014.
 - `sum_card_subgroup_classes = 16`: the total number of subgroups of
   `G` (paper `tab:subgroups`).
 - `subgroup_classes_pairwise_disjoint`: the 10 classes are pairwise
-  disjoint (case analysis + `native_decide`).
+  disjoint (case analysis + `decide +kernel`).
 - `card_union_subgroup_classes = 16`: the union covers exactly the 16
   subgroups.
 
@@ -47,7 +46,7 @@ ring and the table of marks (paper §5.1–5.2). See ADR-0014.
 **The 10 subgroups are written as explicit `Finset` literals**, not
 computed via `Subgroup.closure`. The reason is the same as in ADR-0009:
 `Subgroup.closure` and `Finset.univ.image` are `noncomputable`, which
-would block `decide` and `native_decide`.
+would block `decide`.
 
 **The 10 conjugacy classes are written as explicit `Finset (Finset GZ2)`
 literals**, again for computability.
@@ -223,7 +222,7 @@ of distinct classes `C`, `D` in `allSubgroupClasses`, `C ∩ D = ∅`.
 
 Proven by case analysis on the 10 × 10 pairs. The diagonal cases
 (`i = j`) are contradictory (`hne : C_i ≠ C_i`); the 45 non-diagonal
-cases are verified by `native_decide`. -/
+cases are checked by the kernel (`decide +kernel`). -/
 lemma subgroup_classes_pairwise_disjoint :
     ∀ C ∈ allSubgroupClasses, ∀ D ∈ allSubgroupClasses,
       C ≠ D → C ∩ D = ∅ := by
@@ -233,13 +232,13 @@ lemma subgroup_classes_pairwise_disjoint :
   all_goals rcases hD with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   all_goals first
     | exact absurd rfl hne
-    | native_decide
+    | decide +kernel
 
 /-- **The union of the 10 classes covers exactly `16` subgroups** (paper
 `tab:subgroups`). Combined with `subgroup_classes_pairwise_disjoint`,
 this says the 10 classes partition the 16 subgroups of `G`. -/
 lemma card_union_subgroup_classes :
     (C1 ∪ C2 ∪ C3 ∪ C4 ∪ C5 ∪ C6 ∪ C7 ∪ C8 ∪ C9 ∪ C10).card = 16 := by
-  native_decide
+  decide +kernel
 
 end ColumnarGSets.Burnside

@@ -3,7 +3,6 @@ module
 public import ColumnarGSets.Alphabets.OrbitTypes
 public import Mathlib.Algebra.Group.Action.Pointwise.Finset
 public import ColumnarGSets.Instances.JAM.SubgroupClassification
-public meta import ColumnarGSets.Instances.JAM.SubgroupClassification
 
 /-!
 # Orbit types of JAM chains: the USCI-CF exponents
@@ -64,8 +63,8 @@ abbrev GB : Type := Gs (Fin 2) .buckled
 
 /-! ## The model orbits `G/Uᵢ` -/
 
-theorem stab_model : ∀ i : Fin 10, ∀ g : GB, g • subgroupOfB i = subgroupOfB i ↔ g ∈ subgroupOfB i := by
-  native_decide
+theorem stab_model (i : Fin 10) (g : GB) : g • subgroupOfB i = subgroupOfB i ↔ g ∈ subgroupOfB i :=
+  SubgroupLattice.smul_finset_eq_iff (Burnside.one_mem_subgroupOf i) (Burnside.mul_mem_subgroupOf i)
 
 /-- The subset `Uᵢ` of `G` has stabilizer `Uᵢ` under left translation. -/
 lemma stabilizer_model (i : Fin 10) :
@@ -95,7 +94,11 @@ lemma mark_model (i j : Fin 10) :
       right_inv := fun _ => rfl }
 
 /-- **The model marks are the paper's table of marks.** -/
-theorem modelMark_eq : ∀ i j, modelMark i j = Burnside.expectedMarks i j := by native_decide
+theorem modelMark_eq (i j : Fin 10) : modelMark i j = Burnside.expectedMarks i j := by
+  have h : modelMark i j = Burnside.marksTable i j := by
+    rw [Burnside.marksTable, Burnside.mark_eq_cosetMark]
+    rfl
+  rw [h, Burnside.marksTable_eq_expected]
 
 /-! ## Orbit types and multiplicities -/
 

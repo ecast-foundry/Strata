@@ -10,6 +10,7 @@ public import ColumnarGSets.Framework.ListPermEquiv
 public import ColumnarGSets.Framework.Columns
 public import ColumnarGSets.Framework.Cycles
 public import ColumnarGSets.Framework.FixedPoints
+public import ColumnarGSets.Framework.SubgroupLattice
 public import ColumnarGSets.Instances.JAM.Spec
 public import ColumnarGSets.Instances.JAM.Canonical
 public import ColumnarGSets.Instances.JAM.Columns
@@ -60,6 +61,7 @@ public import ColumnarGSets.Burnside.ElementClasses
 public import ColumnarGSets.Burnside.Marks
 public import ColumnarGSets.Burnside.Enumeration
 public import ColumnarGSets.Burnside.SubgroupClasses
+public import ColumnarGSets.Burnside.CayleyGZ2
 public import ColumnarGSets.Burnside.MarksTable
 
 @[expose] public section

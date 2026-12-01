@@ -73,10 +73,25 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
       `subgroupOf_closed` and the stabilizer checks of
       `Isomorphisms.lean` are kernel decisions, so `marks_*` (eight
       options, every `n`) and opt5 ≅ BPL, opt6 ≅ BU, opt7 ≅ opt8 use only
-      the standard axioms. `Audit/Axioms.lean` guards 44 theorems.
-      `native_decide` remains for subgroup classifications, the full
-      tables of marks (`Burnside/`, square, rectangle) and the orbit-type
-      data built on them.
+      the standard axioms.
+- [x] Subgroup classifications and tables of marks without
+      `native_decide` (2026-12-01), by **generation on a Cayley model**
+      (`Framework/SubgroupLattice.lean`). A family of subgroups that
+      contains `{1}` and is closed under adjoining one element contains
+      every subgroup: `|L|·|G|` generations instead of the `2^|G|` subsets
+      (65 536 for `D₄ × ℤ/2`). The kernel runs them on bit masks with the
+      multiplication table stored as one natural number (GMP arithmetic);
+      the table is checked once against the group. Marks:
+      `cosetMark S T · |S| = #{x : x⁻¹Tx ⊆ S}` (`cosetMark_mul_card`),
+      on masks `maskMark`. Applied to `S₃ × ℤ/2`
+      (`Burnside/CayleyGZ2.lean`, `MarksTable`, JAM `SubgroupClassification`,
+      `OrbitTypes`), `D₄ × ℤ/2` (`Square/Subgroups.lean`: 29 s, 1.1 GB) and
+      `D₂ × ℤ/2` (`Rectangle/Subgroups.lean`, `OrbitTypes`). The orbit row
+      marks (`orbitMark`, `rowTripleOf_eq_orbit`) are now generic
+      (`Alphabets/SubgroupMarks.lean`). `Audit/Axioms.lean` guards 71
+      theorems. `native_decide` remains for the row-level cross-checks of
+      JAM (`Spec`, `Extended`, `RowOrbits`, `Minimal`, `VerticalSlots`,
+      `Slots`, `Chirality`) and the numerical examples for fixed `n`.
 
 ### B. BPL/BU dichotomy (paper §5, Prop 5.10)
 
@@ -324,6 +339,20 @@ equivalence; BPL/BU; table of marks).
 - **Kernel `decide` over all rows is slow** for large alphabets (options
   7–8: 19³ = 6859 rows, minutes). Count fixed rows of an orbit on the group
   instead (`card_fixed_orbit_mul`, `orbitFix`): seconds.
+- **The kernel and `Finset`s**: `decide +kernel` on `Finset`s of group
+  elements (quotients of lists, deduplicated by repeated comparisons) and
+  on products of permutations (nested compositions, not shared) explodes in
+  memory: the subgroup closure of `S₃ × ℤ/2` on `Finset`s took > 6 GB. Run
+  such computations on a Cayley model with bit masks
+  (`Framework/SubgroupLattice.lean`): 10 s, 1 GB.
+- **Kernel memory per declaration**: the kernel keeps every value computed
+  in one declaration. Split large checks into several declarations (see
+  `sq_gen₁ … sq_gen₄` in `Square/Subgroups.lean`), and state a large table
+  check as its own theorem rather than after `rw`/`revert` inside a proof
+  (`sq_maskMark_eq`: 0.8 GB alone, 4.4 GB after `revert`).
+- **Build memory**: `tools/build-capped.sh` runs `lake build` under a
+  memory cap (8 GB by default), so a runaway build is killed instead of
+  freezing the machine.
 - **`.github/workflows/`**: speculative — have never executed.
 
 ## Verification (before each commit)

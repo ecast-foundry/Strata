@@ -2,8 +2,6 @@ module
 
 public import ColumnarGSets.Instances.Rectangle.Subgroups
 public import ColumnarGSets.Instances.Rectangle.NonIso
-public meta import ColumnarGSets.Instances.Rectangle.Subgroups
-public meta import ColumnarGSets.Instances.Rectangle.NonIso
 
 /-!
 # Orbit types of the rectangular options: which symmetries occur, and how often
@@ -135,28 +133,34 @@ def tableDiagB : List (Bool × ℕ × ℕ) :=
   [(true, 4, 4), (false, 0, 4), (true, 0, 0), (false, 4, 4), (true, 0, 0), (false, 0, 4), (true, 0, 0), (false, 0, 4), (false, 0, 0), (false, 0, 0), (true, 0, 0), (false, 0, 0), (false, 0, 0), (false, 0, 0), (false, 0, 0), (false, 0, 0)]
 
 theorem rowTriple_longP : ∀ j : Fin 16,
-    rowTripleOf longP (rectRep j : Finset (rectPlanar Unit).G) = tableLongP.getD j (false, 0, 0) := by
-  native_decide
+    rowTripleOf longP (rectRep j : Finset (rectPlanar Unit).G) = tableLongP.getD j (false, 0, 0) := fun j =>
+  (rowTripleOf_eq_orbit longP base_longP ((rectPlanar Unit).mem_generated_single base_longP) _).trans
+    (by revert j; decide +kernel)
 
 theorem rowTriple_shortP : ∀ j : Fin 16,
-    rowTripleOf shortP (rectRep j : Finset (rectPlanar Unit).G) = tableShortP.getD j (false, 0, 0) := by
-  native_decide
+    rowTripleOf shortP (rectRep j : Finset (rectPlanar Unit).G) = tableShortP.getD j (false, 0, 0) := fun j =>
+  (rowTripleOf_eq_orbit shortP base_shortP ((rectPlanar Unit).mem_generated_single base_shortP) _).trans
+    (by revert j; decide +kernel)
 
 theorem rowTriple_diagP : ∀ j : Fin 16,
-    rowTripleOf diagP (rectRep j : Finset (rectPlanar Unit).G) = tableDiagP.getD j (false, 0, 0) := by
-  native_decide
+    rowTripleOf diagP (rectRep j : Finset (rectPlanar Unit).G) = tableDiagP.getD j (false, 0, 0) := fun j =>
+  (rowTripleOf_eq_orbit diagP base_diagP ((rectPlanar Unit).mem_generated_single base_diagP) _).trans
+    (by revert j; decide +kernel)
 
 theorem rowTriple_longB : ∀ j : Fin 16,
-    rowTripleOf longB (rectRep j : Finset (rectBuckled Unit).G) = tableLongB.getD j (false, 0, 0) := by
-  native_decide
+    rowTripleOf longB (rectRep j : Finset (rectBuckled Unit).G) = tableLongB.getD j (false, 0, 0) := fun j =>
+  (rowTripleOf_eq_orbit longB base_longB ((rectBuckled Unit).mem_generated_single base_longB) _).trans
+    (by revert j; decide +kernel)
 
 theorem rowTriple_shortB : ∀ j : Fin 16,
-    rowTripleOf shortB (rectRep j : Finset (rectBuckled Unit).G) = tableShortB.getD j (false, 0, 0) := by
-  native_decide
+    rowTripleOf shortB (rectRep j : Finset (rectBuckled Unit).G) = tableShortB.getD j (false, 0, 0) := fun j =>
+  (rowTripleOf_eq_orbit shortB base_shortB ((rectBuckled Unit).mem_generated_single base_shortB) _).trans
+    (by revert j; decide +kernel)
 
 theorem rowTriple_diagB : ∀ j : Fin 16,
-    rowTripleOf diagB (rectRep j : Finset (rectBuckled Unit).G) = tableDiagB.getD j (false, 0, 0) := by
-  native_decide
+    rowTripleOf diagB (rectRep j : Finset (rectBuckled Unit).G) = tableDiagB.getD j (false, 0, 0) := fun j =>
+  (rowTripleOf_eq_orbit diagB base_diagB ((rectBuckled Unit).mem_generated_single base_diagB) _).trans
+    (by revert j; decide +kernel)
 
 theorem marks_longP (j : Fin 16) (n : ℕ) :
     mark (RectU j) (longP.chains n) = chainMarkOf (tableLongP.getD j (false, 0, 0)) n :=

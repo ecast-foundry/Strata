@@ -1,7 +1,6 @@
 module
 
-public import ColumnarGSets.Burnside.SubgroupClasses
-public meta import ColumnarGSets.Burnside.SubgroupClasses
+public import ColumnarGSets.Burnside.CayleyGZ2
 public import Mathlib.Data.Vector.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Tactic
@@ -69,7 +68,7 @@ set_option maxHeartbeats 2000000
 
 namespace ColumnarGSets.Burnside
 
-open ColumnarGSets
+open ColumnarGSets ColumnarGSets.Framework.SubgroupLattice
 
 /-! ## Cosets and the mark function -/
 
@@ -92,22 +91,6 @@ Equivalently, `β_{G/U}(V) = |{C ∈ G/U : ∀ v ∈ V, v·C = C}|`, where
 `v·C = C` iff `V ≤ gUg⁻¹` for `C = gU`. -/
 def mark (U V : Finset GZ2) : ℕ :=
   ((cosetsOf U).filter (fun C => ∀ v ∈ V, cosetAction v C = C)).card
-
-/-! ## The 10 subgroup representatives as a `Fin 10`-indexed family -/
-
-/-- The `i`-th subgroup representative `U_{i+1}` from
-`Burnside/SubgroupClasses.lean` (paper `tab:subgroups`). -/
-def subgroupOf : Fin 10 → Finset GZ2
-  | ⟨0, _⟩ => U1
-  | ⟨1, _⟩ => U2
-  | ⟨2, _⟩ => U3
-  | ⟨3, _⟩ => U4
-  | ⟨4, _⟩ => U5
-  | ⟨5, _⟩ => U6
-  | ⟨6, _⟩ => U7
-  | ⟨7, _⟩ => U8
-  | ⟨8, _⟩ => U9
-  | ⟨9, _⟩ => U10
 
 /-! ## The computed table -/
 
@@ -135,24 +118,38 @@ def expectedMarks (i j : Fin 10) : ℕ :=
 
 /-! ## Verification -/
 
-/-- **The computed table of marks matches the paper's `App. tab:marks`**.
-Verified by `native_decide` over the 100 entries. -/
+/-- `mark` is the generic `cosetMark` (left translates of `U` fixed by `V`). -/
+lemma mark_eq_cosetMark (U V : Finset GZ2) : mark U V = cosetMark U V := by
+  simp only [mark, cosetMark, cosetsOf, cosetAction, Finset.smul_finset_def, smul_eq_mul]
+  congr 1
+
+/-- The table of marks on the Cayley model (`Framework/SubgroupLattice.lean`,
+`maskMark`): `#{x : x⁻¹ Uⱼ x ⊆ Uᵢ} / |Uᵢ|`, on bit masks. -/
+theorem maskMark_eq_expected : ∀ i j,
+    gz2Model.maskMark (subgroupMask i) (subgroupMask j) = expectedMarks i j := by
+  decide +kernel
+
+/-- **The computed table of marks matches the paper's `App. tab:marks`**:
+the mark is counted on the group (`cosetMark_decode`) and the 100 entries
+are checked by the kernel on the Cayley model. -/
 theorem marksTable_eq_expected : marksTable = expectedMarks := by
-  native_decide
+  funext i j
+  rw [marksTable, mark_eq_cosetMark, ← decode_subgroupMask, ← decode_subgroupMask,
+    gz2Model.cosetMark_decode (subgroupMask_isSubgroup i), maskMark_eq_expected]
 
 /-! ## Sanity checks -/
 
 /-- The first column is `|G : U_i|` (paper `tab:subgroups`, column
 "Index"), as predicted by the mark formula for `U_j = U_1 = {e}`. -/
 theorem marksTable_col0 : ∀ i : Fin 10, marksTable i 0 = 12 / (subgroupOf i).card := by
-  intro i
-  fin_cases i <;> native_decide
+  rw [marksTable_eq_expected]
+  decide +kernel
 
 /-- The diagonal is `|N_G(U_i) : U_i|` (paper `tab:subgroups`, column
 `|N_G|` divided by "Order"), as predicted by Pfeiffer's formula. -/
 theorem marksTable_diag :
     ∀ i : Fin 10, marksTable i i = expectedMarks i i := by
-  intro i
-  fin_cases i <;> native_decide
+  rw [marksTable_eq_expected]
+  exact fun _ => rfl
 
 end ColumnarGSets.Burnside
