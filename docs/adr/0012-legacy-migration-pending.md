@@ -1,7 +1,7 @@
 # ADR 0012: Legacy files migration pending
 
 ## Status
-Accepted
+Accepted; **implemented 2026-12-01** (see "Outcome" below)
 
 ## Context
 
@@ -87,3 +87,24 @@ Keep the legacy files in the root, **with the following plan**:
 - `ColumnarGSets/Core/`, `Orbits/`, `Canonical/`, `Instances/JAM/`,
   `Burnside/` (new layers).
 - Related: [ADR-0013](0013-namespace-conventions.md).
+
+## Outcome (2026-12-01)
+
+The legacy layer was removed rather than deprecated (a single-author
+repository with no downstream users; everything stays in the git history
+and the backup branches):
+
+- Removed: `Basic`, `GroupAction`, `Equivalence`, `Canonical`,
+  `ColumnMultisets`, `KappaOptimal`, `Valid`, `Burnside`, and the
+  placeholders `Algorithm`, `BPLBU`.
+- Kept: the token alphabet of `Basic.lean` (`Token`, `OptionType`,
+  `Token.sign`), now `Instances/JAM/Tokens.lean`, still in the root
+  namespace `ColumnarGSets` to avoid renaming every use.
+- Moved: `ListPermEquiv.lean` to `Framework/ListPermEquiv.lean`
+  (namespace `ColumnarGSets.Framework`), as a standalone result,
+  generalized by `Framework/Bridge.lean`.
+- Rewritten: `Instances/JAM/Spec.lean` (no `toLegacy` bridge),
+  `Instances/JAM/Canonical.lean` (`JamEquiv` defined on `jamSpec` chains),
+  `Instances/JAM/Columns.lean`, `Instances/JAM/ValidRows.lean` (legacy
+  `ValidChain*`/`X*` removed), `Burnside/ElementClasses.lean`,
+  `Burnside/Marks.lean` (no legacy import).

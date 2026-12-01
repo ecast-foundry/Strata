@@ -1,7 +1,7 @@
 module
 
 public import ColumnarGSets.Canonical.Computable
-public import ColumnarGSets.Basic
+public import ColumnarGSets.Instances.JAM.Tokens
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Tactic
 

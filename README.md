@@ -37,6 +37,7 @@ ColumnarGSets/
     Canonical.lean      kappa para cualquier accion finita: Teo 3.9 general, kappaList = kappa
     Product.lean        kappa para P x K = min sobre K de kappa_P (Teo 3.11, cualquier P)
     Bridge.lean         multiconjuntos iguales <-> permutacion (cualquier dominio finito)
+    ListPermEquiv.lean  CONTRIBUCION: puente List.Perm -> Equiv.Perm (n=3), generalizado por Bridge
     Columns.lean        Teo 3.10 para cualquier r; multiconjunto completo <-> P = S_r
     Filter.lean         filtro canonico (sec. 7): completo, no redundante; cuenta = numero de orbitas
     Cycles.lean         conteo de aplicaciones c . tau = f . c por ciclos de tau
@@ -63,7 +64,8 @@ ColumnarGSets/
     Computable.lean     kappaComputable con foldr
   Instances/
     JAM/
-      Spec.lean         JAM como ColumnarSpec (filas generadas, puente al legacy)
+      Tokens.lean       Token, OptionType, Token.sign (el alfabeto de JAM)
+      Spec.lean         JAM como ColumnarSpec (filas generadas)
       Canonical.lean    Teos 3.9 y 3.11 de JAM como corolarios del marco
       Columns.lean      Teo 3.10 de JAM como corolario del marco
       Enumeration.lean  Teo 5.7 para todo n >= 2 (4 opciones), via Burnside + ciclos
@@ -87,15 +89,6 @@ ColumnarGSets/
     Marks.lean            48 verificaciones de tab:fixed (4 opciones)
     MarksTable.lean       Tabla de marcas 10x10 (App. tab:marks)
     Enumeration.lean      Burnside numerico (Teorema 5.7)
-  ListPermEquiv.lean    CONTRIBUCION: puente List.Perm -> Equiv.Perm (n=3)
-  ColumnMultisets.lean  jamEquiv_iff_cols (Teorema 3.10)
-  Canonical.lean        kappa, kappa_eq_iff (Teorema 3.9)
-  KappaOptimal.lean     kappa = min (kappaS3 a) (kappaS3 (v.a)) (Teo 3.11)
-  Valid.lean            Modelo semantico PL (XPL, card_XPL)
-  Burnside.lean         Lema de Burnside, S_PL
-  GroupAction.lean      G = S3 x Z/2, accion sobre Chain
-  Equivalence.lean      JamEquiv, jamEquiv_equivalence
-  Basic.lean            Token, OptionType, Chain (legacy)
   Instances/Square/
     Spec.lean           celda cuadrada: D4 sobre 4 esquinas; el Teo 3.10 falla
     Options.lean        opciones ilustrativas (adyacente/diagonal, planar/buckled)
@@ -118,7 +111,7 @@ Ambas están formalizadas (ADR-0009 y ADR-0014, respectivamente).
 
 ---
 
-## 3. Contribución propia: `ListPermEquiv.lean`
+## 3. Contribución propia: `Framework/ListPermEquiv.lean`
 
 El corazón de esta formalización es el **puente `List.Perm` → `Equiv.Perm`**
 para tamaño 3. **Mathlib4 no lo tiene** (`List.Perm.equiv` no existe), así que
@@ -146,11 +139,14 @@ aparece una sola vez) en `a` mediante el argumento de conteo:
 `[a].count x = [b].count x`, así que el valor único en `b` aparece una vez
 en `a`, y los otros dos valores de `a` son el duplicado.
 
-### Uso en el teorema principal
+### Uso y generalización
 
-`exists_perm_of_list_perm_3` cierra `exists_perm_of_cols_eq` en
-`ColumnMultisets.lean`, que a su vez cierra `jamEquiv_iff_cols`
-(Teorema 3.10 del paper).
+`exists_perm_of_list_perm_3` cerró la primera prueba del Teorema 3.10 para
+JAM (`jamEquiv_iff_cols`, en la capa legacy ya retirada). Hoy el Teorema 3.10
+se demuestra para cualquier `r` con `Framework/Bridge.lean`
+(`exists_equiv_of_map_univ_eq`), que generaliza este lema de `Fin 3` a
+cualquier dominio finito. `ListPermEquiv.lean` se conserva como resultado
+independiente: solo depende de Mathlib.
 
 ---
 
@@ -217,14 +213,14 @@ que el contexto `meta` de `native_decide` vea las instancias
 
 | Teorema | Archivo | Estado |
 |---|---|---|
-| Lema 3.2 (`G ≅ S₃ × ℤ/2`, `\|G\| = 12`) | `GroupAction.lean` | ✅ |
-| Lema 3.5 (`~` es equivalencia) | `Equivalence.lean` | ✅ |
+| Lema 3.2 (`G ≅ S₃ × ℤ/2`, `\|G\| = 12`) | `Instances/JAM/Canonical.lean` (`Gs`), `Instances/JAM/Enumeration.lean` (`card_Gs`) | ✅ |
+| Lema 3.5 (`~` es equivalencia) | `Orbits/Equivalence.lean` (`orbitEquiv_equivalence`); `JamEquiv` en `Instances/JAM/Canonical.lean` | ✅ |
 | Teo 3.9 (unicidad de `κ`) | `Framework/Canonical.lean` (general), `Instances/JAM/Canonical.lean` | ✅ **general** |
 | Teo 3.10 (`jamEquiv_iff_cols`) | `Framework/Columns.lean` (cualquier `r`), `Instances/JAM/Columns.lean` | ✅ **general** |
 | Teo 3.11 (parte estructural) | `Framework/Product.lean` (cualquier `P`), `Instances/JAM/Canonical.lean` | ✅ **general** |
-| Burnside general | `Burnside.lean` | ✅ |
+| Burnside general | `Framework/FixedPoints.lean` (`burnside_cycles`), `Framework/Flip.lean` | ✅ **general** |
 | Teo 5.7 (formas cerradas) | `Instances/JAM/Enumeration.lean` | ✅ **todo `n ≥ 2`** (numérico `n ≤ 8` como cross-check) |
-| Modelo semántico PL | `Valid.lean` | ✅ |
+| Modelo semántico PL | `Instances/JAM/Spec.lean` (`plRows`, `card_plRows`) | ✅ |
 | Tabla de marcas (`tab:fixed`) | `Marks.lean` | ✅ **4 opciones** |
 | 6 clases de conjugación de **elementos** de `G` | `ElementClasses.lean` | ✅ |
 | 10 clases de conjugación de **subgrupos** de `G` | `SubgroupClasses.lean` | ✅ |
@@ -324,15 +320,14 @@ todo `n ≥ 2` y las 8 opciones.
 
 ### 7.6. Migración de archivos legacy
 
-`Basic.lean`, `GroupAction.lean`, `Equivalence.lean`, `Canonical.lean`,
-`ColumnMultisets.lean`, `KappaOptimal.lean`, `Valid.lean`, `Burnside.lean`
-están en la raíz. Eventualmente se migran a `Instances/JAM/` (con `Core/`
-y `Orbits/` reemplazando sus partes generales).
-
-### 7.7. `Algorithm.lean`, `BPLBU.lean`
-
-✅ Resuelto. Ambos quedan como notas de redirección: el filtro está en
-`Framework/Filter.lean` y la Prop. 5.10 en `Instances/JAM/Dichotomy.lean`.
+✅ Resuelto (2026-12-01, ADR-0012). La capa legacy de la raíz (`Basic`,
+`GroupAction`, `Equivalence`, `Canonical`, `ColumnMultisets`,
+`KappaOptimal`, `Valid`, `Burnside`) y los placeholders `Algorithm.lean` y
+`BPLBU.lean` se retiraron: todos sus resultados viven en `Framework/`,
+`Instances/JAM/` y `Burnside/`. De `Basic.lean` sobrevive el alfabeto
+(`Instances/JAM/Tokens.lean`); `ListPermEquiv.lean` pasó a `Framework/`.
+Ya hay un solo tipo de cadena (`ColumnarSpec.Chain`, y `Core.Chain` para
+las validaciones numéricas).
 
 ---
 
@@ -343,6 +338,7 @@ y `Orbits/` reemplazando sus partes generales).
 - **Fase C**: `Core/Order.lean`, `Canonical/Computable.lean`.
 - **Fase D**: `Instances/JAM` (PL, `n = 2, 3, 4` verificados).
 - **Cierre**: `ListPermEquiv.lean` (contribución propia) + `jamEquiv_iff_cols`.
+- **Migración** (2026-12-01): se retira la capa legacy de la raíz (ADR-0012).
   **Cero `sorry`.**
 - **Paso 1**: `chainLexLe_antisymm/total/trans`.
 - **Paso 2**: `LinearOrder (Chain A r k)`.

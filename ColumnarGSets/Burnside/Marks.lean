@@ -3,7 +3,6 @@ module
 public import ColumnarGSets.Burnside.ElementClasses
 public import ColumnarGSets.Instances.JAM.ValidRows
 public import ColumnarGSets.Instances.JAM.ClosedForms
-public import ColumnarGSets.GroupAction
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Tactic
 

@@ -44,7 +44,7 @@ it is a least-rotation problem (paper `rem:P-general-kappa`).
 - Paper §4, Thm 3.11 (`thm:kappa_optimal`), `rem:P-general-kappa`,
   `def:serialization`.
 - [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md).
-- Replaces: `KappaOptimal.lean` (legacy, JAM only).
+- Replaced the legacy JAM-only `KappaOptimal.lean` (removed, ADR-0012).
 -/
 
 @[expose] public section

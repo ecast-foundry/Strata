@@ -13,7 +13,7 @@ For a finite index type `ι` and two functions `f g : ι → α`, the multisets
 of values `{f i}` and `{g i}` coincide **if and only if** `f` and `g`
 differ by a permutation of `ι`.
 
-This generalizes `ListPermEquiv.exists_perm_of_list_perm_3` (`ι = Fin 3`,
+This generalizes `Framework.exists_perm_of_list_perm_3` (`Framework/ListPermEquiv.lean`) (`ι = Fin 3`,
 proved by a 5-case analysis on multiplicities) to any finite `ι`, with a
 case-free proof: equal multisets means equal fiber sizes, and the
 permutation is glued from bijections between corresponding fibers

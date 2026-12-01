@@ -12,11 +12,15 @@ public import Mathlib.Tactic
 `Equiv.Perm (Fin 3)`, which is the key ingredient for the paper's
 Theorem 3.10 (`jamEquiv_iff_cols`). Mathlib4 does not have
 `List.Perm.equiv`, so we built it here. See
-[ADR-0007](../../docs/adr/0007-list-perm-equiv-contribution.md).
+[ADR-0007](../../../docs/adr/0007-list-perm-equiv-contribution.md).
 
-The lemma is used in `ColumnMultisets.lean` (via
-`exists_perm_of_cols_eq`) to prove the backward direction of Theorem
-3.10: `cols(a) = cols(b) → a ∼ b`.
+It was used by the original JAM-specific proof of Theorem 3.10
+(`ColumnMultisets.lean`, removed with the legacy layer, ADR-0012). The
+framework now proves Theorem 3.10 for any `r` through
+`Framework/Bridge.lean` (`exists_equiv_of_map_univ_eq`), which generalizes
+this lemma from `Fin 3` to any finite index type. This module is kept as a
+standalone result: it depends only on Mathlib and nothing imports it but
+the root.
 
 ## Main definitions
 
@@ -55,14 +59,15 @@ is reusable outside JAM. In the JAM context, `α = Column (Token Atom) k`.
 ## References
 
 - Paper §4, Theorem 3.10 (`jamEquiv_iff_cols`).
-- [ADR-0007](../../docs/adr/0007-list-perm-equiv-contribution.md): the
+- [ADR-0007](../../../docs/adr/0007-list-perm-equiv-contribution.md): the
   rationale and the 5-case proof strategy.
-- Related: `ColumnMultisets.lean` (uses `exists_perm_of_cols_eq`).
+- Related: `Framework/Bridge.lean` (the generalization to any finite index
+  type).
 -/
 
 @[expose] public section
 
-namespace ColumnarGSets
+namespace ColumnarGSets.Framework
 
 /-- The 3-cycle `0 ↦ 1`, `1 ↦ 2`, `2 ↦ 0` on `Fin 3`.
 
@@ -331,4 +336,4 @@ lemma exists_perm_of_list_perm_3 [DecidableEq α] (a b : Fin 3 → α)
           rw [← hf i, ← hf j, hij]
         exact mk f hf_inj hf
 
-end ColumnarGSets
+end ColumnarGSets.Framework

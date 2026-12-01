@@ -46,7 +46,7 @@ In a linear order `inf'` is the minimum.
   (`thm:uniqueness`).
 - [ADR-0004](../../docs/adr/0004-kappa-computable.md),
   [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md).
-- Replaces: `Canonical.lean` (legacy, JAM only).
+- Replaced the legacy JAM-only `Canonical.lean` (removed, ADR-0012).
 -/
 
 @[expose] public section

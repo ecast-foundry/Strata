@@ -55,7 +55,7 @@ constructing the `LinearOrder` manually, we keep it computable.
   for the two-layer definition and the `LinearOrder` construction.
 - [ADR-0004](../../docs/adr/0004-kappa-computable.md): why the order must
   be computable (to support `κComputable` and `native_decide`).
-- Related: `Canonical/Computable.lean`, `Canonical.lean`.
+- Related: `Canonical/Computable.lean`, `Framework/Canonical.lean`.
 -/
 
 @[expose] public section

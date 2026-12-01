@@ -22,9 +22,6 @@ different choice of token alphabet and validity constraint.
   row from 3 tokens.
 - `validRowsPL`, `validRowsBPL`, `validRowsBU`, `validRowsBBU`: the sets
   of valid rows for each option, as `Finset (Fin 3 → Token ...)`.
-- `ValidChainBPL`, `ValidChainBU`, `ValidChainBBU`: the predicates "all
-  rows of `c` are valid for option X".
-- `XBPL`, `XBU`, `XBBU`: the subtypes of valid chains for each option.
 
 ## Main results
 
@@ -51,15 +48,10 @@ classifies BPL as planar-type, because the `ℤ/2` factor only flips the
 row order (the token content `{+j, +k}` is preserved under flip). See
 ADR-0002 for the full rationale.
 
-**The `Decidable` instances** for `ValidChain*` are constructed via
-`infer_instance` on the underlying `∀ i, c.rows i ∈ validRows*`, which is
-decidable because `validRows*` is a `Finset` and `Token` has `DecidableEq`.
-This is what enables `Subtype.fintype` for `XBPL`, `XBU`, `XBBU`.
-
-**The `card_XBPL`, `card_XBU`, `card_XBBU` lemmas are pending**: they
-require a bijection with `Fin n → Fin q` (where `q` is the number of valid
-rows). This is analogous to `card_XPL` in `Valid.lean`, and is documented
-as debt in §7 of the main README.
+The valid chains of each option are `RowSystem.chains` of its row system
+(`Instances/JAM/Spec.lean`); the explicit row sets here are a cross-check
+(`plRows_eq`, …). The legacy chain predicates `ValidChain*` and subtypes
+`X*` were removed with the legacy layer (ADR-0012).
 
 ## References
 
@@ -142,35 +134,5 @@ lemma card_validRowsBU : validRowsBU.card = 6 := by decide
 
 /-- The BBU valid-row set has cardinality `q = 12` (paper Table 1, option 4). -/
 lemma card_validRowsBBU : validRowsBBU.card = 12 := by decide
-
-def ValidChainBPL (n : ℕ) (c : Chain .planar (Fin 2) n) : Prop :=
-  ∀ i, c.rows i ∈ validRowsBPL
-
-def ValidChainBU (n : ℕ) (c : Chain .buckled (Fin 2) n) : Prop :=
-  ∀ i, c.rows i ∈ validRowsBU
-
-def ValidChainBBU (n : ℕ) (c : Chain .buckled (Fin 2) n) : Prop :=
-  ∀ i, c.rows i ∈ validRowsBBU
-
-instance (n : ℕ) (c : Chain .planar (Fin 2) n) : Decidable (ValidChainBPL n c) := by
-  unfold ValidChainBPL; infer_instance
-
-instance (n : ℕ) (c : Chain .buckled (Fin 2) n) : Decidable (ValidChainBU n c) := by
-  unfold ValidChainBU; infer_instance
-
-instance (n : ℕ) (c : Chain .buckled (Fin 2) n) : Decidable (ValidChainBBU n c) := by
-  unfold ValidChainBBU; infer_instance
-
-abbrev XBPL (n : ℕ) := { c : Chain .planar (Fin 2) n // ValidChainBPL n c }
-abbrev XBU (n : ℕ) := { c : Chain .buckled (Fin 2) n // ValidChainBU n c }
-abbrev XBBU (n : ℕ) := { c : Chain .buckled (Fin 2) n // ValidChainBBU n c }
-
-noncomputable instance (n : ℕ) : Fintype (XBPL n) := Subtype.fintype _
-noncomputable instance (n : ℕ) : Fintype (XBU n) := Subtype.fintype _
-noncomputable instance (n : ℕ) : Fintype (XBBU n) := Subtype.fintype _
-
-noncomputable instance (n : ℕ) : DecidableEq (XBPL n) := Classical.decEq _
-noncomputable instance (n : ℕ) : DecidableEq (XBU n) := Classical.decEq _
-noncomputable instance (n : ℕ) : DecidableEq (XBBU n) := Classical.decEq _
 
 end ColumnarGSets.Instances.JAM

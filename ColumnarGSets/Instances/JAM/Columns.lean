@@ -11,8 +11,7 @@ The paper's Theorem 3.10 (`thm:colms`) for JAM, in its original form
   `a ~ b ↔ cols a = cols b ∨ cols a = cols (v • b)`,
 
 obtained from the general `ColumnarSpec.equiv_iff_cols` (any `r`, any `K`)
-using that JAM is fully symmetric and that `K = ℤ/2 = {1, v}`. Neither
-`ListPermEquiv.lean` nor the legacy `ColumnMultisets.lean` is used.
+using that JAM is fully symmetric and that `K = ℤ/2 = {1, v}`.
 
 ## Main results
 
@@ -37,9 +36,9 @@ variable {Atom : Type} {o : OptionType} {k : ℕ} [DecidableEq Atom]
 `JamEquiv` iff they have the same column multiset, or the first has the
 column multiset of `v` applied to the second. -/
 theorem jamEquiv_iff_cols (a b : (jamSpec Atom o).Chain k) :
-    JamEquiv o (toLegacy a) (toLegacy b) ↔
+    JamEquiv a b ↔
       a.cols = b.cols ∨ a.cols = (((1, Z2.v) : Gs Atom o) • b).cols := by
-  rw [jamEquiv_toLegacy_iff]
+  unfold JamEquiv
   have hsymm : (∃ g : Gs Atom o, g • a = b) ↔ ∃ g : Gs Atom o, g • b = a :=
     ⟨fun ⟨g, hg⟩ => ⟨g⁻¹, by rw [← hg, inv_smul_smul]⟩,
      fun ⟨g, hg⟩ => ⟨g⁻¹, by rw [← hg, inv_smul_smul]⟩⟩

@@ -18,12 +18,12 @@ Living document. Last updated: 2026-11-15.
 
 | Paper result | File | Status |
 |---|---|---|
-| §3, Def. 3.2 (G = S₃ × ℤ/2, \|G\| = 12) | `GroupAction.lean`, `Instances/JAM/Instances.lean` | ✅ |
-| §3, Lemma 3.2 (G ≅ S₃ × ℤ/2) | `GroupAction.lean` (`card_G`) | ✅ |
-| §4, Lemma 4.2 (~ is equivalence) | `Equivalence.lean` | ✅ |
-| §4, Thm 3.9 (κ uniqueness) | `Canonical.lean` (`κ_eq_iff`) | ✅ |
-| §4, Thm 3.10 (column multisets) | `ColumnMultisets.lean` (`jamEquiv_iff_cols`) | ✅ |
-| §4, Thm 3.11 (κ optimal, structural) | `KappaOptimal.lean` (`κ_eq_min_κS3`) | ✅ |
+| §3, Def. 3.2 (G = S₃ × ℤ/2, \|G\| = 12) | `Instances/JAM/Spec.lean`, `Instances/JAM/Enumeration.lean` (`card_Gs`) | ✅ |
+| §3, Lemma 3.2 (G ≅ S₃ × ℤ/2) | `Instances/JAM/Canonical.lean` (`Gs`) | ✅ |
+| §4, Lemma 4.2 (~ is equivalence) | `Orbits/Equivalence.lean`; `JamEquiv` in `Instances/JAM/Canonical.lean` | ✅ |
+| §4, Thm 3.9 (κ uniqueness) | `Framework/Canonical.lean` (`κ_eq_iff`), `Instances/JAM/Canonical.lean` | ✅ |
+| §4, Thm 3.10 (column multisets) | `Framework/Columns.lean`, `Instances/JAM/Columns.lean` (`jamEquiv_iff_cols`) | ✅ |
+| §4, Thm 3.11 (κ optimal, structural) | `Framework/Product.lean`, `Instances/JAM/Canonical.lean` (`κ_eq_min_κP`) | ✅ |
 | `List.Perm → Equiv.Perm (Fin 3)` bridge | `ListPermEquiv.lean` (original contribution) | ✅ |
 | §5.3, Thm 5.7 (PL closed form, n = 2..8) | `Instances/JAM/ClosedForms.lean` (`numOrbitsPL`) | ✅ **numerical only** |
 | §5.3, Thm 5.7 (BPL/BU/BBU closed forms, n ≤ 7) | `Burnside/Enumeration.lean` | ✅ **numerical only** |
@@ -55,7 +55,7 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
 
 ### B. BPL/BU dichotomy (paper §5, Prop 5.10)
 
-`BPLBU.lean` is a placeholder. The paper states:
+The paper states:
 
 > For k ≥ 2, `X_k^BPL` and `X_k^BU` are isomorphic as G-sets iff k is
 > even.
@@ -234,9 +234,13 @@ equivalence; BPL/BU; table of marks).
 
 ### G. Migration and cleanup
 
-- [ ] Migrate legacy root files to `Core/` / `Orbits/` / `Instances/JAM/`
-      (ADR-0012). Unifies the two `Chain` types
-      (`Basic.Chain o Atom k` and `Core.Chain A r k`).
+- [x] Legacy root files removed (2026-12-01, ADR-0012): `Basic`,
+      `GroupAction`, `Equivalence`, `Canonical`, `ColumnMultisets`,
+      `KappaOptimal`, `Valid`, `Burnside`, and the placeholders
+      `Algorithm`, `BPLBU`. The token alphabet moved to
+      `Instances/JAM/Tokens.lean`; `ListPermEquiv.lean` to `Framework/`;
+      `JamEquiv` is now defined on `jamSpec` chains
+      (`Instances/JAM/Canonical.lean`). One chain type remains.
 - [x] Align the two `κ` definitions: superseded by `Framework.κ` and
       `Framework.κList` with `κList_eq_κ` (ADR-0015).
 

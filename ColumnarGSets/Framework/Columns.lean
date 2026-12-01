@@ -40,8 +40,9 @@ subgroup (square or rectangular cells) the complete invariant is the
 
 - Paper §4, Thm 3.10 (`thm:colms`), `rem:P-general-thmcolms`.
 - [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md).
-- Replaces: `ColumnMultisets.lean` and `ListPermEquiv.lean` (legacy,
-  `r = 3`).
+- Replaced the legacy `ColumnMultisets.lean` (`r = 3`, removed,
+  ADR-0012); `Framework/ListPermEquiv.lean` keeps the original `r = 3`
+  bridge lemma as a standalone result.
 -/
 
 @[expose] public section

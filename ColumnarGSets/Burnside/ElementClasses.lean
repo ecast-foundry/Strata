@@ -1,7 +1,6 @@
 module
 
 public import ColumnarGSets.Instances.JAM.Instances
-public import ColumnarGSets.GroupAction
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Tactic
 

@@ -50,7 +50,7 @@ formalized; correctness is.
 
 - Paper §7 (`def:problem`, `subsec:pairwise`), App. `app:algorithms`
   (`alg:filter`, `alg:key`, `rem:fast-algorithm`), Thm `thm:correct`.
-- Replaces the placeholder `Algorithm.lean`.
+- Replaced the placeholder `Algorithm.lean` (removed).
 -/
 
 @[expose] public section

@@ -32,7 +32,7 @@ decision, following the format proposed by Michael Nygard (2011).
 | [0009](0009-element-classes-explicit.md) | Explicit **element** conjugacy classes as `Finset` literals | Accepted |
 | [0010](0010-marks-tab-fixed.md) | Marks table (`tab:fixed`) verified numerically | Accepted |
 | [0011](0011-burnside-numerical-vs-algebraic.md) | Burnside numerical vs algebraic | Accepted |
-| [0012](0012-legacy-migration-pending.md) | Legacy files migration pending | Accepted |
+| [0012](0012-legacy-migration-pending.md) | Legacy files migration pending | Accepted, implemented 2026-12-01 |
 | [0013](0013-namespace-conventions.md) | Namespace conventions | Accepted |
 | [0014](0014-subgroup-classes-burnside-ring.md) | The 10 **subgroup** conjugacy classes (Burnside ring) | Proposed |
 | [0015](0015-columnar-spec-general-site-group.md) | `ColumnarSpec`: a general site group `P` (with `S_r` as a special case) | Proposed |

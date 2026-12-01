@@ -28,8 +28,8 @@ the basis of the linear-time canonical filter (Theorem 3.11).
 ## Main results
 
 - None in this module. The structural results about `cols` (Theorem 3.10)
-  are in the legacy `ColumnMultisets.lean`, and the optimal computation of
-  `κ` (Theorem 3.11) is in `KappaOptimal.lean`.
+  are in `Framework/Columns.lean`, and the optimal computation of `κ`
+  (Theorem 3.11) is in `Framework/Product.lean`.
 
 ## Implementation notes
 
@@ -46,12 +46,12 @@ that the *order* of the columns is irrelevant, which is exactly what the
 ## References
 
 - Paper §4, Theorem 3.10 (column multiset characterization of orbits).
-- Paper §4, Theorem 3.11 (`κ(a) = min(κS3 a, κS3 (v · a))`).
+- Paper §4, Theorem 3.11 (`κ(a) = min(κ_P a, κ_P (v · a))`).
 - [ADR-0007](../../docs/adr/0007-list-perm-equiv-contribution.md): the
   bridge from multiset equality to permutation existence, which is the
   key ingredient for Theorem 3.10's backward direction.
-- Related: `ColumnMultisets.lean` (the legacy statement of Theorem 3.10),
-  `KappaOptimal.lean` (the structural decomposition of `κ`).
+- Related: `Framework/Columns.lean` (Theorem 3.10 for any `r`),
+  `Framework/Product.lean` (the structural decomposition of `κ`).
 -/
 
 @[expose] public section
