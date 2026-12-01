@@ -307,6 +307,20 @@ equivalence; BPL/BU; table of marks).
       reproduces the classical count `(2ⁿ + 2^(n/2))/2` (even `n`), `2ⁿ⁻¹`
       (odd `n`) for every `n`.
 
+- [x] Periodic stacks, level 1 (2026-12-01): `Test/Necklaces.lean`. The
+      polytype literature (McLarnan 1981; Salzmann et al., Acta Cryst. A82,
+      2026) counts periodic stackings (necklaces). Without changing the
+      framework, one spec per period `k` with layer group `D_k × ℤ/2`
+      (bracelets) or `ℤ/k × ℤ/2` (necklaces), colours interchangeable,
+      reproduces OEIS A000011 and A000013 for `k ≤ 8` (kernel, ~45 s, 3 GB),
+      and these are the divisor sums of the primitive counts in Salzmann et
+      al.'s Table 1 (A000046, A000048).
+- [ ] Periodic stacks, level 2: closed forms for every `k` (dihedral Pólya
+      with totients; needs the cycle structure of rotations of `ℤ/k`).
+- [ ] Periodic stacks, level 3: primitive counts (Möbius inversion).
+- [ ] Periodic stacks, level 4: buckled periodic options (flip coupled with
+      the alphabet), isomorphism between options, orbit types.
+
 ### G. Migration and cleanup
 
 - [x] Legacy root files removed (2026-12-01, ADR-0012): `Basic`,

@@ -160,6 +160,7 @@ Strata/
 Strata.lean              root module
 Test/
   BinaryWords.lean       framework test: binary words up to reverse-complement, a known count
+  Necklaces.lean         periodic stacks: binary necklaces and bracelets (OEIS A000011, A000013), k <= 8
 ```
 
 The 6 conjugacy classes of **elements** are the input of Burnside's lemma
@@ -312,7 +313,7 @@ lake build Strata
 tools/build-capped.sh                  # = lake build Strata
 tools/build-capped.sh Strata.Foo.Bar   # any target
 
-# The framework test (binary words up to reverse-complement)
+# The framework tests (binary words; periodic stacks against the polytype literature)
 lake build Test
 
 # Check that there is no sorry
