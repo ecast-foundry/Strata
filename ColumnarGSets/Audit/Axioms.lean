@@ -3,15 +3,20 @@ module
 public import ColumnarGSets.Instances.JAM.Enumeration
 public import ColumnarGSets.Instances.JAM.Extended
 public import ColumnarGSets.Instances.JAM.Dichotomy
+public import ColumnarGSets.Instances.Square.NonIso
+public import ColumnarGSets.Instances.Rectangle.NonIso
 
 /-!
 # Audit: the main theorems use only the standard axioms
 
-Theorem 5.7 (the eight JAM options, every `n ≥ 2`) and Proposition 5.10
+Theorem 5.7 (the eight JAM options, every `n ≥ 2`), Proposition 5.10, and
+the results on the square and rectangular cells (orbit counts for every
+`n`, failure of Theorem 3.10, the (non-)isomorphisms between options)
 depend only on `propext`, `Classical.choice` and `Quot.sound`: no
 `native_decide` (whose axiom `Lean.ofReduceBool` trusts the compiler). The
 finite data they need (the profiles, the row counts) are computed on the
-group with `orbitFix` and checked by the kernel (`decide +kernel`).
+group with `orbitFix` (JAM) or `FlipSpec.orbitFix` (flip specs) and checked
+by the kernel (`decide +kernel`).
 
 Each check below fails the build if the axioms of its theorem change.
 `native_decide` is still used elsewhere for large finite checks (subgroup
@@ -57,5 +62,105 @@ open ColumnarGSets.Instances.JAM
 /-- info: 'ColumnarGSets.Instances.JAM.prop_5_10' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms prop_5_10
+
+/-! ## The square cell -/
+
+/-- info: 'ColumnarGSets.Instances.Square.square_cols_not_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Square.square_cols_not_complete
+
+/-- info: 'ColumnarGSets.Instances.Square.diag_not_adj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Square.diag_not_adj
+
+/-- info: 'ColumnarGSets.Instances.Square.orbits_adjP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Square.orbits_adjP
+
+/-- info: 'ColumnarGSets.Instances.Square.orbits_diagB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Square.orbits_diagB
+
+/-- info: 'ColumnarGSets.Instances.Square.orbits_diagP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Square.orbits_diagP
+
+/-- info: 'ColumnarGSets.Instances.Square.orbits_adjB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Square.orbits_adjB
+
+/-- info: 'ColumnarGSets.Instances.Square.not_rowsEquiv_adjP_diagB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Square.not_rowsEquiv_adjP_diagB
+
+/-- info: 'ColumnarGSets.Instances.Square.not_chainsEquiv_adjP_diagB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Square.not_chainsEquiv_adjP_diagB
+
+/-! ## The rectangular cell -/
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.rect_cols_not_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.rect_cols_not_complete
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.short_not_long' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.short_not_long
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.profile_longP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.profile_longP
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.profile_shortP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.profile_shortP
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.profile_diagP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.profile_diagP
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.profile_longB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.profile_longB
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.profile_shortB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.profile_shortB
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.profile_diagB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.profile_diagB
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.orbits_rectP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.orbits_rectP
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.orbits_rectB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.orbits_rectB
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.not_chainsEquiv_longP_shortP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.not_chainsEquiv_longP_shortP
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.not_chainsEquiv_longP_diagP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.not_chainsEquiv_longP_diagP
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.not_chainsEquiv_shortP_diagP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.not_chainsEquiv_shortP_diagP
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.chainsEquiv_longB_shortB_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.chainsEquiv_longB_shortB_iff
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.chainsEquiv_longB_diagB_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.chainsEquiv_longB_diagB_iff
+
+/-- info: 'ColumnarGSets.Instances.Rectangle.chainsEquiv_shortB_diagB_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ColumnarGSets.Instances.Rectangle.chainsEquiv_shortB_diagB_iff
 
 end ColumnarGSets.Audit

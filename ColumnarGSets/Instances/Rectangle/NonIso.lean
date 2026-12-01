@@ -59,7 +59,8 @@ theorem fixRows_planar :
     (rectPlanar Unit).fixRows longP kSR3 = 2 ∧ (rectPlanar Unit).fixRows shortP kSR3 = 0 ∧
     (rectPlanar Unit).fixRows diagP kSR3 = 0 ∧
     (rectPlanar Unit).fixRows shortP kSR1 = 2 ∧ (rectPlanar Unit).fixRows diagP kSR1 = 0 := by
-  native_decide
+  simp only [fixRows_longP_eq, fixRows_shortP_eq, fixRows_diagP_eq]
+  decide +kernel
 
 /-- Buckled: who fixes which rows (`g² = 1` fixes all four). -/
 theorem fixRows_buckled :
@@ -67,14 +68,16 @@ theorem fixRows_buckled :
     (rectBuckled Unit).fixRows shortB vSR3 = 0 ∧ (rectBuckled Unit).fixRows diagB vSR3 = 0 ∧
     (rectBuckled Unit).fixRows shortB vSR1 = 4 ∧ (rectBuckled Unit).fixRows shortB (vSR1 * vSR1) = 4 ∧
     (rectBuckled Unit).fixRows diagB vSR1 = 0 := by
-  native_decide
+  simp only [fixRows_longB_eq, fixRows_shortB_eq, fixRows_diagB_eq]
+  decide +kernel
 
 /-- Buckled rows are free: a symmetry that keeps the layers and fixes a row
 is the identity. -/
 theorem free_buckled : ∀ g : (rectBuckled Unit).G, g.2 = 1 → g ≠ 1 →
     (rectBuckled Unit).fixRows longB g = 0 ∧ (rectBuckled Unit).fixRows shortB g = 0 ∧
       (rectBuckled Unit).fixRows diagB g = 0 := by
-  native_decide
+  simp only [fixRows_longB_eq, fixRows_shortB_eq, fixRows_diagB_eq]
+  decide +kernel
 
 lemma free_longB : FreeRows (rectBuckled Unit) longB := fun g h1 h2 => (free_buckled g h1 h2).1
 lemma free_shortB : FreeRows (rectBuckled Unit) shortB := fun g h1 h2 => (free_buckled g h1 h2).2.1

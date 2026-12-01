@@ -61,10 +61,36 @@ abbrev adjB : RowSystem (sqBuckled Unit).toSpec :=
 abbrev diagB : RowSystem (sqBuckled Unit).toSpec :=
   RowSystem.generated ((({![.pos (), .zero, .neg (), .zero]} : Finset (sqBuckled Unit).toSpec.Row)) : Set _)
 
-theorem card_adjP : (Finset.univ.filter (· ∈ adjP)).card = 4 := by native_decide
-theorem card_diagP : (Finset.univ.filter (· ∈ diagP)).card = 2 := by native_decide
-theorem card_adjB : (Finset.univ.filter (· ∈ adjB)).card = 8 := by native_decide
-theorem card_diagB : (Finset.univ.filter (· ∈ diagB)).card = 4 := by native_decide
+/-! ## Base rows: fixed rows counted on the group (kernel-checkable) -/
+
+/-- The base row of `adjP`. -/
+abbrev base_adjP : (sqPlanar Unit).toSpec.Row := ![.pos (), .pos (), .zero, .zero]
+lemma fixRows_adjP_eq (g : (sqPlanar Unit).G) : (sqPlanar Unit).fixRows adjP g = (sqPlanar Unit).orbitFix base_adjP g :=
+  (sqPlanar Unit).fixRows_eq_orbitFix adjP base_adjP ((sqPlanar Unit).mem_generated_single base_adjP) g
+
+/-- The base row of `diagP`. -/
+abbrev base_diagP : (sqPlanar Unit).toSpec.Row := ![.pos (), .zero, .pos (), .zero]
+lemma fixRows_diagP_eq (g : (sqPlanar Unit).G) : (sqPlanar Unit).fixRows diagP g = (sqPlanar Unit).orbitFix base_diagP g :=
+  (sqPlanar Unit).fixRows_eq_orbitFix diagP base_diagP ((sqPlanar Unit).mem_generated_single base_diagP) g
+
+/-- The base row of `adjB`. -/
+abbrev base_adjB : (sqBuckled Unit).toSpec.Row := ![.pos (), .neg (), .zero, .zero]
+lemma fixRows_adjB_eq (g : (sqBuckled Unit).G) : (sqBuckled Unit).fixRows adjB g = (sqBuckled Unit).orbitFix base_adjB g :=
+  (sqBuckled Unit).fixRows_eq_orbitFix adjB base_adjB ((sqBuckled Unit).mem_generated_single base_adjB) g
+
+/-- The base row of `diagB`. -/
+abbrev base_diagB : (sqBuckled Unit).toSpec.Row := ![.pos (), .zero, .neg (), .zero]
+lemma fixRows_diagB_eq (g : (sqBuckled Unit).G) : (sqBuckled Unit).fixRows diagB g = (sqBuckled Unit).orbitFix base_diagB g :=
+  (sqBuckled Unit).fixRows_eq_orbitFix diagB base_diagB ((sqBuckled Unit).mem_generated_single base_diagB) g
+
+theorem card_adjP : (Finset.univ.filter (· ∈ adjP)).card = 4 :=
+  ((sqPlanar Unit).card_filter_mem_eq_fixRows_one adjP).trans ((fixRows_adjP_eq 1).trans (by decide +kernel))
+theorem card_diagP : (Finset.univ.filter (· ∈ diagP)).card = 2 :=
+  ((sqPlanar Unit).card_filter_mem_eq_fixRows_one diagP).trans ((fixRows_diagP_eq 1).trans (by decide +kernel))
+theorem card_adjB : (Finset.univ.filter (· ∈ adjB)).card = 8 :=
+  ((sqBuckled Unit).card_filter_mem_eq_fixRows_one adjB).trans ((fixRows_adjB_eq 1).trans (by decide +kernel))
+theorem card_diagB : (Finset.univ.filter (· ∈ diagB)).card = 4 :=
+  ((sqBuckled Unit).card_filter_mem_eq_fixRows_one diagB).trans ((fixRows_diagB_eq 1).trans (by decide +kernel))
 
 /-- A plain row as a row of the planar square spec. -/
 def sqRow (w : Fin 4 → Token Unit) : (sqPlanar Unit).toSpec.Row := w
@@ -76,7 +102,7 @@ theorem diag_not_adj :
     tokens (sqRow ![.pos (), .zero, .pos (), .zero]) =
       tokens (sqRow ![.pos (), .pos (), .zero, .zero]) ∧
     sqRow ![.pos (), .zero, .pos (), .zero] ∉ adjP := by
-  native_decide
+  decide +kernel
 
 /-! ## Profiles and orbit counts -/
 
@@ -89,29 +115,33 @@ abbrev profileAdj : Multiset (Bool × ℕ × ℕ) :=
 
 theorem profile_adjP :
     (Finset.univ : Finset (sqPlanar Unit).G).val.map ((sqPlanar Unit).profile adjP) =
-      profileAdj := by
-  native_decide
+      profileAdj :=
+  ((sqPlanar Unit).profile_eq_orbit adjP base_adjP ((sqPlanar Unit).mem_generated_single base_adjP)).trans
+    (by decide +kernel)
 
 theorem profile_diagB :
     (Finset.univ : Finset (sqBuckled Unit).G).val.map ((sqBuckled Unit).profile diagB) =
-      profileAdj := by
-  native_decide
+      profileAdj :=
+  ((sqBuckled Unit).profile_eq_orbit diagB base_diagB ((sqBuckled Unit).mem_generated_single base_diagB)).trans
+    (by decide +kernel)
 
 theorem profile_diagP :
     (Finset.univ : Finset (sqPlanar Unit).G).val.map ((sqPlanar Unit).profile diagP) =
       {(true, 2, 2), (true, 0, 2), (true, 2, 2), (true, 0, 2), (true, 2, 2), (true, 0, 2),
        (true, 2, 2), (true, 0, 2),
        (false, 2, 2), (false, 0, 2), (false, 2, 2), (false, 0, 2), (false, 2, 2), (false, 0, 2),
-       (false, 2, 2), (false, 0, 2)} := by
-  native_decide
+       (false, 2, 2), (false, 0, 2)} :=
+  ((sqPlanar Unit).profile_eq_orbit diagP base_diagP ((sqPlanar Unit).mem_generated_single base_diagP)).trans
+    (by decide +kernel)
 
 theorem profile_adjB :
     (Finset.univ : Finset (sqBuckled Unit).G).val.map ((sqBuckled Unit).profile adjB) =
       {(true, 8, 8), (true, 0, 0), (true, 0, 8), (true, 0, 0), (true, 0, 8), (true, 0, 8),
        (true, 0, 8), (true, 0, 8),
        (false, 0, 8), (false, 0, 0), (false, 0, 8), (false, 0, 0), (false, 4, 8), (false, 0, 8),
-       (false, 4, 8), (false, 0, 8)} := by
-  native_decide
+       (false, 4, 8), (false, 0, 8)} :=
+  ((sqBuckled Unit).profile_eq_orbit adjB base_adjB ((sqBuckled Unit).mem_generated_single base_adjB)).trans
+    (by decide +kernel)
 
 /-- Adjacent-planar and diagonal-buckled: **same profile**, hence the same
 number of orbits for every `n`. -/

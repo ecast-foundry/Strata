@@ -59,6 +59,15 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
       `Classical.choice`, `Quot.sound`; `Audit/Axioms.lean` guards it.
       Checking the profiles directly in the kernel (all `|Σ|³` rows) was
       tried and abandoned: minutes for options 7–8 (6859 rows).
+- [x] Same for the square and rectangular cells (2026-12-01):
+      `FlipSpec.orbitFix`, `fixRows_eq_orbitFix`, `profile_eq_orbit`,
+      `card_filter_mem_eq_fixRows_one` (`Framework/Flip.lean`). The values
+      of `q`, the profiles, the orbit counts for every `n`, the failure of
+      Theorem 3.10 on concrete rows and all (non-)isomorphism results of
+      `Square/NonIso.lean` and `Rectangle/NonIso.lean` use only the
+      standard axioms; `Audit/Axioms.lean` guards 33 theorems.
+      `native_decide` remains only for subgroup classifications, tables
+      of marks and the orbit-type data built on them.
 
 ### B. BPL/BU dichotomy (paper §5, Prop 5.10)
 

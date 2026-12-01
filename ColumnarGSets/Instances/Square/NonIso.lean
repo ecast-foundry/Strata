@@ -65,10 +65,12 @@ abbrev dB : (sqBuckled Unit).G := (DihedralGroup.sr 0, 1)
 /-! ## Fixed rows and chains -/
 
 /-- `d` fixes no adjacent-planar row. -/
-theorem fixRows_adjP_d : (sqPlanar Unit).fixRows adjP dP = 0 := by native_decide
+theorem fixRows_adjP_d : (sqPlanar Unit).fixRows adjP dP = 0 :=
+  (fixRows_adjP_eq dP).trans (by decide +kernel)
 
 /-- `d` fixes two diagonal-buckled rows. -/
-theorem fixRows_diagB_d : (sqBuckled Unit).fixRows diagB dB = 2 := by native_decide
+theorem fixRows_diagB_d : (sqBuckled Unit).fixRows diagB dB = 2 :=
+  (fixRows_diagB_eq dB).trans (by decide +kernel)
 
 /-! ## Not isomorphic -/
 
