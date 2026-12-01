@@ -199,9 +199,12 @@ equivalence; BPL/BU; table of marks).
       BPL/BU-type dichotomy among three options). Generic tests in
       `Alphabets/FlipMarks.lean` (`not_chainsEquiv_of_keep`,
       `not_chainsEquiv_of_rev`, `chainsEquiv_iff_even_of_free`).
-- [ ] Subgroup classes and table of marks of `D₂ × ℤ/2` (elementary
-      abelian of order 8: 16 subgroups, each its own class). Not needed for
-      the results above.
+- [x] Subgroup classes and table of marks of `D₂ × ℤ/2`:
+      `Instances/Rectangle/Subgroups.lean`. The group is abelian
+      (`≅ (ℤ/2)³`): 16 subgroups in 16 classes (`rect_conj_trivial`),
+      Lemma 4.5 with the 16 representatives, the 16 × 16 table, lower
+      triangular, with the abelian closed form `M(G/Wᵢ, Wⱼ) = 8/|Wᵢ|` if
+      `Wⱼ ≤ Wᵢ` else `0` (`rectMarkTable_eq_ite`). Checks in ~5 s.
 - [x] Subgroup classes and table of marks of `D₄ × ℤ/2` (order 16):
       `Instances/Square/Subgroups.lean` (35 subgroups in 27 classes,
       classification and uniqueness, Lemma 4.5 with the 27 representatives,
