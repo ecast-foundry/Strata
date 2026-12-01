@@ -43,6 +43,7 @@ ColumnarGSets/
     Slots.lean          modelo de ranuras: alfabeto = configuraciones locales (Teorema A)
     RowOrbits.lean      filas validas = conjuntos de orbitas de filas; S_r: K-clases de multiconjuntos (Teorema B)
     Equivalence.lean    equivalencia por filas => por cadenas; las marcas ciclicas son invariantes (Teorema D)
+    Marks.lean          Lema 4.5: dos G-conjuntos finitos son isomorfos syss tienen las mismas marcas
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
@@ -202,7 +203,7 @@ que el contexto `meta` de `native_decide` vea las instancias
 | 6 clases de conjugación de **elementos** de `G` | `ElementClasses.lean` | ✅ |
 | 10 clases de conjugación de **subgrupos** de `G` | `SubgroupClasses.lean` | ✅ |
 | Tabla de marcas 10×10 (`App. tab:marks`) | `MarksTable.lean` | ✅ **numérico** |
-| `Lemma 4.5` (clasificación por marks) | — | ❌ **pendiente** |
+| `Lemma 4.5` (clasificación por marks) | `Alphabets/Marks.lean` | ✅ **general** (cualquier grupo finito y G-conjuntos finitos) |
 | Prop. 5.10 (BPL/BU dichotomy) | `Instances/JAM/Dichotomy.lean` | 🟡 **"solo si" demostrado** (impar ⇒ no isomorfos); "si" pendiente del Lema 4.5 |
 | Opciones 5–8 (extendidas: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | ✅ **filas, q, Teo 5.7 para todo `n ≥ 2`** |
 | Algoritmo de filtrado (§7) | `Algorithm.lean` | ❌ **placeholder** |
@@ -330,8 +331,8 @@ Ver `docs/ROADMAP.md` para el plan detallado. En orden de prioridad:
 1. **Marco general `ColumnarSpec`** (§H del ROADMAP, ADR-0015): grupo de
    sitios `P` arbitrario (celdas cuadradas `D₄`, rectangulares `V₄`), con
    `S_r` (JAM) como caso particular.
-2. **`Lemma 4.5`** (clasificación por marks): dos G-sets finitos son
-   isomorfos syss tienen la misma tabla de marcas. Prerequisito de B y E.
+2. **Prop. 5.10, dirección "si"**: marcas de todos los subgrupos sobre las cadenas
+   (BPL/BU, `n` par) y aplicar el Lema 4.5 (ya demostrado).
 3. **BPL/BU dichotomy** (§B): Prop. 5.10 del paper.
 4. **Teoría de alfabetos** (§I): teoremas C y D; celda cuadrada.
 5. **USCI-CF** (§E).

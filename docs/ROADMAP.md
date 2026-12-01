@@ -68,7 +68,7 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
 - [ ] Even case ("if"): marks of all 16 subgroups for even `k` (only the
       cyclic ones are done), then `Lemma 4.5`; or an explicit bijection
       (`app:bijection`) lifted blockwise.
-- [ ] Requires the marks argument (`Lemma 4.5`).
+- [x] The marks argument (`Lemma 4.5`) is available: `Alphabets/Marks.lean`.
 
 ### C. Extended options 5–8 (paper §6)
 
@@ -112,7 +112,8 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
 - [x] Compute the 10×10 table of marks (`paper App. tab:marks`):
       `Burnside/MarksTable.lean`, `marksTable_eq_expected`
       (`native_decide`).
-- [ ] Formalize `Lemma 4.5` (classification of finite G-sets by marks).
+- [x] `Lemma 4.5` (classification of finite G-sets by marks), in general:
+      `Alphabets/Marks.lean`, `exists_equiv_iff_marks`.
 - [ ] Prerequisite for **B** and **E**.
 
 ### H. General site group `P ≤ S_r` (ADR-0015, proposed)
@@ -145,7 +146,9 @@ equivalence; BPL/BU; table of marks).
 - [x] D, first part: `Alphabets/Equivalence.lean` (row-level ⇒ chain-level
       for every `k`; equivariant bijections preserve fixed-point counts)
       and the BPL/BU separation above.
-- [ ] D, second part: Lemma 4.5 (marks determine the `G`-set).
+- [x] D, second part: Lemma 4.5 (`Alphabets/Marks.lean`).
+- [ ] Marks of all subgroups on chains (generalize the cycle count from
+      elements to subgroups); then Prop. 5.10 "if" via Lemma 4.5.
 - [ ] C (minimal alphabet).
 - [ ] Square cell: pending confirmation of the "double buckling"; may
       require generalizing `ColumnarSpec` to one group `G` with three
