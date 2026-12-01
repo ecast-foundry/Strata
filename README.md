@@ -44,6 +44,7 @@ ColumnarGSets/
     RowOrbits.lean      filas validas = conjuntos de orbitas de filas; S_r: K-clases de multiconjuntos (Teorema B)
     Equivalence.lean    equivalencia por filas => por cadenas; las marcas ciclicas son invariantes (Teorema D)
     Marks.lean          Lema 4.5: dos G-conjuntos finitos son isomorfos syss tienen las mismas marcas
+    SubgroupMarks.lean  marcas de subgrupos sobre cadenas (capas fijas o invertidas)
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
@@ -62,7 +63,7 @@ ColumnarGSets/
       Slots.lean        el alfabeto JAM es el de las ranuras {+, 0, -}, con 0 excluyendo +-
       RowOrbits.lean    las 4 opciones binarias como clases de multiconjuntos de tokens
       Extended.lean     opciones 5-8 (1H, 1T, Janus 1H, Janus 1T): filas, q, Teo 5.7
-      Dichotomy.lean    BPL/BU: mismo conteo, distintos G-conjuntos (Prop 5.10, "solo si")
+      Dichotomy.lean    Prop 5.10 completa: BPL ~ BU syss n par
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
@@ -204,7 +205,7 @@ que el contexto `meta` de `native_decide` vea las instancias
 | 10 clases de conjugación de **subgrupos** de `G` | `SubgroupClasses.lean` | ✅ |
 | Tabla de marcas 10×10 (`App. tab:marks`) | `MarksTable.lean` | ✅ **numérico** |
 | `Lemma 4.5` (clasificación por marks) | `Alphabets/Marks.lean` | ✅ **general** (cualquier grupo finito y G-conjuntos finitos) |
-| Prop. 5.10 (BPL/BU dichotomy) | `Instances/JAM/Dichotomy.lean` | 🟡 **"solo si" demostrado** (impar ⇒ no isomorfos); "si" pendiente del Lema 4.5 |
+| Prop. 5.10 (BPL/BU dichotomy) | `Instances/JAM/Dichotomy.lean` (`prop_5_10`) | ✅ **completa**: isomorfos syss `n` par |
 | Opciones 5–8 (extendidas: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | ✅ **filas, q, Teo 5.7 para todo `n ≥ 2`** |
 | Algoritmo de filtrado (§7) | `Algorithm.lean` | ❌ **placeholder** |
 | **Puente `List.Perm → Equiv.Perm`** | `ListPermEquiv.lean` | ✅ **contribución** |
@@ -257,12 +258,11 @@ generada por una fila base. El Teorema 5.7 vale para todo `n ≥ 2` en las
 
 ### 7.2. Apéndice B (biyección BPL/BU)
 
-La dirección "solo si" de la proposición 5.10 (BPL ≅ BU syss `n` par) está
-demostrada en `Instances/JAM/Dichotomy.lean`: para `n` impar no hay biyección
-equivariante, aunque el número de órbitas coincide para todo `n`. La dirección
-"si" (`n` par) sigue pendiente: requiere las marcas de todos los subgrupos y el
-Lema 4.5, o la biyección explícita de `app:bijection`. `BPLBU.lean` queda
-reservado para ella.
+✅ Resuelto. La proposición 5.10 está demostrada completa en
+`Instances/JAM/Dichotomy.lean` (`prop_5_10`): para `n ≥ 2`, BPL ≅ BU como
+G-conjuntos syss `n` es par. Para `n` impar, `v` fija cadenas de BPL y ninguna
+de BU. Para `n` par, las marcas de todos los subgrupos coinciden
+(`Alphabets/SubgroupMarks.lean`) y el Lema 4.5 da el isomorfismo.
 
 ### 7.3. Formas cerradas algebraicas (para `n` arbitrario)
 
@@ -331,8 +331,7 @@ Ver `docs/ROADMAP.md` para el plan detallado. En orden de prioridad:
 1. **Marco general `ColumnarSpec`** (§H del ROADMAP, ADR-0015): grupo de
    sitios `P` arbitrario (celdas cuadradas `D₄`, rectangulares `V₄`), con
    `S_r` (JAM) como caso particular.
-2. **Prop. 5.10, dirección "si"**: marcas de todos los subgrupos sobre las cadenas
-   (BPL/BU, `n` par) y aplicar el Lema 4.5 (ya demostrado).
+2. **Teorema C** (alfabeto mínimo) y la celda cuadrada (§I).
 3. **BPL/BU dichotomy** (§B): Prop. 5.10 del paper.
 4. **Teoría de alfabetos** (§I): teoremas C y D; celda cuadrada.
 5. **USCI-CF** (§E).

@@ -1,7 +1,8 @@
 /-!
 # BPLBU: the BPL/BU dichotomy (paper §5, Prop. 5.10)
 
-**Status**: the "only if" direction is proved in
+**Status**: superseded. Proposition 5.10 is proved in full in
+`Instances/JAM/Dichotomy.lean` (`prop_5_10`). Former status: the "only if" direction was proved in
 `Instances/JAM/Dichotomy.lean` (`not_chainsEquiv_BPL_BU_odd`: for odd `k`
 there is no `G`-equivariant bijection, since `v` fixes BPL chains and no BU
 chain), together with `card_orbits_BPL_eq_BU` (equal counts for all `k`)

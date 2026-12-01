@@ -20,6 +20,7 @@ public import ColumnarGSets.Instances.JAM.RowOrbits
 public import ColumnarGSets.Instances.JAM.Extended
 public import ColumnarGSets.Alphabets.Equivalence
 public import ColumnarGSets.Alphabets.Marks
+public import ColumnarGSets.Alphabets.SubgroupMarks
 public import ColumnarGSets.Instances.JAM.Dichotomy
 public import ColumnarGSets.Core.Action
 public import ColumnarGSets.Core.Order

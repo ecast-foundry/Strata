@@ -2,6 +2,7 @@ module
 
 public import ColumnarGSets.Instances.JAM.Enumeration
 public import ColumnarGSets.Alphabets.Equivalence
+public import ColumnarGSets.Alphabets.SubgroupMarks
 public meta import ColumnarGSets.Instances.JAM.Enumeration
 public meta import ColumnarGSets.Instances.JAM.Spec
 
@@ -18,10 +19,12 @@ form). Yet they are different `G`-sets:
   chains (palindromes) and no BU chain (the middle layer would have to be
   sign-invariant). This is the "only if" direction of the paper's
   Proposition 5.10 (`prop:bplbu`).
-- **for even `n`**, every element of `G` fixes as many BPL chains as BU
-  chains (equal permutation characters). The paper's "if" direction,
-  `X_n^BPL ≅ X_n^BU` for even `n`, needs the marks of all 16 subgroups and
-  Lemma 4.5; it is pending.
+- **isomorphic for even `n`**: the marks of all subgroups coincide
+  (`chainMark_BPL_BU`, via `Alphabets/SubgroupMarks.lean`), and marks
+  determine the `G`-set (Lemma 4.5, `Alphabets/Marks.lean`).
+
+Together: **Proposition 5.10** (`prop_5_10`): for `n ≥ 2`,
+`X_n^BPL ≅ X_n^BU` as `G`-sets iff `n` is even.
 
 So the orbit count does not determine the `G`-set, and row-level
 equivalence is strictly stronger than equal counts (Theorem D).
@@ -33,6 +36,8 @@ equivalence is strictly stronger than equal counts (Theorem D).
 - **`not_chainsEquiv_BPL_BU_odd`**: no `G`-equivariant bijection between
   the chains for odd `n`.
 - `fixed_BPL_eq_BU_even`: equal fixed-point counts of every `g` for even `n`.
+- `rowMark_BPL_BU`, `chainMark_BPL_BU`: equal marks of every subgroup.
+- **`prop_5_10`**: the full dichotomy.
 
 ## References
 
@@ -150,5 +155,95 @@ theorem fixed_BPL_eq_BU_even (n : ℕ) (hn : n % 2 = 0) (g : Gs (Fin 2) .planar)
   · exact absurd hb ha
   · rw [hn, pow_zero, pow_zero]
     exact congrArg (· ^ (n / 2) * 1) h2
+
+/-! ## The "if" direction: marks of all subgroups, and Lemma 4.5 -/
+
+instance {Atom : Type} {o : OptionType} : DecidableEq (jamSpec Atom o).P :=
+  inferInstanceAs (DecidableEq (Equiv.Perm (Fin 3)))
+
+/-- In BPL and BU, an element that keeps the layer order and is not the
+identity fixes no row: the three tokens of every row are distinct. -/
+theorem fixRows_nontrivial : ∀ g : Gs (Fin 2) .planar, g.2 = 1 → g ≠ 1 →
+    fixRows bplRows g = 0 ∧ fixRows buRows (toB g) = 0 := by
+  native_decide
+
+theorem natCard_bplRows : Nat.card bplRows = 6 := by
+  rw [Nat.card_eq_fintype_card, Fintype.card_subtype]; exact card_bplRows
+
+theorem natCard_buRows : Nat.card buRows = 6 := by
+  rw [Nat.card_eq_fintype_card, Fintype.card_subtype]; exact card_buRows
+
+/-- Marks on rows: every subgroup that keeps the layer order has the same
+mark on BPL rows as on BU rows (`6` if trivial, `0` otherwise). -/
+theorem rowMark_BPL_BU (L : Subgroup GJ) (hL : ∀ h ∈ L, h.2 = 1) :
+    mark L bplRows = mark L buRows := by
+  by_cases hex : ∃ g ∈ L, g ≠ 1
+  · obtain ⟨g, hg, hne⟩ := hex
+    obtain ⟨h1, h2⟩ := fixRows_nontrivial g (hL g hg) hne
+    rw [mark_eq_zero_of_mem hg ((natCard_fixRows bplRows g).trans h1),
+      mark_eq_zero_of_mem hg ((natCard_fixRows buRows (toB g)).trans h2)]
+  · push Not at hex
+    rw [mark_of_forall_eq_one hex, mark_of_forall_eq_one hex, natCard_bplRows, natCard_buRows]
+
+lemma revPerm_ne_one {n : ℕ} (hn : 2 ≤ n) : (Fin.revPerm : Equiv.Perm (Fin n)) ≠ 1 := by
+  intro h
+  have := congrArg (fun σ : Equiv.Perm (Fin n) => (σ ⟨0, by omega⟩ : ℕ)) h
+  simp [Fin.val_rev] at this
+  omega
+
+lemma layerAct_of_eq_one {Atom : Type} {o : OptionType} {n : ℕ} {t : (jamSpec Atom o).K}
+    (h : t = 1) : (jamSpec Atom o).layerAct n t = 1 := by
+  rw [h]; exact map_one _
+
+lemma layerAct_of_eq_v {Atom : Type} {o : OptionType} {n : ℕ} {t : (jamSpec Atom o).K}
+    (h : t = Z2.v) : (jamSpec Atom o).layerAct n t = Fin.revPerm := by
+  rw [jamSpec_layerAct, h]; exact layerFlip_v
+
+/-- **Marks of every subgroup coincide for even `n`.** -/
+theorem chainMark_BPL_BU (n : ℕ) (hn2 : 2 ≤ n) (hn : n % 2 = 0) (H : Subgroup GJ) :
+    mark H (bplRows.chains n) = mark H (buRows.chains n) := by
+  by_cases hA : ∀ h ∈ H, h.2 = 1
+  · -- (A): `H` keeps the layers
+    have e1 : mark H (bplRows.chains n) = mark H bplRows ^ n :=
+      mark_chains_of_trivial (S := jamSpec (Fin 2) .planar) bplRows n H
+        (fun h hh => layerAct_of_eq_one (hA h hh))
+    have e2 : mark H (buRows.chains n) = mark H buRows ^ n :=
+      mark_chains_of_trivial (S := jamSpec (Fin 2) .buckled) buRows n H
+        (fun h hh => layerAct_of_eq_one (hA h hh))
+    rw [e1, e2, rowMark_BPL_BU H hA]
+  · -- (B): some `h₀ ∈ H` reverses the layers
+    push Not at hA
+    obtain ⟨h₀, h₀H, hne⟩ := hA
+    have hv : h₀.2 = Z2.v := (Z2.eq_one_or_eq_v h₀.2).resolve_left hne
+    have hdich : ∀ (o : OptionType), ∀ h ∈ H,
+        (jamSpec (Fin 2) o).layerAct n h.2 = 1 ∨ (jamSpec (Fin 2) o).layerAct n h.2 = Fin.revPerm :=
+      fun o h _ => (Z2.eq_one_or_eq_v h.2).imp layerAct_of_eq_one layerAct_of_eq_v
+    have e1 := mark_chains_of_rev (S := jamSpec (Fin 2) .planar) bplRows (H := H) h₀H
+      (layerAct_of_eq_v hv) (hdich .planar) hn
+    have e2 := mark_chains_of_rev (S := jamSpec (Fin 2) .buckled) buRows (H := H) h₀H
+      (layerAct_of_eq_v hv) (hdich .buckled) hn
+    -- the part of `H` keeping the layers keeps the layer order (`n ≥ 2`)
+    have hL : ∀ h ∈ (keepPart (S := jamSpec (Fin 2) .planar) n H : Subgroup GJ), h.2 = 1 := by
+      intro h hh
+      have hk := (mem_layerKer (S := jamSpec (Fin 2) .planar) n).1 hh.2
+      rcases Z2.eq_one_or_eq_v h.2 with h1 | hv'
+      · exact h1
+      · exact absurd ((layerAct_of_eq_v hv').symm.trans hk) (revPerm_ne_one hn2)
+    have := rowMark_BPL_BU _ hL
+    exact e1.trans ((congrArg (· ^ (n / 2)) this).trans e2.symm)
+
+/-- **Proposition 5.10 (BPL/BU dichotomy)**: for `n ≥ 2` layers, the BPL
+and BU chain sets are isomorphic `G`-sets **if and only if** `n` is even.
+"Only if": `v` fixes BPL chains and no BU chain for odd `n`. "If": the
+marks of all subgroups coincide for even `n`, and marks determine the
+`G`-set (Lemma 4.5). -/
+theorem prop_5_10 (n : ℕ) (hn : 2 ≤ n) :
+    (∃ e : bplRows.chains n ≃ buRows.chains n, IsEquivariant (G := GJ) e) ↔ n % 2 = 0 := by
+  constructor
+  · intro he
+    by_contra h
+    exact not_chainsEquiv_BPL_BU_odd n (by omega) he
+  · intro h
+    exact (exists_equiv_iff_marks (G := GJ) _ _).2 (chainMark_BPL_BU n hn h)
 
 end ColumnarGSets.Instances.JAM

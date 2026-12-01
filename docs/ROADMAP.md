@@ -65,9 +65,8 @@ closedFormNum* n` **numerically for n = 2..7 or 2..8**. That is
       `not_rowsEquiv_BPL_BU`, `card_orbits_BPL_eq_BU`,
       `fixed_BPL_eq_BU_even` (equal fixed-point counts of every `g` for
       even `k`).
-- [ ] Even case ("if"): marks of all 16 subgroups for even `k` (only the
-      cyclic ones are done), then `Lemma 4.5`; or an explicit bijection
-      (`app:bijection`) lifted blockwise.
+- [x] Even case ("if"): `Alphabets/SubgroupMarks.lean` (marks of subgroups
+      on chains) + `Lemma 4.5`; `prop_5_10` (the full dichotomy).
 - [x] The marks argument (`Lemma 4.5`) is available: `Alphabets/Marks.lean`.
 
 ### C. Extended options 5–8 (paper §6)
@@ -147,8 +146,8 @@ equivalence; BPL/BU; table of marks).
       for every `k`; equivariant bijections preserve fixed-point counts)
       and the BPL/BU separation above.
 - [x] D, second part: Lemma 4.5 (`Alphabets/Marks.lean`).
-- [ ] Marks of all subgroups on chains (generalize the cycle count from
-      elements to subgroups); then Prop. 5.10 "if" via Lemma 4.5.
+- [x] Marks of subgroups on chains (`Alphabets/SubgroupMarks.lean`);
+      Prop. 5.10 complete (`Instances/JAM/Dichotomy.lean`, `prop_5_10`).
 - [ ] C (minimal alphabet).
 - [ ] Square cell: pending confirmation of the "double buckling"; may
       require generalizing `ColumnarSpec` to one group `G` with three

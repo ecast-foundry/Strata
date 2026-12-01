@@ -84,6 +84,21 @@ theorem mark_eq_of_equiv {e : X ≃ Y} (he : IsEquivariant (G := G) e) (H : Subg
       left_inv := fun x => Subtype.ext (e.symm_apply_apply x.1)
       right_inv := fun y => Subtype.ext (e.apply_symm_apply y.1) }
 
+/-- If some element of `H` has no fixed point, the mark of `H` is `0`. -/
+theorem mark_eq_zero_of_mem [Finite X] {H : Subgroup G} {g : G} (hg : g ∈ H)
+    (h0 : Nat.card {x : X // g • x = x} = 0) : mark H X = 0 := by
+  have : Nat.card {x : X // ∀ h ∈ H, h • x = x} ≤ Nat.card {x : X // g • x = x} :=
+    Nat.card_le_card_of_injective (fun x => ⟨x.1, x.2 g hg⟩)
+      (fun _ _ h => Subtype.ext (congrArg (fun y : {x : X // g • x = x} => y.1) h))
+  unfold mark
+  omega
+
+/-- The mark of the trivial subgroup (or of any subgroup all of whose
+elements are `1`) is the number of points. -/
+theorem mark_of_forall_eq_one {H : Subgroup G} (hH : ∀ h ∈ H, h = 1) :
+    mark H X = Nat.card X :=
+  Nat.card_congr (Equiv.subtypeUnivEquiv fun x h hh => by rw [hH h hh, one_smul])
+
 /-! ## Invariant pieces: an orbit and a complement -/
 
 /-- The orbit of `x`, as an invariant subset. -/
