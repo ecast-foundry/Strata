@@ -93,10 +93,14 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
 
 ### E. USCI-CF and chiral/achiral split (paper §5.4)
 
-- [ ] Define the sign map `ε : G → {±1}` and the sign-twisted
-      Burnside formula (Theorem 5.9 in the paper).
-- [ ] Formalize the homospheric / enantiospheric classification of the
-      10 subgroup classes (paper, `rem:usci-cf`).
+- [x] Sign-twisted Burnside, in general (any index-2 subgroup):
+      `Alphabets/Chirality.lean` (`card_mul_numAchiral`,
+      `card_mul_numChiral`, `numAchiral_add_numChiral`).
+- [x] JAM: `Instances/JAM/Chirality.lean` (explicit achiral counts for the
+      four binary profiles; BPL and BU have the same split for all `n`;
+      BBU with odd `n` has no achiral stacking).
+- [x] Homospheric / enantiospheric classification of the 10 subgroup
+      classes (`sphericity`, paper `rem:usci-cf`).
 - [ ] (Optional) Compute USCI-CF for `X_k` for the four binary options.
       Depends on **A** and **F**.
 

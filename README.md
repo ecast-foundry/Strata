@@ -47,6 +47,7 @@ ColumnarGSets/
     Marks.lean          Lema 4.5: dos G-conjuntos finitos son isomorfos syss tienen las mismas marcas
     SubgroupMarks.lean  marcas de subgrupos sobre cadenas (capas fijas o invertidas)
     Minimal.lean        congruencia sintactica: alfabeto minimo de descripcion (Teorema C)
+    Chirality.lean      split quiral/achiral (Burnside torcido por el signo, sec. 5.4)
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
     Action.lean         MulAction (P × K) (Chain A r k) (P, K libres)
@@ -68,6 +69,7 @@ ColumnarGSets/
       Dichotomy.lean    Prop 5.10 completa: BPL ~ BU syss n par
       Minimal.lean      alfabetos minimos: 7 opciones minimas; en la 7 los pares Janus son intercambiables
       Filter.lean       el filtro sobre todas las cadenas validas devuelve el conteo del Teo 5.7
+      Chirality.lean    quirales/achirales en JAM; esfericidad de las 10 clases (USCI-CF)
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
@@ -210,6 +212,7 @@ que el contexto `meta` de `native_decide` vea las instancias
 | Tabla de marcas 10×10 (`App. tab:marks`) | `MarksTable.lean` | ✅ **numérico** |
 | `Lemma 4.5` (clasificación por marks) | `Alphabets/Marks.lean` | ✅ **general** (cualquier grupo finito y G-conjuntos finitos) |
 | Prop. 5.10 (BPL/BU dichotomy) | `Instances/JAM/Dichotomy.lean` (`prop_5_10`) | ✅ **completa**: isomorfos syss `n` par |
+| Teo `thm:chiral-split` (quiral/achiral, §5.4) | `Alphabets/Chirality.lean`, `Instances/JAM/Chirality.lean` | ✅ **general**; esfericidad de las 10 clases |
 | Opciones 5–8 (extendidas: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | ✅ **filas, q, Teo 5.7 para todo `n ≥ 2`** |
 | Algoritmo de filtrado (§7) | `Framework/Filter.lean`, `Instances/JAM/Filter.lean` | ✅ **corrección general** (completo, no redundante, mismo resultado con κ computable y rápida; cuenta = |X/G|) |
 | **Puente `List.Perm → Equiv.Perm`** | `ListPermEquiv.lean` | ✅ **contribución** |
@@ -286,8 +289,12 @@ está pendiente.
 
 ### 7.5. USCI-CF y chiral/achiral split (§5.4)
 
-El split quirales/akirales (sign-twisted Burnside) y el USCI-CF de Fujita
-no están formalizados.
+✅ Resuelto el split quiral/achiral: `Alphabets/Chirality.lean` (general, para
+cualquier subgrupo de índice 2) e `Instances/JAM/Chirality.lean` (fórmulas
+explícitas; BPL y BU con el mismo split para todo `n`; BBU con `n` impar sin
+configuraciones achirales; esfericidad de las 10 clases de subgrupos). Queda
+abierto, como en el paper, el monomio USCI-CF completo (multiplicidades de
+cada tipo de órbita `G/Uᵢ` para todo `n`).
 
 ### 7.6. Migración de archivos legacy
 
@@ -339,4 +346,4 @@ Ver `docs/ROADMAP.md` para el plan detallado. En orden de prioridad:
 2. **Celda cuadrada** (§I), pendiente de confirmar el doble buckling.
 3. **BPL/BU dichotomy** (§B): Prop. 5.10 del paper.
 4. **Teoría de alfabetos** (§I): teoremas C y D; celda cuadrada.
-5. **USCI-CF** (§E).
+5. **USCI-CF completo** (§E): multiplicidades de cada tipo de órbita para todo `n`.
