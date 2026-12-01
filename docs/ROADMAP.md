@@ -196,10 +196,12 @@ equivalence; BPL/BU; table of marks).
       classification and uniqueness, Lemma 4.5 with the 27 representatives,
       the 27 × 27 table of marks, lower triangular, linked to marks of
       `G`-sets). Builds in ~35 s (two 2¹⁶-subset enumerations, ~12 s each).
-- [ ] Expected consequence (Python, to be proved): adjacent-planar and
-      diagonal-buckled are **not** isomorphic for any `n ≥ 1` despite equal
-      orbit counts: the proper diagonal reflection `(sr 0, 1)` fixes 2
-      diagonal rows and no adjacent row, so their marks differ.
+- [x] Adjacent-planar and diagonal-buckled are **not** isomorphic for any
+      `n ≥ 1` despite equal orbit counts: `Instances/Square/NonIso.lean`
+      (`not_chainsEquiv_adjP_diagB`). The diagonal reflection `(s r⁰, 1)`
+      keeps the layers and fixes 0 adjacent rows and 2 diagonal-buckled
+      rows, hence `0` vs `2ⁿ` chains (a single element suffices; the table
+      of marks is not needed).
 - [ ] Lateral buckling: atoms acted on by `P` too (one group `G` with three
       homomorphisms), pending physical confirmation.
 - [ ] Constraints between adjacent layers (transfer matrices), periodic

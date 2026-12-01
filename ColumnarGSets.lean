@@ -37,6 +37,7 @@ public import ColumnarGSets.Alphabets.VerticalSlots
 public import ColumnarGSets.Instances.Square.Spec
 public import ColumnarGSets.Instances.Square.Options
 public import ColumnarGSets.Instances.Square.Subgroups
+public import ColumnarGSets.Instances.Square.NonIso
 public import ColumnarGSets.Instances.JAM.Dichotomy
 public import ColumnarGSets.Core.Action
 public import ColumnarGSets.Core.Order

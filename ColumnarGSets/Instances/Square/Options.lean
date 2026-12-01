@@ -31,9 +31,9 @@ input): two atoms on **adjacent** or on **diagonal** corners, planar
 - `orbits_*`: closed forms of `16 · |X_n / G|` for every `n ≥ 2`, from the
   profiles (`FlipSpec.burnside_profile`).
 - `profile_adjP_eq_diagB`: the adjacent-planar and diagonal-buckled options
-  have the same profile, hence the same number of orbits for every `n`
-  (whether they are isomorphic `G`-sets is open: the subgroups of
-  `D₄ × ℤ/2` are not classified here).
+  have the same profile, hence the same number of orbits for every `n`;
+  they are nevertheless never isomorphic `G`-sets
+  (`not_chainsEquiv_adjP_diagB`, `Instances/Square/NonIso.lean`).
 
 ## References
 
