@@ -123,7 +123,8 @@ the column assignment `Fin r → Column` (a necklace/bracelet-type object).
 - `Instances/Square/` (new, first non-`S_r` instance): `r = 4` corners,
   `P = DihedralGroup 4`, `colAct` the action on the corners.
 - `Instances/Rect/`: `P = ℤ/2 × ℤ/2`.
-- A trivial instance in `Test/` to keep the framework honest.
+- A trivial instance in `Test/` to keep the framework honest (done:
+  `Test/BinaryWords.lean`, 2026-12-01).
 
 ### 5. Computation
 

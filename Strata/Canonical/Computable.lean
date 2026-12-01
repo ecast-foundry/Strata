@@ -2,6 +2,7 @@ module
 
 public import Strata.Core.Order
 public import Strata.Core.Action
+public import Strata.Framework.Canonical
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Tactic
 
@@ -29,10 +30,10 @@ elements, which makes it computable if:
 
 ## Main results
 
-- `foldr_mem`: the result of `foldr` lies in the orbit of `a` (it is
-  `g • a` for some `g ∈ elems`).
-- `foldr_le`: the result of `foldr` is `≤` every element of the orbit
-  visited by `foldr` (in the `chainLexLe` order).
+- `κComputable_eq_κList`: `κComputable` is the general `κList` of
+  `Framework/Canonical.lean` for the action of `P × K` on chains.
+- **`κComputable_eq_κ`**: if `elems` contains every element of `P × K`,
+  then `κComputable elems a = κ (P × K) a`.
 
 ## Implementation notes
 
@@ -41,11 +42,12 @@ to `g • a` whenever `g • a` is `chainLexLe`-smaller than the current
 accumulator. After processing all `g ∈ elems`, the accumulator is the
 minimum of `{g • a : g ∈ elems} ∪ {a}`.
 
-The correctness of `κComputable` (i.e., that it equals the literal `κ`
-when `elems` enumerates all of `P × K`) is a separate lemma, planned for
-a future iteration. No proof in the project depends on it: until
-2026-12-01 the numerical checks ran `κComputable allElems` under
-`native_decide`; they are now corollaries of the Closed-Form Theorem.
+Each step `if chainLexLe (g • a) acc then g • a else acc` is
+`min (g • a) acc` for the order of `Core/Order.lean`, so `κComputable` is
+`κList`, whose correctness (`κList_eq_κ`) is proved once for every finite
+group action. Until 2026-12-01 the numerical checks ran
+`κComputable allElems` under `native_decide`; they are now corollaries of
+the Closed-Form Theorem.
 
 ## References
 
@@ -77,9 +79,23 @@ Unlike the literal `κ` (defined via `Finset.min'`, which is
 action is computable (ADR-0001), so it can be evaluated (`#eval`,
 `decide`).
 
-Correctness (`κComputable allElems a = κ a`) is a separate lemma pending
-formalization; no proof in the project uses `κComputable`. -/
+Correctness: `κComputable_eq_κ`. -/
 def κComputable (elems : List (P × K)) (a : Chain A r k) : Chain A r k :=
   elems.foldr (fun g acc => if chainLexLe (g • a) acc then (g • a) else acc) a
+
+/-- `κComputable` is the general `κList` for the action of `P × K` on
+chains: each `if` step is `min` for the order `chainLexLe`, by definition
+(`min` unfolds to the same `if`, with the same decidability instance). -/
+theorem κComputable_eq_κList (elems : List (P × K)) (a : Chain A r k) :
+    κComputable elems a = Strata.Framework.κList elems a :=
+  rfl
+
+/-- **Correctness of `κComputable`**: when `elems` lists every element of
+`P × K`, it computes the canonical representative `κ`, the minimum of the
+orbit. -/
+theorem κComputable_eq_κ [Fintype P] [Fintype K] (elems : List (P × K))
+    (helems : ∀ g : P × K, g ∈ elems) (a : Chain A r k) :
+    κComputable elems a = Strata.Framework.κ (P × K) a := by
+  rw [κComputable_eq_κList, Strata.Framework.κList_eq_κ elems helems]
 
 end Strata.Core

@@ -123,6 +123,11 @@ proved for every `n`.
       on chains) + Marks Lemma; `bpl_bu_dichotomy` (the full dichotomy).
 - [x] The marks argument (Marks Lemma) is available: `Alphabets/Marks.lean`.
 
+- [x] Structural reason for the equal BPL/BU counts (2026-12-01):
+      `sum_fixOfProfile_eq_of_twist` (same order-keeping part and same
+      twisted sums ⇒ same Burnside sum for every `n`) and
+      `card_orbits_BPL_eq_BU_twist` (every `n`, not only `n ≥ 2`).
+
 ### C. Extended options 5–8
 
 `Instances/JAM/ValidRows.lean` covers options 1–4 (PL, BPL, BU, BBU)
@@ -144,6 +149,9 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
       the Closed-Form count, for the eight options.
 - [ ] The cost bound `O(m · |K| · k)` is not formalized (needs a cost
       model); correctness is.
+- [x] `κComputable` (`Canonical/Computable.lean`) is `κList` by definition
+      (`κComputable_eq_κList`, `rfl`), hence equals `κ` on the whole group
+      (`κComputable_eq_κ`; JAM: `κComputable_allElems_eq_κ`).
 
 ### E. USCI-CF and chiral/achiral split
 
@@ -292,6 +300,12 @@ equivalence; BPL/BU; table of marks).
       homomorphisms), pending physical confirmation.
 - [ ] Constraints between adjacent layers (transfer matrices), periodic
       stacking (polytypes).
+
+- [x] Framework test (2026-12-01): `Test/BinaryWords.lean`, a separate
+      `Test` library (built by default). One site, `Bool`, `σ = not`:
+      chains are binary words, `v` is reverse-complement, and the framework
+      reproduces the classical count `(2ⁿ + 2^(n/2))/2` (even `n`), `2ⁿ⁻¹`
+      (odd `n`) for every `n`.
 
 ### G. Migration and cleanup
 

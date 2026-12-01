@@ -166,4 +166,16 @@ lemma allElems_length : allElems.length = 12 := by
   unfold allElems allPerms allZ2
   simp
 
+/-- `allElems` lists every element of `G = JAMP × JAMK`. -/
+lemma mem_allElems (g : JAMP × JAMK) : g ∈ allElems := by
+  revert g
+  decide
+
+/-- **`κComputable allElems` is the canonical representative**: on JAM
+chains, folding over the twelve elements of `allElems` computes `κ`, the
+minimum of the orbit under `G`. -/
+theorem κComputable_allElems_eq_κ {k : ℕ} (a : Core.Chain JAMAlphabet 3 k) :
+    Core.κComputable allElems a = Framework.κ (JAMP × JAMK) a :=
+  Core.κComputable_eq_κ allElems mem_allElems a
+
 end Strata.Instances.JAM

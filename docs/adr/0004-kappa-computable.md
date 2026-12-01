@@ -79,7 +79,11 @@ theoretical statements (the Canonical Form Theorem, uniqueness). The computable 
 
 ## References
 
-- `Strata/Canonical.lean` (literal `κ`).
+- `Strata/Framework/Canonical.lean` (literal `κ`, `κList_eq_κ`).
 - `Strata/Canonical/Computable.lean` (computable `κComputable`).
 - `Strata/Instances/JAM/Instances.lean` (`allElems`).
 - Related: [ADR-0003](0003-chain-lexicographic-order.md) (order used by `κ`).
+
+## Changelog
+
+- 2026-12-01: correctness proved. `κComputable` is the general `κList` by definition (`κComputable_eq_κList`, `rfl`), so `κComputable_eq_κ` follows from `κList_eq_κ`; for JAM, `κComputable_allElems_eq_κ`. File paths in the references: the literal `κ` now lives in `Strata/Framework/Canonical.lean`.

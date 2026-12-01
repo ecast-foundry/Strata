@@ -63,8 +63,9 @@ For BBU:
 `closedFormNumBPL`). This is not a coincidence: the BPL/BU
 Dichotomy shows that the BPL and BU chain sets are isomorphic
 as `G`-sets when `n` is even, and the Burnside sums coincide for all `n`
-(by a computation, even when the `G`-sets are not isomorphic). An
-algebraic proof of the coincidence is left as future work.
+(even when the `G`-sets are not isomorphic). The structural reason is
+`card_orbits_BPL_eq_BU_twist` (`Instances/JAM/Enumeration.lean`): the two
+profiles have the same order-keeping part and the same twisted sums.
 
 ## References
 

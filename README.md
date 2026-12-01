@@ -117,7 +117,7 @@ Strata/
     Columns.lean         Chain.column, Chain.cols (over Fin r)
     Equivalence.lean     OrbitEquiv (P, K free)
   Canonical/
-    Computable.lean      kappaComputable by foldr
+    Computable.lean      kappaComputable by foldr; equal to kappa (kappaComputable_eq_kappa)
   Instances/
     JAM/
       Tokens.lean        Token, OptionType, Token.sign (the JAM alphabet)
@@ -158,6 +158,8 @@ Strata/
     MarksTable.lean      10x10 table of marks
     Enumeration.lean     closed forms = Burnside sums, for every n
 Strata.lean              root module
+Test/
+  BinaryWords.lean       framework test: binary words up to reverse-complement, a known count
 ```
 
 The 6 conjugacy classes of **elements** are the input of Burnside's lemma
@@ -231,7 +233,9 @@ reuses the four properties of `piLexLe` (`refl`, `antisymm`, `total`,
 
 The computable version of `κ` folds over an explicit list of group elements
 (`allElems`, the 12 elements of `JAMP × JAMK`) instead of using
-`Finset.min'`, which is `noncomputable`.
+`Finset.min'`, which is `noncomputable`. It is the general `κList` by
+definition, so it equals `κ` whenever the list contains the whole group
+(`κComputable_eq_κ`; for JAM, `κComputable_allElems_eq_κ`).
 
 ### 5.5. No `native_decide` (since 2026-12-01)
 
@@ -288,6 +292,13 @@ These are corollaries of the Closed-Form Theorem (`numOrbits_*`,
 agree with the closed forms for every `n` (`burnsideSum*_eq`,
 `Burnside/Enumeration.lean`).
 
+BPL and BU have the same counts for every `n` for a structural reason
+(`card_orbits_BPL_eq_BU_twist`, `Instances/JAM/Enumeration.lean`): their
+profiles agree on the elements that keep the layer order and, on the
+elements that reverse it, have the same **twisted sums** (for each value of
+`|Fix(g²)|`, the same total of `|Fix(g)|`: `6 + 0 + 0 + 0 = 0 + 2 + 2 + 2`),
+although `v` alone fixes 6 BPL rows and no BU row.
+
 ---
 
 ## 7. Commands
@@ -300,6 +311,9 @@ lake build Strata
 # a build that exceeds it is killed instead of freezing the machine
 tools/build-capped.sh                  # = lake build Strata
 tools/build-capped.sh Strata.Foo.Bar   # any target
+
+# The framework test (binary words up to reverse-complement)
+lake build Test
 
 # Check that there is no sorry
 grep -rn "sorry" Strata/

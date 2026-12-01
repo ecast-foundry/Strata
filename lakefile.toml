@@ -1,6 +1,6 @@
 name = "Strata"
 version = "0.1.0"
-defaultTargets = ["Strata"]
+defaultTargets = ["Strata", "Test"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,7 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "Strata"
+
+[[lean_lib]]
+name = "Test"
+globs = ["Test.+"]

@@ -31,6 +31,10 @@ of valid chains. Until now it was verified numerically for `n ≤ 8`
   the profile.
 - **`card_orbits_PL`, `card_orbits_BPL`, `card_orbits_BU`,
   `card_orbits_BBU`**: `|X_n / G| · 12 = closedFormNum* n` for `n ≥ 2`.
+- `sum_fixOfProfile_eq_of_twist`: profiles with the same order-keeping
+  part and the same twisted sums give the same Burnside sum for every `n`.
+- **`card_orbits_BPL_eq_BU_twist`**: BPL and BU have the same number of
+  orbits for every `n`, by that criterion.
 
 ## References
 
@@ -311,5 +315,106 @@ theorem card_orbits_BBU (n : ℕ) (hn : 2 ≤ n) :
     Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .buckled) (bbuRows.chains n))) * 12 =
       Burnside.closedFormNumBBU n :=
   card_orbits_of_profileBBU _ profile_BBU n hn
+
+/-! ## Why BPL and BU have the same counts
+
+The two profiles agree on the elements that keep the layer order. On the
+elements that reverse it they differ element by element (`v` fixes the six
+BPL rows and no BU row, which is why the `G`-sets differ for odd `n`), but
+for each value `b = |Fix(g²)|` the sums of `a = |Fix(g)|` agree:
+`6 + 0 + 0 + 0 = 0 + 2 + 2 + 2` for `b = 6`, and `0` for `b = 0`. Since a
+reversing `g` contributes `b^(n/2)` for even `n` and `b^(n/2) · a` for odd
+`n`, these sums are all the Burnside sum sees. -/
+
+/-- The **twisted sum** of a profile at `c`: the sum of `a = |Fix_R(g)|`
+over the elements `g` that reverse the layers and have `|Fix_R(g²)| = c`. -/
+def twistSum (p : Multiset (Bool × ℕ × ℕ)) (c : ℕ) : ℕ :=
+  ((p.filter fun x => x.1 = false ∧ x.2.2 = c).map (·.2.1)).sum
+
+lemma twistSum_cons (x : Bool × ℕ × ℕ) (F : Multiset (Bool × ℕ × ℕ)) (hx : x.1 = false)
+    (c : ℕ) : twistSum (x ::ₘ F) c = (if x.2.2 = c then x.2.1 else 0) + twistSum F c := by
+  unfold twistSum
+  rw [Multiset.filter_cons]
+  by_cases h : x.2.2 = c <;> simp [h, hx]
+
+/-- Grouping the odd-`n` contributions of reversing elements by `b`. -/
+lemma sum_pow_mul_eq_sum_twist (m : ℕ) (S : Finset ℕ) (F : Multiset (Bool × ℕ × ℕ))
+    (hF : ∀ x ∈ F, x.1 = false) (hS : ∀ x ∈ F, x.2.2 ∈ S) :
+    (F.map fun x => x.2.2 ^ m * x.2.1).sum = ∑ c ∈ S, c ^ m * twistSum F c := by
+  induction F using Multiset.induction_on with
+  | empty => simp [twistSum]
+  | cons x F ih =>
+    have hx := hF x (Multiset.mem_cons_self x F)
+    have hxS := hS x (Multiset.mem_cons_self x F)
+    rw [Multiset.map_cons, Multiset.sum_cons,
+      ih (fun y hy => hF y (Multiset.mem_cons_of_mem hy))
+        (fun y hy => hS y (Multiset.mem_cons_of_mem hy))]
+    simp only [twistSum_cons x F hx, mul_add, Finset.sum_add_distrib, mul_ite, mul_zero]
+    rw [Finset.sum_ite_eq S x.2.2 (fun c => c ^ m * x.2.1), ite_eq_left hxS]
+
+lemma twistSum_filter (p : Multiset (Bool × ℕ × ℕ)) (c : ℕ) :
+    twistSum (p.filter fun x => x.1 = false) c = twistSum p c := by
+  unfold twistSum
+  rw [Multiset.filter_filter]
+  congr 2
+  exact Multiset.filter_congr fun x _ => by constructor <;> intro h <;> simp_all
+
+/-- **Profiles with the same order-keeping part, the same values of
+`|Fix(g²)|` on reversing elements, and the same twisted sums give the same
+Burnside sum for every `n`.** -/
+theorem sum_fixOfProfile_eq_of_twist (p q : Multiset (Bool × ℕ × ℕ))
+    (hkeep : p.filter (fun x => x.1 = true) = q.filter (fun x => x.1 = true))
+    (hb : (p.filter fun x => x.1 = false).map (·.2.2) =
+      (q.filter fun x => x.1 = false).map (·.2.2))
+    (ht : ∀ c ∈ ((p.filter fun x => x.1 = false).map (·.2.2)).toFinset,
+      twistSum p c = twistSum q c)
+    (n : ℕ) :
+    (p.map (fixOfProfile n)).sum = (q.map (fixOfProfile n)).sum := by
+  have split (r : Multiset (Bool × ℕ × ℕ)) :
+      (r.map (fixOfProfile n)).sum =
+        ((r.filter fun x => x.1 = true).map (fixOfProfile n)).sum +
+          ((r.filter fun x => x.1 = false).map (fixOfProfile n)).sum := by
+    rw [← Multiset.sum_add, ← Multiset.map_add]
+    congr 2
+    conv_lhs => rw [← Multiset.filter_add_not (fun x : Bool × ℕ × ℕ => x.1 = true) r]
+    congr 1
+  have flip (r : Multiset (Bool × ℕ × ℕ)) :
+      ((r.filter fun x => x.1 = false).map (fixOfProfile n)).sum =
+        ((r.filter fun x => x.1 = false).map fun x => x.2.2 ^ (n / 2) * x.2.1 ^ (n % 2)).sum :=
+    congrArg _ (Multiset.map_congr rfl fun x hx => by
+      simp [fixOfProfile, (Multiset.mem_filter.1 hx).2])
+  rw [split p, split q, hkeep, flip p, flip q]
+  congr 1
+  rcases Nat.mod_two_eq_zero_or_one n with h | h
+  · simp only [h, pow_zero, mul_one]
+    have := congrArg (fun s => (s.map (· ^ (n / 2))).sum) hb
+    simpa [Multiset.map_map] using this
+  · simp only [h, pow_one]
+    set S := ((p.filter fun x => x.1 = false).map (·.2.2)).toFinset
+    have hF (r : Multiset (Bool × ℕ × ℕ)) : ∀ x ∈ r.filter (fun x => x.1 = false), x.1 = false :=
+      fun x hx => (Multiset.mem_filter.1 hx).2
+    have hSp : ∀ x ∈ p.filter (fun x => x.1 = false), x.2.2 ∈ S :=
+      fun x hx => Multiset.mem_toFinset.2 (Multiset.mem_map_of_mem _ hx)
+    have hSq : ∀ x ∈ q.filter (fun x => x.1 = false), x.2.2 ∈ S := fun x hx => by
+      simp only [S, hb]
+      exact Multiset.mem_toFinset.2 (Multiset.mem_map_of_mem _ hx)
+    rw [sum_pow_mul_eq_sum_twist _ S _ (hF p) hSp, sum_pow_mul_eq_sum_twist _ S _ (hF q) hSq]
+    refine Finset.sum_congr rfl fun c hc => ?_
+    rw [twistSum_filter, twistSum_filter, ht c hc]
+
+/-- **BPL and BU have the same number of orbits for every `n`**, for a
+structural reason: their profiles have the same order-keeping part and the
+same twisted sums (`sum_fixOfProfile_eq_of_twist`), although they differ
+element by element on the reversing elements. -/
+theorem card_orbits_BPL_eq_BU_twist (n : ℕ) :
+    Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .planar) (bplRows.chains n))) =
+      Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .buckled) (buRows.chains n))) := by
+  have h1 := burnside_jam bplRows n
+  have h2 := burnside_jam buRows n
+  rw [sum_fixCount_eq, profile_BPL] at h1
+  rw [sum_fixCount_eq, profile_BU] at h2
+  have h := sum_fixOfProfile_eq_of_twist profileBPL profileBU (by decide) (by decide)
+    (by decide) n
+  exact Nat.eq_of_mul_eq_mul_right (by norm_num) (h1.trans (h.trans h2.symm))
 
 end Strata.Instances.JAM

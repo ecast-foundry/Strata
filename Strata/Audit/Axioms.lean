@@ -16,6 +16,7 @@ public import Strata.Instances.Square.Subgroups
 public import Strata.Instances.Rectangle.OrbitTypes
 public import Strata.Instances.Square.NonIso
 public import Strata.Instances.Rectangle.NonIso
+public import Strata.Instances.JAM.Instances
 
 /-!
 # Audit: the main theorems use only the standard axioms
@@ -46,6 +47,18 @@ general counts (`card_fixed_*`, `numOrbits_*`).
 namespace Strata.Audit
 
 open Strata.Instances.JAM
+
+/-- info: 'Strata.Core.κComputable_eq_κ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Core.κComputable_eq_κ
+
+/-- info: 'Strata.Instances.JAM.κComputable_allElems_eq_κ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms κComputable_allElems_eq_κ
+
+/-- info: 'Strata.Instances.JAM.card_orbits_BPL_eq_BU_twist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms card_orbits_BPL_eq_BU_twist
 
 /-- info: 'Strata.Instances.JAM.card_orbits_PL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
