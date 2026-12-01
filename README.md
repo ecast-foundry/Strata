@@ -59,6 +59,7 @@ ColumnarGSets/
       Enumeration.lean  Teo 5.7 para todo n >= 2 (4 opciones), via Burnside + ciclos
       Slots.lean        el alfabeto JAM es el de las ranuras {+, 0, -}, con 0 excluyendo +-
       RowOrbits.lean    las 4 opciones binarias como clases de multiconjuntos de tokens
+      Extended.lean     opciones 5-8 (1H, 1T, Janus 1H, Janus 1T): filas, q, Teo 5.7
       Instances.lean    JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean    Alfabetos PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean  Verificacion numerica numOrbitsPL (n = 2..8)
@@ -201,7 +202,7 @@ que el contexto `meta` de `native_decide` vea las instancias
 | Tabla de marcas 10×10 (`App. tab:marks`) | `MarksTable.lean` | ✅ **numérico** |
 | `Lemma 4.5` (clasificación por marks) | — | ❌ **pendiente** |
 | Prop. 5.10 (BPL/BU dichotomy) | `BPLBU.lean` | ❌ **placeholder** |
-| Opciones 5–8 (extendidas) | `ValidRows.lean` | ❌ **solo opciones 1–4** |
+| Opciones 5–8 (extendidas: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | ✅ **filas, q, Teo 5.7 para todo `n ≥ 2`** |
 | Algoritmo de filtrado (§7) | `Algorithm.lean` | ❌ **placeholder** |
 | **Puente `List.Perm → Equiv.Perm`** | `ListPermEquiv.lean` | ✅ **contribución** |
 
@@ -246,9 +247,10 @@ grep -rn "sorry" ColumnarGSets/
 
 ### 7.1. Apéndice A (8 opciones canónicas)
 
-`ValidRows.lean` implementa las 4 opciones binarias (PL, BPL, BU, BBU).
-Las 4 opciones extendidas (5-8, con tokens `*x` y `(+x-y)`) están
-pendientes. Requieren extender `validRows*` con los tokens extendidos.
+✅ Resuelto. Las 8 opciones están formalizadas: 1–4 en
+`Instances/JAM/Spec.lean`, 5–8 en `Instances/JAM/Extended.lean`, cada una
+generada por una fila base. El Teorema 5.7 vale para todo `n ≥ 2` en las
+8 (las opciones 5, 6, 7 y 8 comparten el perfil de BPL, BU, BBU y BBU).
 
 ### 7.2. Apéndice B (biyección BPL/BU)
 
@@ -325,9 +327,7 @@ Ver `docs/ROADMAP.md` para el plan detallado. En orden de prioridad:
    `S_r` (JAM) como caso particular.
 2. **`Lemma 4.5`** (clasificación por marks): dos G-sets finitos son
    isomorfos syss tienen la misma tabla de marcas. Prerequisito de B y E.
-3. **Burnside algebraico** (§A): probar `burnsideSum = closedFormNum` para
-   `n` arbitrario.
-4. **BPL/BU dichotomy** (§B): Prop. 5.10 del paper.
-5. **Opciones 5–8** (§C): alfabeto extendido.
-6. **USCI-CF** (§E).
-7. **Algoritmo de filtrado** (§D): `Algorithm.lean`.
+3. **BPL/BU dichotomy** (§B): Prop. 5.10 del paper.
+4. **Teoría de alfabetos** (§I): teoremas C y D; celda cuadrada.
+5. **USCI-CF** (§E).
+6. **Algoritmo de filtrado** (§D): `Algorithm.lean`.

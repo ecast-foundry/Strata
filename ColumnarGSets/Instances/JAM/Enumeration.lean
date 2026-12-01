@@ -29,6 +29,8 @@ of valid chains. Until now it was verified numerically for `n ≤ 8`
 - `card_fixed_jam`: `|Fix(g)|` on valid `n`-layer chains, for any row
   system.
 - `burnside_jam`: `|X_n / G| · 12 = Σ_g fixCount R n g`.
+- `card_orbits_of_profile{PL,BPL,BU,BBU}`: the closed form depends only on
+  the profile.
 - **`card_orbits_PL`, `card_orbits_BPL`, `card_orbits_BU`,
   `card_orbits_BBU`**: `|X_n / G| · 12 = closedFormNum* n` for `n ≥ 2`.
 
@@ -130,32 +132,37 @@ lemma sum_fixCount_eq (n : ℕ) :
 
 end ColumnarGSets.Instances.JAM
 
-/-! ## The four binary options -/
-
 namespace ColumnarGSets.Instances.JAM
 
 open ColumnarGSets ColumnarGSets.Framework
 
-theorem profile_PL : ((Finset.univ : Finset (Gs Unit .planar)).val.map (profile plRows)) =
-    {(true, 3, 3), (true, 1, 3), (true, 1, 3), (true, 1, 3), (true, 0, 0), (true, 0, 0),
-     (false, 3, 3), (false, 1, 3), (false, 1, 3), (false, 1, 3), (false, 0, 0), (false, 0, 0)} := by
-  native_decide
+/-! ## Closed forms from profiles
 
-theorem profile_BPL : ((Finset.univ : Finset (Gs (Fin 2) .planar)).val.map (profile bplRows)) =
-    {(true, 6, 6), (true, 0, 6), (true, 0, 6), (true, 0, 6), (true, 0, 0), (true, 0, 0),
-     (false, 6, 6), (false, 0, 6), (false, 0, 6), (false, 0, 6), (false, 0, 0), (false, 0, 0)} := by
-  native_decide
+The closed form depends only on the profile. Three profiles occur among
+the eight canonical options (paper `tab:option-summary`, `rem:option-5`):
+the PL one, the BPL one (shared by option 5), the BU one (shared by
+option 6) and the BBU one (shared by options 7 and 8). -/
 
-theorem profile_BU : ((Finset.univ : Finset (Gs (Fin 2) .buckled)).val.map (profile buRows)) =
-    {(true, 6, 6), (true, 0, 6), (true, 0, 6), (true, 0, 6), (true, 0, 0), (true, 0, 0),
-     (false, 0, 6), (false, 2, 6), (false, 2, 6), (false, 2, 6), (false, 0, 0), (false, 0, 0)} := by
-  native_decide
+/-- The profile of PL. -/
+abbrev profilePL : Multiset (Bool × ℕ × ℕ) :=
+  {(true, 3, 3), (true, 1, 3), (true, 1, 3), (true, 1, 3), (true, 0, 0), (true, 0, 0),
+   (false, 3, 3), (false, 1, 3), (false, 1, 3), (false, 1, 3), (false, 0, 0), (false, 0, 0)}
 
-theorem profile_BBU : ((Finset.univ : Finset (Gs (Fin 2) .buckled)).val.map (profile bbuRows)) =
-    {(true, 12, 12), (true, 0, 12), (true, 0, 12), (true, 0, 12), (true, 0, 0), (true, 0, 0),
-     (false, 0, 12), (false, 0, 12), (false, 0, 12), (false, 0, 12), (false, 0, 0),
-     (false, 0, 0)} := by
-  native_decide
+/-- The profile of BPL (and of option 5). -/
+abbrev profileBPL : Multiset (Bool × ℕ × ℕ) :=
+  {(true, 6, 6), (true, 0, 6), (true, 0, 6), (true, 0, 6), (true, 0, 0), (true, 0, 0),
+   (false, 6, 6), (false, 0, 6), (false, 0, 6), (false, 0, 6), (false, 0, 0), (false, 0, 0)}
+
+/-- The profile of BU (and of option 6). -/
+abbrev profileBU : Multiset (Bool × ℕ × ℕ) :=
+  {(true, 6, 6), (true, 0, 6), (true, 0, 6), (true, 0, 6), (true, 0, 0), (true, 0, 0),
+   (false, 0, 6), (false, 2, 6), (false, 2, 6), (false, 2, 6), (false, 0, 0), (false, 0, 0)}
+
+/-- The profile of BBU (and of options 7 and 8). -/
+abbrev profileBBU : Multiset (Bool × ℕ × ℕ) :=
+  {(true, 12, 12), (true, 0, 12), (true, 0, 12), (true, 0, 12), (true, 0, 0), (true, 0, 0),
+   (false, 0, 12), (false, 0, 12), (false, 0, 12), (false, 0, 12), (false, 0, 0),
+   (false, 0, 0)}
 
 /-- Parity bookkeeping: write `n` as `2m` or `2m + 1`. -/
 lemma two_le_cases {n : ℕ} (hn : 2 ≤ n) :
@@ -165,11 +172,16 @@ lemma two_le_cases {n : ℕ} (hn : 2 ≤ n) :
   · exact ⟨m, by omega, Or.inl ⟨rfl, by omega, by omega⟩⟩
   · exact ⟨m, by omega, Or.inr ⟨rfl, by omega, by omega, by omega, by omega⟩⟩
 
-/-- **Theorem 5.7, PL, for all `n ≥ 2`.** -/
-theorem card_orbits_PL (n : ℕ) (hn : 2 ≤ n) :
-    Nat.card (Quotient (MulAction.orbitRel (Gs Unit .planar) (plRows.chains n))) * 12 =
+variable {Atom : Type} {o : OptionType} [Fintype Atom] [DecidableEq Atom]
+  (R : RowSystem (jamSpec Atom o)) [DecidablePred (· ∈ R)]
+
+/-- **Any row system with the PL profile has the PL closed form.** -/
+theorem card_orbits_of_profilePL
+    (hP : (Finset.univ : Finset (Gs Atom o)).val.map (profile R) = profilePL)
+    (n : ℕ) (hn : 2 ≤ n) :
+    Nat.card (Quotient (MulAction.orbitRel (Gs Atom o) (R.chains n))) * 12 =
       Burnside.closedFormNumPL n := by
-  rw [burnside_jam, sum_fixCount_eq, profile_PL]
+  rw [burnside_jam, sum_fixCount_eq, hP]
   obtain ⟨m, hm, ⟨rfl, h2, h2'⟩ | ⟨rfl, h2, h2', h3, h4⟩⟩ := two_le_cases hn
   · simp [fixOfProfile, h2, h2', Burnside.closedFormNumPL, zero_pow (by omega : m ≠ 0),
       zero_pow (by omega : 2 * m ≠ 0)]
@@ -178,11 +190,13 @@ theorem card_orbits_PL (n : ℕ) (hn : 2 ≤ n) :
       pow_succ]
     ring
 
-/-- **Theorem 5.7, BPL, for all `n ≥ 2`.** -/
-theorem card_orbits_BPL (n : ℕ) (hn : 2 ≤ n) :
-    Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .planar) (bplRows.chains n))) * 12 =
+/-- **Any row system with the BPL profile has the BPL closed form.** -/
+theorem card_orbits_of_profileBPL
+    (hP : (Finset.univ : Finset (Gs Atom o)).val.map (profile R) = profileBPL)
+    (n : ℕ) (hn : 2 ≤ n) :
+    Nat.card (Quotient (MulAction.orbitRel (Gs Atom o) (R.chains n))) * 12 =
       Burnside.closedFormNumBPL n := by
-  rw [burnside_jam, sum_fixCount_eq, profile_BPL]
+  rw [burnside_jam, sum_fixCount_eq, hP]
   obtain ⟨m, hm, ⟨rfl, h2, h2'⟩ | ⟨rfl, h2, h2', h3, h4⟩⟩ := two_le_cases hn
   · simp [fixOfProfile, h2, h2', Burnside.closedFormNumBPL, zero_pow (by omega : m ≠ 0),
       zero_pow (by omega : 2 * m ≠ 0)]
@@ -190,29 +204,81 @@ theorem card_orbits_BPL (n : ℕ) (hn : 2 ≤ n) :
   · simp [fixOfProfile, h2, h2', h4, Burnside.closedFormNumBPL, zero_pow (by omega : m ≠ 0),
       pow_succ]
 
-/-- **Theorem 5.7, BU, for all `n ≥ 2`** (same closed form as BPL). -/
-theorem card_orbits_BU (n : ℕ) (hn : 2 ≤ n) :
-    Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .buckled) (buRows.chains n))) * 12 =
+/-- **Any row system with the BU profile has the BU closed form.** -/
+theorem card_orbits_of_profileBU
+    (hP : (Finset.univ : Finset (Gs Atom o)).val.map (profile R) = profileBU)
+    (n : ℕ) (hn : 2 ≤ n) :
+    Nat.card (Quotient (MulAction.orbitRel (Gs Atom o) (R.chains n))) * 12 =
       Burnside.closedFormNumBU n := by
-  rw [burnside_jam, sum_fixCount_eq, profile_BU]
+  rw [burnside_jam, sum_fixCount_eq, hP]
   obtain ⟨m, hm, ⟨rfl, h2, h2'⟩ | ⟨rfl, h2, h2', h3, h4⟩⟩ := two_le_cases hn
   · simp [fixOfProfile, h2, h2', Burnside.closedFormNumBU, Burnside.closedFormNumBPL,
       zero_pow (by omega : m ≠ 0), zero_pow (by omega : 2 * m ≠ 0)]
     ring
   · simp [fixOfProfile, h2, h2', h4, Burnside.closedFormNumBU, Burnside.closedFormNumBPL,
-      zero_pow (by omega : m ≠ 0), pow_succ, pow_mul]
+      zero_pow (by omega : m ≠ 0), pow_succ]
     ring
 
-/-- **Theorem 5.7, BBU, for all `n ≥ 2`.** -/
-theorem card_orbits_BBU (n : ℕ) (hn : 2 ≤ n) :
-    Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .buckled) (bbuRows.chains n))) * 12 =
+/-- **Any row system with the BBU profile has the BBU closed form.** -/
+theorem card_orbits_of_profileBBU
+    (hP : (Finset.univ : Finset (Gs Atom o)).val.map (profile R) = profileBBU)
+    (n : ℕ) (hn : 2 ≤ n) :
+    Nat.card (Quotient (MulAction.orbitRel (Gs Atom o) (R.chains n))) * 12 =
       Burnside.closedFormNumBBU n := by
-  rw [burnside_jam, sum_fixCount_eq, profile_BBU]
+  rw [burnside_jam, sum_fixCount_eq, hP]
   obtain ⟨m, hm, ⟨rfl, h2, h2'⟩ | ⟨rfl, h2, h2', h3, h4⟩⟩ := two_le_cases hn
   · simp [fixOfProfile, h2, h2', Burnside.closedFormNumBBU, zero_pow (by omega : m ≠ 0),
       zero_pow (by omega : 2 * m ≠ 0)]
     ring
   · simp [fixOfProfile, h2, h2', Burnside.closedFormNumBBU, zero_pow (by omega : m ≠ 0),
       pow_succ]
+
+end ColumnarGSets.Instances.JAM
+
+/-! ## The four binary options -/
+
+namespace ColumnarGSets.Instances.JAM
+
+open ColumnarGSets ColumnarGSets.Framework
+
+theorem profile_PL :
+    (Finset.univ : Finset (Gs Unit .planar)).val.map (profile plRows) = profilePL := by
+  native_decide
+
+theorem profile_BPL :
+    (Finset.univ : Finset (Gs (Fin 2) .planar)).val.map (profile bplRows) = profileBPL := by
+  native_decide
+
+theorem profile_BU :
+    (Finset.univ : Finset (Gs (Fin 2) .buckled)).val.map (profile buRows) = profileBU := by
+  native_decide
+
+theorem profile_BBU :
+    (Finset.univ : Finset (Gs (Fin 2) .buckled)).val.map (profile bbuRows) = profileBBU := by
+  native_decide
+
+/-- **Theorem 5.7, PL, for all `n ≥ 2`.** -/
+theorem card_orbits_PL (n : ℕ) (hn : 2 ≤ n) :
+    Nat.card (Quotient (MulAction.orbitRel (Gs Unit .planar) (plRows.chains n))) * 12 =
+      Burnside.closedFormNumPL n :=
+  card_orbits_of_profilePL _ profile_PL n hn
+
+/-- **Theorem 5.7, BPL, for all `n ≥ 2`.** -/
+theorem card_orbits_BPL (n : ℕ) (hn : 2 ≤ n) :
+    Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .planar) (bplRows.chains n))) * 12 =
+      Burnside.closedFormNumBPL n :=
+  card_orbits_of_profileBPL _ profile_BPL n hn
+
+/-- **Theorem 5.7, BU, for all `n ≥ 2`** (same closed form as BPL). -/
+theorem card_orbits_BU (n : ℕ) (hn : 2 ≤ n) :
+    Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .buckled) (buRows.chains n))) * 12 =
+      Burnside.closedFormNumBU n :=
+  card_orbits_of_profileBU _ profile_BU n hn
+
+/-- **Theorem 5.7, BBU, for all `n ≥ 2`.** -/
+theorem card_orbits_BBU (n : ℕ) (hn : 2 ≤ n) :
+    Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .buckled) (bbuRows.chains n))) * 12 =
+      Burnside.closedFormNumBBU n :=
+  card_orbits_of_profileBBU _ profile_BBU n hn
 
 end ColumnarGSets.Instances.JAM
