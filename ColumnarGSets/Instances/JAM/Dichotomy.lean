@@ -185,12 +185,6 @@ theorem rowMark_BPL_BU (L : Subgroup GJ) (hL : ∀ h ∈ L, h.2 = 1) :
   · push Not at hex
     rw [mark_of_forall_eq_one hex, mark_of_forall_eq_one hex, natCard_bplRows, natCard_buRows]
 
-lemma revPerm_ne_one {n : ℕ} (hn : 2 ≤ n) : (Fin.revPerm : Equiv.Perm (Fin n)) ≠ 1 := by
-  intro h
-  have := congrArg (fun σ : Equiv.Perm (Fin n) => (σ ⟨0, by omega⟩ : ℕ)) h
-  simp [Fin.val_rev] at this
-  omega
-
 lemma layerAct_of_eq_one {Atom : Type} {o : OptionType} {n : ℕ} {t : (jamSpec Atom o).K}
     (h : t = 1) : (jamSpec Atom o).layerAct n t = 1 := by
   rw [h]; exact map_one _

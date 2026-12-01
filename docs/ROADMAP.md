@@ -188,9 +188,20 @@ equivalence; BPL/BU; table of marks).
       diagonal pairs, planar and buckled; `q`, a concrete failure of 3.10,
       profiles, orbit counts for every `n`).
 - [ ] Physical options for the square cell (need input).
-- [ ] Rectangular cell (`P = D₂ = {1, r², sr¹, sr³} ≤ D₄`, closed as a
-      subgroup; adjacent pairs split into long-edge and short-edge orbits).
-      Not started.
+- [x] Rectangular cell (`P = D₂ = {1, r², sr¹, sr³} ≤ D₄`, `|G| = 8`):
+      `Instances/Rectangle/Spec.lean` (Theorem 3.10 fails),
+      `Instances/Rectangle/Options.lean` (long edge, short edge, diagonal,
+      planar and buckled; `short_not_long`: adjacent pairs split into
+      long-edge and short-edge orbits; one profile per family, so equal
+      counts for every `n`), `Instances/Rectangle/NonIso.lean`: the three
+      planar options are pairwise non-isomorphic for every `n ≥ 1`; the
+      three buckled ones are pairwise isomorphic **iff `n` is even** (a
+      BPL/BU-type dichotomy among three options). Generic tests in
+      `Alphabets/FlipMarks.lean` (`not_chainsEquiv_of_keep`,
+      `not_chainsEquiv_of_rev`, `chainsEquiv_iff_even_of_free`).
+- [ ] Subgroup classes and table of marks of `D₂ × ℤ/2` (elementary
+      abelian of order 8: 16 subgroups, each its own class). Not needed for
+      the results above.
 - [x] Subgroup classes and table of marks of `D₄ × ℤ/2` (order 16):
       `Instances/Square/Subgroups.lean` (35 subgroups in 27 classes,
       classification and uniqueness, Lemma 4.5 with the 27 representatives,

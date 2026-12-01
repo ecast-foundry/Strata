@@ -70,12 +70,6 @@ theorem fixRows_adjP_d : (sqPlanar Unit).fixRows adjP dP = 0 := by native_decide
 /-- `d` fixes two diagonal-buckled rows. -/
 theorem fixRows_diagB_d : (sqBuckled Unit).fixRows diagB dB = 2 := by native_decide
 
-/-- Fixed chains of a flip spec, as a cardinal on the subtype of chains. -/
-lemma natCard_fixed_chains_flip (F : FlipSpec) [Fintype F.A] [DecidableEq F.A]
-    (R : RowSystem F.toSpec) [DecidablePred (· ∈ R)] (n : ℕ) (g : F.G) :
-    Nat.card {x : R.chains n // g • x = x} = F.fixCount R n g :=
-  (RowSystem.natCard_fixed_subtype R g).trans (F.card_fixed_flip R n g)
-
 /-! ## Not isomorphic -/
 
 /-- **Not row-level equivalent**: `d` fixes no adjacent-planar row and two
@@ -103,9 +97,9 @@ theorem not_chainsEquiv_adjP_diagB (n : ℕ) (hn : 1 ≤ n) :
   have hB : (sqBuckled Unit).fixCount diagB n dB = 2 ^ n := by
     simp [FlipSpec.fixCount, fixRows_diagB_d]
   have h1 : Nat.card {x : adjP.chains n // dS • x = x} = 0 :=
-    (natCard_fixed_chains_flip _ adjP n dP).trans hP
+    ((sqPlanar Unit).natCard_fixed_chains adjP n dP).trans hP
   have h2 : Nat.card {x : diagB.chains n // dS • x = x} = 2 ^ n :=
-    (natCard_fixed_chains_flip _ diagB n dB).trans hB
+    ((sqBuckled Unit).natCard_fixed_chains diagB n dB).trans hB
   have : 0 < 2 ^ n := by positivity
   omega
 

@@ -21,6 +21,7 @@ public import ColumnarGSets.Instances.JAM.Extended
 public import ColumnarGSets.Alphabets.Equivalence
 public import ColumnarGSets.Alphabets.Marks
 public import ColumnarGSets.Alphabets.SubgroupMarks
+public import ColumnarGSets.Alphabets.FlipMarks
 public import ColumnarGSets.Alphabets.Minimal
 public import ColumnarGSets.Instances.JAM.Minimal
 public import ColumnarGSets.Framework.Filter
@@ -38,6 +39,9 @@ public import ColumnarGSets.Instances.Square.Spec
 public import ColumnarGSets.Instances.Square.Options
 public import ColumnarGSets.Instances.Square.Subgroups
 public import ColumnarGSets.Instances.Square.NonIso
+public import ColumnarGSets.Instances.Rectangle.Spec
+public import ColumnarGSets.Instances.Rectangle.Options
+public import ColumnarGSets.Instances.Rectangle.NonIso
 public import ColumnarGSets.Instances.JAM.Dichotomy
 public import ColumnarGSets.Core.Action
 public import ColumnarGSets.Core.Order

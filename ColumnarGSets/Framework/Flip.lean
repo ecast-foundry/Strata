@@ -150,6 +150,11 @@ theorem card_fixed_flip (n : ℕ) (g : F.G) :
     dsimp only
     simp only [hne, ite_false]
 
+/-- Fixed chains, as a cardinal on the subtype of valid chains. -/
+lemma natCard_fixed_chains (n : ℕ) (g : F.G) :
+    Nat.card {x : R.chains n // g • x = x} = F.fixCount R n g :=
+  (RowSystem.natCard_fixed_subtype R g).trans (F.card_fixed_flip R n g)
+
 /-- **Burnside for any flip spec**: `|X_n / G| · |G| = Σ_g fixCount n g`. -/
 theorem burnside_flip [Fintype F.P] (n : ℕ) :
     Nat.card (Quotient (MulAction.orbitRel F.G (R.chains n))) * (2 * Nat.card F.P) =

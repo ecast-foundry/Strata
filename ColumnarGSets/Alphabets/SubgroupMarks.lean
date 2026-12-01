@@ -214,6 +214,14 @@ theorem mark_chains_of_rev (hk : k % 2 = 0) :
 
 end Rev
 
+/-- With at least two layers, reversing them is not the identity. -/
+lemma revPerm_ne_one {n : ℕ} (hn : 2 ≤ n) : (Fin.revPerm : Equiv.Perm (Fin n)) ≠ 1 := by
+  intro h
+  have := congrArg (fun σ : Equiv.Perm (Fin n) => (σ ⟨0, by omega⟩ : ℕ)) h
+  simp [Fin.val_rev] at this
+  omega
+
+
 /-! ## Subgroups given by their elements -/
 
 /-- A subgroup given by the finite set of its elements (closure under the
