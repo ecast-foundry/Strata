@@ -10,13 +10,6 @@ public meta import ColumnarGSets.Instances.JAM.SubgroupClassification
 /-!
 # The subgroups of `D₄ × ℤ/2` and their table of marks
 
-**Status: work in progress, not imported by the root module.** The data and
-statements are in place, but compiling the whole module did not finish in
-reasonable time (> 20 min). Measured so far: the enumeration of the
-`2¹⁶` subsets (`card_subgroups_sq`) takes about 11 s on its own; the slow
-part has not been isolated yet (candidates: the 27 × 27 table checks,
-`sqModelMark_eq` and `sqMarkTable_triangular`). See `docs/ROADMAP.md` §J.
-
 The symmetry group of the square cell, `G = D₄ × ℤ/2` (order 16), has
 **35 subgroups in 27 conjugacy classes**. Representatives `V₀, …, V₂₆` are
 listed below (ordered by size), and it is proved by computation that the
@@ -30,6 +23,7 @@ orbit-type decomposition apply to the square cell as they do to JAM.
 
 - `card_subgroups_sq`: 35 subgroups.
 - `sq_subgroup_classification`, `sq_classification_unique`.
+- `sqRep_one`, `sqRep_mul`, `sqRep_inv`: the representatives are subgroups.
 - `exists_equiv_of_tables_sq`: Lemma 4.5 with the 27 representatives.
 - `sqModelMark_eq`: the table of marks; `sqMarkTable_triangular`.
 - `stabilizer_sqModel`, `mark_sqModel`: the link with marks of `G`-sets.
@@ -52,10 +46,17 @@ open Pointwise
 square spec). -/
 abbrev GS : Type := (sqBuckled Unit).G
 
+/-- Shortcut instances: going through `ColumnarSpec.P`/`K` every time makes
+the synthesized `Decidable` terms too large for the default `maxSize`. -/
+instance : DecidableEq GS := inferInstanceAs (DecidableEq (DihedralGroup 4 × Multiplicative (ZMod 2)))
+instance : Fintype GS := inferInstanceAs (Fintype (DihedralGroup 4 × Multiplicative (ZMod 2)))
+
 /-! ## Representatives of the 27 classes -/
 
-/-- The representative `Vᵢ` of the `i`-th conjugacy class of subgroups. -/
-def sqRep : Fin 27 → Finset GS := ![
+/-- The 27 representatives as a list. The data are stored as a `List`, not
+with `![…]`: in the interpreter that `native_decide` uses, indexing a
+27-entry `![…]` costs about 20 s per access. -/
+def sqRepList : List (Finset GS) := [
   {(DihedralGroup.r 0, Multiplicative.ofAdd (0 : ZMod 2))},
   {(DihedralGroup.r 0, Multiplicative.ofAdd (0 : ZMod 2)), (DihedralGroup.r 0, Multiplicative.ofAdd (1 : ZMod 2))},
   {(DihedralGroup.r 0, Multiplicative.ofAdd (0 : ZMod 2)), (DihedralGroup.r 2, Multiplicative.ofAdd (0 : ZMod 2))},
@@ -84,6 +85,9 @@ def sqRep : Fin 27 → Finset GS := ![
   {(DihedralGroup.r 0, Multiplicative.ofAdd (0 : ZMod 2)), (DihedralGroup.r 1, Multiplicative.ofAdd (1 : ZMod 2)), (DihedralGroup.r 2, Multiplicative.ofAdd (0 : ZMod 2)), (DihedralGroup.r 3, Multiplicative.ofAdd (1 : ZMod 2)), (DihedralGroup.sr 0, Multiplicative.ofAdd (1 : ZMod 2)), (DihedralGroup.sr 1, Multiplicative.ofAdd (0 : ZMod 2)), (DihedralGroup.sr 2, Multiplicative.ofAdd (1 : ZMod 2)), (DihedralGroup.sr 3, Multiplicative.ofAdd (0 : ZMod 2))},
   {(DihedralGroup.r 0, Multiplicative.ofAdd (0 : ZMod 2)), (DihedralGroup.r 0, Multiplicative.ofAdd (1 : ZMod 2)), (DihedralGroup.r 1, Multiplicative.ofAdd (0 : ZMod 2)), (DihedralGroup.r 1, Multiplicative.ofAdd (1 : ZMod 2)), (DihedralGroup.r 2, Multiplicative.ofAdd (0 : ZMod 2)), (DihedralGroup.r 2, Multiplicative.ofAdd (1 : ZMod 2)), (DihedralGroup.r 3, Multiplicative.ofAdd (0 : ZMod 2)), (DihedralGroup.r 3, Multiplicative.ofAdd (1 : ZMod 2)), (DihedralGroup.sr 0, Multiplicative.ofAdd (0 : ZMod 2)), (DihedralGroup.sr 0, Multiplicative.ofAdd (1 : ZMod 2)), (DihedralGroup.sr 1, Multiplicative.ofAdd (0 : ZMod 2)), (DihedralGroup.sr 1, Multiplicative.ofAdd (1 : ZMod 2)), (DihedralGroup.sr 2, Multiplicative.ofAdd (0 : ZMod 2)), (DihedralGroup.sr 2, Multiplicative.ofAdd (1 : ZMod 2)), (DihedralGroup.sr 3, Multiplicative.ofAdd (0 : ZMod 2)), (DihedralGroup.sr 3, Multiplicative.ofAdd (1 : ZMod 2))}]
 
+/-- The representative `Vᵢ` of the `i`-th conjugacy class of subgroups. -/
+def sqRep (i : Fin 27) : Finset GS := sqRepList.getD i ∅
+
 /-! ## Classification -/
 
 /-- `D₄ × ℤ/2` has 35 subgroups (subsets containing `1` and closed under
@@ -102,13 +106,16 @@ theorem sq_subsets_classified : ∀ S : Finset GS, ((1 : GS) ∈ S ∧ ∀ a ∈
 theorem sq_classes_distinct : ∀ i j : Fin 27, ∀ g : GS, sqRep j = conjFinset g (sqRep i) → i = j := by
   native_decide
 
-theorem sqRep_closed : ∀ i : Fin 27, (1 : GS) ∈ sqRep i ∧
-    (∀ a ∈ sqRep i, ∀ b ∈ sqRep i, a * b ∈ sqRep i) ∧ ∀ a ∈ sqRep i, a⁻¹ ∈ sqRep i := by
+theorem sqRep_one : ∀ i : Fin 27, (1 : GS) ∈ sqRep i := by native_decide
+
+theorem sqRep_mul : ∀ i : Fin 27, ∀ a ∈ sqRep i, ∀ b ∈ sqRep i, a * b ∈ sqRep i := by
   native_decide
+
+theorem sqRep_inv : ∀ i : Fin 27, ∀ a ∈ sqRep i, a⁻¹ ∈ sqRep i := by native_decide
 
 /-- The representative `Vᵢ` as a subgroup. -/
 def SqU (i : Fin 27) : Subgroup GS :=
-  finsetSubgroup (sqRep i) (sqRep_closed i).1 (sqRep_closed i).2.1 (sqRep_closed i).2.2
+  finsetSubgroup (sqRep i) (sqRep_one i) (sqRep_mul i) (sqRep_inv i)
 
 lemma mem_map_conj_SqU {i : Fin 27} {g h : GS} :
     h ∈ (SqU i).map (MulAut.conj g).toMonoidHom ↔ h ∈ conjFinset g (sqRep i) := by
@@ -147,36 +154,39 @@ theorem exists_equiv_of_tables_sq (X Y : Type) [MulAction GS X] [MulAction GS Y]
 
 /-! ## The table of marks -/
 
+/-- The rows of the table of marks, as a list (see `sqRepList`). -/
+def sqMarkTableList : List (List ℕ) :=
+  [[16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [8, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [8, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [8, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [8, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [8, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 4, 4, 4, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 4, 0, 0, 2, 2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 4, 0, 0, 0, 0, 2, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 0, 4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 0, 4, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 0, 4, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 0, 0, 4, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 0, 0, 4, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0],
+    [2, 2, 2, 2, 0, 0, 0, 0, 2, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0],
+    [2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 0, 0, 0, 2, 2, 0, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0],
+    [2, 2, 2, 2, 0, 0, 2, 2, 2, 0, 2, 0, 0, 0, 0, 2, 2, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0],
+    [2, 0, 2, 0, 2, 0, 2, 0, 0, 0, 0, 2, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0],
+    [2, 0, 2, 0, 0, 2, 0, 2, 0, 0, 0, 2, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0],
+    [2, 0, 2, 0, 2, 0, 0, 2, 0, 0, 0, 0, 2, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0],
+    [2, 0, 2, 0, 0, 2, 2, 0, 0, 0, 0, 0, 2, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
+
 /-- The table of marks of `D₄ × ℤ/2`: row `i` is the transitive `G`-set
 `G/Vᵢ`, column `j` the subgroup `Vⱼ`. -/
-def sqMarkTable : Fin 27 → Fin 27 → ℕ :=
-  ![![16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![8, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![8, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![8, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![8, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![8, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![4, 4, 4, 4, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![4, 4, 0, 0, 2, 2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![4, 4, 0, 0, 0, 0, 2, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![4, 0, 4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![4, 0, 4, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![4, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![4, 0, 4, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![4, 0, 0, 4, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![4, 0, 0, 4, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0],
-    ![2, 2, 2, 2, 0, 0, 0, 0, 2, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0],
-    ![2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 0, 0, 0, 2, 2, 0, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0],
-    ![2, 2, 2, 2, 0, 0, 2, 2, 2, 0, 2, 0, 0, 0, 0, 2, 2, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0],
-    ![2, 0, 2, 0, 2, 0, 2, 0, 0, 0, 0, 2, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0],
-    ![2, 0, 2, 0, 0, 2, 0, 2, 0, 0, 0, 2, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0],
-    ![2, 0, 2, 0, 2, 0, 0, 2, 0, 0, 0, 0, 2, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0],
-    ![2, 0, 2, 0, 0, 2, 2, 0, 0, 0, 0, 0, 2, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0],
-    ![1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
+def sqMarkTable (i j : Fin 27) : ℕ := (sqMarkTableList.getD i []).getD j 0
 
 /-- The mark of `Vⱼ` on the orbit of `Vᵢ` under left translation, by
 computation. -/

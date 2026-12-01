@@ -191,13 +191,11 @@ equivalence; BPL/BU; table of marks).
 - [ ] Rectangular cell (`P = D₂ = {1, r², sr¹, sr³} ≤ D₄`, closed as a
       subgroup; adjacent pairs split into long-edge and short-edge orbits).
       Not started.
-- [ ] Subgroup classes and table of marks of `D₄ × ℤ/2` (order 16): work in
-      progress in `Instances/Square/Subgroups.lean` (not imported). Known
-      (Python exploration, to be checked in Lean): 35 subgroups in 27
-      classes; the 27 × 27 table is lower triangular with diagonal
-      `|N(V)/V|`. The subset enumeration takes ~11 s; the full module did not
-      finish in > 20 min, slow part not yet isolated. Profile each theorem
-      separately before going on.
+- [x] Subgroup classes and table of marks of `D₄ × ℤ/2` (order 16):
+      `Instances/Square/Subgroups.lean` (35 subgroups in 27 classes,
+      classification and uniqueness, Lemma 4.5 with the 27 representatives,
+      the 27 × 27 table of marks, lower triangular, linked to marks of
+      `G`-sets). Builds in ~35 s (two 2¹⁶-subset enumerations, ~12 s each).
 - [ ] Expected consequence (Python, to be proved): adjacent-planar and
       diagonal-buckled are **not** isomorphic for any `n ≥ 1` despite equal
       orbit counts: the proper diagonal reflection `(sr 0, 1)` fixes 2
@@ -254,6 +252,15 @@ equivalence; BPL/BU; table of marks).
 - **Zero-warnings claim**: not verified from a clean build. Verify with
   `lake clean && lake build ColumnarGSets columnar_gsets_main` before
   publishing anything.
+- **`![…]` under `native_decide`**: data indexed by `native_decide` run in
+  the IR interpreter, where `![…]` (`Matrix.vecCons`/`Fin.cons`) is
+  pathologically slow: one access to a 27-entry `![…]` of naturals takes
+  ~20 s. Store such data as a `List` and index with `getD` (see
+  `Instances/Square/Subgroups.lean`, 2026-12-01: > 20 min → 33 s).
+- **Large `Decidable` instances through `ColumnarSpec.P`/`K`**: statements
+  over the group of a spec may fail with "failed to synthesize Decidable"
+  (instance term too large). Add shortcut `DecidableEq`/`Fintype`
+  instances on the concrete group (as `GS` in `Square/Subgroups.lean`).
 - **`.github/workflows/`**: speculative — have never executed.
 
 ## Verification (before each commit)
