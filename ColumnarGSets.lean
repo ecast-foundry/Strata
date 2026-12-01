@@ -43,6 +43,7 @@ public import ColumnarGSets.Instances.Rectangle.Spec
 public import ColumnarGSets.Instances.Rectangle.Options
 public import ColumnarGSets.Instances.Rectangle.NonIso
 public import ColumnarGSets.Instances.Rectangle.Subgroups
+public import ColumnarGSets.Instances.Rectangle.OrbitTypes
 public import ColumnarGSets.Instances.JAM.Dichotomy
 public import ColumnarGSets.Core.Action
 public import ColumnarGSets.Core.Order

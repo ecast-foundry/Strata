@@ -205,6 +205,17 @@ equivalence; BPL/BU; table of marks).
       Lemma 4.5 with the 16 representatives, the 16 × 16 table, lower
       triangular, with the abelian closed form `M(G/Wᵢ, Wⱼ) = 8/|Wᵢ|` if
       `Wⱼ ≤ Wᵢ` else `0` (`rectMarkTable_eq_ite`). Checks in ~5 s.
+- [x] Orbit types of the six rectangular options, for every `n ≥ 2`:
+      `Instances/Rectangle/OrbitTypes.lean` (`types_*`). Planar: every
+      stacking keeps the in-plane symmetry `m` fixing its rows; only `⟨m⟩`,
+      `⟨m, v⟩` and (even `n`) one more type occur. Buckled: no symmetry or a
+      single flip; for even `n` the three options have identical type
+      counts, for odd `n` only the option's own flip occurs. Generic tools:
+      `Alphabets/FlipMarks.lean` (`mark_chains_eq_flipChainMark`: marks of
+      any subgroup on chains, any flip spec) and `Alphabets/OrbitTypes.lean`
+      (`marks_system_of_table`: the Burnside-ring identity for any finite
+      group and any classification). JAM's `ChainMarks`/`OrbitTypes` predate
+      them and could be rewritten on top of them.
 - [x] Subgroup classes and table of marks of `D₄ × ℤ/2` (order 16):
       `Instances/Square/Subgroups.lean` (35 subgroups in 27 classes,
       classification and uniqueness, Lemma 4.5 with the 27 representatives,

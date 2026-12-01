@@ -50,7 +50,7 @@ ColumnarGSets/
     FlipMarks.lean      pruebas de (no) isomorfia para flip specs; dicotomia "iso syss n par"
     Minimal.lean        congruencia sintactica: alfabeto minimo de descripcion (Teorema C)
     Chirality.lean      split quiral/achiral (Burnside torcido por el signo, sec. 5.4)
-    OrbitTypes.lean     las marcas se descomponen por orbitas; tipo de orbita
+    OrbitTypes.lean     las marcas se descomponen por orbitas; tipo de orbita; identidad del anillo de Burnside (generica)
     VerticalSlots.lean  buckling vertical con 2L+1 alturas (L = 1 es JAM)
   Core/
     Chain.lean          Chain A r k (A, r, k libres, sin OptionType)
@@ -106,6 +106,7 @@ ColumnarGSets/
     Options.lean        lado largo / lado corto / diagonal, planar y buckled; conteos para todo n
     NonIso.lean         planares: distintas dos a dos; buckled: isomorfas syss n par
     Subgroups.lean      16 subgrupos de D2 x Z/2 (abeliano, 16 clases) y su tabla de marcas
+    OrbitTypes.lean     tipos de simetria de las 6 opciones y cuantas pilas hay de cada uno, todo n
 Main.lean               Para lean_exe con supportInterpreter
 ColumnarGSets.lean      Raiz del modulo
 ```
@@ -235,7 +236,7 @@ que el contexto `meta` de `native_decide` vea las instancias
 | Clasificación de subgrupos de `G` (`lem:subgroups`): todo subgrupo es conjugado de exactamente un `Uᵢ` | `Instances/JAM/SubgroupClassification.lean` | ✅ |
 | USCI-CF (`rem:usci-cf`): multiplicidades de cada tipo de órbita, todo `n ≥ 2`, 8 opciones | `Instances/JAM/OrbitTypes.lean` (`usci_*`) | ✅ (el paper lo dejaba abierto) |
 | Celda cuadrada (`P = D₄`, buckling vertical): el Teo 3.10 falla; opciones ilustrativas con conteos para todo `n`; 27 clases de subgrupos de `D₄ × ℤ/2`, tabla de marcas y Lema 4.5; adyacente-planar ≇ diagonal-buckled para todo `n ≥ 1` pese a contar igual | `Instances/Square/` | ✅ (primera instancia con `P < S_r`) |
-| Celda rectangular (`P = D₂ ≤ D₄`, `|G| = 8`): lado largo y lado corto se separan; en cada familia las tres opciones cuentan igual; planares: nunca isomorfas; buckled: isomorfas syss `n` par; 16 subgrupos de `D₂ × ℤ/2` (abeliano), tabla de marcas 16 × 16 con forma cerrada y Lema 4.5 | `Instances/Rectangle/`, `Alphabets/FlipMarks.lean` | ✅ |
+| Celda rectangular (`P = D₂ ≤ D₄`, `|G| = 8`): lado largo y lado corto se separan; en cada familia las tres opciones cuentan igual; planares: nunca isomorfas; buckled: isomorfas syss `n` par; 16 subgrupos de `D₂ × ℤ/2` (abeliano), tabla de marcas 16 × 16 con forma cerrada y Lema 4.5; tipos de simetría de las 6 opciones para todo `n` | `Instances/Rectangle/`, `Alphabets/FlipMarks.lean` | ✅ |
 | Teo `thm:chiral-split` (quiral/achiral, §5.4) | `Alphabets/Chirality.lean`, `Instances/JAM/Chirality.lean` | ✅ **general**; esfericidad de las 10 clases |
 | Opciones 5–8 (extendidas: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | ✅ **filas, q, Teo 5.7 para todo `n ≥ 2`** |
 | Algoritmo de filtrado (§7) | `Framework/Filter.lean`, `Instances/JAM/Filter.lean` | ✅ **corrección general** (completo, no redundante, mismo resultado con κ computable y rápida; cuenta = |X/G|) |

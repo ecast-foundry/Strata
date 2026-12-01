@@ -27,6 +27,11 @@ marks: the input of the USCI-CF monomial (paper `rem:usci-cf`,
 - `orbitSub_smul`: the orbit of `g • x` is the orbit of `x`.
 - `mark_orbitSub_of_stabilizer_eq`: orbits of points with equal stabilizers
   (in possibly different `G`-sets) have equal marks.
+- `orbitClass`, `classMult`: the type of an orbit and the number of orbits
+  of each type, for any classification of the subgroups by representatives.
+- **`marks_system_of_table`**: the Burnside-ring identity
+  `β_X(Uⱼ) = Σᵢ aᵢ(X) · M(i, j)`, for any finite group, any representatives
+  `Uᵢ` of its subgroup classes and any model orbits realizing the table `M`.
 
 ## References
 
@@ -73,5 +78,56 @@ different `G`-sets. -/
 lemma mark_orbitSub_of_stabilizer_eq {x : X} {y : Y} (h : stabilizer G x = stabilizer G y)
     (K : Subgroup G) : mark K (orbitSub (G := G) x) = mark K (orbitSub (G := G) y) :=
   mark_eq_of_equiv (orbitEquiv_equivariant h) K
+
+/-! ## Orbit types for any classification of the subgroups -/
+
+section Classes
+
+variable {ι : Type*} (U : ι → Subgroup G)
+  (hc : ∀ H : Subgroup G, ∃ i g, H = (U i).map (MulAut.conj g).toMonoidHom)
+  (X)
+
+/-- The **type** of an orbit: the representative `Uᵢ` to which the stabilizers
+of its points are conjugate. -/
+noncomputable def orbitClass (O : Quotient (orbitRel G X)) : ι :=
+  Classical.choose (hc (stabilizer G O.out))
+
+lemma orbitClass_spec (O : Quotient (orbitRel G X)) :
+    ∃ g : G, stabilizer G O.out = (U (orbitClass X U hc O)).map (MulAut.conj g).toMonoidHom :=
+  Classical.choose_spec (hc (stabilizer G O.out))
+
+/-- **The multiplicity `aᵢ(X)`**: the number of orbits of type `Uᵢ`. -/
+noncomputable def classMult (i : ι) : ℕ :=
+  Nat.card {O : Quotient (orbitRel G X) // orbitClass X U hc O = i}
+
+variable {U hc}
+variable {Z : Type*} [MulAction G Z] (model : ι → Z) (hstab : ∀ i, stabilizer G (model i) = U i)
+  (M : ι → ι → ℕ) (hM : ∀ i j, mark (U j) (orbitSub (G := G) (model i)) = M i j)
+include hstab hM
+
+/-- The mark of `Uⱼ` on an orbit depends only on its type. -/
+lemma mark_orbit_of_table (O : Quotient (orbitRel G X)) (j : ι) :
+    mark (U j) (orbitSub (G := G) O.out) = M (orbitClass X U hc O) j := by
+  obtain ⟨g, hg⟩ := orbitClass_spec X U hc O
+  have hstab' : stabilizer G (g⁻¹ • O.out) = stabilizer G (model (orbitClass X U hc O)) := by
+    have hcomp : (MulAut.conj g⁻¹).toMonoidHom.comp (MulAut.conj g).toMonoidHom =
+        MonoidHom.id G := MonoidHom.ext fun h => by simp [mul_assoc]
+    rw [stabilizer_smul_eq_stabilizer_map_conj, hg, Subgroup.map_map, hcomp, Subgroup.map_id,
+      hstab]
+  rw [← orbitSub_smul g⁻¹ O.out, mark_orbitSub_of_stabilizer_eq hstab', hM]
+
+/-- **The Burnside-ring identity**: `β_X(Uⱼ) = Σᵢ aᵢ(X) · M(i, j)`. -/
+theorem marks_system_of_table [Fintype ι] [DecidableEq ι] [Finite X] (j : ι) :
+    mark (U j) X = ∑ i, classMult X U hc i * M i j := by
+  classical
+  let _ := Fintype.ofFinite (Quotient (orbitRel G X))
+  rw [mark_eq_sum_orbits]
+  rw [Finset.sum_congr rfl fun O _ => mark_orbit_of_table (hc := hc) X model hstab M hM O j]
+  rw [← Finset.sum_fiberwise Finset.univ (orbitClass X U hc)]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.sum_congr rfl fun O hO => by rw [(Finset.mem_filter.1 hO).2], Finset.sum_const,
+    smul_eq_mul, classMult, Nat.card_eq_fintype_card, Fintype.card_subtype]
+
+end Classes
 
 end ColumnarGSets.Alphabets
