@@ -18,6 +18,8 @@ public import Strata.Instances.Square.NonIso
 public import Strata.Instances.Rectangle.NonIso
 public import Strata.Instances.JAM.Instances
 public import Strata.Framework.Restrict
+public import Strata.Instances.PbO.Stacks
+public import Strata.Instances.PbO.Lateral
 
 /-!
 # Audit: the main theorems use only the standard axioms
@@ -566,5 +568,37 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Framework.RowSystem.card_orbits_le_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Framework.RowSystem.card_orbits_le_restrict
+
+/-- info: 'Strata.Instances.PbO.card_orbits_vertical' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.card_orbits_vertical
+
+/-- info: 'Strata.Instances.PbO.orbits_fese' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.orbits_fese
+
+/-- info: 'Strata.Instances.PbO.orbits_janus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.orbits_janus
+
+/-- info: 'Strata.Framework.RowSystem.card_orbits_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.RowSystem.card_orbits_map
+
+/-- info: 'Strata.Instances.PbO.card_orbits_vertRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.card_orbits_vertRows
+
+/-- info: 'Strata.Instances.PbO.orbits_polar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.orbits_polar
+
+/-- info: 'Strata.Instances.PbO.orbits_antipolar_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.orbits_antipolar_eq
+
+/-- info: 'Strata.Instances.PbO.polar_not_antipolar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.polar_not_antipolar
 
 end Strata.Audit

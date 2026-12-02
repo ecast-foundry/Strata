@@ -287,9 +287,18 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       to a subgroup, `RowSystem.restrict`, `card_orbits_le_restrict`,
       `IsFlip.restrict`) and `SlotModel.toColumnarSpec` (slots acted on by
       one group through its linear part; `toSpec_toSpec`: the product case).
-      Next: the group `T ⋊ 4/mmm` (order 64) on the four sites of the
-      `a/2` net, displacement slots, the consistency check against the
-      square cell, and FeSe, PbO, Janus FeSeTe as row systems.
+      `Instances/PbO/`: the group `T ⋊ 4/mmm` (order 64) as a fibre
+      product of two `D₄` over `ℤ/2`, times `⟨m_z⟩` (`Group.lean`); the
+      consistency check `card_orbits_vertical` against the square cell
+      and FeSe-type, Janus rows (`Vertical.lean`); closed forms
+      `orbits_fese`, `orbits_janus` (`Stacks.lean`). Guarded.
+      In-plane displacements: `Displacements.lean` (slots `{0, ±z, ±x, ±y}`
+      under 4/mmm, `C₂z` acts on the atoms; the vertical model embeds with
+      the same counts, by `Framework/AlphabetMap.lean`, `card_orbits_map`)
+      and `Lateral.lean` (polar and antipolar Fe displacements: different
+      orbits, same counts for every `n`, closed form). Guarded.
+      Next: the layer group of one FeSe layer as a subgroup (registries
+      distinguished).
 - [ ] Phase 5 (optional): periodic stacks on `ColumnarSpec`, without the
       trivial site group.
 

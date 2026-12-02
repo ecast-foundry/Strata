@@ -154,6 +154,12 @@ Strata/
       NonIso.lean        planar: pairwise distinct; buckled: isomorphic iff n even
       Subgroups.lean     16 subgroups of D2 x Z/2 (abelian, 16 classes) and their table of marks
       OrbitTypes.lean    symmetry types of the 6 options and how many stacks of each, every n
+    PbO/
+      Group.lean         PbO/FeSe-type cell: the scaffold group (order 64) as a fibre product; C2z fixes the sites
+      Vertical.lean      vertical slots: same counts as the square cell; FeSe-type and Janus rows
+      Stacks.lean        stacks of FeSe-type and Janus layers: closed forms for every n
+      Displacements.lean in-plane displacement slots under 4/mmm; C2z moves atoms; the vertical model embeds
+      Lateral.lean       polar and antipolar Fe displacements: different orbits, same counts for every n
   Burnside/
     ElementClasses.lean  6 conjugacy classes of elements of G = S3 x Z/2
     SubgroupClasses.lean 10 conjugacy classes of subgroups of G (Burnside ring)

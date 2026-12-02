@@ -30,6 +30,8 @@ space of a slot model, equivariantly.
 
 - `SlotModel`: slots, a `K`-invariant compatibility relation, and the
   action `slotAct : K →* Perm Slot`.
+- `SlotModel.ofMulAction K D compatible`: the slot model of an action of
+  `K` on `D` (e.g. displacement vectors under a point group).
 - `SlotModel.Admissible`: occupied slots are pairwise compatible.
 - `SlotModel.Config M Atom`: the admissible configurations, with the
   action of `K` (`(h • c) s = c (h⁻¹ • s)`).
@@ -67,6 +69,17 @@ structure SlotModel where
   compatible_iff : ∀ (h : K) (s t : Slot), compatible (slotAct h s) (slotAct h t) ↔ compatible s t
 
 attribute [instance] SlotModel.instGroupK
+
+/-- **The slot model of an action**: a group `K` acting on a set of slots
+(e.g. the point group acting on a set of displacement vectors closed under
+it), with an invariant compatibility relation. -/
+def SlotModel.ofMulAction (K D : Type) [Group K] [MulAction K D] (compatible : D → D → Prop)
+    (h : ∀ (k : K) (s t : D), compatible (k • s) (k • t) ↔ compatible s t) : SlotModel where
+  Slot := D
+  K := K
+  compatible := compatible
+  slotAct := MulAction.toPermHom K D
+  compatible_iff := h
 
 namespace SlotModel
 
