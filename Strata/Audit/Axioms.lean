@@ -26,6 +26,7 @@ public import Strata.Instances.PbO.Twist
 public import Strata.Instances.Square.Twist
 public import Strata.Instances.Rectangle.Twist
 public import Strata.Instances.JAM.NoTwist
+public import Strata.Framework.Polya
 
 /-!
 # Audit: the main theorems use only the standard axioms
@@ -658,5 +659,31 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Instances.JAM.no_twist_BPL_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.JAM.no_twist_BPL_BU
+
+/-! The bridge to Pólya–de Bruijn (ADR-0018). -/
+
+/-- info: 'Strata.Framework.PowerSpec.card_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.PowerSpec.card_fixed
+
+/-- info: 'Strata.Framework.PowerSpec.card_fixed_of_col_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.PowerSpec.card_fixed_of_col_eq_one
+
+/-- info: 'Strata.Framework.PowerSpec.burnside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.PowerSpec.burnside
+
+/-- info: 'Strata.Framework.ColumnarSpec.card_orbits_toPower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.ColumnarSpec.card_orbits_toPower
+
+/-- info: 'Strata.Framework.RowSystem.card_orbits_toPower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.RowSystem.card_orbits_toPower
+
+/-- info: 'Strata.Framework.RowSystem.burnside_cycles_via_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.RowSystem.burnside_cycles_via_power
 
 end Strata.Audit

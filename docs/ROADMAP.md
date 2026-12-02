@@ -335,8 +335,17 @@ Left out of phase 4, each its own instance or direction:
       column), allowed by the slot model but not instantiated.
 - [ ] Supercells (√2×√2 stripe orders, √5×√5 vacancy order of K₂Fe₄Se₅):
       another `r` and another group each.
-- [ ] Bridge to Pólya–de Bruijn (ADR-0017 §4): a columnar `G`-set as the
-      exponential action on maps `Fin k × Fin r → A`.
+- [x] Bridge to Pólya–de Bruijn, phase 1 (ADR-0018, 2026-12-02):
+      `Framework/Polya.lean`. `PowerSpec` (a group acting on a domain and
+      on colours, the power action on `D → C`); de Bruijn's fixed-point
+      formula `PowerSpec.card_fixed` (from `card_semiconj`), Pólya's count
+      `card_fixed_of_col_eq_one`, `PowerSpec.burnside`. Chains as power
+      actions in two views: cells (`Fin k × Fin r → A`,
+      `ColumnarSpec.card_orbits_toPower`) and rows (`Fin k → R`,
+      `RowSystem.card_orbits_toPower`); `burnside_cycles_via_power`
+      re-derives `burnside_cycles` from de Bruijn's formula. Guarded.
+- [ ] Pólya–de Bruijn, phase 2 (ADR-0018): orbits by content (composition
+      of the stack) through a weighted fixed-point formula.
 
 ### J. Other geometries (started 2026-11-30)
 
@@ -520,7 +529,9 @@ Left out of phase 4, each its own instance or direction:
 - [ ] Zenodo DOI (direct upload, no GitHub required).
 - [x] GitHub repo (2026-12-01): https://github.com/ecast-foundry/Strata.
 - [ ] Mathlib PR for the multiset/permutation bridge
-      (`Framework/Bridge.lean`, generalizing `ListPermEquiv`).
+      (`Framework/Bridge.lean`, generalizing `ListPermEquiv`); a second
+      candidate: the power action with de Bruijn's formula
+      (`Framework/Polya.lean`, ADR-0018).
 - [ ] Theory of alphabets (Theorems A–D): in progress, see §I.
 
 ## Known regressions / gotchas

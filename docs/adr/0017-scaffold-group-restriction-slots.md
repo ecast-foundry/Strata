@@ -2,7 +2,8 @@
 
 ## Status
 Accepted (2026-12-02). §1–3 implemented; this closes phase 4 of
-ADR-0016 (2026-12-02). §4 open (tracked in `docs/ROADMAP.md`, §K).
+ADR-0016 (2026-12-02). §4 taken up by
+[ADR-0018](0018-polya-de-bruijn-bridge.md) (phase 1 implemented 2026-12-02).
 
 ## Context
 

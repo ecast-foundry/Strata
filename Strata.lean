@@ -43,6 +43,7 @@ public import Strata.Framework.Restrict
 public import Strata.Framework.AlphabetMap
 public import Strata.Framework.Substrate
 public import Strata.Framework.Twist
+public import Strata.Framework.Polya
 public import Strata.Alphabets.VerticalSlots
 public import Strata.Instances.Square.Spec
 public import Strata.Instances.Square.Options

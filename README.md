@@ -109,6 +109,7 @@ Strata/
     AlphabetMap.lean     change of alphabet compatible with the actions: same counts
     Substrate.lean       orbits of Y x X under G = orbits of X under the stabilizer of a point of Y
     Twist.lean           isomorphic up to an automorphism of G: same counts for every n
+    Polya.lean           power action on D -> C; de Bruijn and Polya counts; chains as power actions
   Alphabets/
     Slots.lean           slot model: alphabet = local configurations (Theorem A)
     RowOrbits.lean       valid rows = sets of row orbits; S_r: K-classes of multisets (Theorem B)
@@ -317,6 +318,7 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Options 5–8 (extended: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | DONE: rows, q, Closed-Form Theorem for every `n ≥ 2` |
 | Canonical filter | `Framework/Filter.lean`, `Instances/JAM/Filter.lean` | DONE, general correctness (complete, irredundant, same output with the computable and fast `κ`; count = `\|X/G\|`) |
 | Bridge `List.Perm → Equiv.Perm` | `Framework/ListPermEquiv.lean` | DONE |
+| Bridge to Pólya–de Bruijn: chains as power actions (cells and rows views), de Bruijn's fixed-point formula, Pólya's count | `Framework/Polya.lean` | DONE, general (ADR-0018 phase 1) |
 
 ### Numerical values (Closed-Form Theorem)
 
@@ -384,6 +386,9 @@ grep -rn "sorry" Strata/
   cell, lateral displacements, the layer group as a restriction, the
   substrate; twists (PbO, square, rectangle) and the BPL/BU case with no
   twist.
+- **Pólya–de Bruijn** (2026-12-02, ADR-0018): the power action on colourings,
+  de Bruijn's and Pólya's counts; the chains of every spec are power actions
+  (cells or rows), and `burnside_cycles` is de Bruijn's formula.
 - **Legacy removal** (2026-12-01, ADR-0012): the root-level legacy layer is
   retired; all results live in `Framework/`, `Instances/` and `Burnside/`.
 - **Kernel only** (2026-12-01): every `native_decide` replaced by kernel
