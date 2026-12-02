@@ -1,7 +1,7 @@
 # ADR 0018: The bridge to Pólya–de Bruijn: a columnar `G`-set is a power action
 
 ## Status
-Accepted (2026-12-02). Phase 1 implemented (2026-12-02); phase 2 open.
+Accepted (2026-12-02). Phases 1 and 2 implemented (2026-12-02).
 
 ## Context
 
@@ -88,13 +88,47 @@ The bridge, for a spec `S` and a row system `R`:
   re-derived from `PowerSpec.burnside` (`burnside_cycles_via_power`), so the
   Closed-Form Theorems are de Bruijn's formula applied to the rows view.
 
-### Phase 2 (later): weights
+### Phase 2: counting by content
 
-Pólya's theorem proper counts orbits by **content** (how many positions
-get each colour), through the cycle index. For stacks, the content is the
-composition (how many layers of each type, how many atoms of each
-species). Planned as a weighted fixed-point formula on `PowerSpec`, with
-`G` preserving a weight `w : C → M`. Not part of phase 1.
+Pólya's theorem proper counts orbits by **content**: how many positions
+get a colour of a given kind. For stacks, the content is the composition
+(how many layers of each type). Phase 2 does the case of two kinds, a
+`G`-invariant set `T` of marked colours, with generating polynomials in
+`ℕ[X]` (the coefficient of `X^m` is the number of orbits with `m` marked
+positions); several kinds are the same argument with more variables.
+
+`Strata/Framework/PolyaContent.lean`:
+
+- **`sum_fixedBy_weight`** (weighted Burnside, any action): for a
+  `G`-invariant weight `W : X → M` (`M` an additive commutative monoid),
+  `Σ_g Σ_{x ∈ Fix(g)} W x = |G| • Σ_{orbits Ω} W Ω`. From Mathlib's
+  `sigmaFixedByEquivOrbitsProdGroup`, which keeps the orbit (by `rfl`).
+- `PowerSpec.content T f = #{d | f d ∈ T}`, invariant under `G`.
+- **`sum_fixed_content`** (weighted de Bruijn): for `g ∈ G`,
+  `Σ_{f ∈ Fix(g)} X^content(f) = ∏_O (a_T(g^|O|) X^|O| + a_N(g^|O|))`, where
+  `a_T`, `a_N` count the marked and unmarked colours fixed by `g^|O|`.
+- **`content_poly`**: `|G| · Σ_Ω X^content(Ω) = Σ_g ∏_O (…)`, and
+  `coeff_content_poly`: the coefficient of `X^m` is the number of orbits
+  with content `m`.
+
+Instance (`Strata/Instances/JAM/Heterostacks.lean`): stacks mixing 1H
+layers `[+0, *j, (+k−k)]` (MoS₂-type) and Janus 1H layers
+`[+0, *j, (+k−l)]` (MoSSe-type) on the buckled JAM spec over three
+species, counted by the number of Janus layers. The extremes are BPL
+(no Janus layer) and BBU (all Janus). Expected:
+`12 · P_n(X) = (12X+6)ⁿ + (12X²+6)^⌊n/2⌋ · (6^(n mod 2) + 3 · 0^(n mod 2))`
+(for `n = 2`: `5 + 12X + 16X²`).
+
+Implemented (2026-12-02). Besides the results above, `PolyaContent.lean`
+has the cycle lemmas the instance needs: `card_marked_eq_sum_cycles`
+(an intertwining map is marked on a whole cycle or nowhere on it),
+`prod_cycles_involution` (products over the cycles of an involution),
+`card_fixed_rev` (`Fin.rev` fixes `n % 2` points), `prod_cycles_rev`,
+`prod_cycles_one`. In `Heterostacks.lean`: `heteroPoly` (every `n ≥ 1`),
+`heteroPoly_two` (`16X² + 12X + 5`), `heteroPoly_three`
+(`144X³ + 222X² + 108X + 21`), and `hetero_no_janus` (no Janus layer: the
+BPL count, every `n ≥ 1`). The twelve group elements enter through a
+two-kind profile (`hprofile`), checked by the kernel on the group.
 
 ## Consequences
 

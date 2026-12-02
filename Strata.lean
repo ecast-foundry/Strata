@@ -44,6 +44,7 @@ public import Strata.Framework.AlphabetMap
 public import Strata.Framework.Substrate
 public import Strata.Framework.Twist
 public import Strata.Framework.Polya
+public import Strata.Framework.PolyaContent
 public import Strata.Alphabets.VerticalSlots
 public import Strata.Instances.Square.Spec
 public import Strata.Instances.Square.Options
@@ -74,6 +75,7 @@ public import Strata.Canonical.Computable
 public import Strata.Instances.JAM.Tokens
 public import Strata.Instances.JAM.Instances
 public import Strata.Instances.JAM.NoTwist
+public import Strata.Instances.JAM.Heterostacks
 public import Strata.Instances.JAM.ClosedForms
 public import Strata.Instances.JAM.ValidRows
 public import Strata.Burnside.ElementClasses

@@ -110,6 +110,7 @@ Strata/
     Substrate.lean       orbits of Y x X under G = orbits of X under the stabilizer of a point of Y
     Twist.lean           isomorphic up to an automorphism of G: same counts for every n
     Polya.lean           power action on D -> C; de Bruijn and Polya counts; chains as power actions
+    PolyaContent.lean    orbits by content: weighted Burnside and de Bruijn, generating polynomial
   Alphabets/
     Slots.lean           slot model: alphabet = local configurations (Theorem A)
     RowOrbits.lean       valid rows = sets of row orbits; S_r: K-classes of multisets (Theorem B)
@@ -154,6 +155,7 @@ Strata/
       Instances.lean     JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean     alphabets PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean   number of configurations for every n; values for n = 2..8
+      Heterostacks.lean  1H + Janus 1H stacks by number of Janus layers: generating polynomial, every n
     Square/
       Spec.lean          square cell: D4 on 4 corners; the Column Theorem fails
       Options.lean       illustrative options (adjacent/diagonal, planar/buckled)
@@ -319,6 +321,8 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Canonical filter | `Framework/Filter.lean`, `Instances/JAM/Filter.lean` | DONE, general correctness (complete, irredundant, same output with the computable and fast `κ`; count = `\|X/G\|`) |
 | Bridge `List.Perm → Equiv.Perm` | `Framework/ListPermEquiv.lean` | DONE |
 | Bridge to Pólya–de Bruijn: chains as power actions (cells and rows views), de Bruijn's fixed-point formula, Pólya's count | `Framework/Polya.lean` | DONE, general (ADR-0018 phase 1) |
+| Orbits by content (Pólya with weights): generating polynomial for every power action | `Framework/PolyaContent.lean` | DONE, general (ADR-0018 phase 2) |
+| 1H/Janus 1H heterostacks by number of Janus layers, every `n ≥ 1` | `Instances/JAM/Heterostacks.lean` (`heteroPoly`) | DONE |
 
 ### Numerical values (Closed-Form Theorem)
 
@@ -388,7 +392,8 @@ grep -rn "sorry" Strata/
   twist.
 - **Pólya–de Bruijn** (2026-12-02, ADR-0018): the power action on colourings,
   de Bruijn's and Pólya's counts; the chains of every spec are power actions
-  (cells or rows), and `burnside_cycles` is de Bruijn's formula.
+  (cells or rows), and `burnside_cycles` is de Bruijn's formula. Phase 2:
+  orbits by content (generating polynomials); 1H/Janus heterostacks.
 - **Legacy removal** (2026-12-01, ADR-0012): the root-level legacy layer is
   retired; all results live in `Framework/`, `Instances/` and `Burnside/`.
 - **Kernel only** (2026-12-01): every `native_decide` replaced by kernel

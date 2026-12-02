@@ -27,6 +27,7 @@ public import Strata.Instances.Square.Twist
 public import Strata.Instances.Rectangle.Twist
 public import Strata.Instances.JAM.NoTwist
 public import Strata.Framework.Polya
+public import Strata.Instances.JAM.Heterostacks
 
 /-!
 # Audit: the main theorems use only the standard axioms
@@ -685,5 +686,39 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Framework.RowSystem.burnside_cycles_via_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Framework.RowSystem.burnside_cycles_via_power
+
+/-! Counting by content (ADR-0018, phase 2). -/
+
+/-- info: 'Strata.Framework.sum_fixed_weight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.sum_fixed_weight
+
+/-- info: 'Strata.Framework.PowerSpec.sum_fixed_content' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.PowerSpec.sum_fixed_content
+
+/-- info: 'Strata.Framework.PowerSpec.content_poly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.PowerSpec.content_poly
+
+/-- info: 'Strata.Framework.PowerSpec.coeff_content_poly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.PowerSpec.coeff_content_poly
+
+/-- info: 'Strata.Instances.JAM.heteroPoly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.JAM.heteroPoly
+
+/-- info: 'Strata.Instances.JAM.heteroPoly_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.JAM.heteroPoly_two
+
+/-- info: 'Strata.Instances.JAM.heteroPoly_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.JAM.heteroPoly_three
+
+/-- info: 'Strata.Instances.JAM.hetero_no_janus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.JAM.hetero_no_janus
 
 end Strata.Audit

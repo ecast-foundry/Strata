@@ -344,8 +344,17 @@ Left out of phase 4, each its own instance or direction:
       `ColumnarSpec.card_orbits_toPower`) and rows (`Fin k → R`,
       `RowSystem.card_orbits_toPower`); `burnside_cycles_via_power`
       re-derives `burnside_cycles` from de Bruijn's formula. Guarded.
-- [ ] Pólya–de Bruijn, phase 2 (ADR-0018): orbits by content (composition
-      of the stack) through a weighted fixed-point formula.
+- [x] Pólya–de Bruijn, phase 2 (ADR-0018, 2026-12-02): orbits by content.
+      `Framework/PolyaContent.lean`: weighted Burnside (`sum_fixed_weight`),
+      weighted de Bruijn (`PowerSpec.sum_fixed_content`), the generating
+      polynomial (`content_poly`, `coeff_content_poly`), products over the
+      cycles of an involution and of the layer reversal.
+      `Instances/JAM/Heterostacks.lean`: stacks of 1H and Janus 1H layers by
+      number of Janus layers, `12 P_n = (12X+6)ⁿ + c_n (12X²+6)^⌊n/2⌋` for
+      every `n ≥ 1` (`heteroPoly`); `P₂`, `P₃` explicit; no Janus layer =
+      BPL count (`hetero_no_janus`). Guarded.
+- [ ] Content with more than two kinds (several variables), and
+      heterostacks for other geometries (square, PbO).
 
 ### J. Other geometries (started 2026-11-30)
 
