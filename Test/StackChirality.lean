@@ -40,15 +40,11 @@ section Chirality
 variable (n : ℕ) (κ : DihedralGroup (n + 1) →* Multiplicative (ZMod 2))
 
 /-- The parity of a symmetry: `1` on rotations, `v` on reflections. -/
-def parG : (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).P ×
-    (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).K →* Multiplicative (ZMod 2) where
-  toFun g := dihParity (n + 1) g.2
-  map_one' := map_one (dihParity (n + 1))
-  map_mul' a b := map_mul (dihParity (n + 1)) a.2 b.2
+def parG : (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).G →* Multiplicative (ZMod 2) :=
+  dihParity (n + 1)
 
 /-- The rotations of the period, a subgroup of index 2. -/
-def rotSub : Subgroup ((stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).P ×
-    (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).K) :=
+def rotSub : Subgroup (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).G :=
   (parG n κ).ker
 
 lemma rotSub_index : (rotSub n κ).index = 2 := by
@@ -58,17 +54,13 @@ lemma rotSub_index : (rotSub n κ).index = 2 := by
   · intro y
     rcases Z2.eq_one_or_eq_v y with rfl | rfl
     · exact ⟨1, map_one _⟩
-    · exact ⟨(1, sr 0), rfl⟩
+    · exact ⟨(sr 0 : DihedralGroup (n + 1)), rfl⟩
 
-lemma mem_rotSub_r (p : (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).P)
-    (a : ZMod (n + 1)) :
-    ((p, r a) : (stackSpec n _ (MonoidHom.id _) κ).P × (stackSpec n _ (MonoidHom.id _) κ).K) ∈
-      rotSub n κ := rfl
+lemma mem_rotSub_r (a : ZMod (n + 1)) :
+    (show (stackSpec n _ (MonoidHom.id _) κ).G from r a) ∈ rotSub n κ := rfl
 
-lemma not_mem_rotSub_sr (p : (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).P)
-    (i : ZMod (n + 1)) :
-    ((p, sr i) : (stackSpec n _ (MonoidHom.id _) κ).P × (stackSpec n _ (MonoidHom.id _) κ).K) ∉
-      rotSub n κ := by
+lemma not_mem_rotSub_sr (i : ZMod (n + 1)) :
+    (show (stackSpec n _ (MonoidHom.id _) κ).G from sr i) ∉ rotSub n κ := by
   show ¬ (Z2.v = 1)
   decide
 
@@ -79,25 +71,19 @@ theorem card_mul_numAchiral_stack :
         (rotSub n κ) (Subgroup.normal_of_index_eq_two (rotSub_index n κ)) =
       2 * ∑ i : ZMod (n + 1), Nat.card {c : (stackSpec n _ (MonoidHom.id _) κ).Chain (n + 1) //
         c ∈ (stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) κ).chains (n + 1) ∧
-          (((1 : (stackSpec n _ (MonoidHom.id _) κ).P), sr i) :
-            (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) κ).P ×
-              (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) κ).K) • c = c} := by
+          (show (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) κ).G from sr i) • c = c} := by
   have h := card_mul_numAchiral (X := (stackRows n _ (MonoidHom.id _) κ).chains (n + 1))
     (rotSub n κ) (rotSub_index n κ)
-  have hG : Nat.card ((stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).P ×
-      (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).K) = 2 * (n + 1) := by
-    rw [Nat.card_prod, show Nat.card (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).P = 1
-      from Nat.card_unique, one_mul]
-    exact DihedralGroup.nat_card
+  have hG : Nat.card (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).G = 2 * (n + 1) :=
+    DihedralGroup.nat_card
   rw [hG] at h
-  rw [h, Finset.sum_filter, Fintype.sum_prod_type,
-    Fintype.sum_subsingleton _ (1 : (stackSpec n _ (MonoidHom.id _) κ).P)]
+  rw [h, Finset.sum_filter]
   congr 1
   erw [sum_dihedral]
   simp only [mem_rotSub_r, not_true_eq_false, ↓reduceIte, Finset.sum_const_zero, zero_add,
     not_mem_rotSub_sr, not_false_eq_true]
   refine Finset.sum_congr rfl fun i _ => ?_
-  exact ProductSpec.natCard_fixed_subtype _ _
+  exact RowSystem.natCard_fixed_subtype _ _
 
 /-- **Achiral non-polar stacks**: `k · a_F(k) = Σ_i |Fix(sr i)|`. -/
 theorem flips_achiral :

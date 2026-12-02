@@ -47,11 +47,11 @@ section F
 variable (m : ℕ)
 
 /-- The non-polar spec of period `2m + 2`. -/
-abbrev fSpec : ProductSpec :=
+abbrev fSpec : ColumnarSpec :=
   stackSpec (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) 1
 
 /-- Its group. -/
-abbrev GF : Type := (fSpec m).P × (fSpec m).K
+abbrev GF : Type := (fSpec m).G
 
 /-- Its stacks. -/
 abbrev XF : Type :=
@@ -59,29 +59,32 @@ abbrev XF : Type :=
     (2 * m + 1 + 1)
 
 /-- A reflection with index of parity `t`. -/
-def reflPar (t : ZMod 2) (g : GF m) : Prop := ∃ i, g.2 = sr i ∧ par m i = t
+def reflPar (t : ZMod 2) (g : GF m) : Prop := ∃ i, g = (sr i : DihedralGroup (2 * m + 1 + 1)) ∧ par m i = t
 
 /-- Reflections of parity `t` fixing `x`. -/
 noncomputable abbrev stabRefl (t : ZMod 2) (x : XF m) : ℕ := stabPart x (reflPar m t)
 
 lemma par_natCast (a : ℕ) : par m (a : ZMod (2 * m + 1 + 1)) = (a : ZMod 2) := map_natCast _ _
 
+/-- A symmetry of the period, as an element of the group. -/
+abbrev gel (h : DihedralGroup (2 * m + 1 + 1)) : GF m := h
+
+lemma eq_gel (g : GF m) : g = gel m g := rfl
+
 /-- `j` rotation steps, as one group element. -/
 lemma srotElt_powF (j : ℕ) :
     (srotElt (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) 1 (r 1)) ^ j =
-      (((1 : (fSpec m).P), r (j : ZMod (2 * m + 1 + 1))) : GF m) := by
+      gel m (r (j : ZMod (2 * m + 1 + 1))) := by
   induction j with
   | zero => rfl
   | succ j ih =>
     rw [pow_succ, ih]
-    show ((1 : (fSpec m).P) * 1, r (j : ZMod (2 * m + 1 + 1)) * r 1) = _
-    rw [mul_one]
-    congr 1
+    show r (j : ZMod (2 * m + 1 + 1)) * r 1 = _
     erw [r_mul_r, Nat.cast_succ]
 
 /-- The rotation by `a` fixes a stack iff its minimal period divides `a`. -/
 lemma rot_fix_iff (a : ZMod (2 * m + 1 + 1)) (x : XF m) :
-    (((1 : (fSpec m).P), r a) : GF m) • x = x ↔
+    gel m (r a) • x = x ↔
       speriod (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) 1 (r 1) x.1 ∣
         ZMod.val a := by
   rw [speriod, ← isPeriodicPt_iff_minimalPeriod_dvd, IsPeriodicPt, IsFixedPt, smul_iterate,
@@ -95,20 +98,12 @@ lemma par_val (a : ZMod (2 * m + 1 + 1)) : par m a = ((ZMod.val a : ℕ) : ZMod 
 lemma par_eq_zero_iff (a : ZMod (2 * m + 1 + 1)) : par m a = 0 ↔ Even (ZMod.val a) := by
   rw [par_val, ZMod.natCast_eq_zero_iff_even]
 
-/-- The element `(1, h)` of the group. -/
-abbrev gel (h : DihedralGroup (2 * m + 1 + 1)) : GF m := ((1 : (fSpec m).P), h)
-
-lemma eq_gel (g : GF m) : g = gel m g.2 := by
-  rcases g with ⟨p, h⟩
-  rw [Subsingleton.elim p 1]
-
 /-- Two reflections fixing a stack differ by a rotation fixing it. -/
 lemma rot_of_refl_refl {i j : ZMod (2 * m + 1 + 1)} {x : XF m}
     (hi : gel m (sr i) • x = x) (hj : gel m (sr j) • x = x) : gel m (r (j - i)) • x = x := by
   have : gel m (r (j - i)) = gel m (sr i) * gel m (sr j) := by
-    show _ = ((1 : (fSpec m).P) * 1, sr i * sr j)
-    rw [mul_one, sr_mul_sr]
-    rfl
+    show (r (j - i) : DihedralGroup (2 * m + 1 + 1)) = sr i * sr j
+    rw [sr_mul_sr]
   rw [this, mul_smul, hj, hi]
 
 /-- The period of a stack. -/
@@ -172,8 +167,8 @@ theorem refl_parity_odd (x : XF m) (ho : Odd (perF m x)) : stabRefl m 0 x = stab
       left_inv := fun g => Subtype.ext (mul_inv_cancel_right _ _)
       right_inv := fun g => Subtype.ext (inv_mul_cancel_right _ _) }
 
-lemma reflPar_sr (t : ZMod 2) (p : (fSpec m).P) (e : ZMod (2 * m + 1 + 1)) :
-    reflPar m t ((p, sr e) : GF m) ↔ par m e = t := by
+lemma reflPar_sr (t : ZMod 2) (e : ZMod (2 * m + 1 + 1)) :
+    reflPar m t (gel m (sr e)) ↔ par m e = t := by
   constructor
   · rintro ⟨i, hi, hp⟩
     have : e = i := by
@@ -183,8 +178,8 @@ lemma reflPar_sr (t : ZMod 2) (p : (fSpec m).P) (e : ZMod (2 * m + 1 + 1)) :
   · intro h
     exact ⟨e, rfl, h⟩
 
-lemma not_reflPar_r (t : ZMod 2) (p : (fSpec m).P) (a : ZMod (2 * m + 1 + 1)) :
-    ¬ reflPar m t ((p, r a) : GF m) := by
+lemma not_reflPar_r (t : ZMod 2) (a : ZMod (2 * m + 1 + 1)) :
+    ¬ reflPar m t (gel m (r a)) := by
   rintro ⟨i, hi, _⟩
   have hh : (r a : DihedralGroup (2 * m + 1 + 1)) = sr i := hi
   cases hh
@@ -192,16 +187,16 @@ lemma not_reflPar_r (t : ZMod 2) (p : (fSpec m).P) (a : ZMod (2 * m + 1 + 1)) :
 /-- **Reflections split by parity.** -/
 lemma not_mem_rotSub_iff (g : GF m) :
     g ∉ rotSub (2 * m + 1) 1 ↔ reflPar m 0 g ∨ reflPar m 1 g := by
-  rcases g with ⟨p, a | i⟩
-  · exact iff_of_false (fun h => h (mem_rotSub_r _ _ p a))
-      (by rintro (h | h) <;> exact not_reflPar_r m _ p a h)
-  · refine iff_of_true (not_mem_rotSub_sr _ _ p i) ?_
+  rcases g with a | i
+  · exact iff_of_false (fun h => h (mem_rotSub_r _ _ a))
+      (by rintro (h | h) <;> exact not_reflPar_r m _ a h)
+  · refine iff_of_true (not_mem_rotSub_sr _ _ i) ?_
     rw [reflPar_sr, reflPar_sr]
     exact z2_cases _
 
 lemma not_reflPar_both (g : GF m) : ¬ (reflPar m 0 g ∧ reflPar m 1 g) := by
-  rcases g with ⟨p, a | i⟩
-  · exact fun h => not_reflPar_r m 0 p a h.1
+  rcases g with a | i
+  · exact fun h => not_reflPar_r m 0 a h.1
   · rw [reflPar_sr, reflPar_sr]
     rintro ⟨h0, h1⟩
     rw [h0] at h1
@@ -228,21 +223,19 @@ lemma stab_out_eq (x : XF m) :
 
 /-- **Conjugation preserves the parity of a reflection.** -/
 lemma reflPar_conj (t : ZMod 2) (g h : GF m) : reflPar m t (g⁻¹ * h * g) ↔ reflPar m t h := by
-  rcases g with ⟨p, d⟩
-  rcases h with ⟨q, hh⟩
   have key1 : ∀ u w : ZMod 2, u + w + w = u := by decide
   have key2 : ∀ u w : ZMod 2, w - (u - w) = u := by decide
-  rcases d with j | l <;> rcases hh with a | i
-  · show reflPar m t (_, (r j)⁻¹ * r a * r j) ↔ _
+  rcases g with j | l <;> rcases h with a | i
+  · show reflPar m t ((r j)⁻¹ * r a * r j) ↔ _
     rw [inv_r, r_mul_r, r_mul_r]
-    exact iff_of_false (not_reflPar_r m t _ _) (not_reflPar_r m t _ _)
-  · show reflPar m t (_, (r j)⁻¹ * sr i * r j) ↔ _
+    exact iff_of_false (not_reflPar_r m t _) (not_reflPar_r m t _)
+  · show reflPar m t ((r j)⁻¹ * sr i * r j) ↔ _
     rw [inv_r, r_mul_sr, sr_mul_r, reflPar_sr, reflPar_sr, map_add, map_sub, map_neg,
       sub_neg_eq_add, key1]
-  · show reflPar m t (_, (sr l)⁻¹ * r a * sr l) ↔ _
+  · show reflPar m t ((sr l)⁻¹ * r a * sr l) ↔ _
     rw [inv_sr, sr_mul_r, sr_mul_sr]
-    exact iff_of_false (not_reflPar_r m t _ _) (not_reflPar_r m t _ _)
-  · show reflPar m t (_, (sr l)⁻¹ * sr i * sr l) ↔ _
+    exact iff_of_false (not_reflPar_r m t _) (not_reflPar_r m t _)
+  · show reflPar m t ((sr l)⁻¹ * sr i * sr l) ↔ _
     rw [inv_sr, sr_mul_sr, r_mul_sr, reflPar_sr, reflPar_sr, map_sub, map_sub, key2]
 
 /-- **The parity counts are invariant under the group.** -/
@@ -355,7 +348,6 @@ theorem class_identity (t : ZMod 2) :
 /-! ## The counts -/
 
 lemma card_GF : Nat.card (GF m) = 4 * (m + 1) := by
-  rw [Nat.card_prod, show Nat.card (fSpec m).P = 1 from Nat.card_unique, one_mul]
   show Nat.card (DihedralGroup (2 * m + 1 + 1)) = _
   rw [DihedralGroup.nat_card]
   ring
@@ -367,12 +359,13 @@ lemma sum_reflPar (t : ZMod 2) :
       ∑ i : ZMod (2 * m + 1 + 1),
         if Even (ZMod.val i) then (if t = 0 then 4 * 2 ^ m else 0)
         else (if t = 1 then 2 ^ (m + 1) else 0) := by
-  rw [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_subsingleton _ (1 : (fSpec m).P)]
+  rw [Finset.sum_filter]
   erw [sum_dihedral]
   simp only [not_reflPar_r, ↓reduceIte, Finset.sum_const_zero, zero_add, reflPar_sr]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [ProductSpec.natCard_fixed_subtype, card_fix_refl_stack (2 * m + 1) _ (MonoidHom.id _) 1
-    (1, sr i) i rfl]
+  erw [RowSystem.natCard_fixed_subtype
+    (stackRows (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) 1) (gel m (sr i)),
+    card_fix_refl_stack (2 * m + 1) _ (MonoidHom.id _) 1 (sr i) i rfl]
   have hk : Even (2 * m + 1 + 1) := ⟨m + 1, by ring⟩
   have h1 : (2 * m + 1 + 1 - 2) / 2 = m := by omega
   have h2 : (2 * m + 1 + 1) / 2 = m + 1 := by omega

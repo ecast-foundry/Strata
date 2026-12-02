@@ -1,7 +1,8 @@
 # ADR 0016: `ColumnarSpec` with one group `G` and three homomorphisms; the product case becomes `ProductSpec`
 
 ## Status
-Accepted (2026-12-01). Phases 1–3 implemented (2026-12-02).
+Accepted (2026-12-01). Phases 1–3 implemented (2026-12-02); phase 4 in
+ADR-0017; phase 5 implemented (2026-12-02).
 
 ## Context
 

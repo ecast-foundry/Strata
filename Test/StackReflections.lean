@@ -40,22 +40,26 @@ section Hagg
 variable (n : ℕ)
 
 /-- The Hägg-type spec of period `n + 1`. -/
-abbrev haggSpec : ProductSpec :=
+abbrev haggSpec : ColumnarSpec :=
   stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))
+
+/-- A symmetry of the period, as an element of the group of the spec. -/
+def toG (x : DihedralGroup (n + 1)) : (haggSpec n).G := x
 
 /-- **A reflection fixing a Hägg-type stack passes between layers**: `k` is even
 and `i` odd. A reflection through a layer would fix that layer and swap its
 choice. -/
 theorem hagg_refl_fix (i : ZMod (n + 1)) (c : (haggSpec n).Chain (n + 1))
-    (hc : (((1 : (haggSpec n).P), sr i) : (haggSpec n).P × (haggSpec n).K) • c = c) :
+    (hc : (toG n (sr i)) • c = c) :
     Even (n + 1) ∧ Odd (ZMod.val i) := by
   have h := card_fix_refl_stack n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))
-    (1, sr i) i rfl
+    (sr i) i rfl
   have hpos : 0 < Nat.card {c : (haggSpec n).Chain (n + 1) //
       c ∈ (stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))).chains (n + 1) ∧
-        (((1 : (haggSpec n).P), sr i) : (haggSpec n).P × (haggSpec n).K) • c = c} :=
+        (toG n (sr i)) • c = c} :=
     Nat.card_pos_iff.2 ⟨⟨⟨c, fun _ => trivial, hc⟩⟩, inferInstance⟩
-  rw [h, show colourFix (dihParity (n + 1) (sr i)) = 0 from rfl] at hpos
+  erw [h] at hpos
+  rw [show colourFix (dihParity (n + 1) (sr i)) = 0 from rfl] at hpos
   by_cases hk : Even (n + 1)
   · refine ⟨hk, Nat.not_even_iff_odd.1 fun hi => ?_⟩
     simp [hk, hi] at hpos
@@ -66,44 +70,41 @@ theorem hagg_refl_fix (i : ZMod (n + 1)) (c : (haggSpec n).Chain (n + 1))
 /-- `m` rotation steps, as one group element. -/
 lemma srotElt_pow (m : ℕ) :
     (srotElt n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1)) (r 1)) ^ m =
-      (((1 : (haggSpec n).P), r (m : ZMod (n + 1))) : (haggSpec n).P × (haggSpec n).K) := by
+      (toG n (r (m : ZMod (n + 1)))) := by
   induction m with
   | zero => rfl
   | succ m ih =>
     rw [pow_succ, ih]
-    show ((1 : (haggSpec n).P) * 1, r (m : ZMod (n + 1)) * r 1) = _
-    rw [mul_one]
-    congr 1
+    show r (m : ZMod (n + 1)) * r 1 = _
     erw [r_mul_r, Nat.cast_succ]
+    rfl
 
 /-- **An achiral Hägg-type stack has an even period and is fixed only by
 reflections between layers.** -/
 theorem hagg_achiral_type (c : (haggSpec n).Chain (n + 1)) (i : ZMod (n + 1))
-    (hc : (((1 : (haggSpec n).P), sr i) : (haggSpec n).P × (haggSpec n).K) • c = c) :
+    (hc : (toG n (sr i)) • c = c) :
     Even (n + 1) ∧
       Even (speriod n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1)) (r 1) c) ∧
       ∀ j : ZMod (n + 1),
-        (((1 : (haggSpec n).P), sr j) : (haggSpec n).P × (haggSpec n).K) • c = c → Odd (ZMod.val j) := by
+        (toG n (sr j)) • c = c → Odd (ZMod.val j) := by
   obtain ⟨hk, hi⟩ := hagg_refl_fix n i c hc
   refine ⟨hk, ?_, fun j hj => (hagg_refl_fix n j c hj).2⟩
   set p := speriod n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1)) (r 1) c
   -- the rotation by `p` fixes `c`
-  have hp : (((1 : (haggSpec n).P), r (p : ZMod (n + 1))) :
-      (haggSpec n).P × (haggSpec n).K) • c = c := by
+  have hp : (toG n (r (p : ZMod (n + 1)))) • c = c := by
     rw [← srotElt_pow]
     have := isPeriodicPt_minimalPeriod
       (srotElt n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1)) (r 1) • ·) c
     rwa [IsPeriodicPt, IsFixedPt, smul_iterate] at this
   -- so does the reflection `x ↦ -x - (i + p)`
-  have hip : (((1 : (haggSpec n).P), sr (i + (p : ZMod (n + 1)))) :
-      (haggSpec n).P × (haggSpec n).K) • c = c := by
-    have := congrArg ((((1 : (haggSpec n).P), sr i) : (haggSpec n).P × (haggSpec n).K) • ·) hp
+  have hip : (toG n (sr (i + (p : ZMod (n + 1))))) • c = c := by
+    have := congrArg ((toG n (sr i)) • ·) hp
     simp only [smul_smul, hc] at this
-    rwa [show (((1 : (haggSpec n).P), sr i) : (haggSpec n).P × (haggSpec n).K) *
-      (((1 : (haggSpec n).P), r (p : ZMod (n + 1))) : (haggSpec n).P × (haggSpec n).K) =
-        (((1 : (haggSpec n).P), sr (i + (p : ZMod (n + 1)))) : (haggSpec n).P × (haggSpec n).K) by
-        show ((1 : (haggSpec n).P) * 1, sr i * r (p : ZMod (n + 1))) = _
-        rw [mul_one, sr_mul_r]
+    rwa [show (toG n (sr i)) *
+      (toG n (r (p : ZMod (n + 1)))) =
+        (toG n (sr (i + (p : ZMod (n + 1))))) by
+        show sr i * r (p : ZMod (n + 1)) = _
+        rw [sr_mul_r]
         rfl] at this
   have hip' := (hagg_refl_fix n _ c hip).2
   -- parities modulo an even `k`

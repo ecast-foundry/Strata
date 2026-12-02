@@ -128,15 +128,15 @@ abbrev swapPow (a : Multiplicative (ZMod 2)) : Equiv.Perm Bool :=
 
 /-- The action on a stack, at a position: permute the positions, then swap the
 choice according to `κ`. -/
-lemma stack_smul_rows (g : (stackSpec n H ρ κ).P × (stackSpec n H ρ κ).K)
+lemma stack_smul_rows (g : (stackSpec n H ρ κ).G)
     (c : (stackSpec n H ρ κ).Chain (n + 1)) (x : Fin (n + 1)) (j : Fin (stackSpec n H ρ κ).r) :
-    (g • c).rows x j = swapPow (κ g.2) (c.rows ((dihPerm (n + 1) (ρ g.2))⁻¹ x) j) := by
-  show (stackSpec n H ρ κ).atomAct g.2 (c.rows (((stackSpec n H ρ κ).layerAct (n + 1) g.2)⁻¹ x)
-    (((stackSpec n H ρ κ).colAct g.1)⁻¹ j)) = _
-  have hl : ((stackSpec n H ρ κ).layerAct (n + 1) g.2)⁻¹ x = (dihPerm (n + 1) (ρ g.2))⁻¹ x := by
+    (g • c).rows x j = swapPow (κ g) (c.rows ((dihPerm (n + 1) (ρ g))⁻¹ x) j) := by
+  show (stackSpec n H ρ κ).atomAct g (c.rows (((stackSpec n H ρ κ).layerAct (n + 1) g)⁻¹ x)
+    (((stackSpec n H ρ κ).siteAct g)⁻¹ j)) = _
+  have hl : ((stackSpec n H ρ κ).layerAct (n + 1) g)⁻¹ x = (dihPerm (n + 1) (ρ g))⁻¹ x := by
     rw [← stack_layerAct]
     rfl
-  rw [hl, eq_site1 n H ρ κ (((stackSpec n H ρ κ).colAct g.1)⁻¹ j), eq_site1 n H ρ κ j]
+  rw [hl, eq_site1 n H ρ κ (((stackSpec n H ρ κ).siteAct g)⁻¹ j), eq_site1 n H ρ κ j]
   rfl
 
 end Words
@@ -148,11 +148,11 @@ section GaugeMap
 variable (m : ℕ) (t : ZMod 2)
 
 /-- The alternating option (`Y` for `t = 0`, `Z` for `t = 1`). -/
-abbrev altSpec : ProductSpec :=
+abbrev altSpec : ColumnarSpec :=
   stackSpec (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altKappa m t)
 
 /-- The base option (`F` for `t = 0`, `X` for `t = 1`). -/
-abbrev baseSpec : ProductSpec :=
+abbrev baseSpec : ColumnarSpec :=
   stackSpec (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (baseKappa m t)
 
 lemma swapPow_swapPow (a b : Multiplicative (ZMod 2)) (x : Bool) :
@@ -161,11 +161,11 @@ lemma swapPow_swapPow (a b : Multiplicative (ZMod 2)) (x : Bool) :
 
 /-- **Swap the choice at every odd position.** -/
 def gaugeA (c : (altSpec m t).Chain (2 * m + 1 + 1)) : (baseSpec m t).Chain (2 * m + 1 + 1) :=
-  ProductSpec.Chain.mk fun x j => swapPow (Multiplicative.ofAdd (par m x)) (c.rows x j)
+  ColumnarSpec.Chain.mk fun x j => swapPow (Multiplicative.ofAdd (par m x)) (c.rows x j)
 
 /-- The inverse relabelling (the same swaps). -/
 def gaugeB (c : (baseSpec m t).Chain (2 * m + 1 + 1)) : (altSpec m t).Chain (2 * m + 1 + 1) :=
-  ProductSpec.Chain.mk fun x j => swapPow (Multiplicative.ofAdd (par m x)) (c.rows x j)
+  ColumnarSpec.Chain.mk fun x j => swapPow (Multiplicative.ofAdd (par m x)) (c.rows x j)
 
 lemma swapPow_self (a : ZMod 2) (x : Bool) :
     swapPow (Multiplicative.ofAdd a) (swapPow (Multiplicative.ofAdd a) x) = x := by
@@ -180,24 +180,23 @@ def gaugeEquiv :
         (baseKappa m t)).chains (2 * m + 1 + 1) where
   toFun c := ⟨gaugeA m t c.1, fun _ => trivial⟩
   invFun c := ⟨gaugeB m t c.1, fun _ => trivial⟩
-  left_inv _ := Subtype.ext (ProductSpec.Chain.ext fun _ _ => swapPow_self _ _)
-  right_inv _ := Subtype.ext (ProductSpec.Chain.ext fun _ _ => swapPow_self _ _)
+  left_inv _ := Subtype.ext (ColumnarSpec.Chain.ext fun _ _ => swapPow_self _ _)
+  right_inv _ := Subtype.ext (ColumnarSpec.Chain.ext fun _ _ => swapPow_self _ _)
 
 /-- **The relabelling is equivariant**: `gauge (g • c) = g • gauge c`, for every
 symmetry `g` of the period. -/
-theorem gauge_smul (g : (altSpec m t).P × (altSpec m t).K)
+theorem gauge_smul (g : (altSpec m t).G)
     (c : (altSpec m t).Chain (2 * m + 1 + 1)) :
-    gaugeA m t (g • c) = (@id ((baseSpec m t).P × (baseSpec m t).K) g) • gaugeA m t c := by
-  refine ProductSpec.Chain.ext fun x j => ?_
+    gaugeA m t (g • c) = (@id (baseSpec m t).G g) • gaugeA m t c := by
+  refine ColumnarSpec.Chain.ext fun x j => ?_
   show swapPow _ ((g • c).rows x j) =
-    ((@id ((baseSpec m t).P × (baseSpec m t).K) g) • gaugeA m t c).rows x j
+    ((@id (baseSpec m t).G g) • gaugeA m t c).rows x j
   rw [stack_smul_rows (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altKappa m t)
     g c x j, stack_smul_rows]
   erw [swapPow_swapPow, swapPow_swapPow]
   congr 1
   refine congrArg swapPow ?_
-  rcases g with ⟨p, h⟩
-  rcases h with a | i
+  rcases g with a | i
   · show Multiplicative.ofAdd (par m x) * Multiplicative.ofAdd (par m a) =
       1 * Multiplicative.ofAdd (par m ((dihPerm _ (r a))⁻¹ x))
     erw [dihPerm_inv_r]
@@ -223,8 +222,7 @@ theorem card_orbits_alt_eq_base :
     optCount (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altKappa m t) =
       optCount (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (baseKappa m t) :=
   card_orbits_eq_of_surjective
-    (MonoidHom.id (Equiv.Perm (Fin 1) × DihedralGroup (2 * m + 1 + 1)) :
-      (altSpec m t).P × (altSpec m t).K →* (baseSpec m t).P × (baseSpec m t).K)
+    (MonoidHom.id (DihedralGroup (2 * m + 1 + 1)) : (altSpec m t).G →* (baseSpec m t).G)
     (fun g => ⟨g, rfl⟩) (gaugeEquiv m t) fun g c => Subtype.ext (gauge_smul m t g c.1)
 
 end GaugeMap
@@ -273,17 +271,13 @@ equivariant bijection would give the same number of orbits. -/
 theorem flips_not_equiv_haggs (n : ℕ) :
     ¬ ∃ E : (stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).chains (n + 1) ≃
         (stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))).chains (n + 1),
-      ∀ (g : (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).P ×
-          (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).K) c,
-        E (g • c) = (@id ((stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _)
-          (dihParity (n + 1))).P × (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _)
-          (dihParity (n + 1))).K) g) • E c := by
+      ∀ (g : (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).G) c,
+        E (g • c) = (@id (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _)
+          (dihParity (n + 1))).G g) • E c := by
   rintro ⟨E, hE⟩
   have h := card_orbits_eq_of_surjective
-    (G := (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).P ×
-      (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).K)
-    (H := (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))).P ×
-      (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))).K)
+    (G := (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).G)
+    (H := (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))).G)
     (MonoidHom.id _) (fun g => ⟨g, rfl⟩) E hE
   have := haggs_lt_flips n
   rw [flips, haggs, optCount, optCount] at this
@@ -312,7 +306,7 @@ def kap (b : Bool) (t : ZMod 2) : DihedralGroup (2 * m + 1 + 1) →* Multiplicat
   if b then altKappa m t else baseKappa m t
 
 /-- The group of period `2m + 2`, for every option. -/
-abbrev Gk : Type := Equiv.Perm (Fin 1) × DihedralGroup (2 * m + 1 + 1)
+abbrev Gk : Type := DihedralGroup (2 * m + 1 + 1)
 
 /-- The stacks of an option. -/
 abbrev Stacks (b : Bool) (t : ZMod 2) : Type :=
@@ -321,8 +315,7 @@ abbrev Stacks (b : Bool) (t : ZMod 2) : Type :=
 
 /-- The action of the common group on the stacks of an option. -/
 abbrev act (b : Bool) (t : ZMod 2) (g : Gk m) (c : Stacks m b t) : Stacks m b t :=
-  (@id ((stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b t)).P ×
-    (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b t)).K) g) • c
+  (@id (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b t)).G g) • c
 
 /-- Two options are **isomorphic** if an equivariant bijection relates them. -/
 def OptIso (b : Bool) (t : ZMod 2) (b' : Bool) (t' : ZMod 2) : Prop :=
@@ -351,10 +344,8 @@ lemma card_orbits_eq_of_optIso {b t b' t'} (h : OptIso m b t b' t') :
       optCount (2 * m + 1) _ (MonoidHom.id _) (kap m b' t') := by
   obtain ⟨E, hE⟩ := h
   exact card_orbits_eq_of_surjective
-    (G := (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b t)).P ×
-      (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b t)).K)
-    (H := (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b' t')).P ×
-      (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b' t')).K)
+    (G := (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b t)).G)
+    (H := (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b' t')).G)
     (MonoidHom.id _) (fun g => ⟨g, rfl⟩) E hE
 
 /-- The number of orbits of each option: `F(k)` for `t = 0`, `X(k)` for `t = 1`. -/

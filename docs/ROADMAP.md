@@ -315,8 +315,11 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       The open question answered: not every equality of counts is a
       twist (`JAM/NoTwist.lean`, `no_twist_BPL_BU`: every automorphism of
       `S₃ × ℤ/2` fixes the central `v`). Guarded.
-- [ ] Phase 5 (optional): periodic stacks on `ColumnarSpec`, without the
-      trivial site group.
+- [x] Phase 5: periodic stacks on `ColumnarSpec`, without the trivial
+      site group: `stackSpec n H ρ κ` has `G := H`, `siteAct := 1`
+      (`Test/Stack*.lean`); all statements unchanged except that group
+      elements are `h` instead of `(1, h)`. The necklaces of
+      `Test/Necklaces*.lean` (`periodicSpec`) still use `ProductSpec`.
 
 ### J. Other geometries (started 2026-11-30)
 

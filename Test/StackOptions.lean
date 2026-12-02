@@ -139,21 +139,18 @@ variable (n : ℕ) (H : Type) [Group H] (ρ : H →* DihedralGroup (n + 1))
 /-- **Periodic binary stacks of period `n + 1`**: one site, alphabet `Bool`,
 layer group `H`, acting on the positions through `ρ` and on the two choices
 through `κ` (`κ h = v` swaps them). -/
-def stackSpec : ProductSpec where
+def stackSpec : ColumnarSpec where
   A := Bool
   r := 1
-  P := Equiv.Perm (Fin 1)
-  K := H
-  colAct := MonoidHom.id _
+  G := H
+  siteAct := 1
   atomAct := (involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true)).comp κ
   layerAct k' := (layerDih n k').comp ρ
 
 instance : Fintype (stackSpec n H ρ κ).A := inferInstanceAs (Fintype Bool)
 instance : DecidableEq (stackSpec n H ρ κ).A := inferInstanceAs (DecidableEq Bool)
-instance : Fintype (stackSpec n H ρ κ).P := inferInstanceAs (Fintype (Equiv.Perm (Fin 1)))
-instance : DecidableEq (stackSpec n H ρ κ).P := inferInstanceAs (DecidableEq (Equiv.Perm (Fin 1)))
-instance : Subsingleton (stackSpec n H ρ κ).P := inferInstanceAs (Subsingleton (Equiv.Perm (Fin 1)))
-instance [Fintype H] : Fintype (stackSpec n H ρ κ).K := inferInstanceAs (Fintype H)
+instance [Fintype H] : Fintype (stackSpec n H ρ κ).G := inferInstanceAs (Fintype H)
+instance [DecidableEq H] : DecidableEq (stackSpec n H ρ κ).G := inferInstanceAs (DecidableEq H)
 
 /-- Every row is valid. -/
 abbrev stackRows : RowSystem (stackSpec n H ρ κ) := ⊤
@@ -164,23 +161,23 @@ def site1 : Fin (stackSpec n H ρ κ).r := ⟨0, show 0 < 1 from Nat.one_pos⟩
 lemma eq_site1 (j : Fin (stackSpec n H ρ κ).r) : j = site1 n H ρ κ :=
   Fin.ext (by have := j.isLt; change j.val < 1 at this; change j.val = 0; omega)
 
-lemma stack_layerAct (t : (stackSpec n H ρ κ).K) :
+lemma stack_layerAct (t : (stackSpec n H ρ κ).G) :
     ((stackSpec n H ρ κ).layerAct (n + 1) t : Equiv.Perm (ZMod (n + 1))) = dihPerm (n + 1) (ρ t) := by
   ext y
   simp [stackSpec, layerDih, dihAct]
   rfl
 
 /-- **Fixed rows**: both rows if `κ` does not swap, none otherwise. -/
-lemma card_fixedRows_stack (g : (stackSpec n H ρ κ).P × (stackSpec n H ρ κ).K) :
-    Nat.card {w : stackRows n H ρ κ // g • w = w} = colourFix (κ g.2) := by
+lemma card_fixedRows_stack (g : (stackSpec n H ρ κ).G) :
+    Nat.card {w : stackRows n H ρ κ // g • w = w} = colourFix (κ g) := by
   have h2 : ∀ x : (stackSpec n H ρ κ).Row, (g • x) (site1 n H ρ κ) =
-      involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) (κ g.2)
+      involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) (κ g)
         (x (site1 n H ρ κ)) := fun x => by
-    rw [ProductSpec.row_smul_apply,
-      eq_site1 n H ρ κ (((stackSpec n H ρ κ).colAct g.1)⁻¹ (site1 n H ρ κ))]
+    rw [ColumnarSpec.row_smul_apply,
+      eq_site1 n H ρ κ (((stackSpec n H ρ κ).siteAct g)⁻¹ (site1 n H ρ κ))]
     rfl
   have e : {w : stackRows n H ρ κ // g • w = w} ≃
-      {b : Bool // involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) (κ g.2) b
+      {b : Bool // involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) (κ g) b
         = b} :=
     { toFun := fun w => ⟨w.1.1 (site1 n H ρ κ), by
         have := congrArg (fun x : stackRows n H ρ κ => x.1 (site1 n H ρ κ)) w.2
@@ -197,42 +194,42 @@ lemma card_fixedRows_stack (g : (stackSpec n H ρ κ).P × (stackSpec n H ρ κ)
         rw [eq_site1 n H ρ κ j]
       right_inv := fun _ => rfl }
   rw [Nat.card_congr e]
-  rcases Z2.eq_one_or_eq_v (κ g.2) with h | h
+  rcases Z2.eq_one_or_eq_v (κ g) with h | h
   · rw [h, involutionHom_one, show colourFix 1 = 2 from rfl, Nat.card_eq_fintype_card]
     decide
   · rw [h, involutionHom_v, show colourFix Z2.v = 0 from rfl, Nat.card_eq_fintype_card]
     decide
 
 /-- **Fixed stacks of a rotation by `a`.** -/
-lemma card_fix_rot_stack (g : (stackSpec n H ρ κ).P × (stackSpec n H ρ κ).K) (a : ZMod (n + 1))
-    (hg : ρ g.2 = r a) :
+lemma card_fix_rot_stack (g : (stackSpec n H ρ κ).G) (a : ZMod (n + 1))
+    (hg : ρ g = r a) :
     Nat.card {c : (stackSpec n H ρ κ).Chain (n + 1) //
         c ∈ (stackRows n H ρ κ).chains (n + 1) ∧ g • c = c} =
-      colourFix (κ g.2 ^ addOrderOf a) ^ ((n + 1) / addOrderOf a) := by
-  have hτ : (stackSpec n H ρ κ).layerAct (n + 1) g.2 = Equiv.addRight a := by
+      colourFix (κ g ^ addOrderOf a) ^ ((n + 1) / addOrderOf a) := by
+  have hτ : (stackSpec n H ρ κ).layerAct (n + 1) g = Equiv.addRight a := by
     rw [stack_layerAct, hg]
     rfl
-  rw [ProductSpec.card_fixed_chains_eq_semiconj _ g, hτ]
+  rw [RowSystem.card_fixed_chains_eq_semiconj _ g, hτ]
   refine (card_semiconj_rot (fun w : stackRows n H ρ κ => g • w) n a).trans ?_
   simp only [smul_iterate]
-  rw [card_fixedRows_stack, Prod.pow_snd, show κ (g.2 ^ addOrderOf a) = κ g.2 ^ addOrderOf a from
-    map_pow κ g.2 _]
+  rw [card_fixedRows_stack]
+  exact congrArg (fun x => colourFix x ^ ((n + 1) / addOrderOf a)) (map_pow κ g _)
 
 /-- **Fixed stacks of a reflection `x ↦ -x - i`.** -/
-lemma card_fix_refl_stack (g : (stackSpec n H ρ κ).P × (stackSpec n H ρ κ).K) (i : ZMod (n + 1))
-    (hg : ρ g.2 = sr i) :
+lemma card_fix_refl_stack (g : (stackSpec n H ρ κ).G) (i : ZMod (n + 1))
+    (hg : ρ g = sr i) :
     Nat.card {c : (stackSpec n H ρ κ).Chain (n + 1) //
         c ∈ (stackRows n H ρ κ).chains (n + 1) ∧ g • c = c} =
-      if Even (n + 1) ∧ Even (ZMod.val i) then colourFix (κ g.2) ^ 2 * 2 ^ ((n + 1 - 2) / 2)
-      else 2 ^ ((n + 1) / 2) * colourFix (κ g.2) ^ ((n + 1) % 2) := by
-  have hτ : (stackSpec n H ρ κ).layerAct (n + 1) g.2 = refl (n + 1) i := by
+      if Even (n + 1) ∧ Even (ZMod.val i) then colourFix (κ g) ^ 2 * 2 ^ ((n + 1 - 2) / 2)
+      else 2 ^ ((n + 1) / 2) * colourFix (κ g) ^ ((n + 1) % 2) := by
+  have hτ : (stackSpec n H ρ κ).layerAct (n + 1) g = refl (n + 1) i := by
     rw [stack_layerAct, hg]
   have hf2 : Nat.card {w : stackRows n H ρ κ // g • g • w = w} = 2 := by
     have h := card_fixedRows_stack n H ρ κ (g * g)
     simp only [mul_smul] at h
-    rw [h, Prod.snd_mul, show κ (g.2 * g.2) = κ g.2 * κ g.2 from map_mul κ _ _]
-    rcases Z2.eq_one_or_eq_v (κ g.2) with h' | h' <;> rw [h'] <;> decide
-  rw [ProductSpec.card_fixed_chains_eq_semiconj _ g, hτ]
+    rw [h, show κ (g * g) = κ g * κ g from map_mul κ _ _]
+    rcases Z2.eq_one_or_eq_v (κ g) with h' | h' <;> rw [h'] <;> decide
+  rw [RowSystem.card_fixed_chains_eq_semiconj _ g, hτ]
   refine (card_semiconj_refl (fun w : stackRows n H ρ κ => g • w) n i).trans ?_
   rw [card_fixedRows_stack, hf2]
 
@@ -243,21 +240,14 @@ end Spec
 /-- The number of orbits of an option. -/
 noncomputable abbrev optCount (n : ℕ) (H : Type) [Group H] (ρ : H →* DihedralGroup (n + 1))
     (κ : H →* Multiplicative (ZMod 2)) : ℕ :=
-  Nat.card (Quotient (orbitRel ((stackSpec n H ρ κ).P × (stackSpec n H ρ κ).K)
-    ((stackRows n H ρ κ).chains (n + 1))))
+  Nat.card (Quotient (orbitRel (stackSpec n H ρ κ).G ((stackRows n H ρ κ).chains (n + 1))))
 
 lemma burnside_stack (n : ℕ) (H : Type) [Group H] [Fintype H] (ρ : H →* DihedralGroup (n + 1))
     (κ : H →* Multiplicative (ZMod 2)) :
     optCount n H ρ κ * Nat.card H =
       ∑ h : H, Nat.card {c : (stackSpec n H ρ κ).Chain (n + 1) //
-        c ∈ (stackRows n H ρ κ).chains (n + 1) ∧
-          (((1 : (stackSpec n H ρ κ).P), h) : (stackSpec n H ρ κ).P × (stackSpec n H ρ κ).K) • c = c} := by
-  have hG : Nat.card ((stackSpec n H ρ κ).P × (stackSpec n H ρ κ).K) = Nat.card H := by
-    rw [Nat.card_prod, show Nat.card (stackSpec n H ρ κ).P = 1 from Nat.card_unique, one_mul]
-    rfl
-  rw [← hG, ProductSpec.burnside_fixed, Fintype.sum_prod_type,
-    Fintype.sum_subsingleton _ (1 : (stackSpec n H ρ κ).P)]
-  rfl
+        c ∈ (stackRows n H ρ κ).chains (n + 1) ∧ (show (stackSpec n H ρ κ).G from h) • c = c} :=
+  RowSystem.burnside_fixed _
 
 /-- Sum over `ℤ/(2m+2)` of a function of the parity. -/
 lemma sum_parity (m A B : ℕ) :
@@ -289,9 +279,9 @@ theorem rots_closed (n : ℕ) :
   rw [Nat.card_eq_fintype_card, Fintype.card_multiplicative, ZMod.card] at h
   rw [rots, h]
   refine (Finset.sum_congr rfl fun a _ =>
-    card_fix_rot_stack n _ (rotHom (n + 1)) 1 (1, a) (Multiplicative.toAdd a) rfl).trans ?_
+    card_fix_rot_stack n _ (rotHom (n + 1)) 1 a (Multiplicative.toAdd a) rfl).trans ?_
   rw [← sum_addOrderOf (n + 1) (fun d => 2 ^ ((n + 1) / d))]
-  exact Fintype.sum_equiv Multiplicative.toAdd _ _ fun a => by simp [colourFix]
+  exact Fintype.sum_equiv Multiplicative.toAdd _ _ fun a => by simp [colourFix, MonoidHom.one_apply]
 
 /-! ## `R + F` and `R + FC` -/
 
@@ -314,11 +304,10 @@ lemma rot_part (n : ℕ) (κ : DihedralGroup (n + 1) →* Multiplicative (ZMod 2
     (hκ : ∀ a, κ (r a) = 1) :
     ∑ a : ZMod (n + 1), Nat.card {c : (stackSpec n _ (MonoidHom.id _) κ).Chain (n + 1) //
         c ∈ (stackRows n _ (MonoidHom.id _) κ).chains (n + 1) ∧
-          (((1 : (stackSpec n _ (MonoidHom.id _) κ).P), r a) :
-            (stackSpec n _ (MonoidHom.id _) κ).P × (stackSpec n _ (MonoidHom.id _) κ).K) • c = c} =
+          (show (stackSpec n _ (MonoidHom.id _) κ).G from r a) • c = c} =
       ∑ d ∈ (n + 1).divisors, Nat.totient d * 2 ^ ((n + 1) / d) := by
   rw [Finset.sum_congr rfl fun a _ =>
-    card_fix_rot_stack n _ (MonoidHom.id _) κ (1, r a) a rfl]
+    card_fix_rot_stack n _ (MonoidHom.id _) κ (r a) a rfl]
   simp only [hκ, one_pow]
   exact sum_addOrderOf (n + 1) (fun d => 2 ^ ((n + 1) / d))
 
@@ -326,13 +315,11 @@ lemma rot_part (n : ℕ) (κ : DihedralGroup (n + 1) →* Multiplicative (ZMod 2
 lemma flips_refl_sum (n : ℕ) :
     ∑ i : ZMod (n + 1), Nat.card {c : (stackSpec n _ (MonoidHom.id _) 1).Chain (n + 1) //
         c ∈ (stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).chains (n + 1) ∧
-          (((1 : (stackSpec n _ (MonoidHom.id _) 1).P), sr i) :
-            (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).P ×
-              (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).K) • c = c} =
+          (show (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).G from sr i) • c = c} =
       if Even (n + 1) then (n + 1) / 2 * (2 ^ ((n + 1) / 2 + 1) + 2 ^ ((n + 1) / 2))
       else (n + 1) * 2 ^ ((n + 1) / 2 + 1) := by
   rw [Finset.sum_congr rfl fun i _ =>
-    card_fix_refl_stack n _ (MonoidHom.id _) 1 (1, sr i) i rfl]
+    card_fix_refl_stack n _ (MonoidHom.id _) 1 (sr i) i rfl]
   simp only [MonoidHom.one_apply, show colourFix 1 = 2 from rfl]
   rcases Nat.even_or_odd (n + 1) with he | ho
   · obtain ⟨m, rfl⟩ : ∃ m, n = 2 * m + 1 := ⟨(n - 1) / 2, by obtain ⟨t, ht⟩ := he; omega⟩
@@ -353,12 +340,11 @@ lemma haggs_refl_sum (n : ℕ) :
         (n + 1) //
         c ∈ (stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))).chains
           (n + 1) ∧
-          (((1 : (stackSpec n _ (MonoidHom.id _) (dihParity (n + 1))).P), sr i) :
-            (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))).P ×
-              (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))).K) • c = c} =
+          (show (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))).G from
+            sr i) • c = c} =
       if Even (n + 1) then (n + 1) / 2 * 2 ^ ((n + 1) / 2) else 0 := by
   rw [Finset.sum_congr rfl fun i _ =>
-    card_fix_refl_stack n _ (MonoidHom.id _) (dihParity (n + 1)) (1, sr i) i rfl]
+    card_fix_refl_stack n _ (MonoidHom.id _) (dihParity (n + 1)) (sr i) i rfl]
   simp only [show dihParity (n + 1) (sr _) = Z2.v from rfl,
     show colourFix Z2.v = 0 from rfl]
   rcases Nat.even_or_odd (n + 1) with he | ho
