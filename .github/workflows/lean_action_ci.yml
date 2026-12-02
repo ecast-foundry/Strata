@@ -34,4 +34,9 @@ jobs:
           sudo swapon /mnt/swapfile
           free -h
           df -h / /mnt
+      # API documentation only: `docs/` holds the ADRs (Markdown, not a Jekyll
+      # site), so publish from `site/`, whose index redirects to the API docs.
       - uses: leanprover-community/docgen-action@v1
+        with:
+          build-page: false
+          homepage: site
