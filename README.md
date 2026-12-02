@@ -168,6 +168,9 @@ Test/
   StackOptions.lean      the other periodic options: rotations only (A000031), turning over
                          (A000029), Hagg type (turning over swaps the choices); closed forms;
                          Hagg = necklaces with interchangeable choices for odd k
+  StackIsomorphisms.lean the four D_k options (F, Hagg, and their alternating versions): for even
+                         k a gauge relabelling gives F ~ alternating, Hagg ~ alternating Hagg;
+                         F and Hagg are never isomorphic
 ```
 
 The 6 conjugacy classes of **elements** are the input of Burnside's lemma

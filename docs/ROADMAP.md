@@ -348,8 +348,17 @@ equivalence; BPL/BU; table of marks).
       `k`; `haggs_eq_necklaces_of_odd`: for odd `k` the Hägg type has as
       many stacks as `R + C`; it fails for even `k ≥ 6`. Generic lemmas
       `card_semiconj_rot`, `card_semiconj_refl`.
-- [ ] Periodic stacks, level 4, rest: isomorphism between options as
-      `G`-sets (tables of marks of `D_k`), orbit types; the closure
+- [x] Periodic stacks, level 4, isomorphisms (2026-12-01):
+      `Test/StackIsomorphisms.lean`. With group `D_k` an option is a
+      homomorphism `κ : D_k →* ℤ/2` (four for even `k`: `F`, `X` and the
+      alternating `Y`, `Z`, where one rotation step swaps the choices).
+      For even `k` swapping the choice at the odd positions is an
+      equivariant bijection (`gauge_smul`): `Y ≅ F`, `Z ≅ X`
+      (`card_orbits_alt_eq_base`, `alt_zero_eq_flips`, `alt_one_eq_haggs`).
+      `F` and `X` are never isomorphic (`haggs_lt_flips`,
+      `flips_not_equiv_haggs`). Numerically (marks of all subgroups of
+      `D_k`, `k ≤ 12`) these are the only isomorphisms.
+- [ ] Periodic stacks: orbit types (USCI-CF) of the options; the closure
       condition of close packings (`#+ − #−` divisible by 3) is a global
       constraint outside the columnar model.
 
