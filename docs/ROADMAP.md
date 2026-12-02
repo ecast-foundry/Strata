@@ -358,7 +358,15 @@ equivalence; BPL/BU; table of marks).
       `F` and `X` are never isomorphic (`haggs_lt_flips`,
       `flips_not_equiv_haggs`). Numerically (marks of all subgroups of
       `D_k`, `k ≤ 12`) these are the only isomorphisms.
-- [ ] Periodic stacks: orbit types (USCI-CF) of the options; the closure
+- [x] Periodic stacks, chiral/achiral split (2026-12-01):
+      `Test/StackChirality.lean`, the framework's sign-twisted Burnside for
+      the rotations (index 2 in `D_k`). `k · a_F(k) = Σ_i |Fix(sr i)|`,
+      `k · a_X(k) = [k even] (k/2) 2^(k/2)`; for odd `k` every Hägg-type stack
+      is chiral (`haggs_achiral_odd`, `haggs_chiral_odd`), the periodic
+      analogue of BBU with odd `n`.
+- [ ] Periodic stacks: the full orbit types (one multiplicity per subgroup
+      class of `D_k`, for every `k`); that `F ≅ Y`, `X ≅ Z` are the only
+      isomorphisms among the four `D_k` options, for every `k`; the closure
       condition of close packings (`#+ − #−` divisible by 3) is a global
       constraint outside the columnar model.
 

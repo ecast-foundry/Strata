@@ -14,7 +14,7 @@ three options:
 |---|---|---|
 | `R` | `ℤ/k` | polar, choices distinguishable |
 | `R + F` | `D_k` | non-polar |
-| `R + FC` | `D_k`, turning over swaps the choices | Hägg type |
+| `R + FC` | `D_k`, turning over swaps the choices | Hägg type (OEIS A053656) |
 
 The last one is the stacking of close packings in Hägg's `±` notation:
 reading the stack upside down reverses the order **and** exchanges `+` and
@@ -33,7 +33,9 @@ positions through `ρ : H →* D_k` and on the two choices through
 - **`rots_closed`**: `k · R(k) = Σ_{d ∣ k} φ(d) 2^(k/d)` (OEIS A000031).
 - **`flips_closed`**: `2k · F(k) = Σ_{d ∣ k} φ(d) 2^(k/d) + k · 2^((k+1)/2)` for
   odd `k`, `… + (k/2)(2^(k/2+1) + 2^(k/2))` for even `k` (OEIS A000029).
-- **`haggs_closed`**: `2k · X(k) = Σ_{d ∣ k} φ(d) 2^(k/d) + [k even] (k/2) 2^(k/2)`.
+- **`haggs_closed`**: `2k · X(k) = Σ_{d ∣ k} φ(d) 2^(k/d) + [k even] (k/2) 2^(k/2)`
+  (OEIS A053656: bracelets whose beads switch colour when turned over;
+  equivalently `X(k) = R(k)/2 + [k even] 2^(k/2 - 2)`).
 - **`haggs_eq_necklaces_of_odd`**: for odd `k`, Hägg-type stacks are as
   many as stacks up to rotation and exchange of the two choices
   (`X(k) = N(k)`).
@@ -320,17 +322,15 @@ lemma rot_part (n : ℕ) (κ : DihedralGroup (n + 1) →* Multiplicative (ZMod 2
   simp only [hκ, one_pow]
   exact sum_addOrderOf (n + 1) (fun d => 2 ^ ((n + 1) / d))
 
-/-- **`2k · F(k) = Σ_{d ∣ k} φ(d) 2^(k/d) + k · 2^(k/2 + 1)` (odd `k`) or
-`… + (k/2)(2^(k/2+1) + 2^(k/2))` (even `k`).** -/
-theorem flips_closed (n : ℕ) :
-    flips n * (2 * (n + 1)) =
-      (∑ d ∈ (n + 1).divisors, Nat.totient d * 2 ^ ((n + 1) / d)) +
-        if Even (n + 1) then (n + 1) / 2 * (2 ^ ((n + 1) / 2 + 1) + 2 ^ ((n + 1) / 2))
-        else (n + 1) * 2 ^ ((n + 1) / 2 + 1) := by
-  have h := burnside_stack n (DihedralGroup (n + 1)) (MonoidHom.id _) 1
-  rw [Nat.card_eq_fintype_card, DihedralGroup.card] at h
-  rw [flips, h, sum_dihedral, rot_part n 1 fun _ => rfl]
-  congr 1
+/-- The reflections of `R + F`: `Σ_i |Fix(sr i)|`. -/
+lemma flips_refl_sum (n : ℕ) :
+    ∑ i : ZMod (n + 1), Nat.card {c : (stackSpec n _ (MonoidHom.id _) 1).Chain (n + 1) //
+        c ∈ (stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).chains (n + 1) ∧
+          (((1 : (stackSpec n _ (MonoidHom.id _) 1).P), sr i) :
+            (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).P ×
+              (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) 1).K) • c = c} =
+      if Even (n + 1) then (n + 1) / 2 * (2 ^ ((n + 1) / 2 + 1) + 2 ^ ((n + 1) / 2))
+      else (n + 1) * 2 ^ ((n + 1) / 2 + 1) := by
   rw [Finset.sum_congr rfl fun i _ =>
     card_fix_refl_stack n _ (MonoidHom.id _) 1 (1, sr i) i rfl]
   simp only [MonoidHom.one_apply, show colourFix 1 = 2 from rfl]
@@ -346,16 +346,17 @@ theorem flips_closed (n : ℕ) :
     rw [show (n + 1) % 2 = 1 by obtain ⟨t, ht⟩ := ho; omega]
     ring
 
-/-- **`2k · X(k) = Σ_{d ∣ k} φ(d) 2^(k/d) + [k even] (k/2) 2^(k/2)`.** Only the
-reflections through no position (odd `i`, even `k`) fix Hägg-type stacks. -/
-theorem haggs_closed (n : ℕ) :
-    haggs n * (2 * (n + 1)) =
-      (∑ d ∈ (n + 1).divisors, Nat.totient d * 2 ^ ((n + 1) / d)) +
-        if Even (n + 1) then (n + 1) / 2 * 2 ^ ((n + 1) / 2) else 0 := by
-  have h := burnside_stack n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))
-  rw [Nat.card_eq_fintype_card, DihedralGroup.card] at h
-  rw [haggs, h, sum_dihedral, rot_part n (dihParity (n + 1)) fun _ => rfl]
-  congr 1
+/-- The reflections of `R + FC`: only those through no position (odd `i`,
+even `k`) fix anything. -/
+lemma haggs_refl_sum (n : ℕ) :
+    ∑ i : ZMod (n + 1), Nat.card {c : (stackSpec n _ (MonoidHom.id _) (dihParity (n + 1))).Chain
+        (n + 1) //
+        c ∈ (stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))).chains
+          (n + 1) ∧
+          (((1 : (stackSpec n _ (MonoidHom.id _) (dihParity (n + 1))).P), sr i) :
+            (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))).P ×
+              (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))).K) • c = c} =
+      if Even (n + 1) then (n + 1) / 2 * 2 ^ ((n + 1) / 2) else 0 := by
   rw [Finset.sum_congr rfl fun i _ =>
     card_fix_refl_stack n _ (MonoidHom.id _) (dihParity (n + 1)) (1, sr i) i rfl]
   simp only [show dihParity (n + 1) (sr _) = Z2.v from rfl,
@@ -371,6 +372,27 @@ theorem haggs_closed (n : ℕ) :
       smul_eq_mul]
     rw [show (n + 1) % 2 = 1 by obtain ⟨t, ht⟩ := ho; omega]
     ring
+
+/-- **`2k · F(k) = Σ_{d ∣ k} φ(d) 2^(k/d) + k · 2^(k/2 + 1)` (odd `k`) or
+`… + (k/2)(2^(k/2+1) + 2^(k/2))` (even `k`).** -/
+theorem flips_closed (n : ℕ) :
+    flips n * (2 * (n + 1)) =
+      (∑ d ∈ (n + 1).divisors, Nat.totient d * 2 ^ ((n + 1) / d)) +
+        if Even (n + 1) then (n + 1) / 2 * (2 ^ ((n + 1) / 2 + 1) + 2 ^ ((n + 1) / 2))
+        else (n + 1) * 2 ^ ((n + 1) / 2 + 1) := by
+  have h := burnside_stack n (DihedralGroup (n + 1)) (MonoidHom.id _) 1
+  rw [Nat.card_eq_fintype_card, DihedralGroup.card] at h
+  rw [flips, h, sum_dihedral, rot_part n 1 fun _ => rfl, flips_refl_sum]
+
+/-- **`2k · X(k) = Σ_{d ∣ k} φ(d) 2^(k/d) + [k even] (k/2) 2^(k/2)`.** Only the
+reflections through no position (odd `i`, even `k`) fix Hägg-type stacks. -/
+theorem haggs_closed (n : ℕ) :
+    haggs n * (2 * (n + 1)) =
+      (∑ d ∈ (n + 1).divisors, Nat.totient d * 2 ^ ((n + 1) / d)) +
+        if Even (n + 1) then (n + 1) / 2 * 2 ^ ((n + 1) / 2) else 0 := by
+  have h := burnside_stack n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))
+  rw [Nat.card_eq_fintype_card, DihedralGroup.card] at h
+  rw [haggs, h, sum_dihedral, rot_part n (dihParity (n + 1)) fun _ => rfl, haggs_refl_sum]
 
 /-- **For odd `k`, Hägg-type stacks are as many as stacks up to rotation and
 exchange of the two choices**: `X(k) = N(k)`. Every divisor of an odd `k`

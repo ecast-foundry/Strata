@@ -166,11 +166,13 @@ Test/
   NecklacePrimitive.lean primitive stacks: N(k) = sum over d | k of primitive counts, Moebius,
                          Salzmann et al.'s Table 1 (OEIS A000046, A000048) for k <= 15
   StackOptions.lean      the other periodic options: rotations only (A000031), turning over
-                         (A000029), Hagg type (turning over swaps the choices); closed forms;
+                         (A000029), Hagg type (turning over swaps the choices, A053656); closed forms;
                          Hagg = necklaces with interchangeable choices for odd k
   StackIsomorphisms.lean the four D_k options (F, Hagg, and their alternating versions): for even
                          k a gauge relabelling gives F ~ alternating, Hagg ~ alternating Hagg;
                          F and Hagg are never isomorphic
+  StackChirality.lean    chiral/achiral split of F and Hagg for every k; for odd k every
+                         Hagg-type stack is chiral
 ```
 
 The 6 conjugacy classes of **elements** are the input of Burnside's lemma
