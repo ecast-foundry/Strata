@@ -266,8 +266,22 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       Product and Column Theorems, flip specs, the row-triple marks
       (`rowTripleOf`, which reads "keeps the layers" off the `K` factor)
       and the token multisets of fully symmetric specs.
-- [ ] Phase 3: Product and Column Theorems for a subgroup `N ≤ G`; flip
-      specs with `ε : G →* ℤ/2`.
+- [x] Phase 3: the Product Theorem for a subgroup (`κ_sub`: if
+      `G = N · T`, `κ a = min_{t ∈ T} κ_N (t • a)`, `Framework/Product.lean`);
+      the Column Theorem for one group (`ColumnarSpec.equiv_iff_cols`: a
+      site subgroup `N`, fixing layers and atoms, with image all of `S_r`,
+      and `G = N · T`), from which the product Column Theorem is now
+      derived (`N = P × 1`, `T = 1 × K`); flip specs of one group
+      (`ColumnarSpec.IsFlip ε`: layers reversed along `ε : G →* ℤ/2`, any
+      action on sites and atoms) with fixed chains, Burnside, profiles and
+      `orbitFix` (`Framework/Flip.lean`); `FlipSpec` is the case `ε = snd`
+      and its `card_fixed_flip`, `fixRows_eq_orbitFix` are corollaries.
+      Guarded in `Audit/Axioms.lean`.
+- [ ] Left on `FlipSpec`/`ProductSpec` until a one-group instance needs
+      them: the obstructions and the free-row dichotomy
+      (`Alphabets/FlipMarks.lean`), the marks from row triples
+      (`rowTripleOf`, `mark_chains_eq_chainMarkOf`), and the token
+      multisets of fully symmetric specs (`Alphabets/RowOrbits.lean`).
 - [ ] Phase 4: the FeSe instance.
 - [ ] Phase 5 (optional): periodic stacks on `ColumnarSpec`, without the
       trivial site group.

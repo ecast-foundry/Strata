@@ -536,4 +536,30 @@ open Strata.Instances.JAM
 #guard_msgs (whitespace := lax) in
 #print axioms Strata.Instances.JAM.numOrbits_values
 
+/-! ## One group `G` (ADR-0016): the general Product, Column and flip results -/
+
+/-- info: 'Strata.Framework.κ_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.κ_sub
+
+/-- info: 'Strata.Framework.ColumnarSpec.equiv_iff_cols' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.ColumnarSpec.equiv_iff_cols
+
+/-- info: 'Strata.Framework.ColumnarSpec.burnside_flip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.ColumnarSpec.burnside_flip
+
+/-- info: 'Strata.Framework.ColumnarSpec.burnside_profile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.ColumnarSpec.burnside_profile
+
+/-- info: 'Strata.Framework.ColumnarSpec.κ_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.ColumnarSpec.κ_eq_iff
+
+/-- info: 'Strata.Alphabets.synEquiv_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Alphabets.synEquiv_smul
+
 end Strata.Audit

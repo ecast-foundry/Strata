@@ -55,6 +55,110 @@ def flipLayers (k : ℕ) : Multiplicative (ZMod 2) →* Equiv.Perm (Fin k) :=
 
 lemma flipLayers_v {k : ℕ} : flipLayers k Z2.v = Fin.revPerm := by simp [flipLayers]
 
+/-! ## Flip specs with one group
+
+A columnar spec is a **flip spec through `ε : G →* ℤ/2`** if `g` keeps the
+layers when `ε g = 1` and reverses them otherwise. Nothing is assumed on
+how `g` acts on the sites and the atoms: the operation that turns a layer
+over may permute the sites (FeSe/PbO-type layers, ADR-0016). The counting
+results below hold for every such spec; `FlipSpec` is the product case
+`G = P × ℤ/2`, `ε = snd`. -/
+
+namespace ColumnarSpec
+
+/-- `S` is a flip spec through `ε`: its layer action is the reversal of
+the stack, pulled back along `ε`. -/
+def IsFlip (S : ColumnarSpec) (ε : S.G →* Multiplicative (ZMod 2)) : Prop :=
+  ∀ k, S.layerAct k = (flipLayers k).comp ε
+
+variable {S : ColumnarSpec} {ε : S.G →* Multiplicative (ZMod 2)}
+
+lemma IsFlip.layerAct_of_eq_one (hε : S.IsFlip ε) {k : ℕ} {g : S.G} (h : ε g = 1) :
+    S.layerAct k g = 1 := by
+  rw [hε k, MonoidHom.comp_apply, h, map_one]
+
+lemma IsFlip.layerAct_of_ne_one (hε : S.IsFlip ε) {k : ℕ} {g : S.G} (h : ε g ≠ 1) :
+    S.layerAct k g = Fin.revPerm := by
+  rw [hε k, MonoidHom.comp_apply, (Z2.eq_one_or_eq_v (ε g)).resolve_left h, flipLayers_v]
+
+variable (ε) [Fintype S.A] [DecidableEq S.A] (R : RowSystem S) [DecidablePred (· ∈ R)]
+
+/-- The number of valid rows fixed by `g`. -/
+def fixRows (g : S.G) : ℕ :=
+  (Finset.univ.filter fun w : S.Row => w ∈ R ∧ g • w = w).card
+
+lemma natCard_fixRows (g : S.G) : Nat.card {w : R // g • w = w} = fixRows R g := by
+  rw [fixRows, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
+  exact Nat.card_congr
+    { toFun := fun w => ⟨w.1.1, w.1.2, congrArg Subtype.val w.2⟩
+      invFun := fun w => ⟨⟨w.1, w.2.1⟩, Subtype.ext w.2.2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+
+/-- `|Fix(g)|` on valid `n`-layer chains: `aⁿ` if `g` keeps the layers,
+`b^(n/2) · a^(n%2)` if it reverses them (`a`, `b` = rows fixed by `g`,
+`g²`). -/
+def fixCount (n : ℕ) (g : S.G) : ℕ :=
+  if ε g = 1 then fixRows R g ^ n else fixRows R (g * g) ^ (n / 2) * fixRows R g ^ (n % 2)
+
+/-- **Fixed chains of a flip spec**: `|Fix(g)| = fixCount ε n g`. -/
+theorem card_fixed_flip (hε : S.IsFlip ε) (n : ℕ) (g : S.G) :
+    Nat.card {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} = fixCount ε R n g := by
+  rw [RowSystem.card_fixed_chains_eq_semiconj]
+  by_cases h : ε g = 1
+  · rw [hε.layerAct_of_eq_one h, card_semiconj_one, Nat.card_eq_fintype_card (α := Fin n),
+      Fintype.card_fin, natCard_fixRows, fixCount, if_pos h]
+  · rw [hε.layerAct_of_ne_one h, card_semiconj_rev]
+    simp only [smul_smul]
+    rw [natCard_fixRows, natCard_fixRows, fixCount, if_neg h]
+
+lemma natCard_fixed_chains (hε : S.IsFlip ε) (n : ℕ) (g : S.G) :
+    Nat.card {x : R.chains n // g • x = x} = fixCount ε R n g :=
+  (RowSystem.natCard_fixed_subtype R g).trans (card_fixed_flip ε R hε n g)
+
+/-- **Burnside for any flip spec**: `|X_n / G| · |G| = Σ_g fixCount ε n g`. -/
+theorem burnside_flip [Fintype S.G] (hε : S.IsFlip ε) (n : ℕ) :
+    Nat.card (Quotient (MulAction.orbitRel S.G (R.chains n))) * Nat.card S.G =
+      ∑ g : S.G, fixCount ε R n g := by
+  rw [RowSystem.burnside_fixed]
+  exact Finset.sum_congr rfl fun g _ => card_fixed_flip ε R hε n g
+
+/-- The fixed rows of one orbit, counted on the group: for base row `b`,
+`#{x : (x⁻¹ g x) • b = b} / |Stab(b)|`. -/
+def orbitFix [Fintype S.G] (b : S.Row) (g : S.G) : ℕ :=
+  (Finset.univ.filter fun x : S.G => (x⁻¹ * g * x) • b = b).card /
+    (Finset.univ.filter fun x : S.G => x • b = b).card
+
+/-- **Fixed rows of an orbit**, from the group alone. -/
+lemma fixRows_eq_orbitFix [Fintype S.G] (b : S.Row)
+    (hR : ∀ w, w ∈ R ↔ ∃ x : S.G, x • b = w) (g : S.G) :
+    fixRows R g = orbitFix b g := by
+  have h := RowSystem.card_fixed_orbit_mul R g b hR
+  have hpos : 0 < (Finset.univ.filter fun x : S.G => x • b = b).card :=
+    Finset.card_pos.2 ⟨1, by simp⟩
+  rw [orbitFix, ← h, Nat.mul_div_cancel _ hpos]
+  rfl
+
+/-- The profile of `g`: whether it keeps the layers, and the numbers of
+valid rows fixed by `g` and by `g²`. -/
+def profile (g : S.G) : Bool × ℕ × ℕ :=
+  (decide (ε g = 1), fixRows R g, fixRows R (g * g))
+
+/-- `|Fix|` as a function of the profile. -/
+def fixOfProfile (n : ℕ) (x : Bool × ℕ × ℕ) : ℕ :=
+  if x.1 then x.2.1 ^ n else x.2.2 ^ (n / 2) * x.2.1 ^ (n % 2)
+
+/-- **Burnside through the profile**: the orbit count of every `n` is
+determined by the `|G|` triples of the profile. -/
+theorem burnside_profile [Fintype S.G] (hε : S.IsFlip ε) (n : ℕ) :
+    Nat.card (Quotient (MulAction.orbitRel S.G (R.chains n))) * Nat.card S.G =
+      (((Finset.univ : Finset S.G).val.map (profile ε R)).map (fixOfProfile n)).sum := by
+  rw [burnside_flip ε R hε, Multiset.map_map]
+  refine (Finset.sum_eq_multiset_sum _ _).trans (congrArg _ (Multiset.map_congr rfl fun g _ => ?_))
+  by_cases h : ε g = 1 <;> simp [fixCount, fixOfProfile, profile, h]
+
+end ColumnarSpec
+
 /-- **A flip spec**: sites acted on by `P`, and an alphabet with its vertical
 reflection; the layer group is `ℤ/2`, reversing the stack. -/
 structure FlipSpec where
@@ -90,6 +194,9 @@ def toSpec : ProductSpec where
 
 /-- The symmetry group `G = P × ℤ/2`. -/
 abbrev G : Type := F.toSpec.P × F.toSpec.K
+
+/-- A flip spec is a flip spec of one group through `ε = snd`. -/
+lemma isFlip : F.toSpec.toSpec.IsFlip (MonoidHom.snd _ _) := fun _ => rfl
 
 instance [Fintype F.A] : Fintype F.toSpec.A := inferInstanceAs (Fintype F.A)
 instance [DecidableEq F.A] : DecidableEq F.toSpec.A := inferInstanceAs (DecidableEq F.A)
@@ -134,23 +241,8 @@ def fixCount (n : ℕ) (g : F.G) : ℕ :=
 
 /-- **Fixed chains**: `aⁿ` or `b^(n/2) · a^(n%2)`. -/
 theorem card_fixed_flip (n : ℕ) (g : F.G) :
-    Nat.card {c : F.toSpec.Chain n // c ∈ R.chains n ∧ g • c = c} = F.fixCount R n g := by
-  rw [ProductSpec.card_fixed_chains_eq_semiconj]
-  obtain ⟨p, t⟩ := g
-  rcases Z2.eq_one_or_eq_v t with h | h
-  · rw [F.layerAct_of_eq_one h, card_semiconj_one, Nat.card_eq_fintype_card (α := Fin n),
-      Fintype.card_fin, natCard_fixRows, fixCount]
-    dsimp only
-    split_ifs
-    · rfl
-    · contradiction
-  · have hne : ¬ t = 1 := fun e =>
-      (by decide : ¬ (Z2.v : Multiplicative (ZMod 2)) = 1) (h ▸ e)
-    rw [F.layerAct_of_eq_v h, card_semiconj_rev]
-    simp only [smul_smul]
-    rw [natCard_fixRows, natCard_fixRows, fixCount]
-    dsimp only
-    simp only [hne, ite_false]
+    Nat.card {c : F.toSpec.Chain n // c ∈ R.chains n ∧ g • c = c} = F.fixCount R n g :=
+  ColumnarSpec.card_fixed_flip _ R F.isFlip n g
 
 /-- Fixed chains, as a cardinal on the subtype of valid chains. -/
 lemma natCard_fixed_chains (n : ℕ) (g : F.G) :
@@ -175,12 +267,8 @@ def orbitFix [Fintype F.P] (b : F.toSpec.Row) (g : F.G) : ℕ :=
 /-- **Fixed rows of an orbit**, from the group alone. -/
 lemma fixRows_eq_orbitFix [Fintype F.P] (b : F.toSpec.Row)
     (hR : ∀ w, w ∈ R ↔ ∃ x : F.G, x • b = w) (g : F.G) :
-    F.fixRows R g = F.orbitFix b g := by
-  have h := RowSystem.card_fixed_orbit_mul R g b hR
-  have hpos : 0 < (Finset.univ.filter fun x : F.G => x • b = b).card :=
-    Finset.card_pos.2 ⟨1, by simp⟩
-  rw [orbitFix, ← h, Nat.mul_div_cancel _ hpos]
-  rfl
+    F.fixRows R g = F.orbitFix b g :=
+  ColumnarSpec.fixRows_eq_orbitFix R b hR g
 
 omit [Fintype F.A] [DecidableEq F.A] [DecidablePred (· ∈ R)] in
 /-- Rows generated by one base row are its orbit. -/

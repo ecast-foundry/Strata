@@ -1,7 +1,7 @@
 # ADR 0016: `ColumnarSpec` with one group `G` and three homomorphisms; the product case becomes `ProductSpec`
 
 ## Status
-Accepted (2026-12-01). Phases 1 and 2 implemented.
+Accepted (2026-12-01). Phases 1–3 implemented (2026-12-02).
 
 ## Context
 
@@ -113,7 +113,7 @@ occurrences in 24 files).
 | Alphabets (marks, equivalence, row orbits, minimal alphabets) | `S.P × S.K` becomes `S.G` |
 | Product Theorem | for any subgroup `N ≤ G` and a set `T` of representatives of the cosets `N t`: `κ a = min_{t ∈ T} κ_N (t • a)`. The usual choice is `N = ker layerAct` (the in-plane symmetries); `P` becomes a choice, not a datum. |
 | Column Theorem | hypothesis: `N` fixes the layers and the atoms, and its image in `Perm (Fin r)` is all of `S_r`; for a product spec, `N = P × 1`. |
-| `FlipSpec` | one group `G` with `ε : G →* ℤ/2` (does `g` turn the stack over?); layers act through `ε`; `card_fixed_flip` keeps its form (`aⁿ` or `b^(n/2) · a^(n%2)`). FeSe is a flip spec of this kind. |
+| `FlipSpec` | one group `G` with `ε : G →* ℤ/2` (does `g` turn the stack over?); layers act through `ε`; `card_fixed_flip` keeps its form (`aⁿ` or `b^(n/2) · a^(n%2)`). FeSe is a flip spec of this kind. Implemented as a predicate on a columnar spec, `ColumnarSpec.IsFlip ε`, rather than a new structure. |
 
 ### 4. Phases
 
