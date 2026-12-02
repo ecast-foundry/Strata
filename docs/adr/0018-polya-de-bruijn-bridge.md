@@ -1,7 +1,7 @@
 # ADR 0018: The bridge to Pólya–de Bruijn: a columnar `G`-set is a power action
 
 ## Status
-Accepted (2026-12-02). Phases 1 and 2 implemented (2026-12-02).
+Accepted (2026-12-02). Phases 1, 2 and 3 implemented (2026-12-02).
 
 ## Context
 
@@ -149,6 +149,33 @@ FeSe/FeTe (`feTePoly`: `16 P_n = (4X+4)ⁿ + 2(2X+2)ⁿ + c_n (4X²+4)^⌊n/2⌋
 `fete_no_te`: no FeTe layer gives `orbits_fese`) and FeSe/Janus FeSeTe
 (`seTePoly`: `16 P_n = (8X+4)ⁿ + 2(4X+2)ⁿ + c_n (8X²+4)^⌊n/2⌋`, `c_n = 6`,
 `8`; `P₂ = 9X²+6X+3`, `P₃ = 40X³+64X²+30X+7`).
+
+### Phase 3: Pólya's theorem with weights, several kinds
+
+`Strata/Framework/PolyaWeight.lean`: every colour carries a weight `w c`
+in a commutative semiring, kept by `G`; a colouring weighs `∏_d w (f d)`.
+
+- `prod_weight_eq_prod_cycles`: an intertwining map has one weight per
+  cycle.
+- **`PowerSpec.sum_fixed_weight_pow`** (de Bruijn with weights),
+  **`PowerSpec.polya_weight`**:
+  `|G| · Σ_Ω W(Ω) = Σ_g ∏_O Σ_{c fixed by g^|O|} w(c)^|O|`.
+- Several kinds: a `G`-invariant `κ : C → ι` and `w c = X_{κ c}` in
+  `MvPolynomial ι ℕ`; `weight_kind` (a colouring weighs the monomial of its
+  content `contentK`), **`kinds_poly`**, **`coeff_kinds_poly`**,
+  `sum_fixed_kind` (`Σ_i a_i(h) X_i^L`).
+
+`Strata/Framework/Kinds.lean`: stacks of several kinds of layers on any
+flip spec, base rows `b : ι → Row` that no symmetry relates (`Distinct`):
+`kGen`, `coeff_kGen`, **`card_mul_kGen`**
+(`|G| · P_n = Σ_g kterm n (kprofile g)`), `card_mul_kGen_eq`.
+
+Instance `Strata/Instances/JAM/TMD.lean`: MoS₂, WS₂, MoSe₂, WSe₂ over four
+species; every kind has the BPL profile and
+`12 P_n = (6 p₁)ⁿ + c_n (6 p₂)^⌊n/2⌋` (`p₁`, `p₂` the power sums, `c_n = 4`
+for even `n`, `6 p₁` for odd; `tmd4Poly`), `P₂ = 3 p₁² + 2 p₂`
+(`tmd4Poly_two`). Two kinds (`PolyaContent.lean`, `TwoKinds.lean`) stay as
+they are, in one variable.
 
 ## Consequences
 

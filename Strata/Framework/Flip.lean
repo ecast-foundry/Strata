@@ -109,10 +109,10 @@ theorem card_fixed_flip (hε : S.IsFlip ε) (n : ℕ) (g : S.G) :
   rw [RowSystem.card_fixed_chains_eq_semiconj]
   by_cases h : ε g = 1
   · rw [hε.layerAct_of_eq_one h, card_semiconj_one, Nat.card_eq_fintype_card (α := Fin n),
-      Fintype.card_fin, natCard_fixRows, fixCount, if_pos h]
+      Fintype.card_fin, natCard_fixRows, fixCount, ite_eq_left h]
   · rw [hε.layerAct_of_ne_one h, card_semiconj_rev]
     simp only [smul_smul]
-    rw [natCard_fixRows, natCard_fixRows, fixCount, if_neg h]
+    rw [natCard_fixRows, natCard_fixRows, fixCount, ite_eq_right h]
 
 lemma natCard_fixed_chains (hε : S.IsFlip ε) (n : ℕ) (g : S.G) :
     Nat.card {x : R.chains n // g • x = x} = fixCount ε R n g :=

@@ -24,6 +24,7 @@ public import Strata.Instances.PbO.LayerGroup
 public import Strata.Instances.PbO.Substrate
 public import Strata.Instances.PbO.Twist
 public import Strata.Instances.PbO.Heterostacks
+public import Strata.Instances.JAM.TMD
 public import Strata.Instances.Square.Twist
 public import Strata.Instances.Rectangle.Twist
 public import Strata.Instances.JAM.NoTwist
@@ -773,5 +774,37 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Instances.PbO.seTePoly_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.PbO.seTePoly_three
+
+/-- info: 'Strata.Framework.prod_weight_eq_prod_cycles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.prod_weight_eq_prod_cycles
+
+/-- info: 'Strata.Framework.PowerSpec.sum_fixed_weight_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.PowerSpec.sum_fixed_weight_pow
+
+/-- info: 'Strata.Framework.PowerSpec.polya_weight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.PowerSpec.polya_weight
+
+/-- info: 'Strata.Framework.PowerSpec.kinds_poly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.PowerSpec.kinds_poly
+
+/-- info: 'Strata.Framework.PowerSpec.coeff_kinds_poly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.PowerSpec.coeff_kinds_poly
+
+/-- info: 'Strata.Framework.ColumnarSpec.card_mul_kGen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.ColumnarSpec.card_mul_kGen
+
+/-- info: 'Strata.Instances.JAM.tmd4Poly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.JAM.tmd4Poly
+
+/-- info: 'Strata.Instances.JAM.tmd4Poly_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.JAM.tmd4Poly_two
 
 end Strata.Audit

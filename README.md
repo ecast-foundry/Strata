@@ -112,6 +112,8 @@ Strata/
     Polya.lean           power action on D -> C; de Bruijn and Polya counts; chains as power actions
     PolyaContent.lean    orbits by content: weighted Burnside and de Bruijn, generating polynomial
     TwoKinds.lean        two kinds of layers on any flip spec: |G| P_n from a two-kind profile
+    PolyaWeight.lean     Pólya's theorem with weights; content in several kinds (MvPolynomial)
+    Kinds.lean           several kinds of layers on any flip spec, by composition
   Alphabets/
     Slots.lean           slot model: alphabet = local configurations (Theorem A)
     RowOrbits.lean       valid rows = sets of row orbits; S_r: K-classes of multisets (Theorem B)
@@ -157,6 +159,7 @@ Strata/
       ValidRows.lean     alphabets PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean   number of configurations for every n; values for n = 2..8
       Heterostacks.lean  two kinds of layers by composition: 1H/Janus 1H and MoS2/WS2, every n
+      TMD.lean           MoS2, WS2, MoSe2, WSe2 stacks by composition (four variables), every n
     Square/
       Spec.lean          square cell: D4 on 4 corners; the Column Theorem fails
       Options.lean       illustrative options (adjacent/diagonal, planar/buckled)
@@ -327,6 +330,8 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Two kinds of layers on any flip spec: `|G| · P_n = Σ_g hterm n (tprofile g)` | `Framework/TwoKinds.lean` (`card_mul_twoGen`) | DONE, general |
 | Two-kind heterostacks by composition, every `n ≥ 1`: 1H/Janus 1H (`heteroPoly`) and MoS₂/WS₂ (`tmdPoly`) | `Instances/JAM/Heterostacks.lean` | DONE |
 | PbO-type heterostacks, every `n ≥ 1`: FeSe/FeTe (`feTePoly`) and FeSe/Janus FeSeTe (`seTePoly`) | `Instances/PbO/Heterostacks.lean` | DONE |
+| Pólya's theorem with weights; content in several kinds | `Framework/PolyaWeight.lean` (`polya_weight`, `kinds_poly`) | DONE, general (ADR-0018 phase 3) |
+| Several kinds of layers on any flip spec; TMD family MoS₂/WS₂/MoSe₂/WSe₂, every `n ≥ 1` | `Framework/Kinds.lean` (`card_mul_kGen`), `Instances/JAM/TMD.lean` (`tmd4Poly`) | DONE |
 
 ### Numerical values (Closed-Form Theorem)
 
@@ -399,7 +404,8 @@ grep -rn "sorry" Strata/
   (cells or rows), and `burnside_cycles` is de Bruijn's formula. Phase 2:
   orbits by content (generating polynomials); two kinds of layers on any
   flip spec; heterostacks 1H/Janus and MoS₂/WS₂ (JAM), FeSe/FeTe and
-  FeSe/Janus FeSeTe (PbO-type cell).
+  FeSe/Janus FeSeTe (PbO-type cell). Phase 3: Pólya's theorem with
+  weights, several kinds of layers; the TMD family MoS₂/WS₂/MoSe₂/WSe₂.
 - **Legacy removal** (2026-12-01, ADR-0012): the root-level legacy layer is
   retired; all results live in `Framework/`, `Instances/` and `Burnside/`.
 - **Kernel only** (2026-12-01): every `native_decide` replaced by kernel

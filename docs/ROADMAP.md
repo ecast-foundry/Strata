@@ -373,7 +373,13 @@ Left out of phase 4, each its own instance or direction:
       `seTePoly`); `P₂ = 9X²+6X+3`, `P₃ = 40X³+64X²+30X+7`. Guarded.
 - [ ] PbO-type heterostacks with distinguished registers (layer group),
       or on a substrate (`Substrate.lean`).
-- [ ] Content with more than two kinds (several variables).
+- [x] Several kinds (2026-12-02, ADR-0018 phase 3): Pólya's theorem with
+      weights (`Framework/PolyaWeight.lean`, `polya_weight`; several kinds in
+      `MvPolynomial`, `kinds_poly`), stacks of several kinds on any flip spec
+      (`Framework/Kinds.lean`, `card_mul_kGen`); the TMD family MoS₂, WS₂,
+      MoSe₂, WSe₂ (`Instances/JAM/TMD.lean`):
+      `12 P_n = (6p₁)ⁿ + c_n (6p₂)^⌊n/2⌋` (`tmd4Poly`), `P₂ = 3p₁² + 2p₂`.
+      Guarded.
 
 ### J. Other geometries (started 2026-11-30)
 

@@ -51,10 +51,10 @@ open Strata Strata.Framework Strata.Framework.ColumnarSpec Polynomial MulAction 
 abbrev Row3 : Type := (jamSpec (Fin 3) .buckled).Row
 
 /-- Whether an element turns the stack over. -/
-def epsJ : Gs (Fin 3) .buckled →* Multiplicative (ZMod 2) := MonoidHom.snd _ _
+def epsJ {Atom : Type} : Gs Atom .buckled →* Multiplicative (ZMod 2) := MonoidHom.snd _ _
 
-/-- The buckled JAM spec is a flip spec through `epsJ`. -/
-lemma jam_isFlip : (jamSpec (Fin 3) .buckled).toSpec.IsFlip epsJ := fun k =>
+/-- The buckled JAM spec is a flip spec through `epsJ`, for any species. -/
+lemma jam_isFlip (Atom : Type) : (jamSpec Atom .buckled).toSpec.IsFlip epsJ := fun k =>
   MonoidHom.ext fun g => by
     rcases Z2.eq_one_or_eq_v g.2 with h | h
     · exact (layerAct_of_eq_one (n := k) h).trans
@@ -72,7 +72,7 @@ lemma twelve_mul_twoGen_eq {bN bT : Row3} (n : ℕ) (hne : ∀ x : Gs (Fin 3) .b
     (hp : (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (tprofile bN bT epsJ) = p) :
     (12 : ℕ[X]) * twoGen bN bT n = (p.map (hterm n)).sum := by
   rw [← card_G3]
-  exact card_mul_twoGen_eq n jam_isFlip hne hp
+  exact card_mul_twoGen_eq n (jam_isFlip _) hne hp
 
 lemma twelve_ne_zero : (12 : ℕ[X]) ≠ 0 := by
   intro h
