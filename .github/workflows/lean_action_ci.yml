@@ -13,7 +13,9 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned: on ubuntu-latest = 26.04 (2026-12), setup-ruby inside
+    # docgen-action does not recognize the image and aborts the docs build.
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v7
@@ -38,5 +40,4 @@ jobs:
       # site), so publish from `site/`, whose index redirects to the API docs.
       - uses: leanprover-community/docgen-action@v1
         with:
-          build-page: false
           homepage: site
