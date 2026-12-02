@@ -1,0 +1,124 @@
+# ADR 0017: The scaffold group, restriction to subgroups, and slot models acted on by one group
+
+## Status
+Accepted (2026-12-02). In progress.
+
+## Context
+
+ADR-0016 introduced `ColumnarSpec` with one group `G` and three
+homomorphisms, motivated by FeSe/PbO-type layers, whose flip permutes the
+sites. A closer look at the geometry (2026-12-02) changed what that case
+needs.
+
+In projection, the FeSe cell (P4/nmm, Fe on 2a, Se on 2c) has four
+occupied positions, `(0,0)`, `(½,½)` (Fe) and `(½,0)`, `(0,½)` (Se): the
+square net of side `a/2`. If the group is that of the **scaffold** (the
+net of positions with its symmetric set of heights), as for JAM, it
+contains the pure mirror `m_z`, which fixes every site, and its action on
+the four positions is `D₄` (the square cell of `Instances/Square/`).
+FeSe with vertical buckling only is then a product spec: one more option
+of the square cell. The `n`-glide permutes sites, but `m_z` is also in
+the group.
+
+The one-group framework is indispensable when the in-plane symmetries act
+on the atoms, which happens as soon as atoms may be displaced **within**
+the plane (1T′-type dimerization, puckered SnSe/GeS layers, in-plane
+displacements in the FeSe family): a rotation turns the displacement
+vectors. A product spec forbids it (its `atomAct` comes from `K` only).
+The action on the atoms is still independent of the site: it is the
+linear part of the operation.
+
+Two choices of group were considered for the FeSe-type cell:
+
+1. **The group of one layer** (the layer group of FeSe modulo
+   translations, order 16): two stacks that differ only by the registry
+   (where the origin is) count as different.
+2. **The group of the scaffold** (`T ⋊ 4/mmm`, `T = (ℤ/2)²` the
+   translations by half a lattice vector, order 64): registries are
+   identified.
+
+The layer group is a subgroup of the scaffold group (the stabilizer of
+the FeSe row), and restricting a `G`-set to a subgroup is immediate. So
+the scaffold group yields both counts, and the converse would need a
+larger group to be built.
+
+## Decision
+
+### 1. Restriction to a subgroup
+
+`Strata/Framework/Restrict.lean`:
+
+```lean
+def ColumnarSpec.restrict (S : ColumnarSpec) (H : Subgroup S.G) : ColumnarSpec
+-- G := H; each action composed with H.subtype
+def RowSystem.restrict (R : RowSystem S) (H : Subgroup S.G) : RowSystem (S.restrict H)
+```
+
+The chains of `S.restrict H` are those of `S`, and `h • c` is the action
+of `(h : G)`. Every criterion of equivalence (with or without
+reflections, flips, changes of registry; the symmetry left by a
+substrate) is a subgroup, and every general result applies to it. Results:
+the `G`-orbits are unions of `H`-orbits, so there are at least as many
+`H`-orbits (`card_orbits_le_restrict`); a flip spec restricts to a flip
+spec (`IsFlip.restrict`).
+
+### 2. Slot models acted on by one group
+
+`SlotModel` (`Alphabets/Slots.lean`) already lets any group `K` act on
+the slots. `SlotModel.toColumnarSpec` builds a `ColumnarSpec` whose atoms
+are the configurations of the slots, with `G` acting on them through a
+homomorphism `lin : G →* M.K` (the linear part: the point group acting on
+displacement vectors). The site action and the layer action are given
+separately. `SlotModel.toSpec` (the product case) is unchanged.
+
+### 3. The FeSe/PbO-type cell (next step)
+
+- Sites: the four positions of the `a/2` net in the `a` cell, with no
+  species attached (species are data of the alphabet), so FeSe, FeTe, FeS,
+  PbO, SnO, LiOH, the FeAs layer of LiFeAs, Janus FeSeTe, ordered
+  substitutions and vacancies are all row systems of one spec.
+- Group: `T ⋊ 4/mmm` (order 64), acting on the sites as `D₄` (not
+  faithfully: `C₂z` fixes the sites but turns the in-plane displacements),
+  on the atoms through its linear part, on the layers through
+  `ε` = "inverts `z`". A flip spec (`IsFlip ε`).
+- Alphabet: a slot model with a set `D` of displacement vectors closed
+  under 4/mmm, a set of species and a compatibility relation. `D = {0, ±z}`
+  is vertical buckling; `{0, ±x, ±y, ±z}` adds in-plane displacements;
+  several slots per column give layers made of several sublayers
+  (BiOCl-type).
+- Consistency check: with `D` vertical only, the orbit counts agree with
+  those of the square cell (order 16).
+
+Out of scope: supercells (√2×√2 stripe orders, √5×√5 vacancy order of
+K₂Fe₄Se₅): each is another `r` and another group, i.e. another instance.
+
+### 4. Open direction
+
+A columnar `G`-set is the `G`-set of maps `Fin k × Fin r → A`, with `G`
+acting on the indices (layers × sites) and on the values (atoms): the
+exponential action of Pólya–de Bruijn enumeration. A bridge lemma to
+that action would connect the framework to Pólya enumeration in general
+(colourings, necklaces, combinatorial species). Not done here.
+
+## Consequences
+
+### Positive
+- The choice of equivalence becomes a choice of subgroup; the tables of
+  marks and subgroup classifications compare the resulting counts.
+- In-plane displacements become expressible, with the same alphabet
+  machinery (Theorem A) as vertical buckling.
+
+### Negative
+- A group of order 64 and larger alphabets: kernel computations must go
+  through the group (`orbitFix`), not through all rows.
+
+### Neutral
+- ADR-0016's motivating example (FeSe) is, with vertical buckling only, a
+  product case; the one-group framework is motivated by in-plane
+  displacements and by restriction to subgroups that do not split.
+
+## References
+
+- `Strata/Framework/Restrict.lean`, `Strata/Alphabets/Slots.lean`.
+- Related: [ADR-0016](0016-one-group-three-homomorphisms.md),
+  [ADR-0015](0015-columnar-spec-general-site-group.md).

@@ -282,7 +282,14 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       (`Alphabets/FlipMarks.lean`), the marks from row triples
       (`rowTripleOf`, `mark_chains_eq_chainMarkOf`), and the token
       multisets of fully symmetric specs (`Alphabets/RowOrbits.lean`).
-- [ ] Phase 4: the FeSe instance.
+- [ ] Phase 4 (ADR-0017): the FeSe/PbO-type cell with the group of the
+      scaffold. Done: `Framework/Restrict.lean` (`ColumnarSpec.restrict`
+      to a subgroup, `RowSystem.restrict`, `card_orbits_le_restrict`,
+      `IsFlip.restrict`) and `SlotModel.toColumnarSpec` (slots acted on by
+      one group through its linear part; `toSpec_toSpec`: the product case).
+      Next: the group `T ⋊ 4/mmm` (order 64) on the four sites of the
+      `a/2` net, displacement slots, the consistency check against the
+      square cell, and FeSe, PbO, Janus FeSeTe as row systems.
 - [ ] Phase 5 (optional): periodic stacks on `ColumnarSpec`, without the
       trivial site group.
 

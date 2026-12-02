@@ -36,12 +36,16 @@ space of a slot model, equivariantly.
 - `SlotModel.configPerm`: the action as a homomorphism
   `K →* Perm (Config M Atom)`, ready to be the `atomAct` of a
   `ProductSpec`.
-- `SlotModel.toSpec`: the columnar spec whose alphabet is derived from the
+- `SlotModel.toSpec`: the product spec whose alphabet is derived from the
   slot model.
+- `SlotModel.toColumnarSpec`: the same for one group `G`, acting on the
+  slots through `lin : G →* K` (in-plane displacements, ADR-0017);
+  `toSpec_toSpec`: the product case is an instance of it.
 
 ## References
 
-- [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md).
+- [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md),
+  [ADR-0017](../../docs/adr/0017-scaffold-group-restriction-slots.md).
 -/
 
 @[expose] public section
@@ -127,6 +131,31 @@ def toSpec (r : ℕ) (P : Type) [Group P] (colAct : P →* Equiv.Perm (Fin r))
   colAct := colAct
   atomAct := M.configPerm Atom
   layerAct := layerAct
+
+/-- **The columnar spec of one group with a derived alphabet** (ADR-0017):
+the atoms are the local configurations of the slot model, and `G` acts on
+them through `lin : G →* K`, its action on the slots (for displacement
+slots, the linear part of each operation, which turns in-plane
+displacements). The action on the sites and on the layers is supplied
+separately; nothing forces `G` to split as a product. -/
+def toColumnarSpec (r : ℕ) (G : Type) [Group G] (siteAct : G →* Equiv.Perm (Fin r))
+    (lin : G →* M.K) (layerAct : (k : ℕ) → G →* Equiv.Perm (Fin k)) :
+    Framework.ColumnarSpec where
+  A := M.Config Atom
+  r := r
+  G := G
+  siteAct := siteAct
+  atomAct := (M.configPerm Atom).comp lin
+  layerAct := layerAct
+
+/-- The product spec of a slot model is its one-group spec with
+`G = P × K`, the slots moved by the second factor. -/
+lemma toSpec_toSpec (r : ℕ) (P : Type) [Group P] (colAct : P →* Equiv.Perm (Fin r))
+    (layerAct : (k : ℕ) → M.K →* Equiv.Perm (Fin k)) :
+    (M.toSpec Atom r P colAct layerAct).toSpec =
+      M.toColumnarSpec Atom r (P × M.K) (colAct.comp (MonoidHom.fst _ _)) (MonoidHom.snd _ _)
+        (fun k => (layerAct k).comp (MonoidHom.snd _ _)) :=
+  rfl
 
 end SlotModel
 

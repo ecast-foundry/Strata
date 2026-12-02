@@ -17,6 +17,7 @@ public import Strata.Instances.Rectangle.OrbitTypes
 public import Strata.Instances.Square.NonIso
 public import Strata.Instances.Rectangle.NonIso
 public import Strata.Instances.JAM.Instances
+public import Strata.Framework.Restrict
 
 /-!
 # Audit: the main theorems use only the standard axioms
@@ -561,5 +562,9 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Alphabets.synEquiv_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Alphabets.synEquiv_smul
+
+/-- info: 'Strata.Framework.RowSystem.card_orbits_le_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.RowSystem.card_orbits_le_restrict
 
 end Strata.Audit

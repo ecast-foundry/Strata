@@ -39,6 +39,7 @@ public import Strata.Instances.JAM.SubgroupClassification
 public import Strata.Alphabets.OrbitTypes
 public import Strata.Instances.JAM.OrbitTypes
 public import Strata.Framework.Flip
+public import Strata.Framework.Restrict
 public import Strata.Alphabets.VerticalSlots
 public import Strata.Instances.Square.Spec
 public import Strata.Instances.Square.Options
