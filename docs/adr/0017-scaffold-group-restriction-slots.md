@@ -1,7 +1,8 @@
 # ADR 0017: The scaffold group, restriction to subgroups, and slot models acted on by one group
 
 ## Status
-Accepted (2026-12-02). §1–3 implemented.
+Accepted (2026-12-02). §1–3 implemented; this closes phase 4 of
+ADR-0016 (2026-12-02). §4 open (tracked in `docs/ROADMAP.md`, §K).
 
 ## Context
 

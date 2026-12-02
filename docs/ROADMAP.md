@@ -1,6 +1,6 @@
 # ROADMAP — Strata
 
-Living document. Last updated: 2026-12-01.
+Living document. Last updated: 2026-12-02.
 
 ## Context
 
@@ -23,6 +23,7 @@ Living document. Last updated: 2026-12-01.
 | Fixed-Point Table, every `n` | `Burnside/Marks.lean` | DONE |
 | 6 conjugacy classes of **elements** of `G` | `Burnside/ElementClasses.lean` | DONE |
 | 10 conjugacy classes of **subgroups** of `G` | `Burnside/SubgroupClasses.lean` | DONE |
+| PbO/FeSe-type cell with the scaffold group (ADR-0017) | `Framework/Restrict.lean`, `Framework/Twist.lean`, `Instances/PbO/` | DONE (2026-12-02) |
 
 See `README.md` §2 for the names of the results.
 
@@ -239,7 +240,7 @@ equivalence; BPL/BU; table of marks).
 - [ ] Square cell: pending confirmation of the "double buckling" (the
       literature points to FeSe/PbO-type layers instead; see **K**).
 
-### K. One group with three homomorphisms (ADR-0016, started 2026-12-01)
+### K. One group with three homomorphisms (ADR-0016, 2026-12-01/02; phases 1–5 done)
 
 FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
 `n`-glide, the inversion or `-4`) permutes the sites, so `G` is not
@@ -282,11 +283,12 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       (`Alphabets/FlipMarks.lean`), the marks from row triples
       (`rowTripleOf`, `mark_chains_eq_chainMarkOf`), and the token
       multisets of fully symmetric specs (`Alphabets/RowOrbits.lean`).
-- [ ] Phase 4 (ADR-0017): the FeSe/PbO-type cell with the group of the
-      scaffold. Done: `Framework/Restrict.lean` (`ColumnarSpec.restrict`
-      to a subgroup, `RowSystem.restrict`, `card_orbits_le_restrict`,
-      `IsFlip.restrict`) and `SlotModel.toColumnarSpec` (slots acted on by
-      one group through its linear part; `toSpec_toSpec`: the product case).
+- [x] Phase 4 (ADR-0017), closed 2026-12-02: the FeSe/PbO-type cell with
+      the group of the scaffold; ADR-0017 §1–3 implemented.
+      `Framework/Restrict.lean` (`ColumnarSpec.restrict` to a subgroup,
+      `RowSystem.restrict`, `card_orbits_le_restrict`, `IsFlip.restrict`) and
+      `SlotModel.toColumnarSpec` (slots acted on by one group through its
+      linear part; `toSpec_toSpec`: the product case).
       `Instances/PbO/`: the group `T ⋊ 4/mmm` (order 64) as a fibre
       product of two `D₄` over `ℤ/2`, times `⟨m_z⟩` (`Group.lean`); the
       consistency check `card_orbits_vertical` against the square cell
@@ -326,6 +328,15 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       bracelets (`periodicSpec`, `Test/Necklace*.lean`: `G := H × ℤ/2`).
       `Test/BinaryWords.lean` keeps `P = S₁`: it is a `FlipSpec`, whose
       own structure has a site group.
+
+Left out of phase 4, each its own instance or direction:
+
+- [ ] Layers made of several sublayers (BiOCl-type: several slots per
+      column), allowed by the slot model but not instantiated.
+- [ ] Supercells (√2×√2 stripe orders, √5×√5 vacancy order of K₂Fe₄Se₅):
+      another `r` and another group each.
+- [ ] Bridge to Pólya–de Bruijn (ADR-0017 §4): a columnar `G`-set as the
+      exponential action on maps `Fin k × Fin r → A`.
 
 ### J. Other geometries (started 2026-11-30)
 

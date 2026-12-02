@@ -148,7 +148,7 @@ theorem orbits_fese_layer_eq_succ (n : ℕ) (hn : 1 ≤ n) :
     have e4 : (2 * j + 1) % 2 = 1 := by omega
     rw [e1, e2] at h1
     rw [e3, e4] at h2
-    simp only [pow_succ, pow_zero, pow_one] at h1 h2
+    simp only [pow_succ, pow_zero] at h1 h2
     omega
   · have e1 : (2 * j + 1) / 2 = j := by omega
     have e2 : (2 * j + 1) % 2 = 1 := by omega
@@ -156,7 +156,7 @@ theorem orbits_fese_layer_eq_succ (n : ℕ) (hn : 1 ≤ n) :
     have e4 : (2 * j + 1 + 1) % 2 = 0 := by omega
     rw [e1, e2] at h1
     rw [e3, e4] at h2
-    simp only [pow_succ, pow_zero, pow_one] at h1 h2
+    simp only [pow_succ, pow_zero] at h1 h2
     omega
 
 end Strata.Instances.PbO
