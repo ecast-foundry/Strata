@@ -137,11 +137,20 @@ Implemented (2026-12-02), `Strata/Instances/PbO/`:
   4^⌊n/2⌋·4^(n mod 2) + 4^⌊n/2⌋·2^(n mod 2)`, Janus `2N = 8ⁿ + 4ⁿ`.
   **Observation**: `n` FeSe layers up to their layer group are as many as
   `n + 1` up to the scaffold group (`orbits_fese_layer_eq_succ`, proved
-  from the two closed forms; not true for Janus). A structural reason is
-  not yet known.
+  from the two closed forms; not true for Janus).
+- `Substrate.lean` and `Framework/Substrate.lean`: what is behind the
+  shift. For `G` transitive on `X` with stabilizer `H`, the `G`-orbits of
+  `X × Y` are the `H`-orbits of `Y` (`card_orbits_prod_eq_stabilizer`), so
+  **registries distinguished = a stack on a substrate layer**, the
+  substrate kept out of the reversal (`orbits_fese_layer_eq_substrate`).
+  A substrate is not one more layer: (substrate, 1 layer) and 2 layers are
+  not isomorphic `G`-sets, since the `n`-glide fixes 16 of the former and
+  4 of the latter (`not_equiv_substrate`). The shift is an equality of
+  Burnside sums (for odd `n`, the `n`-glide class and the class with
+  profile `(0, 4)` cancel), not a bijection.
 
-Pending: a structural proof (or explanation) of the shift by one layer;
-whether the polar and antipolar chain sets are isomorphic `G`-sets.
+Pending: whether the polar and antipolar chain sets are isomorphic
+`G`-sets.
 
 Out of scope: supercells (√2×√2 stripe orders, √5×√5 vacancy order of
 K₂Fe₄Se₅): each is another `r` and another group, i.e. another instance.
@@ -174,6 +183,7 @@ that action would connect the framework to Pólya enumeration in general
 ## References
 
 - `Strata/Framework/Restrict.lean`, `Strata/Framework/AlphabetMap.lean`,
+  `Strata/Framework/Substrate.lean`,
   `Strata/Alphabets/Slots.lean`,
   `Strata/Instances/PbO/`.
 - Related: [ADR-0016](0016-one-group-three-homomorphisms.md),

@@ -161,6 +161,7 @@ Strata/
       Displacements.lean in-plane displacement slots under 4/mmm; C2z moves atoms; the vertical model embeds
       Lateral.lean       polar and antipolar Fe displacements: different orbits, same counts for every n
       LayerGroup.lean    group of one layer (stabilizer): counts with registries distinguished; shift by one layer
+      Substrate.lean     registries distinguished = a stack on a substrate; a substrate is not one more layer
   Burnside/
     ElementClasses.lean  6 conjugacy classes of elements of G = S3 x Z/2
     SubgroupClasses.lean 10 conjugacy classes of subgroups of G (Burnside ring)

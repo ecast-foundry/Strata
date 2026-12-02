@@ -41,6 +41,7 @@ public import Strata.Instances.JAM.OrbitTypes
 public import Strata.Framework.Flip
 public import Strata.Framework.Restrict
 public import Strata.Framework.AlphabetMap
+public import Strata.Framework.Substrate
 public import Strata.Alphabets.VerticalSlots
 public import Strata.Instances.Square.Spec
 public import Strata.Instances.Square.Options
@@ -57,6 +58,7 @@ public import Strata.Instances.PbO.Stacks
 public import Strata.Instances.PbO.Displacements
 public import Strata.Instances.PbO.Lateral
 public import Strata.Instances.PbO.LayerGroup
+public import Strata.Instances.PbO.Substrate
 public import Strata.Audit.Axioms
 public import Strata.Instances.JAM.Dichotomy
 public import Strata.Core.Action

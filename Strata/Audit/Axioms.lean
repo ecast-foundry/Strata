@@ -21,6 +21,7 @@ public import Strata.Framework.Restrict
 public import Strata.Instances.PbO.Stacks
 public import Strata.Instances.PbO.Lateral
 public import Strata.Instances.PbO.LayerGroup
+public import Strata.Instances.PbO.Substrate
 
 /-!
 # Audit: the main theorems use only the standard axioms
@@ -613,5 +614,17 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Instances.PbO.orbits_fese_layer_eq_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.PbO.orbits_fese_layer_eq_succ
+
+/-- info: 'Strata.Framework.card_orbits_prod_eq_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.card_orbits_prod_eq_stabilizer
+
+/-- info: 'Strata.Instances.PbO.orbits_fese_layer_eq_substrate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.orbits_fese_layer_eq_substrate
+
+/-- info: 'Strata.Instances.PbO.not_equiv_substrate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.not_equiv_substrate
 
 end Strata.Audit

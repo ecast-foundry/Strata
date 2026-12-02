@@ -301,7 +301,12 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       `profile_restrict`): FeSe and Janus closed forms with registries
       distinguished; FeSe shows a shift by one layer
       (`orbits_fese_layer_eq_succ`). Guarded.
-      Next: explain the shift structurally; polar vs antipolar as `G`-sets.
+      The shift explained (`Substrate.lean`, `Framework/Substrate.lean`):
+      registries distinguished = a stack on a substrate
+      (`card_orbits_prod_eq_stabilizer`), and a substrate is not one more
+      layer (`not_equiv_substrate`): an equality of Burnside sums, not a
+      bijection. Guarded.
+      Next: polar vs antipolar as `G`-sets.
 - [ ] Phase 5 (optional): periodic stacks on `ColumnarSpec`, without the
       trivial site group.
 
