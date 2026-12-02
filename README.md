@@ -170,7 +170,7 @@ Test/
                          Hagg = necklaces with interchangeable choices for odd k
   StackIsomorphisms.lean the four D_k options (F, Hagg, and their alternating versions): for even
                          k a gauge relabelling gives F ~ alternating, Hagg ~ alternating Hagg;
-                         F and Hagg are never isomorphic
+                         F and Hagg are never isomorphic; exactly two G-sets, for every even k
   StackChirality.lean    chiral/achiral split of F and Hagg for every k; for odd k every
                          Hagg-type stack is chiral
 ```

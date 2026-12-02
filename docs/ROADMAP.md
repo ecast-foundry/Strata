@@ -356,8 +356,9 @@ equivalence; BPL/BU; table of marks).
       equivariant bijection (`gauge_smul`): `Y ≅ F`, `Z ≅ X`
       (`card_orbits_alt_eq_base`, `alt_zero_eq_flips`, `alt_one_eq_haggs`).
       `F` and `X` are never isomorphic (`haggs_lt_flips`,
-      `flips_not_equiv_haggs`). Numerically (marks of all subgroups of
-      `D_k`, `k ≤ 12`) these are the only isomorphisms.
+      `flips_not_equiv_haggs`). For every even `k`, two options are
+      isomorphic iff they agree on `κ(s)` (`optIso_iff`): exactly two
+      `G`-sets.
 - [x] Periodic stacks, chiral/achiral split (2026-12-01):
       `Test/StackChirality.lean`, the framework's sign-twisted Burnside for
       the rotations (index 2 in `D_k`). `k · a_F(k) = Σ_i |Fix(sr i)|`,
@@ -365,8 +366,7 @@ equivalence; BPL/BU; table of marks).
       is chiral (`haggs_achiral_odd`, `haggs_chiral_odd`), the periodic
       analogue of BBU with odd `n`.
 - [ ] Periodic stacks: the full orbit types (one multiplicity per subgroup
-      class of `D_k`, for every `k`); that `F ≅ Y`, `X ≅ Z` are the only
-      isomorphisms among the four `D_k` options, for every `k`; the closure
+      class of `D_k`, for every `k`); the closure
       condition of close packings (`#+ − #−` divisible by 3) is a global
       constraint outside the columnar model.
 

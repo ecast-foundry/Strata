@@ -39,6 +39,9 @@ modulo an even `k`) turns `Y` into `F` and `Z` into `X`, compatibly with
 - **`card_orbits_alt_eq_base`**: hence equal orbit counts (`Y` and `F`,
   `Z` and `X`).
 - **`haggs_lt_flips`**: `X(k) < F(k)` for every `k`, so `F ≇ X`.
+- **`optIso_iff`**: for every even period, two of the four options are
+  isomorphic iff they agree on `κ(s)`: the four options are exactly two
+  `G`-sets.
 -/
 
 @[expose] public section
@@ -293,5 +296,111 @@ theorem flips_not_equiv_haggs (n : ℕ) :
 /-- info: 'Strata.Test.Necklaces.alt_one_eq_haggs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms alt_one_eq_haggs
+
+/-! ## The classification, for every even period -/
+
+section Classification
+
+variable (m : ℕ)
+
+lemma z2_cases (t : ZMod 2) : t = 0 ∨ t = 1 := by
+  have : ∀ t : ZMod 2, t = 0 ∨ t = 1 := by decide
+  exact this t
+
+/-- The four options of period `2m + 2`: alternating or not, and `t = κ(s)`. -/
+def kap (b : Bool) (t : ZMod 2) : DihedralGroup (2 * m + 1 + 1) →* Multiplicative (ZMod 2) :=
+  if b then altKappa m t else baseKappa m t
+
+/-- The group of period `2m + 2`, for every option. -/
+abbrev Gk : Type := Equiv.Perm (Fin 1) × DihedralGroup (2 * m + 1 + 1)
+
+/-- The stacks of an option. -/
+abbrev Stacks (b : Bool) (t : ZMod 2) : Type :=
+  (stackRows (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (kap m b t)).chains
+    (2 * m + 1 + 1)
+
+/-- The action of the common group on the stacks of an option. -/
+abbrev act (b : Bool) (t : ZMod 2) (g : Gk m) (c : Stacks m b t) : Stacks m b t :=
+  (@id ((stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b t)).P ×
+    (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b t)).K) g) • c
+
+/-- Two options are **isomorphic** if an equivariant bijection relates them. -/
+def OptIso (b : Bool) (t : ZMod 2) (b' : Bool) (t' : ZMod 2) : Prop :=
+  ∃ E : Stacks m b t ≃ Stacks m b' t', ∀ g c, E (act m b t g c) = act m b' t' g (E c)
+
+lemma optIso_symm {b t b' t'} (h : OptIso m b t b' t') : OptIso m b' t' b t := by
+  obtain ⟨E, hE⟩ := h
+  refine ⟨E.symm, fun g c => E.injective ?_⟩
+  rw [Equiv.apply_symm_apply, hE, Equiv.apply_symm_apply]
+
+lemma optIso_trans {b t b' t' b'' t''} (h : OptIso m b t b' t') (h' : OptIso m b' t' b'' t'') :
+    OptIso m b t b'' t'' := by
+  obtain ⟨E, hE⟩ := h
+  obtain ⟨E', hE'⟩ := h'
+  exact ⟨E.trans E', fun g c => by simp only [Equiv.trans_apply, hE, hE']⟩
+
+lemma optIso_refl (b : Bool) (t : ZMod 2) : OptIso m b t b t := ⟨Equiv.refl _, fun _ _ => rfl⟩
+
+/-- Each alternating option is isomorphic to the base option with the same `t`. -/
+lemma optIso_alt_base (t : ZMod 2) : OptIso m true t false t :=
+  ⟨gaugeEquiv m t, fun g c => Subtype.ext (gauge_smul m t g c.1)⟩
+
+/-- **Isomorphic options have the same number of orbits.** -/
+lemma card_orbits_eq_of_optIso {b t b' t'} (h : OptIso m b t b' t') :
+    optCount (2 * m + 1) _ (MonoidHom.id _) (kap m b t) =
+      optCount (2 * m + 1) _ (MonoidHom.id _) (kap m b' t') := by
+  obtain ⟨E, hE⟩ := h
+  exact card_orbits_eq_of_surjective
+    (G := (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b t)).P ×
+      (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b t)).K)
+    (H := (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b' t')).P ×
+      (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b' t')).K)
+    (MonoidHom.id _) (fun g => ⟨g, rfl⟩) E hE
+
+/-- The number of orbits of each option: `F(k)` for `t = 0`, `X(k)` for `t = 1`. -/
+lemma optCount_kap (b : Bool) (t : ZMod 2) :
+    optCount (2 * m + 1) _ (MonoidHom.id _) (kap m b t) =
+      if t = 0 then flips (2 * m + 1) else haggs (2 * m + 1) := by
+  have hb : optCount (2 * m + 1) _ (MonoidHom.id _) (kap m b t) =
+      optCount (2 * m + 1) _ (MonoidHom.id _) (baseKappa m t) := by
+    cases b
+    · rfl
+    · exact card_orbits_alt_eq_base m t
+  rw [hb]
+  rcases z2_cases t with rfl | rfl
+  · rw [baseKappa_zero]
+    rfl
+  · rw [baseKappa_one]
+    rfl
+
+/-- **The classification of the four options of an even period**: two options
+are isomorphic `G`-sets iff they agree on whether turning over swaps the
+choices. Alternating or not does not matter (`F ≅ Y`, `X ≅ Z`); `F` and the
+Hägg type `X` are never isomorphic. -/
+theorem optIso_iff (b : Bool) (t : ZMod 2) (b' : Bool) (t' : ZMod 2) : OptIso m b t b' t' ↔ t = t' := by
+  constructor
+  · intro h
+    have hc := card_orbits_eq_of_optIso m h
+    rw [optCount_kap, optCount_kap] at hc
+    have hlt := haggs_lt_flips (2 * m + 1)
+    rcases z2_cases t with rfl | rfl <;> rcases z2_cases t' with rfl | rfl
+    · rfl
+    · simp at hc
+      omega
+    · simp at hc
+      omega
+    · rfl
+  · rintro rfl
+    have hbase : ∀ b, OptIso m b t false t := fun b => by
+      cases b
+      · exact optIso_refl m false t
+      · exact optIso_alt_base m t
+    exact optIso_trans m (hbase b) (optIso_symm m (hbase b'))
+
+end Classification
+
+/-- info: 'Strata.Test.Necklaces.optIso_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms optIso_iff
 
 end Strata.Test.Necklaces
