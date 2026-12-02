@@ -18,4 +18,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
+      # The documentation build also documents every dependency (all of
+      # Mathlib, ~6700 jobs run in parallel) and runs out of memory on the
+      # 16 GB runner ("resource exhausted, error code 12"). Add swap on the
+      # runner's temporary disk before it.
+      - name: Add swap space for the documentation build
+        run: |
+          free -h
+          sudo swapoff -a
+          sudo fallocate -l 16G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          free -h
+          df -h / /mnt
       - uses: leanprover-community/docgen-action@v1
