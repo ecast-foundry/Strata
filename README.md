@@ -162,6 +162,7 @@ Strata/
       Lateral.lean       polar and antipolar Fe displacements: different orbits, same counts for every n
       LayerGroup.lean    group of one layer (stabilizer): counts with registries distinguished; shift by one layer
       Substrate.lean     registries distinguished = a stack on a substrate; a substrate is not one more layer
+      Twist.lean         polar and antipolar: not isomorphic G-sets, isomorphic up to exchanging m_z and inversion
   Burnside/
     ElementClasses.lean  6 conjugacy classes of elements of G = S3 x Z/2
     SubgroupClasses.lean 10 conjugacy classes of subgroups of G (Burnside ring)

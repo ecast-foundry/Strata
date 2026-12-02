@@ -306,7 +306,10 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       (`card_orbits_prod_eq_stabilizer`), and a substrate is not one more
       layer (`not_equiv_substrate`): an equality of Burnside sums, not a
       bijection. Guarded.
-      Next: polar vs antipolar as `G`-sets.
+      Polar vs antipolar (`Twist.lean`, `Framework/Twist.lean`): not
+      isomorphic `G`-sets, but isomorphic up to the automorphism that
+      exchanges `m_z` and the inversion (`card_orbits_twist`). Guarded.
+      Next: whether square adjP/diagB is the same phenomenon.
 - [ ] Phase 5 (optional): periodic stacks on `ColumnarSpec`, without the
       trivial site group.
 

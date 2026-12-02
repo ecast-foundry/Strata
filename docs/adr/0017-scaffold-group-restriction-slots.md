@@ -149,8 +149,20 @@ Implemented (2026-12-02), `Strata/Instances/PbO/`:
   Burnside sums (for odd `n`, the `n`-glide class and the class with
   profile `(0, 4)` cancel), not a bijection.
 
-Pending: whether the polar and antipolar chain sets are isomorphic
-`G`-sets.
+- `Twist.lean` and `Framework/Twist.lean`: the polar and antipolar rows
+  are not isomorphic `G`-sets (non-conjugate stabilizers,
+  `not_equiv_polar_antipolar`; nor a Gassmann pair: their fixed-row counts
+  differ at two elements). They are isomorphic up to an automorphism of
+  `G`: `swapMzInv` multiplies each element that turns the stack over by the
+  central `C₂z` (it exchanges `m_z` and the inversion), keeps the actions
+  on sites and layers, and carries one stabilizer onto the other. In
+  general (`ColumnarSpec.card_orbits_twist`), two one-orbit row systems
+  whose stabilizers correspond under an automorphism that keeps the layer
+  action have the same counts for every `n`; so the equal counts of
+  `Lateral.lean` get a bijective proof (`orbits_antipolar_eq'`).
+
+Open: is every equality of profiles in this cell explained by an
+automorphism? (adjP/diagB of the square cell are the analogous case.)
 
 Out of scope: supercells (√2×√2 stripe orders, √5×√5 vacancy order of
 K₂Fe₄Se₅): each is another `r` and another group, i.e. another instance.
@@ -183,7 +195,7 @@ that action would connect the framework to Pólya enumeration in general
 ## References
 
 - `Strata/Framework/Restrict.lean`, `Strata/Framework/AlphabetMap.lean`,
-  `Strata/Framework/Substrate.lean`,
+  `Strata/Framework/Substrate.lean`, `Strata/Framework/Twist.lean`,
   `Strata/Alphabets/Slots.lean`,
   `Strata/Instances/PbO/`.
 - Related: [ADR-0016](0016-one-group-three-homomorphisms.md),

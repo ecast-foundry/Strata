@@ -22,6 +22,7 @@ public import Strata.Instances.PbO.Stacks
 public import Strata.Instances.PbO.Lateral
 public import Strata.Instances.PbO.LayerGroup
 public import Strata.Instances.PbO.Substrate
+public import Strata.Instances.PbO.Twist
 
 /-!
 # Audit: the main theorems use only the standard axioms
@@ -626,5 +627,17 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Instances.PbO.not_equiv_substrate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.PbO.not_equiv_substrate
+
+/-- info: 'Strata.Framework.ColumnarSpec.card_orbits_twist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.ColumnarSpec.card_orbits_twist
+
+/-- info: 'Strata.Instances.PbO.not_equiv_polar_antipolar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.not_equiv_polar_antipolar
+
+/-- info: 'Strata.Instances.PbO.orbits_antipolar_eq'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.orbits_antipolar_eq'
 
 end Strata.Audit
