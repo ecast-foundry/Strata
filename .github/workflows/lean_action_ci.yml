@@ -38,6 +38,9 @@ jobs:
           df -h / /mnt
       # API documentation only: `docs/` holds the ADRs (Markdown, not a Jekyll
       # site), so publish from `site/`, whose index redirects to the API docs.
-      - uses: leanprover-community/docgen-action@v1
+      # Pinned to a commit of main: the v1 ref predates `build-page` and runs
+      # Jekyll on any existing homepage folder, which needs a Gemfile.
+      - uses: leanprover-community/docgen-action@dacc1acc2a3f532cc577266979ba9c36c7593f7c
         with:
+          build-page: false
           homepage: site
