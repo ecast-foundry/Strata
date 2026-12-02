@@ -20,6 +20,7 @@ public import Strata.Instances.JAM.Instances
 public import Strata.Framework.Restrict
 public import Strata.Instances.PbO.Stacks
 public import Strata.Instances.PbO.Lateral
+public import Strata.Instances.PbO.LayerGroup
 
 /-!
 # Audit: the main theorems use only the standard axioms
@@ -600,5 +601,17 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Instances.PbO.polar_not_antipolar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.PbO.polar_not_antipolar
+
+/-- info: 'Strata.Instances.PbO.orbits_fese_layer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.orbits_fese_layer
+
+/-- info: 'Strata.Instances.PbO.orbits_janus_layer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.orbits_janus_layer
+
+/-- info: 'Strata.Instances.PbO.orbits_fese_layer_eq_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.orbits_fese_layer_eq_succ
 
 end Strata.Audit

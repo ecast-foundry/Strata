@@ -56,6 +56,7 @@ public import Strata.Instances.PbO.Vertical
 public import Strata.Instances.PbO.Stacks
 public import Strata.Instances.PbO.Displacements
 public import Strata.Instances.PbO.Lateral
+public import Strata.Instances.PbO.LayerGroup
 public import Strata.Audit.Axioms
 public import Strata.Instances.JAM.Dichotomy
 public import Strata.Core.Action

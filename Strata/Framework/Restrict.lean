@@ -27,6 +27,8 @@ scaffold, so one spec with a large group yields all of them
 - **`card_orbits_le_restrict`**: every `G`-orbit is a union of
   `H`-orbits, so there are at least as many `H`-orbits.
 - `IsFlip.restrict`: a flip spec restricts to a flip spec.
+- `fixRows_restrict`, `profile_restrict`: a subgroup fixes the same rows;
+  the profile of the restriction is that of `S` on `H`.
 
 ## References
 
@@ -120,6 +122,25 @@ lemma IsFlip.restrict (hε : S.IsFlip ε) (H : Subgroup S.G) :
     (S.restrict H).IsFlip (ε.comp H.subtype) := fun k => by
   show (S.layerAct k).comp H.subtype = _
   rw [hε k, MonoidHom.comp_assoc]
+  rfl
+
+variable [Fintype S.A] [DecidableEq S.A] {H : Subgroup S.G} (R : RowSystem S)
+  [DecidablePred (· ∈ R)]
+
+instance : DecidablePred (· ∈ R.restrict H) := fun w =>
+  inferInstanceAs (Decidable ((show S.Row from w) ∈ R))
+
+/-- A subgroup fixes the same valid rows. -/
+lemma fixRows_restrict (h : (S.restrict H).G) :
+    fixRows (R.restrict H) h = fixRows R (restrictIncl H h) :=
+  rfl
+
+/-- **The profile of a restriction** is the profile of `S` at the elements
+of `H`. -/
+lemma profile_restrict [Fintype (S.restrict H).G] :
+    (Finset.univ : Finset (S.restrict H).G).val.map (profile (ε.comp H.subtype) (R.restrict H)) =
+      (Finset.univ : Finset (S.restrict H).G).val.map
+        fun h => profile ε R (restrictIncl H h) :=
   rfl
 
 end ColumnarSpec

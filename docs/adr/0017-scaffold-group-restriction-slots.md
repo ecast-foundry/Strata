@@ -129,9 +129,19 @@ Implemented (2026-12-02), `Strata/Instances/PbO/`:
   number of stacks for every `n` (`orbits_antipolar_eq`); closed form
   `orbits_polar` (11, 88, 1232 for `n = 2, 3, 4`).
 
-Pending: the layer group of one FeSe layer as a subgroup (registries
-distinguished); whether the polar and antipolar chain sets are isomorphic
-`G`-sets.
+- `LayerGroup.lean`: the group of one layer as the stabilizer of its row
+  in the scaffold group (order 16 for FeSe, P4/nmm; order 8 for Janus,
+  P4mm, which nothing turns over). The restriction has the same rows, so
+  its profile is the scaffold's on the subgroup (`profile_restrict`, by
+  `rfl`). Closed forms for every `n`: FeSe `4N = 4ⁿ + 2ⁿ +
+  4^⌊n/2⌋·4^(n mod 2) + 4^⌊n/2⌋·2^(n mod 2)`, Janus `2N = 8ⁿ + 4ⁿ`.
+  **Observation**: `n` FeSe layers up to their layer group are as many as
+  `n + 1` up to the scaffold group (`orbits_fese_layer_eq_succ`, proved
+  from the two closed forms; not true for Janus). A structural reason is
+  not yet known.
+
+Pending: a structural proof (or explanation) of the shift by one layer;
+whether the polar and antipolar chain sets are isomorphic `G`-sets.
 
 Out of scope: supercells (√2×√2 stripe orders, √5×√5 vacancy order of
 K₂Fe₄Se₅): each is another `r` and another group, i.e. another instance.

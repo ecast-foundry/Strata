@@ -297,8 +297,11 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       the same counts, by `Framework/AlphabetMap.lean`, `card_orbits_map`)
       and `Lateral.lean` (polar and antipolar Fe displacements: different
       orbits, same counts for every `n`, closed form). Guarded.
-      Next: the layer group of one FeSe layer as a subgroup (registries
-      distinguished).
+      Layer groups as stabilizers (`LayerGroup.lean`, via
+      `profile_restrict`): FeSe and Janus closed forms with registries
+      distinguished; FeSe shows a shift by one layer
+      (`orbits_fese_layer_eq_succ`). Guarded.
+      Next: explain the shift structurally; polar vs antipolar as `G`-sets.
 - [ ] Phase 5 (optional): periodic stacks on `ColumnarSpec`, without the
       trivial site group.
 
