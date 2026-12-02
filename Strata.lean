@@ -30,6 +30,7 @@ public import Strata.Instances.JAM.Minimal
 public import Strata.Framework.Filter
 public import Strata.Instances.JAM.Filter
 public import Strata.Alphabets.Chirality
+public import Strata.Alphabets.ChiralityTransport
 public import Strata.Instances.JAM.Chirality
 public import Strata.Instances.JAM.ChainMarks
 public import Strata.Instances.JAM.Isomorphisms

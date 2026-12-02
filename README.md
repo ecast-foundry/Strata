@@ -173,6 +173,8 @@ Test/
                          F and Hagg are never isomorphic; exactly two G-sets, for every even k
   StackChirality.lean    chiral/achiral split of F and Hagg for every k; for odd k every
                          Hagg-type stack is chiral
+  StackTypes.lean        orbit types (minimal period, chirality) of the D_k options for every k,
+                         by transport to primitive stacks; Moebius inversion
 ```
 
 The 6 conjugacy classes of **elements** are the input of Burnside's lemma

@@ -365,8 +365,17 @@ equivalence; BPL/BU; table of marks).
       `k · a_X(k) = [k even] (k/2) 2^(k/2)`; for odd `k` every Hägg-type stack
       is chiral (`haggs_achiral_odd`, `haggs_chiral_odd`), the periodic
       analogue of BBU with odd `n`.
-- [ ] Periodic stacks: the full orbit types (one multiplicity per subgroup
-      class of `D_k`, for every `k`); the closure
+- [x] Periodic stacks, orbit types (2026-12-01): `Test/StackTypes.lean`,
+      with `Alphabets/ChiralityTransport.lean` (achirality and achiral
+      orbit counts transported along a compatible bijection; split along an
+      invariant function). The type of a stack is its minimal period
+      `p ∣ k` and its chirality; for every `k` the number of orbits of each
+      type is the number of primitive orbits of length `p` of that
+      chirality (`types_count`, `types_achiral`, `types_chiral`), with
+      Möbius inversion. For odd `k` no Hägg-type stack of any period is
+      achiral (`haggs_types_chiral_odd`).
+- [ ] Periodic stacks: refine the achiral types by the two classes of
+      reflections of `D_k` (when `k/p` is even); the closure
       condition of close packings (`#+ − #−` divisible by 3) is a global
       constraint outside the columnar model.
 
