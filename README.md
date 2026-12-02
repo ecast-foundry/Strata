@@ -35,10 +35,6 @@ works them out for the JAM case study (`G = S₃ × ℤ/2`, three sites, eight
 options), for square and rectangular cells, for the PbO/FeSe-type scaffold
 (order 64) and for periodic stacks (polytypes).
 
-**Introduction.** [`docs/book/strata.tex`](docs/book/strata.tex) is a short
-book (in Spanish) that introduces the formalism one variable at a time,
-with the Lean names of each notion (`latexmk -pdf strata.tex`).
-
 ---
 
 ## 1. Status
@@ -388,8 +384,6 @@ grep -rn "sorry" Strata/
   cell, lateral displacements, the layer group as a restriction, the
   substrate; twists (PbO, square, rectangle) and the BPL/BU case with no
   twist.
-- **Booklet** (2026-12-02): `docs/book/strata.tex`, an introduction to the
-  formalism, one variable at a time.
 - **Legacy removal** (2026-12-01, ADR-0012): the root-level legacy layer is
   retired; all results live in `Framework/`, `Instances/` and `Burnside/`.
 - **Kernel only** (2026-12-01): every `native_decide` replaced by kernel
