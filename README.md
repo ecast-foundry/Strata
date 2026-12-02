@@ -175,6 +175,10 @@ Test/
                          Hagg-type stack is chiral
   StackTypes.lean        orbit types (minimal period, chirality) of the D_k options for every k,
                          by transport to primitive stacks; Moebius inversion
+  StackReflections.lean  Hagg type: achiral stacks have even period and only reflections between
+                         layers, for every k
+  StackReflectionsF.lean non-polar: the achiral orbits through layers, between layers and mixed,
+                         in closed form for every even k
 ```
 
 The 6 conjugacy classes of **elements** are the input of Burnside's lemma

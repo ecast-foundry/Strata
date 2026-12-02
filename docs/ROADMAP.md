@@ -374,8 +374,17 @@ equivalence; BPL/BU; table of marks).
       chirality (`types_count`, `types_achiral`, `types_chiral`), with
       Möbius inversion. For odd `k` no Hägg-type stack of any period is
       achiral (`haggs_types_chiral_odd`).
-- [ ] Periodic stacks: refine the achiral types by the two classes of
-      reflections of `D_k` (when `k/p` is even); the closure
+- [x] Periodic stacks, the two classes of reflections (2026-12-01).
+      Hägg type (`Test/StackReflections.lean`): a reflection fixing a
+      Hägg-type stack passes between layers, and an achiral one has even
+      period (`hagg_refl_fix`, `hagg_achiral_type`), for every `k`.
+      Non-polar (`Test/StackReflectionsF.lean`): the reflections fixing a
+      stack are a coset of the rotations fixing it; even period gives one
+      parity, odd period both in equal numbers (`refl_parity_even`,
+      `refl_parity_odd`); counting stabilizers, for `k = 2^a q`:
+      `T = 2^(k/2) − 2^((q−1)/2)`, `B = 2^(k/2−1) − 2^((q−1)/2)`,
+      `M = 2^((q+1)/2)` (`classes_closed`).
+- [ ] Periodic stacks: the closure
       condition of close packings (`#+ − #−` divisible by 3) is a global
       constraint outside the columnar model.
 
