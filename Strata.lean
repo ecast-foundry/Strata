@@ -2,6 +2,7 @@ module
 
 public import Strata.Core.Chain
 public import Strata.Framework.Spec
+public import Strata.Framework.ProductSpec
 public import Strata.Framework.Involution
 public import Strata.Framework.Canonical
 public import Strata.Framework.Product

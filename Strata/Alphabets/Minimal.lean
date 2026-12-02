@@ -46,7 +46,7 @@ namespace Strata.Alphabets
 
 open Strata.Framework
 
-variable {S : ColumnarSpec} [DecidableEq (Fin S.r)]
+variable {S : ProductSpec} [DecidableEq (Fin S.r)]
 
 /-- The row `w` with the token at site `j` replaced by `a`. -/
 def subst (w : S.Row) (j : Fin S.r) (a : S.A) : S.Row := Function.update (rowFun w) j a

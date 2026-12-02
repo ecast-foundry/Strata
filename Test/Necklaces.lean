@@ -92,7 +92,7 @@ variable (n : ℕ) (H : Type) [Group H] (ρ : H →* DihedralGroup (n + 1))
 /-- **Periodic binary stacks of period `n + 1`**: one site, alphabet `Bool`,
 layer group `H × ℤ/2`. `H` acts on the positions through `ρ`; the `ℤ/2`
 factor swaps the two colours. -/
-def periodicSpec : ColumnarSpec where
+def periodicSpec : ProductSpec where
   A := Bool
   r := 1
   P := Equiv.Perm (Fin 1)
@@ -113,7 +113,7 @@ instance [DecidableEq H] : DecidableEq (periodicSpec n H ρ).K :=
   inferInstanceAs (DecidableEq (H × Multiplicative (ZMod 2)))
 instance (k : ℕ) : DecidableEq ((periodicSpec n H ρ).Chain k) := fun c d =>
   decidable_of_iff (∀ i j, c.rows i j = d.rows i j)
-    ⟨ColumnarSpec.Chain.ext, fun h _ _ => h ▸ rfl⟩
+    ⟨ProductSpec.Chain.ext, fun h _ _ => h ▸ rfl⟩
 
 /-- Every row is valid: both stacking choices are allowed at every layer. -/
 abbrev allRows : RowSystem (periodicSpec n H ρ) := ⊤
@@ -147,11 +147,11 @@ theorem card_orbits_of_sum [Fintype H] [DecidableEq H] (k v m : ℕ)
 end Periodic
 
 /-- **Bracelets**: turning over allowed (non-polar layers). -/
-abbrev braceletSpec (n : ℕ) : ColumnarSpec :=
+abbrev braceletSpec (n : ℕ) : ProductSpec :=
   periodicSpec n (DihedralGroup (n + 1)) (MonoidHom.id _)
 
 /-- **Necklaces**: rotations only (polar layers). -/
-abbrev necklaceSpec (n : ℕ) : ColumnarSpec :=
+abbrev necklaceSpec (n : ℕ) : ProductSpec :=
   periodicSpec n (Multiplicative (ZMod (n + 1))) (rotHom (n + 1))
 
 /-- The number of binary bracelets of length `n + 1`, colours interchangeable. -/

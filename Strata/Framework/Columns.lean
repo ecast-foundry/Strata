@@ -22,7 +22,7 @@ subgroup (square or rectangular cells) the complete invariant is the
 
 ## Main definitions
 
-- `ColumnarSpec.Chain.cols c`: the multiset of the `r` columns of `c`.
+- `ProductSpec.Chain.cols c`: the multiset of the `r` columns of `c`.
 
 ## Main results
 
@@ -48,9 +48,9 @@ subgroup (square or rectangular cells) the complete invariant is the
 
 namespace Strata.Framework
 
-namespace ColumnarSpec
+namespace ProductSpec
 
-variable {S : ColumnarSpec} {k : ℕ}
+variable {S : ProductSpec} {k : ℕ}
 
 /-- The multiset of the `r` columns of a chain. -/
 def Chain.cols (c : S.Chain k) : Multiset (Fin k → S.A) :=
@@ -83,7 +83,7 @@ lemma exists_P_of_cols_eq (hS : S.FullySymmetric) {a b : S.Chain k}
   refine ⟨p, Chain.ext fun i j => ?_⟩
   rw [smul_apply, map_one, map_one, inv_one, hp]
   have := congrFun (hσ (σ⁻¹ j)) i
-  simp only [Chain.column] at this
+  simp only [ColumnarSpec.Chain.column] at this
   rw [show σ (σ⁻¹ j) = j from Equiv.apply_symm_apply σ j] at this
   rw [Equiv.Perm.one_apply, Equiv.Perm.one_apply]
   exact this.symm
@@ -122,6 +122,6 @@ theorem fullySymmetric_iff_cols_complete (e : Fin S.r → S.A) (he : Function.In
     exact congrArg Fin.val (he this)
   exact inv_injective hinv
 
-end ColumnarSpec
+end ProductSpec
 
 end Strata.Framework

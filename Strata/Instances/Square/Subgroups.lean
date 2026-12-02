@@ -42,7 +42,7 @@ open Pointwise
 square spec). -/
 abbrev GS : Type := (sqBuckled Unit).G
 
-/-- Shortcut instances: going through `ColumnarSpec.P`/`K` every time makes
+/-- Shortcut instances: going through `ProductSpec.P`/`K` every time makes
 the synthesized `Decidable` terms too large for the default `maxSize`. -/
 instance : DecidableEq GS := inferInstanceAs (DecidableEq (DihedralGroup 4 × Multiplicative (ZMod 2)))
 instance : Fintype GS := inferInstanceAs (Fintype (DihedralGroup 4 × Multiplicative (ZMod 2)))

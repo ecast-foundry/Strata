@@ -109,6 +109,6 @@ theorem square_cols_not_complete {A : Type} [DecidableEq A] {σ hσ} (e : Fin 4 
     ¬ ∀ (k : ℕ) (a b : (squareSpec A σ hσ).toSpec.Chain k), a.cols = b.cols →
       ∃ p, ((p, 1) : (squareSpec A σ hσ).toSpec.P × (squareSpec A σ hσ).toSpec.K) • a = b :=
   fun h => square_not_fullySymmetric
-    ((ColumnarSpec.fullySymmetric_iff_cols_complete (S := (squareSpec A σ hσ).toSpec) e he).2 h)
+    ((ProductSpec.fullySymmetric_iff_cols_complete (S := (squareSpec A σ hσ).toSpec) e he).2 h)
 
 end Strata.Instances.Square

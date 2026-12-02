@@ -2,7 +2,7 @@ module
 
 public import Strata.Framework.Canonical
 public import Strata.Framework.Involution
-public import Strata.Framework.Spec
+public import Strata.Framework.ProductSpec
 public import Strata.Core.Order
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Group.TypeTags.Finite
@@ -35,7 +35,7 @@ it is a least-rotation problem.
 - **`κ_prod`**: `κ (P × K) a = univ.inf' (fun t => κP P K ((1, t) • a))`.
 - `Z2.inf'_eq_min`: an infimum over `ℤ/2` is `min (f 1) (f v)`.
 - **`κ_prod_Z2`**: for `K = ℤ/2`, `κ a = min (κP a) (κP (v • a))`.
-- `ColumnarSpec.κ_eq_iff`: the Canonical Form Theorem for the chains of any columnar
+- `ProductSpec.κ_eq_iff`: the Canonical Form Theorem for the chains of any columnar
   spec.
 
 ## References
@@ -111,9 +111,9 @@ end Z2
 
 /-! ## Columnar specs -/
 
-namespace ColumnarSpec
+namespace ProductSpec
 
-variable (S : ColumnarSpec) {k : ℕ}
+variable (S : ProductSpec) {k : ℕ}
 
 /-- Chains of a columnar spec are ordered lexicographically, layer by
 layer and site by site (ADR-0003). -/
@@ -137,6 +137,6 @@ theorem κ_eq_inf'_κP (a : S.Chain k) :
         (fun t : S.K => κP S.P S.K (((1, t) : S.P × S.K) • a)) :=
   κ_prod a
 
-end ColumnarSpec
+end ProductSpec
 
 end Strata.Framework

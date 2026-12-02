@@ -139,7 +139,7 @@ variable (n : ℕ) (H : Type) [Group H] (ρ : H →* DihedralGroup (n + 1))
 /-- **Periodic binary stacks of period `n + 1`**: one site, alphabet `Bool`,
 layer group `H`, acting on the positions through `ρ` and on the two choices
 through `κ` (`κ h = v` swaps them). -/
-def stackSpec : ColumnarSpec where
+def stackSpec : ProductSpec where
   A := Bool
   r := 1
   P := Equiv.Perm (Fin 1)
@@ -176,7 +176,7 @@ lemma card_fixedRows_stack (g : (stackSpec n H ρ κ).P × (stackSpec n H ρ κ)
   have h2 : ∀ x : (stackSpec n H ρ κ).Row, (g • x) (site1 n H ρ κ) =
       involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) (κ g.2)
         (x (site1 n H ρ κ)) := fun x => by
-    rw [ColumnarSpec.row_smul_apply,
+    rw [ProductSpec.row_smul_apply,
       eq_site1 n H ρ κ (((stackSpec n H ρ κ).colAct g.1)⁻¹ (site1 n H ρ κ))]
     rfl
   have e : {w : stackRows n H ρ κ // g • w = w} ≃

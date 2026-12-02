@@ -1,6 +1,6 @@
 module
 
-public import Strata.Framework.Spec
+public import Strata.Framework.ProductSpec
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Algebra.Group.Action.End
 public import Mathlib.Data.Fintype.Option
@@ -35,7 +35,7 @@ space of a slot model, equivariantly.
   action of `K` (`(h • c) s = c (h⁻¹ • s)`).
 - `SlotModel.configPerm`: the action as a homomorphism
   `K →* Perm (Config M Atom)`, ready to be the `atomAct` of a
-  `ColumnarSpec`.
+  `ProductSpec`.
 - `SlotModel.toSpec`: the columnar spec whose alphabet is derived from the
   slot model.
 
@@ -119,7 +119,7 @@ are the local configurations of the slot model, and `K` acts on them
 through the slots. The site data (`r`, `P`, `colAct`) and the action on
 the layers are supplied separately. -/
 def toSpec (r : ℕ) (P : Type) [Group P] (colAct : P →* Equiv.Perm (Fin r))
-    (layerAct : (k : ℕ) → M.K →* Equiv.Perm (Fin k)) : Framework.ColumnarSpec where
+    (layerAct : (k : ℕ) → M.K →* Equiv.Perm (Fin k)) : Framework.ProductSpec where
   A := M.Config Atom
   r := r
   P := P

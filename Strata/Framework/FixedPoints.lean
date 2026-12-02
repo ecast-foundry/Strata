@@ -1,7 +1,7 @@
 module
 
 public import Strata.Framework.Cycles
-public import Strata.Framework.Spec
+public import Strata.Framework.ProductSpec
 public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
@@ -55,7 +55,7 @@ open Function
 
 namespace RowSystem
 
-variable {S : ColumnarSpec} {k : ℕ} (R : RowSystem S) (g : S.P × S.K)
+variable {S : ProductSpec} {k : ℕ} (R : RowSystem S) (g : S.P × S.K)
 
 /-- The valid chains fixed by `g = (p, t)` are the maps from the layers to
 the valid rows that intertwine the layer permutation `layerAct k t` with
@@ -69,11 +69,11 @@ def fixedChainsEquiv :
     rw [SubMulAction.val_smul]
     show c.1.row ((S.layerAct k g.2) i) = g • c.1.row i
     conv_lhs => rw [← c.2.2]
-    rw [ColumnarSpec.row_smul]
+    rw [ProductSpec.row_smul]
     exact congrArg (fun i' => g • c.1.row i') (Equiv.symm_apply_apply _ i)⟩
-  invFun d := ⟨ColumnarSpec.Chain.mk fun i => ((d.1 i : S.Row) : Fin S.r → S.A),
+  invFun d := ⟨ProductSpec.Chain.mk fun i => ((d.1 i : S.Row) : Fin S.r → S.A),
     fun i => (d.1 i).2, by
-      apply ColumnarSpec.Chain.ext
+      apply ProductSpec.Chain.ext
       intro i j
       have h := congrArg Subtype.val (d.2 ((S.layerAct k g.2)⁻¹ i))
       rw [SubMulAction.val_smul, show (S.layerAct k g.2) ((S.layerAct k g.2)⁻¹ i) = i from
@@ -82,7 +82,7 @@ def fixedChainsEquiv :
       rw [h]⟩
   left_inv c := by
     apply Subtype.ext
-    apply ColumnarSpec.Chain.ext
+    apply ProductSpec.Chain.ext
     intro i j
     rfl
   right_inv d := by

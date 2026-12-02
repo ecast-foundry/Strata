@@ -40,7 +40,7 @@ section Hagg
 variable (n : ℕ)
 
 /-- The Hägg-type spec of period `n + 1`. -/
-abbrev haggSpec : ColumnarSpec :=
+abbrev haggSpec : ProductSpec :=
   stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (dihParity (n + 1))
 
 /-- **A reflection fixing a Hägg-type stack passes between layers**: `k` is even

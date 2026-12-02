@@ -43,8 +43,10 @@ Build completed successfully.
 
 - The Closed-Form Theorem (orbit counts of JAM) is proved for every `n ≥ 2`
   and all 8 options.
-- The general framework `ColumnarSpec` takes an arbitrary site group `P`;
-  `S_r` (JAM) is one instance.
+- The general framework `ColumnarSpec` takes one symmetry group `G` acting
+  on the sites, the atoms and the layers (ADR-0016); `ProductSpec`, with
+  `G = P × K` and an arbitrary site group `P`, is the case of JAM
+  (`P = S_r`) and of the square and rectangular cells.
 - The 6 conjugacy classes of **elements** and the 10 conjugacy classes of
   **subgroups** of `G` are formalized (ADR-0009, ADR-0014), together with the
   10×10 table of marks.
@@ -85,7 +87,8 @@ Results are referred to by name throughout the sources:
 Strata/
   Framework/
     Flip.lean            layer-flip specs (K = Z/2): Burnside and generic profiles
-    Spec.lean            ColumnarSpec: general P (S_r as a case), K, valid rows (ADR-0015)
+    Spec.lean            ColumnarSpec: one group G, three actions, valid rows (ADR-0016)
+    ProductSpec.lean     ProductSpec: G = P × K, general P (S_r as a case) (ADR-0015)
     Involution.lean      homomorphism Z/2 ->* G from an involution
     Canonical.lean       kappa for any finite action: Canonical Form Theorem, kappaList = kappa
     Product.lean         kappa for P x K = min over K of kappa_P (Product Theorem, any P)
@@ -122,7 +125,7 @@ Strata/
   Instances/
     JAM/
       Tokens.lean        Token, OptionType, Token.sign (the JAM alphabet)
-      Spec.lean          JAM as a ColumnarSpec (generated rows)
+      Spec.lean          JAM as a ProductSpec (generated rows)
       Canonical.lean     Canonical Form and Product Theorems for JAM, as corollaries
       Columns.lean       Column Theorem for JAM, as a corollary
       Enumeration.lean   Closed-Form Theorem for every n >= 2, options 1-4, via Burnside + cycles
@@ -350,8 +353,10 @@ grep -rn "sorry" Strata/
   with the 4 binary alphabets, `ListPermEquiv.lean` and `jamEquiv_iff_cols`.
 - **Burnside**: the 6 element classes of `G = S₃ × ℤ/2`, the Fixed-Point
   Table, numerical Burnside sums, the 10 subgroup classes.
-- **General framework**: `ColumnarSpec` with an arbitrary site group
+- **General framework**: `ProductSpec` with an arbitrary site group
   (ADR-0015); square and rectangular cells; theory of alphabets.
+- **One group** (2026-12-01, ADR-0016, in progress): `ColumnarSpec` with
+  one group `G` and three homomorphisms; `ProductSpec` is its product case.
 - **Legacy removal** (2026-12-01, ADR-0012): the root-level legacy layer is
   retired; all results live in `Framework/`, `Instances/` and `Burnside/`.
 - **Kernel only** (2026-12-01): every `native_decide` replaced by kernel

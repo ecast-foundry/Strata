@@ -114,6 +114,6 @@ theorem rect_cols_not_complete {A : Type} [DecidableEq A] {σ hσ} (e : Fin 4 �
     ¬ ∀ (k : ℕ) (a b : (rectSpec A σ hσ).toSpec.Chain k), a.cols = b.cols →
       ∃ p, ((p, 1) : (rectSpec A σ hσ).toSpec.P × (rectSpec A σ hσ).toSpec.K) • a = b :=
   fun h => rect_not_fullySymmetric
-    ((ColumnarSpec.fullySymmetric_iff_cols_complete (S := (rectSpec A σ hσ).toSpec) e he).2 h)
+    ((ProductSpec.fullySymmetric_iff_cols_complete (S := (rectSpec A σ hσ).toSpec) e he).2 h)
 
 end Strata.Instances.Rectangle

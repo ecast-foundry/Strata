@@ -57,7 +57,7 @@ def sword (c : (stackSpec n H ρ κ).Chain (n + 1)) : ZMod (n + 1) → Bool :=
   fun x => c.rows x (site1 n H ρ κ)
 
 lemma sword_injective : Injective (sword n H ρ κ) := fun c d h =>
-  ColumnarSpec.Chain.ext fun i j => by
+  ProductSpec.Chain.ext fun i j => by
     rw [eq_site1 n H ρ κ j]
     exact congrFun h i
 
@@ -212,11 +212,11 @@ lemma spiG_surjective : Surjective (spiG H ρ κ H' ρ' κ' πH) := by
 
 /-- Repeat a stack of length `e + 1` to length `n + 1`. -/
 def sextend (u : (stackSpec e H' ρ' κ').Chain (e + 1)) : (stackSpec n H ρ κ).Chain (n + 1) :=
-  ColumnarSpec.Chain.mk fun x _ => u.rows (red hd x) (site1 e H' ρ' κ')
+  ProductSpec.Chain.mk fun x _ => u.rows (red hd x) (site1 e H' ρ' κ')
 
 /-- The first `e + 1` layers of a stack of length `n + 1`. -/
 def srestrict (c : (stackSpec n H ρ κ).Chain (n + 1)) : (stackSpec e H' ρ' κ').Chain (e + 1) :=
-  ColumnarSpec.Chain.mk fun y _ =>
+  ProductSpec.Chain.mk fun y _ =>
     c.rows ((@ZMod.val (e + 1) y : ℕ) : ZMod (n + 1)) (site1 n H ρ κ)
 
 lemma sword_sextend (u : (stackSpec e H' ρ' κ').Chain (e + 1)) (x : ZMod (n + 1)) :

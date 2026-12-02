@@ -61,7 +61,7 @@ def word (c : (periodicSpec n H ρ).Chain (n + 1)) : ZMod (n + 1) → Bool :=
   fun x => c.rows x (site0 n H ρ)
 
 lemma word_injective : Injective (word n H ρ) := fun c d h =>
-  ColumnarSpec.Chain.ext fun i j => by
+  ProductSpec.Chain.ext fun i j => by
     rw [eq_site0 n H ρ j]
     exact congrFun h i
 
@@ -262,11 +262,11 @@ lemma piG_surjective : Surjective (piG H ρ H' ρ' πH) := by
 
 /-- Repeat a stack of length `e + 1` to length `n + 1`. -/
 def extend (u : (periodicSpec e H' ρ').Chain (e + 1)) : (periodicSpec n H ρ).Chain (n + 1) :=
-  ColumnarSpec.Chain.mk fun x _ => u.rows (red hd x) (site0 e H' ρ')
+  ProductSpec.Chain.mk fun x _ => u.rows (red hd x) (site0 e H' ρ')
 
 /-- The first `e + 1` layers of a stack of length `n + 1`. -/
 def restrict (c : (periodicSpec n H ρ).Chain (n + 1)) : (periodicSpec e H' ρ').Chain (e + 1) :=
-  ColumnarSpec.Chain.mk fun y _ => c.rows ((@ZMod.val (e + 1) y : ℕ) : ZMod (n + 1)) (site0 n H ρ)
+  ProductSpec.Chain.mk fun y _ => c.rows ((@ZMod.val (e + 1) y : ℕ) : ZMod (n + 1)) (site0 n H ρ)
 
 lemma word_extend (u : (periodicSpec e H' ρ').Chain (e + 1)) (x : ZMod (n + 1)) :
     word n H ρ (extend hd H ρ H' ρ' u) x = word e H' ρ' u (red hd x) := rfl

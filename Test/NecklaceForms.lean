@@ -90,7 +90,7 @@ lemma card_fixedRows (g : (periodicSpec n H ρ).P × (periodicSpec n H ρ).K) :
   have h2 : ∀ x : (periodicSpec n H ρ).Row, (g • x) (site0 n H ρ) =
       involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) g.2.2
         (x (site0 n H ρ)) := fun x => by
-    rw [ColumnarSpec.row_smul_apply,
+    rw [ProductSpec.row_smul_apply,
       eq_site0 n H ρ (((periodicSpec n H ρ).colAct g.1)⁻¹ (site0 n H ρ))]
     rfl
   have e : {w : allRows n H ρ // g • w = w} ≃

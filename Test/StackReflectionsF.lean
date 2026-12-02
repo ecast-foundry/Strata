@@ -47,7 +47,7 @@ section F
 variable (m : ℕ)
 
 /-- The non-polar spec of period `2m + 2`. -/
-abbrev fSpec : ColumnarSpec :=
+abbrev fSpec : ProductSpec :=
   stackSpec (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) 1
 
 /-- Its group. -/

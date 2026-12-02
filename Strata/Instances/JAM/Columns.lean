@@ -10,7 +10,7 @@ The Column Theorem for JAM, in its original form
 
   `a ~ b ↔ cols a = cols b ∨ cols a = cols (v • b)`,
 
-obtained from the general `ColumnarSpec.equiv_iff_cols` (any `r`, any `K`)
+obtained from the general `ProductSpec.equiv_iff_cols` (any `r`, any `K`)
 using that JAM is fully symmetric and that `K = ℤ/2 = {1, v}`.
 
 ## Main results
@@ -27,7 +27,7 @@ using that JAM is fully symmetric and that `K = ℤ/2 = {1, v}`.
 
 namespace Strata.Instances.JAM
 
-open Strata Strata.Framework Strata.Framework.ColumnarSpec
+open Strata Strata.Framework Strata.Framework.ProductSpec
 
 variable {Atom : Type} {o : OptionType} {k : ℕ} [DecidableEq Atom]
 

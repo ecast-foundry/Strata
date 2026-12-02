@@ -47,7 +47,7 @@ def JamEquiv (a b : (jamSpec Atom o).Chain k) : Prop := ∃ g : Gs Atom o, g •
 chains coincide iff the chains are `JamEquiv`. -/
 theorem κ_eq_iff_jamEquiv (a b : (jamSpec Atom o).Chain k) :
     κ (Gs Atom o) a = κ (Gs Atom o) b ↔ JamEquiv a b :=
-  ColumnarSpec.κ_eq_iff a b
+  ProductSpec.κ_eq_iff a b
 
 /-- **The Product Theorem for JAM**, from the framework: the canonical form is
 the smaller of the `S₃`-canonical forms of `a` and of `v • a`. -/
@@ -55,7 +55,7 @@ theorem κ_eq_min_κP (a : (jamSpec Atom o).Chain k) :
     κ (Gs Atom o) a =
       min (κP (jamSpec Atom o).P (jamSpec Atom o).K a)
         (κP (jamSpec Atom o).P (jamSpec Atom o).K (((1, Z2.v) : Gs Atom o) • a)) := by
-  rw [ColumnarSpec.κ_eq_inf'_κP]
+  rw [ProductSpec.κ_eq_inf'_κP]
   erw [Z2.inf'_eq_min]
   congr 1
   exact congrArg _ (one_smul (Gs Atom o) a)

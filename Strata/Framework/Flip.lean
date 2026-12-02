@@ -79,7 +79,7 @@ namespace FlipSpec
 variable (F : FlipSpec)
 
 /-- The columnar spec of a flip spec. -/
-def toSpec : ColumnarSpec where
+def toSpec : ProductSpec where
   A := F.A
   r := F.r
   P := F.P

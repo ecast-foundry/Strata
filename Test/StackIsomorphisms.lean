@@ -148,11 +148,11 @@ section GaugeMap
 variable (m : ℕ) (t : ZMod 2)
 
 /-- The alternating option (`Y` for `t = 0`, `Z` for `t = 1`). -/
-abbrev altSpec : ColumnarSpec :=
+abbrev altSpec : ProductSpec :=
   stackSpec (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altKappa m t)
 
 /-- The base option (`F` for `t = 0`, `X` for `t = 1`). -/
-abbrev baseSpec : ColumnarSpec :=
+abbrev baseSpec : ProductSpec :=
   stackSpec (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (baseKappa m t)
 
 lemma swapPow_swapPow (a b : Multiplicative (ZMod 2)) (x : Bool) :
@@ -161,11 +161,11 @@ lemma swapPow_swapPow (a b : Multiplicative (ZMod 2)) (x : Bool) :
 
 /-- **Swap the choice at every odd position.** -/
 def gaugeA (c : (altSpec m t).Chain (2 * m + 1 + 1)) : (baseSpec m t).Chain (2 * m + 1 + 1) :=
-  ColumnarSpec.Chain.mk fun x j => swapPow (Multiplicative.ofAdd (par m x)) (c.rows x j)
+  ProductSpec.Chain.mk fun x j => swapPow (Multiplicative.ofAdd (par m x)) (c.rows x j)
 
 /-- The inverse relabelling (the same swaps). -/
 def gaugeB (c : (baseSpec m t).Chain (2 * m + 1 + 1)) : (altSpec m t).Chain (2 * m + 1 + 1) :=
-  ColumnarSpec.Chain.mk fun x j => swapPow (Multiplicative.ofAdd (par m x)) (c.rows x j)
+  ProductSpec.Chain.mk fun x j => swapPow (Multiplicative.ofAdd (par m x)) (c.rows x j)
 
 lemma swapPow_self (a : ZMod 2) (x : Bool) :
     swapPow (Multiplicative.ofAdd a) (swapPow (Multiplicative.ofAdd a) x) = x := by
@@ -180,15 +180,15 @@ def gaugeEquiv :
         (baseKappa m t)).chains (2 * m + 1 + 1) where
   toFun c := ⟨gaugeA m t c.1, fun _ => trivial⟩
   invFun c := ⟨gaugeB m t c.1, fun _ => trivial⟩
-  left_inv _ := Subtype.ext (ColumnarSpec.Chain.ext fun _ _ => swapPow_self _ _)
-  right_inv _ := Subtype.ext (ColumnarSpec.Chain.ext fun _ _ => swapPow_self _ _)
+  left_inv _ := Subtype.ext (ProductSpec.Chain.ext fun _ _ => swapPow_self _ _)
+  right_inv _ := Subtype.ext (ProductSpec.Chain.ext fun _ _ => swapPow_self _ _)
 
 /-- **The relabelling is equivariant**: `gauge (g • c) = g • gauge c`, for every
 symmetry `g` of the period. -/
 theorem gauge_smul (g : (altSpec m t).P × (altSpec m t).K)
     (c : (altSpec m t).Chain (2 * m + 1 + 1)) :
     gaugeA m t (g • c) = (@id ((baseSpec m t).P × (baseSpec m t).K) g) • gaugeA m t c := by
-  refine ColumnarSpec.Chain.ext fun x j => ?_
+  refine ProductSpec.Chain.ext fun x j => ?_
   show swapPow _ ((g • c).rows x j) =
     ((@id ((baseSpec m t).P × (baseSpec m t).K) g) • gaugeA m t c).rows x j
   rw [stack_smul_rows (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altKappa m t)

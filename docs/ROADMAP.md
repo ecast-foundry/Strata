@@ -197,7 +197,8 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
 ### H. General site group `P ≤ S_r` (ADR-0015, implemented)
 
 - [x] JAM is one instance of a general framework in which `P` is any group
-      acting on the sites (`Framework/Spec.lean`, `ColumnarSpec`); square
+      acting on the sites (`Framework/ProductSpec.lean`, `ProductSpec`, the
+      `ColumnarSpec` of ADR-0015, renamed by ADR-0016); square
       cells (`D₄ ≤ S₄`) and rectangular cells (`D₂ ≤ S₄`) are the first
       `P < S_r` instances (`Framework/Flip.lean`, `Instances/Square/`,
       `Instances/Rectangle/`). All steps of the migration plan of
@@ -235,9 +236,26 @@ equivalence; BPL/BU; table of marks).
       `Instances/JAM/Minimal.lean`: options 1–6 and 8 are minimal (the
       support); in option 7 the two Janus orientations are interchangeable
       (`synEquiv_opt7_janus`).
-- [ ] Square cell: pending confirmation of the "double buckling"; may
-      require generalizing `ColumnarSpec` to one group `G` with three
-      homomorphisms (sites, layers, atoms).
+- [ ] Square cell: pending confirmation of the "double buckling" (the
+      literature points to FeSe/PbO-type layers instead; see **K**).
+
+### K. One group with three homomorphisms (ADR-0016, started 2026-12-01)
+
+FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
+`n`-glide, the inversion or `-4`) permutes the sites, so `G` is not
+`P × K` in the sense of `ProductSpec`.
+
+- [x] Phase 1: `Framework/Spec.lean`: `ColumnarSpec` with one group `G`
+      and `siteAct`, `atomAct`, `layerAct`; the former `ColumnarSpec` is
+      `ProductSpec` (`Framework/ProductSpec.lean`), whose chains, rows and
+      row systems are those of `ProductSpec.toSpec` (`G = P × K`).
+- [ ] Phase 2: the generic results (Canonical, FixedPoints, Filter,
+      Alphabets) stated for `ColumnarSpec`.
+- [ ] Phase 3: Product and Column Theorems for a subgroup `N ≤ G`; flip
+      specs with `ε : G →* ℤ/2`.
+- [ ] Phase 4: the FeSe instance.
+- [ ] Phase 5 (optional): periodic stacks on `ColumnarSpec`, without the
+      trivial site group.
 
 ### J. Other geometries (started 2026-11-30)
 
@@ -443,10 +461,16 @@ equivalence; BPL/BU; table of marks).
   pathologically slow: one access to a 27-entry `![…]` of naturals takes
   ~20 s. Store such data as a `List` and index with `getD` (see
   `Instances/Square/Subgroups.lean`, 2026-12-01: > 20 min → 33 s).
-- **Large `Decidable` instances through `ColumnarSpec.P`/`K`**: statements
+- **Large `Decidable` instances through `ProductSpec.P`/`K`**: statements
   over the group of a spec may fail with "failed to synthesize Decidable"
   (instance term too large). Add shortcut `DecidableEq`/`Fintype`
   instances on the concrete group (as `GS` in `Square/Subgroups.lean`).
+- **Instances of `ColumnarSpec` do not fire for a `ProductSpec`**:
+  `ProductSpec.toSpec` is reducible, so a query about `S.toSpec.G` becomes
+  one about `S.P × S.K`, which does not match an instance keyed on `S.G`.
+  Restate such instances for `ProductSpec` (`MulAction`,
+  `decidableMemGenerated` in `Framework/ProductSpec.lean`), passing the
+  general one explicitly.
 - **Kernel `decide` over all rows is slow** for large alphabets (options
   7–8: 19³ = 6859 rows, minutes). Count fixed rows of an orbit on the group
   instead (`card_fixed_orbit_mul`, `orbitFix`): seconds.
