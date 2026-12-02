@@ -315,8 +315,21 @@ equivalence; BPL/BU; table of marks).
       reproduces OEIS A000011 and A000013 for `k ≤ 8` (kernel, ~45 s, 3 GB),
       and these are the divisor sums of the primitive counts in Salzmann et
       al.'s Table 1 (A000046, A000048).
-- [ ] Periodic stacks, level 2: closed forms for every `k` (dihedral Pólya
-      with totients; needs the cycle structure of rotations of `ℤ/k`).
+- [x] Periodic stacks, level 2: closed forms for every `k` (2026-12-01).
+  - [x] Framework (`Framework/Cycles.lean`): the periods of the cycles of a
+        permutation add up to the number of points
+        (`sum_minimalPeriod_cycles`); cycles of equal length
+        (`prod_cycles_of_period_eq`).
+  - [x] Necklaces (`Test/NecklaceForms.lean`, `necklaces_closed`):
+        `2k · N(k) = Σ_{d ∣ k} φ(d) (2^(k/d) + [d even] 2^(k/d))` for every
+        `k` (rotations have cycles of length `ord(a)`; `ℤ/k` has `φ(d)`
+        elements of order `d`).
+  - [x] Framework: intertwining an involution
+        (`card_semiconj_involution`: `a` fixed points and `(|ι| − a)/2`
+        pairs) and invariance under conjugation (`card_semiconj_conj`).
+  - [x] Bracelets (`bracelets_closed`): `4k · B(k) = 2k · N(k) + k · 2^(k/2+1)`;
+        every reflection is conjugate to `Fin.rev` or (even `k`, even `i`)
+        to `x ↦ −x`, and both classes contribute `2^(k/2+1)`.
 - [ ] Periodic stacks, level 3: primitive counts (Möbius inversion).
 - [ ] Periodic stacks, level 4: buckled periodic options (flip coupled with
       the alphabet), isomorphism between options, orbit types.

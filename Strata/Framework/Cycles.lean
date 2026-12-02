@@ -5,6 +5,7 @@ public import Mathlib.Dynamics.PeriodicPts.Defs
 public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Data.Fin.Rev
 public import Mathlib.Tactic.Ring
+public import Mathlib.Data.ZMod.QuotientGroup
 
 /-!
 # Cycles: counting maps that intertwine a permutation with a map
@@ -34,6 +35,13 @@ of `(p, t)` on a row. It is the route to the Closed-Form Theorem for all
   `f^[period of r]`, then `f^[a] y = f^[b] y`.
 - `semiconjEquiv`: `{c // Semiconj c τ f} ≃ Π O, {y // f^[|O|] y = y}`.
 - **`card_semiconj`**: the product formula, with `Nat.card`.
+- `card_sameCycle`, **`sum_minimalPeriod_cycles`**: a cycle has as many
+  points as its period, so the periods of the cycles add up to `|ι|`.
+- `card_cycles_mul_of_period_eq`, `prod_cycles_of_period_eq`: when every
+  cycle has the same length `L`, there are `|ι| / L` of them.
+- **`card_semiconj_involution`**: for an involution with `a` fixed points,
+  `#{c | c ∘ τ = f ∘ c} = |Fix f|^a · |Fix f²|^((|ι| − a) / 2)`.
+- `card_semiconj_conj`: the count is invariant under conjugating `τ`.
 
 ## References
 
@@ -236,5 +244,140 @@ theorem card_semiconj_rev (n : ℕ) :
       ring
 
 end Explicit
+
+/-! ## Lengths of the cycles -/
+
+section Periods
+
+/-- **A cycle has as many points as its period.** -/
+lemma card_sameCycle (r : ι) : Nat.card {x // τ.SameCycle r x} = minimalPeriod τ r := by
+  classical
+  let _ : Fintype ι := Fintype.ofFinite ι
+  have h := MulAction.minimalPeriod_eq_card (a := τ) (b := r)
+  have hs : (τ • · : ι → ι) = τ := funext fun x => Perm.smul_def τ x
+  rw [hs] at h
+  rw [h, ← Nat.card_eq_fintype_card]
+  refine Nat.card_congr (Equiv.subtypeEquivRight fun x => ?_)
+  rw [MulAction.mem_orbit_iff]
+  constructor
+  · rintro ⟨i, hi⟩
+    exact ⟨⟨τ ^ i, Subgroup.zpow_mem_zpowers τ i⟩, hi⟩
+  · rintro ⟨⟨g, hg⟩, rfl⟩
+    obtain ⟨i, rfl⟩ := Subgroup.mem_zpowers_iff.1 hg
+    exact ⟨i, rfl⟩
+
+/-- **The periods of the cycles add up to the number of points.** -/
+theorem sum_minimalPeriod_cycles :
+    ∑ O : Cycles τ, minimalPeriod τ (cycleRep τ O) = Nat.card ι := by
+  rw [← Nat.card_congr (Equiv.sigmaFiberEquiv
+      (Quotient.mk (Perm.SameCycle.setoid τ) : ι → Cycles τ)), Nat.card_sigma]
+  refine Finset.sum_congr rfl fun O _ => ?_
+  rw [← card_sameCycle]
+  refine Nat.card_congr (Equiv.subtypeEquivRight fun x => ?_)
+  constructor
+  · intro h
+    exact (Quotient.sound h.symm).trans (Quotient.out_eq O)
+  · rintro rfl
+    exact sameCycle_cycleRep τ x
+
+/-- When every cycle has length `L`, there are `|ι| / L` cycles. -/
+theorem card_cycles_mul_of_period_eq {L : ℕ} (hL : ∀ x, minimalPeriod τ x = L) :
+    Nat.card (Cycles τ) * L = Nat.card ι := by
+  rw [← sum_minimalPeriod_cycles τ, Nat.card_eq_fintype_card (α := Cycles τ)]
+  simp only [hL, Finset.sum_const, Finset.card_univ, smul_eq_mul]
+
+/-- **Cycles of equal length**: a function of the cycle lengths multiplies
+to its value at `L`, raised to the number `|ι| / L` of cycles. -/
+theorem prod_cycles_of_period_eq {M : Type*} [CommMonoid M] {L : ℕ}
+    (hL : ∀ x, minimalPeriod τ x = L) (F : ℕ → M) :
+    ∏ O : Cycles τ, F (minimalPeriod τ (cycleRep τ O)) = F L ^ (Nat.card ι / L) := by
+  rcases isEmpty_or_nonempty ι with hι | hι
+  · have : IsEmpty (Cycles τ) := ⟨fun O => Quotient.inductionOn O fun i => hι.false i⟩
+    simp [Nat.card_of_isEmpty]
+  have hpos : 0 < L := hL (Classical.arbitrary _) ▸ minimalPeriod_pos τ _
+  rw [← card_cycles_mul_of_period_eq τ hL, Nat.mul_div_cancel _ hpos,
+    Nat.card_eq_fintype_card (α := Cycles τ)]
+  simp only [hL, Finset.prod_const, Finset.card_univ]
+
+omit [Finite ι] in
+/-- **Conjugate permutations have as many intertwining maps.** -/
+theorem card_semiconj_conj (σ : Perm ι) :
+    Nat.card {c : ι → Y // Semiconj c (σ * τ * σ⁻¹) f} =
+      Nat.card {c : ι → Y // Semiconj c τ f} :=
+  Nat.card_congr
+    { toFun := fun c => ⟨c.1 ∘ σ, fun x => by
+        have := c.2 (σ x)
+        simpa [Perm.mul_apply] using this⟩
+      invFun := fun c => ⟨c.1 ∘ ⇑σ⁻¹, fun x => by
+        have := c.2 (σ⁻¹ x)
+        simpa [Perm.mul_apply] using this⟩
+      left_inv := fun c => Subtype.ext (funext fun x => by simp)
+      right_inv := fun c => Subtype.ext (funext fun x => by simp) }
+
+/-- **Intertwining an involution**: `a` fixed points (cycles of length 1)
+and `(|ι| − a) / 2` pairs (cycles of length 2). -/
+theorem card_semiconj_involution (hτ : τ * τ = 1) :
+    Nat.card {c : ι → Y // Semiconj c τ f} =
+      Nat.card {y // f y = y} ^ Nat.card {x // τ x = x} *
+        Nat.card {y // f (f y) = y} ^ ((Nat.card ι - Nat.card {x // τ x = x}) / 2) := by
+  classical
+  let _ : Fintype ι := Fintype.ofFinite ι
+  have hper : ∀ x, minimalPeriod τ x = 1 ∨ minimalPeriod τ x = 2 := fun x => by
+    have h2 : IsPeriodicPt τ 2 x := by
+      show τ^[2] x = x
+      rw [iterate_succ_apply, iterate_one, ← Perm.mul_apply, hτ, Perm.one_apply]
+    exact (Nat.dvd_prime Nat.prime_two).1 h2.minimalPeriod_dvd
+  -- the cycles of length 1 are the fixed points
+  have eA : {x // τ x = x} ≃ {O : Cycles τ // minimalPeriod τ (cycleRep τ O) = 1} :=
+    { toFun := fun x => ⟨⟦x.1⟧, by
+        rw [minimalPeriod_eq_one_iff_isFixedPt]
+        exact ((sameCycle_cycleRep τ x.1).apply_eq_self_iff).2 x.2⟩
+      invFun := fun O => ⟨cycleRep τ O.1, minimalPeriod_eq_one_iff_isFixedPt.1 O.2⟩
+      left_inv := fun x => Subtype.ext
+        ((sameCycle_cycleRep τ x.1).eq_of_left
+          (((sameCycle_cycleRep τ x.1).apply_eq_self_iff).2 x.2))
+      right_inv := fun O => Subtype.ext (Quotient.out_eq O.1) }
+  have hA : ((Finset.univ : Finset (Cycles τ)).filter
+      fun O => minimalPeriod τ (cycleRep τ O) = 1).card = Nat.card {x // τ x = x} := by
+    rw [Nat.card_congr eA, Nat.card_eq_fintype_card, Fintype.card_subtype]
+  have hsum := sum_minimalPeriod_cycles τ
+  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ
+    (fun O => minimalPeriod τ (cycleRep τ O) = 1)] at hsum
+  have hs1 : ∑ O ∈ (Finset.univ : Finset (Cycles τ)).filter
+      (fun O => minimalPeriod τ (cycleRep τ O) = 1), minimalPeriod τ (cycleRep τ O) =
+      ((Finset.univ : Finset (Cycles τ)).filter
+        fun O => minimalPeriod τ (cycleRep τ O) = 1).card := by
+    rw [Finset.card_eq_sum_ones]
+    exact Finset.sum_congr rfl fun O hO => (Finset.mem_filter.1 hO).2
+  have hs2 : ∑ O ∈ (Finset.univ : Finset (Cycles τ)).filter
+      (fun O => ¬ minimalPeriod τ (cycleRep τ O) = 1), minimalPeriod τ (cycleRep τ O) =
+      2 * ((Finset.univ : Finset (Cycles τ)).filter
+        fun O => ¬ minimalPeriod τ (cycleRep τ O) = 1).card := by
+    rw [mul_comm, ← smul_eq_mul, ← Finset.sum_const]
+    exact Finset.sum_congr rfl fun O hO => (hper _).resolve_left (Finset.mem_filter.1 hO).2
+  rw [hs1, hs2, hA] at hsum
+  have hB : ((Finset.univ : Finset (Cycles τ)).filter
+      fun O => ¬ minimalPeriod τ (cycleRep τ O) = 1).card =
+      (Nat.card ι - Nat.card {x // τ x = x}) / 2 := by omega
+  have h1 : ∏ O ∈ (Finset.univ : Finset (Cycles τ)).filter
+      (fun O => minimalPeriod τ (cycleRep τ O) = 1),
+        Nat.card {y : Y // f^[minimalPeriod τ (cycleRep τ O)] y = y} =
+      Nat.card {y : Y // f^[1] y = y} ^ ((Finset.univ : Finset (Cycles τ)).filter
+        fun O => minimalPeriod τ (cycleRep τ O) = 1).card := by
+    rw [← Finset.prod_const]
+    exact Finset.prod_congr rfl fun O hO => by rw [(Finset.mem_filter.1 hO).2]
+  have h2 : ∏ O ∈ (Finset.univ : Finset (Cycles τ)).filter
+      (fun O => ¬ minimalPeriod τ (cycleRep τ O) = 1),
+        Nat.card {y : Y // f^[minimalPeriod τ (cycleRep τ O)] y = y} =
+      Nat.card {y : Y // f^[2] y = y} ^ ((Finset.univ : Finset (Cycles τ)).filter
+        fun O => ¬ minimalPeriod τ (cycleRep τ O) = 1).card := by
+    rw [← Finset.prod_const]
+    exact Finset.prod_congr rfl fun O hO => by
+      rw [(hper _).resolve_left (Finset.mem_filter.1 hO).2]
+  rw [card_semiconj, ← Finset.prod_filter_mul_prod_filter_not Finset.univ
+    (fun O => minimalPeriod τ (cycleRep τ O) = 1), h1, h2, hA, hB]
+  rfl
+
+end Periods
 
 end Strata.Framework

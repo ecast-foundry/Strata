@@ -161,6 +161,7 @@ Strata.lean              root module
 Test/
   BinaryWords.lean       framework test: binary words up to reverse-complement, a known count
   Necklaces.lean         periodic stacks: binary necklaces and bracelets (OEIS A000011, A000013), k <= 8
+  NecklaceForms.lean     closed forms of the necklace and bracelet counts for every k
 ```
 
 The 6 conjugacy classes of **elements** are the input of Burnside's lemma
