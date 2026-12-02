@@ -23,6 +23,7 @@ public import Strata.Instances.PbO.Lateral
 public import Strata.Instances.PbO.LayerGroup
 public import Strata.Instances.PbO.Substrate
 public import Strata.Instances.PbO.Twist
+public import Strata.Instances.PbO.Heterostacks
 public import Strata.Instances.Square.Twist
 public import Strata.Instances.Rectangle.Twist
 public import Strata.Instances.JAM.NoTwist
@@ -721,9 +722,9 @@ open Strata.Instances.JAM
 #guard_msgs in
 #print axioms Strata.Instances.JAM.hetero_no_janus
 
-/-- info: 'Strata.Instances.JAM.twelve_mul_twoGen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Strata.Framework.ColumnarSpec.card_mul_twoGen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Strata.Instances.JAM.twelve_mul_twoGen
+#print axioms Strata.Framework.ColumnarSpec.card_mul_twoGen
 
 /-- info: 'Strata.Instances.JAM.tmdPoly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -740,5 +741,37 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Instances.JAM.tmd_no_w' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.JAM.tmd_no_w
+
+/-- info: 'Strata.Instances.JAM.jam_isFlip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.JAM.jam_isFlip
+
+/-- info: 'Strata.Instances.PbO.feTePoly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.feTePoly
+
+/-- info: 'Strata.Instances.PbO.feTePoly_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.feTePoly_two
+
+/-- info: 'Strata.Instances.PbO.feTePoly_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.feTePoly_three
+
+/-- info: 'Strata.Instances.PbO.fete_no_te' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.fete_no_te
+
+/-- info: 'Strata.Instances.PbO.seTePoly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.seTePoly
+
+/-- info: 'Strata.Instances.PbO.seTePoly_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.seTePoly_two
+
+/-- info: 'Strata.Instances.PbO.seTePoly_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.seTePoly_three
 
 end Strata.Audit

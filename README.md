@@ -111,6 +111,7 @@ Strata/
     Twist.lean           isomorphic up to an automorphism of G: same counts for every n
     Polya.lean           power action on D -> C; de Bruijn and Polya counts; chains as power actions
     PolyaContent.lean    orbits by content: weighted Burnside and de Bruijn, generating polynomial
+    TwoKinds.lean        two kinds of layers on any flip spec: |G| P_n from a two-kind profile
   Alphabets/
     Slots.lean           slot model: alphabet = local configurations (Theorem A)
     RowOrbits.lean       valid rows = sets of row orbits; S_r: K-classes of multisets (Theorem B)
@@ -178,6 +179,7 @@ Strata/
       LayerGroup.lean    group of one layer (stabilizer): counts with registries distinguished; shift by one layer
       Substrate.lean     registries distinguished = a stack on a substrate; a substrate is not one more layer
       Twist.lean         polar and antipolar: not isomorphic G-sets, isomorphic up to exchanging m_z and inversion
+      Heterostacks.lean  FeSe/FeTe and FeSe/Janus FeSeTe stacks by composition, every n
   Burnside/
     ElementClasses.lean  6 conjugacy classes of elements of G = S3 x Z/2
     SubgroupClasses.lean 10 conjugacy classes of subgroups of G (Burnside ring)
@@ -322,7 +324,9 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Bridge `List.Perm → Equiv.Perm` | `Framework/ListPermEquiv.lean` | DONE |
 | Bridge to Pólya–de Bruijn: chains as power actions (cells and rows views), de Bruijn's fixed-point formula, Pólya's count | `Framework/Polya.lean` | DONE, general (ADR-0018 phase 1) |
 | Orbits by content (Pólya with weights): generating polynomial for every power action | `Framework/PolyaContent.lean` | DONE, general (ADR-0018 phase 2) |
+| Two kinds of layers on any flip spec: `|G| · P_n = Σ_g hterm n (tprofile g)` | `Framework/TwoKinds.lean` (`card_mul_twoGen`) | DONE, general |
 | Two-kind heterostacks by composition, every `n ≥ 1`: 1H/Janus 1H (`heteroPoly`) and MoS₂/WS₂ (`tmdPoly`) | `Instances/JAM/Heterostacks.lean` | DONE |
+| PbO-type heterostacks, every `n ≥ 1`: FeSe/FeTe (`feTePoly`) and FeSe/Janus FeSeTe (`seTePoly`) | `Instances/PbO/Heterostacks.lean` | DONE |
 
 ### Numerical values (Closed-Form Theorem)
 
@@ -393,8 +397,9 @@ grep -rn "sorry" Strata/
 - **Pólya–de Bruijn** (2026-12-02, ADR-0018): the power action on colourings,
   de Bruijn's and Pólya's counts; the chains of every spec are power actions
   (cells or rows), and `burnside_cycles` is de Bruijn's formula. Phase 2:
-  orbits by content (generating polynomials); 1H/Janus and MoS₂/WS₂
-  heterostacks.
+  orbits by content (generating polynomials); two kinds of layers on any
+  flip spec; heterostacks 1H/Janus and MoS₂/WS₂ (JAM), FeSe/FeTe and
+  FeSe/Janus FeSeTe (PbO-type cell).
 - **Legacy removal** (2026-12-01, ADR-0012): the root-level legacy layer is
   retired; all results live in `Framework/`, `Instances/` and `Burnside/`.
 - **Kernel only** (2026-12-01): every `native_decide` replaced by kernel

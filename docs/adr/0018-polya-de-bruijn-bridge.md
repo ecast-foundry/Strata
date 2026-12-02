@@ -137,6 +137,19 @@ species that no symmetry relates), with a second instance, MoS₂/WS₂
 and `6X + 6` for odd `n`; `P₂ = 5X² + 6X + 5`, `P₃ = 21X³ + 57X² + 57X + 21`,
 palindromic because exchanging the metals is a bijection).
 
+The two-kind formula is general (`Strata/Framework/TwoKinds.lean`,
+`ColumnarSpec.card_mul_twoGen`): any flip spec (`IsFlip`), any two base
+rows that no symmetry relates. JAM is a flip spec (`jam_isFlip`). For the
+PbO-type cell (group of order 64) the profile is computed from explicit
+lists of the orbits (`orbitFix_eq_list`, `reach_of_card`,
+`tprofile_eq_list`): `orbitFix` runs over the group, four times per element,
+which takes the kernel past 8 GB. `Strata/Instances/PbO/Heterostacks.lean`:
+FeSe/FeTe (`feTePoly`: `16 P_n = (4X+4)ⁿ + 2(2X+2)ⁿ + c_n (4X²+4)^⌊n/2⌋`,
+`c_n = 6` even, `8X + 8` odd; `P₂ = 3X²+3X+3`, `P₃ = 7X³+17X²+17X+7`;
+`fete_no_te`: no FeTe layer gives `orbits_fese`) and FeSe/Janus FeSeTe
+(`seTePoly`: `16 P_n = (8X+4)ⁿ + 2(4X+2)ⁿ + c_n (8X²+4)^⌊n/2⌋`, `c_n = 6`,
+`8`; `P₂ = 9X²+6X+3`, `P₃ = 40X³+64X²+30X+7`).
+
 ## Consequences
 
 ### Positive

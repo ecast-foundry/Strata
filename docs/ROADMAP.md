@@ -359,8 +359,20 @@ Left out of phase 4, each its own instance or direction:
       `12 P_n = (6X+6)ⁿ + c_n (6X²+6)^⌊n/2⌋` (`c_n` = 4 even, `6X+6` odd,
       `tmdPoly`); `P₂ = 5X²+6X+5`, `P₃ = 21X³+57X²+57X+21`; no WS₂ = BPL
       (`tmd_no_w`). Guarded.
-- [ ] FeSe/FeTe heterostacks on the PbO-type cell (scaffold and layer
-      group; on a substrate, `Substrate.lean`).
+- [x] Two kinds on any flip spec (2026-12-02): `Framework/TwoKinds.lean`
+      (`card_mul_twoGen`; JAM is a flip spec, `jam_isFlip`). Orbit lists
+      for the kernel: `orbitFix_eq_list`, `reach_of_card`,
+      `tprofile_eq_list` (the group of order 64 is too large for
+      `orbitFix` four times per element).
+- [x] PbO-type heterostacks (2026-12-02), scaffold group:
+      `Instances/PbO/Heterostacks.lean`. FeSe/FeTe:
+      `16 P_n = (4X+4)ⁿ + 2(2X+2)ⁿ + c_n (4X²+4)^⌊n/2⌋` (`c_n` = 6 even,
+      `8X+8` odd, `feTePoly`); `P₂ = 3X²+3X+3`, `P₃ = 7X³+17X²+17X+7`; no FeTe
+      = FeSe-type count (`fete_no_te`). FeSe/Janus FeSeTe:
+      `16 P_n = (8X+4)ⁿ + 2(4X+2)ⁿ + c_n (8X²+4)^⌊n/2⌋` (`c_n` = 6, 8,
+      `seTePoly`); `P₂ = 9X²+6X+3`, `P₃ = 40X³+64X²+30X+7`. Guarded.
+- [ ] PbO-type heterostacks with distinguished registers (layer group),
+      or on a substrate (`Substrate.lean`).
 - [ ] Content with more than two kinds (several variables).
 
 ### J. Other geometries (started 2026-11-30)
