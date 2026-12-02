@@ -371,8 +371,13 @@ Left out of phase 4, each its own instance or direction:
       = FeSe-type count (`fete_no_te`). FeSe/Janus FeSeTe:
       `16 P_n = (8X+4)ⁿ + 2(4X+2)ⁿ + c_n (8X²+4)^⌊n/2⌋` (`c_n` = 6, 8,
       `seTePoly`); `P₂ = 9X²+6X+3`, `P₃ = 40X³+64X²+30X+7`. Guarded.
-- [ ] PbO-type heterostacks with distinguished registers (layer group),
-      or on a substrate (`Substrate.lean`).
+- [x] Stacks on a substrate (2026-12-02, ADR-0018 phase 4):
+      `Framework/KindsSubstrate.lean` (`card_mul_subGen`: pairs (substrate,
+      stack), `|G| P_n = Σ_g s(g) · kterm`). `Instances/PbO/SubstrateStacks.lean`:
+      FeSe/FeTe on a substrate that can be turned over (`subFeTePoly`,
+      `4 P_n = (4p₁)ⁿ + (2p₁)ⁿ + c_n (4p₂)^⌊n/2⌋`) and four kinds on a bulk
+      substrate, polarity of Janus included (`bulkPoly`,
+      `2 P_n = (4p₁)ⁿ + (2p₁)ⁿ`). Guarded.
 - [x] Several kinds (2026-12-02, ADR-0018 phase 3): Pólya's theorem with
       weights (`Framework/PolyaWeight.lean`, `polya_weight`; several kinds in
       `MvPolynomial`, `kinds_poly`), stacks of several kinds on any flip spec

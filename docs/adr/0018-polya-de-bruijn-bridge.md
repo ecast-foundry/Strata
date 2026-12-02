@@ -1,7 +1,7 @@
 # ADR 0018: The bridge to Pólya–de Bruijn: a columnar `G`-set is a power action
 
 ## Status
-Accepted (2026-12-02). Phases 1, 2 and 3 implemented (2026-12-02).
+Accepted (2026-12-02). Phases 1–4 implemented (2026-12-02).
 
 ## Context
 
@@ -176,6 +176,28 @@ species; every kind has the BPL profile and
 for even `n`, `6 p₁` for odd; `tmd4Poly`), `P₂ = 3 p₁² + 2 p₂`
 (`tmd4Poly_two`). Two kinds (`PolyaContent.lean`, `TwoKinds.lean`) stay as
 they are, in one variable.
+
+### Phase 4: stacks on a substrate
+
+`Strata/Framework/KindsSubstrate.lean`: a stack on a substrate is a pair
+(substrate position, stack), the substrate positions the orbit of a row
+`s`, only the stack weighed (`subGen`). Weighted Burnside on the pairs:
+**`card_mul_subGen`**, `|G| · P_n = Σ_g s(g) · kterm n (kprofile g)`,
+`s(g) = orbitFix s g`. With the full group this is "registries
+distinguished" (`Instances/PbO/Substrate.lean`); restricted to the elements
+that keep `z` it is a substrate that cannot be turned over.
+`kprofile_eq_list` (`Kinds.lean`) computes the profile on explicit orbit
+lists.
+
+Instance `Strata/Instances/PbO/SubstrateStacks.lean`, FeSe substrate:
+
+- turned over allowed (group of order 64), FeSe/FeTe:
+  `4 P_n = (4p₁)ⁿ + (2p₁)ⁿ + c_n (4p₂)^⌊n/2⌋`, `c_n = 2` (even), `6p₁` (odd)
+  (`subFeTePoly`); `P₁ = 3p₁`, `P₂ = 5p₁² + 2p₂`, with FeSe only the
+  FeSe counts of `n + 1` layers;
+- bulk substrate (`polar = ker ε`, order 32), four kinds FeSe, FeTe,
+  Janus Se-up, Janus Te-up (the polarity is seen):
+  `2 P_n = (4p₁)ⁿ + (2p₁)ⁿ` (`bulkPoly`), `P₁ = 3p₁`, `P₂ = 10p₁²`.
 
 ## Consequences
 

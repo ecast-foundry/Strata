@@ -127,6 +127,18 @@ of each kind fixed by `g` and by `g²`. -/
 def kprofile (g : S.G) : Bool × (ι → ℕ) × (ι → ℕ) :=
   (decide (ε g = 1), fun i => orbitFix (b i) g, fun i => orbitFix (b i) (g * g))
 
+/-- The profile by kinds from explicit lists of the orbits (cheaper for the
+kernel than `orbitFix`). -/
+def kprofileL (L : ι → List S.Row) (g : S.G) : Bool × (ι → ℕ) × (ι → ℕ) :=
+  (decide (ε g = 1), fun i => ((L i).filter fun w => decide (g • w = w)).length,
+    fun i => ((L i).filter fun w => decide ((g * g) • w = w)).length)
+
+omit [Fintype ι] in
+lemma kprofile_eq_list (L : ι → List S.Row) (hL : ∀ i, (L i).Nodup)
+    (h1 : ∀ i (x : S.G), x • b i ∈ L i) (h2 : ∀ i, ∀ w ∈ L i, ∃ x : S.G, x • b i = w) :
+    kprofile b ε = kprofileL ε L := funext fun g => by
+  simp only [kprofile, kprofileL, orbitFix_eq_list _ _ (hL _) (h1 _) (h2 _)]
+
 /-- The contribution of `g` to the generating polynomial, from its profile. -/
 noncomputable def kterm (x : Bool × (ι → ℕ) × (ι → ℕ)) : MvPolynomial ι ℕ :=
   if x.1 then (∑ i, (x.2.1 i : MvPolynomial ι ℕ) * MvPolynomial.X i) ^ n

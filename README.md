@@ -114,6 +114,7 @@ Strata/
     TwoKinds.lean        two kinds of layers on any flip spec: |G| P_n from a two-kind profile
     PolyaWeight.lean     Pólya's theorem with weights; content in several kinds (MvPolynomial)
     Kinds.lean           several kinds of layers on any flip spec, by composition
+    KindsSubstrate.lean  the same on a substrate: pairs (substrate position, stack)
   Alphabets/
     Slots.lean           slot model: alphabet = local configurations (Theorem A)
     RowOrbits.lean       valid rows = sets of row orbits; S_r: K-classes of multisets (Theorem B)
@@ -183,6 +184,7 @@ Strata/
       Substrate.lean     registries distinguished = a stack on a substrate; a substrate is not one more layer
       Twist.lean         polar and antipolar: not isomorphic G-sets, isomorphic up to exchanging m_z and inversion
       Heterostacks.lean  FeSe/FeTe and FeSe/Janus FeSeTe stacks by composition, every n
+      SubstrateStacks.lean  stacks on an FeSe substrate: monolayer (64) and bulk (32, Janus polarity)
   Burnside/
     ElementClasses.lean  6 conjugacy classes of elements of G = S3 x Z/2
     SubgroupClasses.lean 10 conjugacy classes of subgroups of G (Burnside ring)
@@ -332,6 +334,7 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | PbO-type heterostacks, every `n ≥ 1`: FeSe/FeTe (`feTePoly`) and FeSe/Janus FeSeTe (`seTePoly`) | `Instances/PbO/Heterostacks.lean` | DONE |
 | Pólya's theorem with weights; content in several kinds | `Framework/PolyaWeight.lean` (`polya_weight`, `kinds_poly`) | DONE, general (ADR-0018 phase 3) |
 | Several kinds of layers on any flip spec; TMD family MoS₂/WS₂/MoSe₂/WSe₂, every `n ≥ 1` | `Framework/Kinds.lean` (`card_mul_kGen`), `Instances/JAM/TMD.lean` (`tmd4Poly`) | DONE |
+| Stacks on a substrate by composition; FeSe/FeTe on FeSe, monolayer and bulk substrate, every `n` | `Framework/KindsSubstrate.lean` (`card_mul_subGen`), `Instances/PbO/SubstrateStacks.lean` (`subFeTePoly`, `bulkPoly`) | DONE |
 
 ### Numerical values (Closed-Form Theorem)
 
@@ -406,6 +409,7 @@ grep -rn "sorry" Strata/
   flip spec; heterostacks 1H/Janus and MoS₂/WS₂ (JAM), FeSe/FeTe and
   FeSe/Janus FeSeTe (PbO-type cell). Phase 3: Pólya's theorem with
   weights, several kinds of layers; the TMD family MoS₂/WS₂/MoSe₂/WSe₂.
+  Phase 4: stacks on a substrate (monolayer and bulk FeSe).
 - **Legacy removal** (2026-12-01, ADR-0012): the root-level legacy layer is
   retired; all results live in `Framework/`, `Instances/` and `Burnside/`.
 - **Kernel only** (2026-12-01): every `native_decide` replaced by kernel

@@ -48,6 +48,7 @@ public import Strata.Framework.PolyaContent
 public import Strata.Framework.TwoKinds
 public import Strata.Framework.PolyaWeight
 public import Strata.Framework.Kinds
+public import Strata.Framework.KindsSubstrate
 public import Strata.Alphabets.VerticalSlots
 public import Strata.Instances.Square.Spec
 public import Strata.Instances.Square.Options
@@ -69,6 +70,7 @@ public import Strata.Instances.PbO.LayerGroup
 public import Strata.Instances.PbO.Substrate
 public import Strata.Instances.PbO.Twist
 public import Strata.Instances.PbO.Heterostacks
+public import Strata.Instances.PbO.SubstrateStacks
 public import Strata.Audit.Axioms
 public import Strata.Instances.JAM.Dichotomy
 public import Strata.Core.Action

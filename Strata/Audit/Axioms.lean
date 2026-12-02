@@ -25,6 +25,7 @@ public import Strata.Instances.PbO.Substrate
 public import Strata.Instances.PbO.Twist
 public import Strata.Instances.PbO.Heterostacks
 public import Strata.Instances.JAM.TMD
+public import Strata.Instances.PbO.SubstrateStacks
 public import Strata.Instances.Square.Twist
 public import Strata.Instances.Rectangle.Twist
 public import Strata.Instances.JAM.NoTwist
@@ -806,5 +807,33 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Instances.JAM.tmd4Poly_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.JAM.tmd4Poly_two
+
+/-- info: 'Strata.Framework.ColumnarSpec.card_mul_subGen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.ColumnarSpec.card_mul_subGen
+
+/-- info: 'Strata.Instances.PbO.subFeTePoly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.subFeTePoly
+
+/-- info: 'Strata.Instances.PbO.subFeTePoly_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.subFeTePoly_one
+
+/-- info: 'Strata.Instances.PbO.subFeTePoly_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.subFeTePoly_two
+
+/-- info: 'Strata.Instances.PbO.bulkPoly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.bulkPoly
+
+/-- info: 'Strata.Instances.PbO.bulkPoly_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.bulkPoly_one
+
+/-- info: 'Strata.Instances.PbO.bulkPoly_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.bulkPoly_two
 
 end Strata.Audit
