@@ -312,6 +312,9 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       Square adjP/diagB is the same phenomenon (`Square/Twist.lean`:
       outer automorphism of `D₄` with `m_z ↦ m_z · C₂`;
       `card_orbits_twist` now takes two specs). Guarded.
+      The open question answered: not every equality of counts is a
+      twist (`JAM/NoTwist.lean`, `no_twist_BPL_BU`: every automorphism of
+      `S₃ × ℤ/2` fixes the central `v`). Guarded.
 - [ ] Phase 5 (optional): periodic stacks on `ColumnarSpec`, without the
       trivial site group.
 

@@ -133,6 +133,7 @@ Strata/
       RowOrbits.lean     the 4 binary options as classes of token multisets
       Extended.lean      options 5-8 (1H, 1T, Janus 1H, Janus 1T): rows, q, Closed-Form Theorem
       Dichotomy.lean     BPL/BU Dichotomy: BPL ~ BU iff n even
+      NoTwist.lean       BPL/BU: no isomorphism of groups behind their equal counts (the center is {1, v})
       Minimal.lean       minimal alphabets: 7 options are minimal; in option 7 the Janus pairs are interchangeable
       Filter.lean        the filter over all valid chains returns the Closed-Form count
       Chirality.lean     chiral/achiral counts for JAM; sphericity of the 10 subgroup classes

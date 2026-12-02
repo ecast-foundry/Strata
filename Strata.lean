@@ -71,6 +71,7 @@ public import Strata.Orbits.Equivalence
 public import Strata.Canonical.Computable
 public import Strata.Instances.JAM.Tokens
 public import Strata.Instances.JAM.Instances
+public import Strata.Instances.JAM.NoTwist
 public import Strata.Instances.JAM.ClosedForms
 public import Strata.Instances.JAM.ValidRows
 public import Strata.Burnside.ElementClasses

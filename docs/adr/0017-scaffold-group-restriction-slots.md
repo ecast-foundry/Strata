@@ -170,9 +170,22 @@ Implemented (2026-12-02), `Strata/Instances/PbO/`:
   brute-force search finds exactly two such automorphisms of `D₄ × ℤ/2`
   preserving the `ℤ/2` factor (differing by an inner one).
 
-Open: is every equality of profiles explained by an isomorphism of
-groups? (The FeSe shift by one layer is not: there the two `G`-sets have
-different marks, and the equality is one of Burnside sums.)
+- **Not every equality of counts comes from an isomorphism of groups**
+  (`Instances/JAM/NoTwist.lean`, `no_twist_BPL_BU`). BPL and BU have equal
+  counts for every `n ≥ 2`, but no isomorphism `S₃ × ℤ/2 ≃* S₃ × ℤ/2`
+  carries one stabilizer onto the other: every automorphism fixes the
+  central `v`, which fixes every BPL row and no BU row. Survey of the
+  library (by evaluation, not formalized except where named): the
+  rectangle's planar options are pairwise twisted-isomorphic, and so are
+  its buckled options (although these are honestly isomorphic only for
+  even `n`); the square's adjP/diagB and the PbO polar/antipolar pairs are
+  twisted-isomorphic (formalized); JAM's BPL/BU is not.
+
+  So equal counts arise in three ways: (1) an isomorphism of groups
+  matching the stabilizers, a bijection for every `n`; (2) BPL/BU:
+  isomorphic for even `n`, for odd `n` an equality of Burnside sums with no
+  bijection, twisted or not; (3) the FeSe shift: an equality of sums
+  between different numbers of layers.
 
 Out of scope: supercells (√2×√2 stripe orders, √5×√5 vacancy order of
 K₂Fe₄Se₅): each is another `r` and another group, i.e. another instance.
