@@ -36,8 +36,8 @@ decision, following the format proposed by Michael Nygard (2011).
 | [0013](0013-namespace-conventions.md) | Namespace conventions | Accepted |
 | [0014](0014-subgroup-classes-burnside-ring.md) | The 10 **subgroup** conjugacy classes (Burnside ring) | Accepted (implemented) |
 | [0015](0015-columnar-spec-general-site-group.md) | `ColumnarSpec`: a general site group `P` (with `S_r` as a special case) | Accepted (implemented 2026-12-01) |
-| [0016](0016-one-group-three-homomorphisms.md) | `ColumnarSpec` with one group `G` and three homomorphisms; the product case becomes `ProductSpec` | Accepted (phases 1–3 implemented) |
-| [0017](0017-scaffold-group-restriction-slots.md) | The scaffold group, restriction to subgroups, and slot models acted on by one group | Accepted (in progress) |
+| [0016](0016-one-group-three-homomorphisms.md) | `ColumnarSpec` with one group `G` and three homomorphisms; the product case becomes `ProductSpec` | Accepted (phases 1–5 implemented; phase 4 in ADR-0017) |
+| [0017](0017-scaffold-group-restriction-slots.md) | The scaffold group, restriction to subgroups, and slot models acted on by one group | Accepted (§1–3 implemented, with twists; §4 open) |
 
 ## Template
 

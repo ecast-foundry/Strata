@@ -20,6 +20,17 @@ lake-packages/
 build/
 result
 
+# LaTeX build files of the booklet (the .tex is versioned)
+docs/book/*.aux
+docs/book/*.log
+docs/book/*.out
+docs/book/*.toc
+docs/book/*.fls
+docs/book/*.fdb_latexmk
+docs/book/*.synctex.gz
+docs/book/*.pdf
+docs/book/.auctex-auto/
+
 # Documentation build (doc-gen4)
 docs/_build/
 docs/html/
