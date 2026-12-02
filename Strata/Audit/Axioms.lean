@@ -721,4 +721,24 @@ open Strata.Instances.JAM
 #guard_msgs in
 #print axioms Strata.Instances.JAM.hetero_no_janus
 
+/-- info: 'Strata.Instances.JAM.twelve_mul_twoGen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.JAM.twelve_mul_twoGen
+
+/-- info: 'Strata.Instances.JAM.tmdPoly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.JAM.tmdPoly
+
+/-- info: 'Strata.Instances.JAM.tmdPoly_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.JAM.tmdPoly_two
+
+/-- info: 'Strata.Instances.JAM.tmdPoly_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.JAM.tmdPoly_three
+
+/-- info: 'Strata.Instances.JAM.tmd_no_w' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.JAM.tmd_no_w
+
 end Strata.Audit

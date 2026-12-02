@@ -128,7 +128,14 @@ has the cycle lemmas the instance needs: `card_marked_eq_sum_cycles`
 `heteroPoly_two` (`16X² + 12X + 5`), `heteroPoly_three`
 (`144X³ + 222X² + 108X + 21`), and `hetero_no_janus` (no Janus layer: the
 BPL count, every `n ≥ 1`). The twelve group elements enter through a
-two-kind profile (`hprofile`), checked by the kernel on the group.
+two-kind profile (`tprofile`), checked by the kernel on the group.
+
+The instance file is general in the two kinds (`twoGen`,
+`twelve_mul_twoGen`: any two base rows of the buckled JAM spec over three
+species that no symmetry relates), with a second instance, MoS₂/WS₂
+(`tmdPoly`: `12 P_n = (6X+6)ⁿ + c_n (6X²+6)^⌊n/2⌋`, `c_n = 4` for even `n`
+and `6X + 6` for odd `n`; `P₂ = 5X² + 6X + 5`, `P₃ = 21X³ + 57X² + 57X + 21`,
+palindromic because exchanging the metals is a bijection).
 
 ## Consequences
 

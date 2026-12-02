@@ -353,8 +353,15 @@ Left out of phase 4, each its own instance or direction:
       number of Janus layers, `12 P_n = (12X+6)ⁿ + c_n (12X²+6)^⌊n/2⌋` for
       every `n ≥ 1` (`heteroPoly`); `P₂`, `P₃` explicit; no Janus layer =
       BPL count (`hetero_no_janus`). Guarded.
-- [ ] Content with more than two kinds (several variables), and
-      heterostacks for other geometries (square, PbO).
+- [x] Two kinds of JAM layers in general (2026-12-02): `twoGen`,
+      `twelve_mul_twoGen` (any two base rows that no symmetry relates);
+      MoS₂/WS₂ (`[+0, *0, (+2−2)]`, `[+0, *1, (+2−2)]`):
+      `12 P_n = (6X+6)ⁿ + c_n (6X²+6)^⌊n/2⌋` (`c_n` = 4 even, `6X+6` odd,
+      `tmdPoly`); `P₂ = 5X²+6X+5`, `P₃ = 21X³+57X²+57X+21`; no WS₂ = BPL
+      (`tmd_no_w`). Guarded.
+- [ ] FeSe/FeTe heterostacks on the PbO-type cell (scaffold and layer
+      group; on a substrate, `Substrate.lean`).
+- [ ] Content with more than two kinds (several variables).
 
 ### J. Other geometries (started 2026-11-30)
 

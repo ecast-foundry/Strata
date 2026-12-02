@@ -155,7 +155,7 @@ Strata/
       Instances.lean     JAMK = Bool, LinearOrder (Token Unit), allElems
       ValidRows.lean     alphabets PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean   number of configurations for every n; values for n = 2..8
-      Heterostacks.lean  1H + Janus 1H stacks by number of Janus layers: generating polynomial, every n
+      Heterostacks.lean  two kinds of layers by composition: 1H/Janus 1H and MoS2/WS2, every n
     Square/
       Spec.lean          square cell: D4 on 4 corners; the Column Theorem fails
       Options.lean       illustrative options (adjacent/diagonal, planar/buckled)
@@ -322,7 +322,7 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Bridge `List.Perm → Equiv.Perm` | `Framework/ListPermEquiv.lean` | DONE |
 | Bridge to Pólya–de Bruijn: chains as power actions (cells and rows views), de Bruijn's fixed-point formula, Pólya's count | `Framework/Polya.lean` | DONE, general (ADR-0018 phase 1) |
 | Orbits by content (Pólya with weights): generating polynomial for every power action | `Framework/PolyaContent.lean` | DONE, general (ADR-0018 phase 2) |
-| 1H/Janus 1H heterostacks by number of Janus layers, every `n ≥ 1` | `Instances/JAM/Heterostacks.lean` (`heteroPoly`) | DONE |
+| Two-kind heterostacks by composition, every `n ≥ 1`: 1H/Janus 1H (`heteroPoly`) and MoS₂/WS₂ (`tmdPoly`) | `Instances/JAM/Heterostacks.lean` | DONE |
 
 ### Numerical values (Closed-Form Theorem)
 
@@ -393,7 +393,8 @@ grep -rn "sorry" Strata/
 - **Pólya–de Bruijn** (2026-12-02, ADR-0018): the power action on colourings,
   de Bruijn's and Pólya's counts; the chains of every spec are power actions
   (cells or rows), and `burnside_cycles` is de Bruijn's formula. Phase 2:
-  orbits by content (generating polynomials); 1H/Janus heterostacks.
+  orbits by content (generating polynomials); 1H/Janus and MoS₂/WS₂
+  heterostacks.
 - **Legacy removal** (2026-12-01, ADR-0012): the root-level legacy layer is
   retired; all results live in `Framework/`, `Instances/` and `Burnside/`.
 - **Kernel only** (2026-12-01): every `native_decide` replaced by kernel
