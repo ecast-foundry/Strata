@@ -6,11 +6,13 @@ public import Strata.Framework.OrbitCount
 /-!
 # Twist: row systems isomorphic up to an automorphism of the group
 
-Two row systems `R`, `R'` of one spec, each one orbit (of `b`, `b'`), can
-be different `G`-sets (non-conjugate stabilizers) and still have the same
+Two row systems `R`, `R'`, each one orbit (of `b`, `b'`), can be
+different `G`-sets (non-conjugate stabilizers) and still have the same
 number of orbits of valid chains for every number of layers: it suffices
-that an automorphism `α` of `G`, which keeps the action on the layers,
-carries the stabilizer of `b` onto that of `b'`. Then
+that an isomorphism `α` between their groups (an automorphism when the
+spec is the same; the specs may differ, e.g. in their alphabets), which
+keeps the action on the layers, carries the stabilizer of `b` onto that
+of `b'`. Then
 `g • b ↦ α g • b'` is a bijection `R → R'` with `f (g • w) = α g • f w`,
 it extends row by row to the valid chains, and orbits are transported
 along `α` (`card_orbits_twist`).
@@ -35,8 +37,9 @@ namespace Strata.Framework
 
 namespace ColumnarSpec
 
-variable {S : ColumnarSpec} (α : S.G ≃* S.G) {R R' : RowSystem S} {b b' : S.Row}
-  (hR : ∀ w, w ∈ R ↔ ∃ g : S.G, g • b = w) (hR' : ∀ w, w ∈ R' ↔ ∃ g : S.G, g • b' = w)
+variable {S S' : ColumnarSpec} (α : S.G ≃* S'.G) {R : RowSystem S} {R' : RowSystem S'}
+  {b : S.Row} {b' : S'.Row}
+  (hR : ∀ w, w ∈ R ↔ ∃ g : S.G, g • b = w) (hR' : ∀ w, w ∈ R' ↔ ∃ g : S'.G, g • b' = w)
   (hstab : ∀ g : S.G, g • b = b ↔ α g • b' = b')
 
 /-- **The twisted bijection on valid rows**: `g • b ↦ α g • b'`. -/
@@ -78,17 +81,17 @@ lemma twistRow_bijective : Function.Bijective (twistRow α hR hR') := by
 
 /-- **The twisted bijection on valid chains**, row by row. -/
 noncomputable def twistChain {k : ℕ} (c : R.chains k) : R'.chains k :=
-  ⟨Chain.mk fun i => (twistRow α hR hR' ⟨c.1.row i, c.2 i⟩).1,
+  ⟨Chain.mk (S := S') fun i => (twistRow α hR hR' ⟨c.1.row i, c.2 i⟩).1,
     fun i => (twistRow α hR hR' ⟨c.1.row i, c.2 i⟩).2⟩
 
-variable (hlayer : ∀ k (g : S.G), S.layerAct k (α g) = S.layerAct k g)
+variable (hlayer : ∀ k (g : S.G), S'.layerAct k (α g) = S.layerAct k g)
 include hstab hlayer
 
 lemma twistChain_smul {k : ℕ} (x : S.G) (c : R.chains k) :
     twistChain α hR hR' (x • c) = α x • twistChain α hR hR' c := by
   refine Subtype.ext (Chain.ext fun i j => congrFun ?_ j)
   show (twistRow α hR hR' ⟨x • c.1.row ((S.layerAct k x)⁻¹ i), _⟩).1 =
-    α x • (twistChain α hR hR' c).1.row ((S.layerAct k (α x))⁻¹ i)
+    α x • (twistChain α hR hR' c).1.row ((S'.layerAct k (α x))⁻¹ i)
   rw [hlayer, twistRow_smul α hR hR' hstab x ⟨c.1.row _, c.2 _⟩]
   rfl
 
@@ -96,7 +99,7 @@ omit hlayer in
 lemma twistChain_bijective (k : ℕ) : Function.Bijective (twistChain α hR hR' (k := k)) := by
   have hb := twistRow_bijective α hR hR' hstab
   refine ⟨fun c d h => Subtype.ext (Chain.ext fun i j => ?_), fun c' => ?_⟩
-  · have h1 := congrArg (fun x => (x.1 : S.Chain k).row i) h
+  · have h1 := congrArg (fun x => (x.1 : S'.Chain k).row i) h
     have h2 := hb.1 (Subtype.ext h1 : twistRow α hR hR' ⟨c.1.row i, c.2 i⟩ =
       twistRow α hR hR' ⟨d.1.row i, d.2 i⟩)
     exact congrFun (congrArg Subtype.val h2) j
@@ -110,7 +113,7 @@ number of layers, `R` and `R'` have the same number of orbits of valid
 chains. -/
 theorem card_orbits_twist (k : ℕ) :
     Nat.card (Quotient (MulAction.orbitRel S.G (R.chains k))) =
-      Nat.card (Quotient (MulAction.orbitRel S.G (R'.chains k))) :=
+      Nat.card (Quotient (MulAction.orbitRel S'.G (R'.chains k))) :=
   card_orbits_eq_of_surjective α.toMonoidHom α.surjective
     (Equiv.ofBijective _ (twistChain_bijective α hR hR' hstab k))
     (fun g c => twistChain_smul α hR hR' hstab hlayer g c)

@@ -309,7 +309,9 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       Polar vs antipolar (`Twist.lean`, `Framework/Twist.lean`): not
       isomorphic `G`-sets, but isomorphic up to the automorphism that
       exchanges `m_z` and the inversion (`card_orbits_twist`). Guarded.
-      Next: whether square adjP/diagB is the same phenomenon.
+      Square adjP/diagB is the same phenomenon (`Square/Twist.lean`:
+      outer automorphism of `D₄` with `m_z ↦ m_z · C₂`;
+      `card_orbits_twist` now takes two specs). Guarded.
 - [ ] Phase 5 (optional): periodic stacks on `ColumnarSpec`, without the
       trivial site group.
 

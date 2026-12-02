@@ -48,6 +48,7 @@ public import Strata.Instances.Square.Spec
 public import Strata.Instances.Square.Options
 public import Strata.Instances.Square.Subgroups
 public import Strata.Instances.Square.NonIso
+public import Strata.Instances.Square.Twist
 public import Strata.Instances.Rectangle.Spec
 public import Strata.Instances.Rectangle.Options
 public import Strata.Instances.Rectangle.NonIso

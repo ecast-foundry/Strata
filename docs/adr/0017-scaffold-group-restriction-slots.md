@@ -161,8 +161,18 @@ Implemented (2026-12-02), `Strata/Instances/PbO/`:
   action have the same counts for every `n`; so the equal counts of
   `Lateral.lean` get a bijective proof (`orbits_antipolar_eq'`).
 
-Open: is every equality of profiles in this cell explained by an
-automorphism? (adjP/diagB of the square cell are the analogous case.)
+- `Instances/Square/Twist.lean`: the same mechanism explains the equal
+  counts of the adjacent-planar and diagonal-buckled options of the square
+  cell (never isomorphic `G`-sets): `sqTwist` (outer automorphism of `D₄`
+  on the reflections, `m_z ↦ m_z · C₂`) carries one stabilizer onto the
+  other, so `card_orbits_twist`, generalized to two specs (`α : S.G ≃*
+  S'.G`; here the alphabets differ), gives `orbits_adjP_eq_diagB`. A
+  brute-force search finds exactly two such automorphisms of `D₄ × ℤ/2`
+  preserving the `ℤ/2` factor (differing by an inner one).
+
+Open: is every equality of profiles explained by an isomorphism of
+groups? (The FeSe shift by one layer is not: there the two `G`-sets have
+different marks, and the equality is one of Burnside sums.)
 
 Out of scope: supercells (√2×√2 stripe orders, √5×√5 vacancy order of
 K₂Fe₄Se₅): each is another `r` and another group, i.e. another instance.

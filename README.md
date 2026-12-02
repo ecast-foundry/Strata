@@ -148,6 +148,7 @@ Strata/
       Options.lean       illustrative options (adjacent/diagonal, planar/buckled)
       Subgroups.lean     27 subgroup classes of D4 x Z/2 and their table of marks
       NonIso.lean        adjacent-planar and diagonal-buckled: equal counts, never isomorphic
+      Twist.lean         ... but isomorphic up to an automorphism of D4 x Z/2 (m_z -> m_z C2)
     Rectangle/
       Spec.lean          rectangular cell: D2 = {1, r2, sr1, sr3} <= D4; the Column Theorem fails
       Options.lean       long edge / short edge / diagonal, planar and buckled; counts for every n
