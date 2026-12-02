@@ -339,8 +339,19 @@ equivalence; BPL/BU; table of marks).
       `D_k → D_d`); `B(k) = Σ_{d∣k} B_prim(d)`, `N(k) = Σ_{d∣k} N_prim(d)`;
       Möbius inversion; Salzmann et al.'s Table 1 reproduced for
       `k = 1, …, 15`.
-- [ ] Periodic stacks, level 4: buckled periodic options (flip coupled with
-      the alphabet), isomorphism between options, orbit types.
+- [x] Periodic stacks, level 4, first part (2026-12-01):
+      `Test/StackOptions.lean`. One spec `stackSpec n H ρ κ` (positions
+      through `ρ : H →* D_k`, the two choices through `κ : H →* ℤ/2`) for
+      the options `R` (A000031), `R + F` (A000029) and `R + FC`, the
+      Hägg type of close packings (turning over swaps `+` and `−`, the
+      periodic analogue of the buckled options). Closed forms for every
+      `k`; `haggs_eq_necklaces_of_odd`: for odd `k` the Hägg type has as
+      many stacks as `R + C`; it fails for even `k ≥ 6`. Generic lemmas
+      `card_semiconj_rot`, `card_semiconj_refl`.
+- [ ] Periodic stacks, level 4, rest: isomorphism between options as
+      `G`-sets (tables of marks of `D_k`), orbit types; the closure
+      condition of close packings (`#+ − #−` divisible by 3) is a global
+      constraint outside the columnar model.
 
 ### G. Migration and cleanup
 

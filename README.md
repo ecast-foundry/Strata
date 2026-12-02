@@ -165,6 +165,9 @@ Test/
   NecklaceForms.lean     closed forms of the necklace and bracelet counts for every k
   NecklacePrimitive.lean primitive stacks: N(k) = sum over d | k of primitive counts, Moebius,
                          Salzmann et al.'s Table 1 (OEIS A000046, A000048) for k <= 15
+  StackOptions.lean      the other periodic options: rotations only (A000031), turning over
+                         (A000029), Hagg type (turning over swaps the choices); closed forms;
+                         Hagg = necklaces with interchangeable choices for odd k
 ```
 
 The 6 conjugacy classes of **elements** are the input of Burnside's lemma
