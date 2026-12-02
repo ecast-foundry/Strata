@@ -29,9 +29,9 @@ formal language (Myhill–Nerode).
   property: any map `π` of the alphabet through which validity factors
   identifies only syntactically equivalent tokens. Together with the
   previous result, `A / ≈` is the unique minimal description alphabet.
-- `synEquiv_smul`: `≈` is compatible with the action of `K`.
+- `synEquiv_smul`: `≈` is compatible with the action of `G`.
 - `smul_mem_support`, `synEquiv_of_not_mem_support`,
-  `not_synEquiv_of_mem_of_not_mem`: the support is `K`-invariant and a
+  `not_synEquiv_of_mem_of_not_mem`: the support is `G`-invariant and a
   union of classes, and the unused tokens form a single class.
 - `synEquiv_iff_of_separates`: if the used tokens are pairwise
   distinguishable, `≈` is equality on the support plus one dead class.
@@ -46,7 +46,7 @@ namespace Strata.Alphabets
 
 open Strata.Framework
 
-variable {S : ProductSpec} [DecidableEq (Fin S.r)]
+variable {S : ColumnarSpec} [DecidableEq (Fin S.r)]
 
 /-- The row `w` with the token at site `j` replaced by `a`. -/
 def subst (w : S.Row) (j : Fin S.r) (a : S.A) : S.Row := Function.update (rowFun w) j a
@@ -125,38 +125,35 @@ theorem synEquiv_of_saturated {B : Type*} (π : S.A → B)
     simp [rowFun_subst, hab]
   · simp [rowFun_subst, Function.update_of_ne hij]
 
-/-! ## Compatibility with `K` -/
+/-! ## Compatibility with `G` -/
 
-omit [DecidableEq (Fin S.r)] in
-lemma rowFun_smul_K (t : S.K) (w : S.Row) (j : Fin S.r) :
-    rowFun (((1, t) : S.P × S.K) • w) j = S.atomAct t (rowFun w j) := by
-  rw [rowFun_smul]
-  simp
-
-lemma smul_K_subst (t : S.K) (w : S.Row) (j : Fin S.r) (a : S.A) :
-    ((1, t) : S.P × S.K) • subst w j a = subst (((1, t) : S.P × S.K) • w) j (S.atomAct t a) := by
+/-- Substitution commutes with the action: `g` moves site `j` to
+`siteAct g j` and transforms the token by `atomAct g`. -/
+lemma smul_subst (g : S.G) (w : S.Row) (j : Fin S.r) (a : S.A) :
+    g • subst w j a = subst (g • w) (S.siteAct g j) (S.atomAct g a) := by
   apply rowFun_injective
   funext i
-  rw [rowFun_smul_K, rowFun_subst, rowFun_subst]
-  by_cases hij : i = j
+  rw [rowFun_smul, rowFun_subst, rowFun_subst]
+  by_cases hij : i = S.siteAct g j
   · subst hij; simp
-  · rw [Function.update_of_ne hij, Function.update_of_ne hij, rowFun_smul_K]
+  · have hne : (S.siteAct g)⁻¹ i ≠ j := fun h => hij (by rw [← h]; simp)
+    rw [Function.update_of_ne hne, Function.update_of_ne hij, rowFun_smul]
 
 omit [DecidableEq (Fin S.r)] in
-lemma smul_mem_iff (g : S.P × S.K) (w : S.Row) : g • w ∈ R ↔ w ∈ R :=
+lemma smul_mem_iff (g : S.G) (w : S.Row) : g • w ∈ R ↔ w ∈ R :=
   ⟨fun h => by simpa using R.smul_mem g⁻¹ h, fun h => R.smul_mem g h⟩
 
-/-- **`≈` is compatible with `K`**: the vertical symmetries map
-equivalent tokens to equivalent tokens. -/
-theorem synEquiv_smul {a b : S.A} (h : SynEquiv R a b) (t : S.K) :
-    SynEquiv R (S.atomAct t a) (S.atomAct t b) := by
+/-- **`≈` is compatible with `G`**: every symmetry maps equivalent tokens
+to equivalent tokens (in particular the vertical symmetries of a product
+spec, `g = (1, t)`). -/
+theorem synEquiv_smul {a b : S.A} (h : SynEquiv R a b) (g : S.G) :
+    SynEquiv R (S.atomAct g a) (S.atomAct g b) := by
   intro w j
-  -- move the context back by `t⁻¹`
-  set w₀ := ((1, t⁻¹) : S.P × S.K) • w
-  have hw : w = ((1, t) : S.P × S.K) • w₀ := by
-    rw [smul_smul, Prod.mk_mul_mk, mul_one, mul_inv_cancel, Prod.mk_one_one, one_smul]
-  rw [hw, ← smul_K_subst, ← smul_K_subst, smul_mem_iff, smul_mem_iff]
-  exact h w₀ j
+  -- move the context back by `g⁻¹`
+  obtain ⟨w₀, rfl⟩ : ∃ w₀, g • w₀ = w := ⟨g⁻¹ • w, smul_inv_smul g w⟩
+  obtain ⟨j₀, rfl⟩ : ∃ j₀, S.siteAct g j₀ = j := ⟨(S.siteAct g)⁻¹ j, by simp⟩
+  rw [← smul_subst, ← smul_subst, smul_mem_iff, smul_mem_iff]
+  exact h w₀ j₀
 
 /-! ## Support and unused tokens -/
 
@@ -168,11 +165,11 @@ instance [Fintype S.Row] [DecidableEq S.A] [DecidablePred (· ∈ R)] :
   unfold support; exact inferInstanceAs (Decidable (∃ w ∈ R, ∃ j, rowFun w j = a))
 
 omit [DecidableEq (Fin S.r)] in
-/-- The support is `K`-invariant. -/
-theorem smul_mem_support {a : S.A} (ha : a ∈ support R) (t : S.K) :
-    S.atomAct t a ∈ support R := by
+/-- The support is `G`-invariant. -/
+theorem smul_mem_support {a : S.A} (ha : a ∈ support R) (g : S.G) :
+    S.atomAct g a ∈ support R := by
   obtain ⟨w, hw, j, rfl⟩ := ha
-  exact ⟨((1, t) : S.P × S.K) • w, R.smul_mem _ hw, j, rowFun_smul_K t w j⟩
+  exact ⟨g • w, R.smul_mem _ hw, S.siteAct g j, by rw [rowFun_smul]; simp⟩
 
 /-- A token that occurs in no valid row can never complete a valid row. -/
 lemma subst_not_mem {a : S.A} (ha : a ∉ support R) (w : S.Row) (j : Fin S.r) :

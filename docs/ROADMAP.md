@@ -249,8 +249,23 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       and `siteAct`, `atomAct`, `layerAct`; the former `ColumnarSpec` is
       `ProductSpec` (`Framework/ProductSpec.lean`), whose chains, rows and
       row systems are those of `ProductSpec.toSpec` (`G = P × K`).
-- [ ] Phase 2: the generic results (Canonical, FixedPoints, Filter,
-      Alphabets) stated for `ColumnarSpec`.
+- [x] Phase 2: the generic results stated for `ColumnarSpec`, in place
+      (no duplicates): Burnside by cycles (`FixedPoints`), the Canonical
+      Form Theorem and the order on chains (`ColumnarSpec.κ_eq_iff`),
+      row-level ⇒ chain-level equivalence (`Alphabets/Equivalence`),
+      marks of subgroups on chains, cases (A) and (B), with
+      `layerKer = ker layerAct` (`Alphabets/SubgroupMarks`), row orbits and
+      Theorem B (`Alphabets/RowOrbits`), and the minimal alphabet, now
+      compatible with all of `G` (`smul_subst`, `synEquiv_smul`,
+      `smul_mem_support` in `Alphabets/Minimal`). Product statements use
+      them through `ProductSpec.toSpec`; `toSpec_siteAct/atomAct/layerAct`
+      translate when a `rw` needs it, and `ProductSpec.burnside_cycles`,
+      `burnside_fixed`, `card_fixed_chains(_eq_semiconj)`,
+      `natCard_fixed_subtype` restate the Burnside lemmas with
+      `g : P × K` (`Framework/FixedPoints.lean`). Still on `ProductSpec`, for phase 3:
+      Product and Column Theorems, flip specs, the row-triple marks
+      (`rowTripleOf`, which reads "keeps the layers" off the `K` factor)
+      and the token multisets of fully symmetric specs.
 - [ ] Phase 3: Product and Column Theorems for a subgroup `N ≤ G`; flip
       specs with `ε : G →* ℤ/2`.
 - [ ] Phase 4: the FeSe instance.

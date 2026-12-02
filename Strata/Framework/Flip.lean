@@ -135,7 +135,7 @@ def fixCount (n : ℕ) (g : F.G) : ℕ :=
 /-- **Fixed chains**: `aⁿ` or `b^(n/2) · a^(n%2)`. -/
 theorem card_fixed_flip (n : ℕ) (g : F.G) :
     Nat.card {c : F.toSpec.Chain n // c ∈ R.chains n ∧ g • c = c} = F.fixCount R n g := by
-  rw [RowSystem.card_fixed_chains_eq_semiconj]
+  rw [ProductSpec.card_fixed_chains_eq_semiconj]
   obtain ⟨p, t⟩ := g
   rcases Z2.eq_one_or_eq_v t with h | h
   · rw [F.layerAct_of_eq_one h, card_semiconj_one, Nat.card_eq_fintype_card (α := Fin n),
@@ -155,7 +155,7 @@ theorem card_fixed_flip (n : ℕ) (g : F.G) :
 /-- Fixed chains, as a cardinal on the subtype of valid chains. -/
 lemma natCard_fixed_chains (n : ℕ) (g : F.G) :
     Nat.card {x : R.chains n // g • x = x} = F.fixCount R n g :=
-  (RowSystem.natCard_fixed_subtype R g).trans (F.card_fixed_flip R n g)
+  (ProductSpec.natCard_fixed_subtype R g).trans (F.card_fixed_flip R n g)
 
 /-- The number of valid rows is the number fixed by `1`. -/
 lemma card_filter_mem_eq_fixRows_one :
@@ -192,7 +192,7 @@ lemma mem_generated_single (b w : F.toSpec.Row) :
 theorem burnside_flip [Fintype F.P] (n : ℕ) :
     Nat.card (Quotient (MulAction.orbitRel F.G (R.chains n))) * (2 * Nat.card F.P) =
       ∑ g : F.G, F.fixCount R n g := by
-  rw [← card_G, RowSystem.burnside_fixed]
+  rw [← card_G, ProductSpec.burnside_fixed]
   exact Finset.sum_congr rfl fun g _ => F.card_fixed_flip R n g
 
 /-- The profile of `g`: whether it keeps the layer order, and the numbers of

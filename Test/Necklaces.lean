@@ -126,7 +126,7 @@ theorem burnside_periodic [Fintype H] [DecidableEq H] (k : ℕ) :
         Nat.card ((periodicSpec n H ρ).P × (periodicSpec n H ρ).K) =
       ∑ g : (periodicSpec n H ρ).P × (periodicSpec n H ρ).K,
         (Finset.univ.filter fun c : (periodicSpec n H ρ).Chain k => g • c = c).card := by
-  rw [RowSystem.burnside_fixed (allRows n H ρ)]
+  rw [ProductSpec.burnside_fixed (allRows n H ρ)]
   refine Finset.sum_congr rfl fun g _ => ?_
   rw [Nat.card_congr (Equiv.subtypeEquivRight fun c =>
       (⟨fun h => h.2, fun h => ⟨fun _ => trivial, h⟩⟩ :

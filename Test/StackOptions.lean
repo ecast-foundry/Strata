@@ -212,7 +212,7 @@ lemma card_fix_rot_stack (g : (stackSpec n H ρ κ).P × (stackSpec n H ρ κ).K
   have hτ : (stackSpec n H ρ κ).layerAct (n + 1) g.2 = Equiv.addRight a := by
     rw [stack_layerAct, hg]
     rfl
-  rw [RowSystem.card_fixed_chains_eq_semiconj _ g, hτ]
+  rw [ProductSpec.card_fixed_chains_eq_semiconj _ g, hτ]
   refine (card_semiconj_rot (fun w : stackRows n H ρ κ => g • w) n a).trans ?_
   simp only [smul_iterate]
   rw [card_fixedRows_stack, Prod.pow_snd, show κ (g.2 ^ addOrderOf a) = κ g.2 ^ addOrderOf a from
@@ -232,7 +232,7 @@ lemma card_fix_refl_stack (g : (stackSpec n H ρ κ).P × (stackSpec n H ρ κ).
     simp only [mul_smul] at h
     rw [h, Prod.snd_mul, show κ (g.2 * g.2) = κ g.2 * κ g.2 from map_mul κ _ _]
     rcases Z2.eq_one_or_eq_v (κ g.2) with h' | h' <;> rw [h'] <;> decide
-  rw [RowSystem.card_fixed_chains_eq_semiconj _ g, hτ]
+  rw [ProductSpec.card_fixed_chains_eq_semiconj _ g, hτ]
   refine (card_semiconj_refl (fun w : stackRows n H ρ κ => g • w) n i).trans ?_
   rw [card_fixedRows_stack, hf2]
 
@@ -255,7 +255,7 @@ lemma burnside_stack (n : ℕ) (H : Type) [Group H] [Fintype H] (ρ : H →* Dih
   have hG : Nat.card ((stackSpec n H ρ κ).P × (stackSpec n H ρ κ).K) = Nat.card H := by
     rw [Nat.card_prod, show Nat.card (stackSpec n H ρ κ).P = 1 from Nat.card_unique, one_mul]
     rfl
-  rw [← hG, RowSystem.burnside_fixed, Fintype.sum_prod_type,
+  rw [← hG, ProductSpec.burnside_fixed, Fintype.sum_prod_type,
     Fintype.sum_subsingleton _ (1 : (stackSpec n H ρ κ).P)]
   rfl
 

@@ -184,7 +184,7 @@ theorem necklaces_closed (n : ℕ) :
     necklaces n * (2 * (n + 1)) =
       ∑ d ∈ (n + 1).divisors,
         Nat.totient d * (2 ^ ((n + 1) / d) + if Even d then 2 ^ ((n + 1) / d) else 0) := by
-  have h := RowSystem.burnside_cycles (allRows n _ (rotHom (n + 1))) (k := n + 1)
+  have h := ProductSpec.burnside_cycles (allRows n _ (rotHom (n + 1))) (k := n + 1)
   have hG : Nat.card ((necklaceSpec n).P × (necklaceSpec n).K) = 2 * (n + 1) := by
     rw [Nat.card_eq_fintype_card]
     change Fintype.card (Equiv.Perm (Fin 1) × (Multiplicative (ZMod (n + 1)) ×
@@ -195,7 +195,7 @@ theorem necklaces_closed (n : ℕ) :
     ring
   rw [hG] at h
   rw [necklaces, h]
-  simp only [prod_fix_necklace]
+  refine Eq.trans (Finset.sum_congr rfl fun g _ => prod_fix_necklace n g) ?_
   change ∑ g : Equiv.Perm (Fin 1) × (Multiplicative (ZMod (n + 1)) × Multiplicative (ZMod 2)),
       (if g.2.2 ^ addOrderOf (Multiplicative.toAdd g.2.1) = 1 then 2 else 0) ^
         ((n + 1) / addOrderOf (Multiplicative.toAdd g.2.1)) = _
@@ -329,7 +329,7 @@ lemma card_fix_refl (n : ℕ) (g : (braceletSpec n).P × (braceletSpec n).K) (i 
     rw [h]
     show (if g.2.2 * g.2.2 = 1 then 2 else 0) = 2
     rcases Z2.eq_one_or_eq_v g.2.2 with h' | h' <;> rw [h'] <;> decide
-  rw [RowSystem.card_fixed_chains_eq_semiconj R g, hτ]
+  rw [ProductSpec.card_fixed_chains_eq_semiconj R g, hτ]
   split_ifs with hc
   · obtain ⟨⟨m', hm'⟩, ⟨q, hq⟩⟩ := hc
     obtain ⟨m, rfl⟩ : ∃ m, n = 2 * m + 1 := ⟨(n - 1) / 2, by omega⟩
@@ -383,7 +383,7 @@ lemma card_fix_rot (n : ℕ) (g : (braceletSpec n).P × (braceletSpec n).K) (a :
     fun x => by
       rw [bracelet_layerAct, hg]
       exact minimalPeriod_add a x
-  rw [RowSystem.card_fixed_chains]
+  rw [ProductSpec.card_fixed_chains]
   refine (prod_cycles_of_period_eq _ hL (fun m => Nat.card {w : allRows n _ (MonoidHom.id _) //
     (g ^ m) • w = w})).trans ?_
   rw [card_fixedRows, Nat.card_eq_fintype_card, Fintype.card_fin, Prod.pow_snd]
@@ -424,7 +424,7 @@ theorem bracelets_closed (n : ℕ) :
       (∑ d ∈ (n + 1).divisors,
         Nat.totient d * (2 ^ ((n + 1) / d) + if Even d then 2 ^ ((n + 1) / d) else 0)) +
       (n + 1) * 2 ^ ((n + 1) / 2 + 1) := by
-  have h := RowSystem.burnside_fixed (allRows n (DihedralGroup (n + 1)) (MonoidHom.id _))
+  have h := ProductSpec.burnside_fixed (allRows n (DihedralGroup (n + 1)) (MonoidHom.id _))
     (k := n + 1)
   have hG : Nat.card ((braceletSpec n).P × (braceletSpec n).K) = 4 * (n + 1) := by
     rw [Nat.card_eq_fintype_card]

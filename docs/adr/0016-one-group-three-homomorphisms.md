@@ -1,7 +1,7 @@
 # ADR 0016: `ColumnarSpec` with one group `G` and three homomorphisms; the product case becomes `ProductSpec`
 
 ## Status
-Accepted (2026-12-01). Phase 1 in progress.
+Accepted (2026-12-01). Phases 1 and 2 implemented.
 
 ## Context
 
@@ -153,3 +153,21 @@ occurrences in 24 files).
 - `Strata/Framework/Spec.lean`, `Strata/Framework/ProductSpec.lean`.
 - `notes/teoria-alfabetos.md` (local), FeSe/PbO motivation.
 - Related: [ADR-0015](0015-columnar-spec-general-site-group.md).
+
+## Lessons from the implementation
+
+- Instances stated for `ColumnarSpec` (keyed on `S.G`) do not fire for a
+  `ProductSpec`: `toSpec` is reducible, so the query is about
+  `S.P × S.K`. `ProductSpec.lean` restates the `MulAction` instances and
+  `decidableMemGenerated`, passing the general instance explicitly.
+- A `rw` with a general lemma does not see `S.toSpec.layerAct k g` as
+  `S.layerAct k g.2`: rewrite with `ProductSpec.toSpec_layerAct` (and
+  `toSpec_siteAct`, `toSpec_atomAct`), or close with `exact`, which
+  unifies up to definitional unfolding. Where many product proofs rewrite
+  with the same general lemma (the Burnside lemmas of
+  `Framework/FixedPoints.lean`), a product-phrased copy in namespace
+  `ProductSpec`, proved by the general one, is simpler than patching each
+  proof.
+- An argument of type `(jamSpec …).A` does not determine the general spec
+  `?S` with `?S.A` in the lemma: pass the row system explicitly instead of
+  `_` (`Instances/JAM/Minimal.lean`).

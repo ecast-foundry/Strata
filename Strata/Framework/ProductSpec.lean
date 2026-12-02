@@ -153,6 +153,15 @@ the sites and `K` on the atoms and the layers. -/
 
 instance : CoeOut ProductSpec ColumnarSpec := ⟨toSpec⟩
 
+/-- The actions of `S.toSpec`, in terms of the two factors: rewrite with
+these when a general result about `S.toSpec` meets a product statement. -/
+@[simp] lemma toSpec_siteAct (g : S.P × S.K) : S.toSpec.siteAct g = S.colAct g.1 := rfl
+
+@[simp] lemma toSpec_atomAct (g : S.P × S.K) : S.toSpec.atomAct g = S.atomAct g.2 := rfl
+
+@[simp] lemma toSpec_layerAct (g : S.P × S.K) :
+    S.toSpec.layerAct k g = S.layerAct k g.2 := rfl
+
 /-- The chains of `k` layers of the spec `S`: those of `S.toSpec`, i.e.
 `k × r` matrices over `S.A`. -/
 abbrev Chain (k : ℕ) : Type := S.toSpec.Chain k

@@ -371,7 +371,7 @@ lemma sum_reflPar (t : ZMod 2) :
   erw [sum_dihedral]
   simp only [not_reflPar_r, ↓reduceIte, Finset.sum_const_zero, zero_add, reflPar_sr]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [RowSystem.natCard_fixed_subtype, card_fix_refl_stack (2 * m + 1) _ (MonoidHom.id _) 1
+  rw [ProductSpec.natCard_fixed_subtype, card_fix_refl_stack (2 * m + 1) _ (MonoidHom.id _) 1
     (1, sr i) i rfl]
   have hk : Even (2 * m + 1 + 1) := ⟨m + 1, by ring⟩
   have h1 : (2 * m + 1 + 1 - 2) / 2 = m := by omega

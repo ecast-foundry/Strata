@@ -119,36 +119,36 @@ end Layered
 
 namespace RowSystem
 
-variable {S : ProductSpec} (R : RowSystem S) (k : ℕ)
+variable {S : ColumnarSpec} (R : RowSystem S) (k : ℕ)
 
-/-- The layer action of `G = P × K` on `k` layers. -/
-abbrev layerHom : S.P × S.K →* Equiv.Perm (Fin k) := (S.layerAct k).comp (MonoidHom.snd _ _)
+/-- The layer action of `G` on `k` layers. -/
+abbrev layerHom : S.G →* Equiv.Perm (Fin k) := S.layerAct k
 
 /-- The valid chains of a spec are the maps from the layers to its valid
 rows. -/
-def chainsEquivLayered : R.chains k ≃ Layered (S.P × S.K) (layerHom k) R where
+def chainsEquivLayered : R.chains k ≃ Layered (S.G) (layerHom k) R where
   toFun c := fun i => ⟨c.1.row i, c.2 i⟩
-  invFun d := ⟨ProductSpec.Chain.mk fun i => (((show Fin k → R from d) i : S.Row) : Fin S.r → S.A),
+  invFun d := ⟨ColumnarSpec.Chain.mk fun i => (((show Fin k → R from d) i : S.Row) : Fin S.r → S.A),
     fun i => ((show Fin k → R from d) i).2⟩
-  left_inv _ := Subtype.ext (ProductSpec.Chain.ext fun _ _ => rfl)
+  left_inv _ := Subtype.ext (ColumnarSpec.Chain.ext fun _ _ => rfl)
   right_inv _ := funext fun _ => rfl
 
 theorem chainsEquivLayered_equivariant :
-    IsEquivariant (G := S.P × S.K) (chainsEquivLayered R k) := by
+    IsEquivariant (G := S.G) (chainsEquivLayered R k) := by
   intro g c
   funext i
   apply Subtype.ext
-  show (g • c.1).row i = g • c.1.row ((S.layerAct k g.2)⁻¹ i)
-  exact ProductSpec.row_smul S g c.1 i
+  show (g • c.1).row i = g • c.1.row ((S.layerAct k g)⁻¹ i)
+  exact ColumnarSpec.row_smul S g c.1 i
 
 end RowSystem
 
 /-- **Theorem D, row level ⇒ chain level**: two row systems of one spec
 that are equivariantly equivalent have equivariantly equivalent chain
 sets, for every number of layers. -/
-theorem chainsEquiv_of_rowsEquiv {S : ProductSpec} {R R' : RowSystem S} {e : R ≃ R'}
-    (he : IsEquivariant (G := S.P × S.K) e) (k : ℕ) :
-    ∃ E : R.chains k ≃ R'.chains k, IsEquivariant (G := S.P × S.K) E := by
+theorem chainsEquiv_of_rowsEquiv {S : ColumnarSpec} {R R' : RowSystem S} {e : R ≃ R'}
+    (he : IsEquivariant (G := S.G) e) (k : ℕ) :
+    ∃ E : R.chains k ≃ R'.chains k, IsEquivariant (G := S.G) E := by
   refine ⟨(RowSystem.chainsEquivLayered R k).trans
     ((Layered.map e).trans (RowSystem.chainsEquivLayered R' k).symm), ?_⟩
   intro g c

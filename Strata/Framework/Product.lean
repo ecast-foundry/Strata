@@ -35,8 +35,8 @@ it is a least-rotation problem.
 - **`κ_prod`**: `κ (P × K) a = univ.inf' (fun t => κP P K ((1, t) • a))`.
 - `Z2.inf'_eq_min`: an infimum over `ℤ/2` is `min (f 1) (f v)`.
 - **`κ_prod_Z2`**: for `K = ℤ/2`, `κ a = min (κP a) (κP (v • a))`.
-- `ProductSpec.κ_eq_iff`: the Canonical Form Theorem for the chains of any columnar
-  spec.
+- `ColumnarSpec.κ_eq_iff`: the Canonical Form Theorem for the chains of any columnar
+  spec; `ProductSpec.κ_eq_iff`, its product case.
 
 ## References
 
@@ -111,6 +111,25 @@ end Z2
 
 /-! ## Columnar specs -/
 
+namespace ColumnarSpec
+
+variable (S : ColumnarSpec) {k : ℕ}
+
+/-- Chains of a columnar spec are ordered lexicographically, layer by
+layer and site by site (ADR-0003). -/
+instance [LinearOrder S.A] : LinearOrder (S.Chain k) :=
+  inferInstanceAs (LinearOrder (Core.Chain S.A S.r k))
+
+variable {S} [Fintype S.G] [LinearOrder S.A]
+
+/-- **The Canonical Form Theorem for any columnar spec**: two chains have
+the same canonical form iff they are equivalent under `G`. -/
+theorem κ_eq_iff (a b : S.Chain k) :
+    κ S.G a = κ S.G b ↔ ∃ g : S.G, g • a = b :=
+  Framework.κ_eq_iff a b
+
+end ColumnarSpec
+
 namespace ProductSpec
 
 variable (S : ProductSpec) {k : ℕ}
@@ -122,8 +141,8 @@ instance [LinearOrder S.A] : LinearOrder (S.Chain k) :=
 
 variable {S} [Fintype S.P] [Fintype S.K] [LinearOrder S.A]
 
-/-- **The Canonical Form Theorem for any columnar spec**: two chains have the same
-canonical form iff they are equivalent under `G = P × K`. -/
+/-- **The Canonical Form Theorem for a product spec** (`ColumnarSpec.κ_eq_iff`
+for `G = P × K`). -/
 theorem κ_eq_iff (a b : S.Chain k) :
     κ (S.P × S.K) a = κ (S.P × S.K) b ↔ ∃ g : S.P × S.K, g • a = b :=
   Framework.κ_eq_iff a b

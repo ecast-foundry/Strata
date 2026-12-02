@@ -109,7 +109,7 @@ def fixCount (n : ℕ) (g : Gs Atom o) : ℕ :=
 
 theorem card_fixed_jam (n : ℕ) (g : Gs Atom o) :
     Nat.card {c : (jamSpec Atom o).Chain n // c ∈ R.chains n ∧ g • c = c} = fixCount R n g := by
-  rw [card_fixed_chains_eq_semiconj]
+  rw [ProductSpec.card_fixed_chains_eq_semiconj]
   obtain ⟨p, t⟩ := g
   rcases Z2.eq_one_or_eq_v t with h | h
   · have hτ : (jamSpec Atom o).layerAct n t = 1 := by
@@ -134,7 +134,7 @@ theorem card_fixed_jam (n : ℕ) (g : Gs Atom o) :
 theorem burnside_jam (n : ℕ) :
     Nat.card (Quotient (MulAction.orbitRel (Gs Atom o) (R.chains n))) * 12 =
       ∑ g : Gs Atom o, fixCount R n g := by
-  rw [← card_Gs (Atom := Atom) (o := o), burnside_fixed]
+  rw [← card_Gs (Atom := Atom) (o := o), ProductSpec.burnside_fixed]
   exact Finset.sum_congr rfl fun g _ => card_fixed_jam R n g
 
 /-! ## Profiles -/

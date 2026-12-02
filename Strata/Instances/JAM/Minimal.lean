@@ -143,7 +143,7 @@ theorem minimal_PL : ∀ a b : (jamSpec (Unit) .planar).A, a ∈ support plRows 
 
 theorem synEquiv_PL_iff (a b : (jamSpec (Unit) .planar).A) :
     SynEquiv plRows a b ↔ a = b ∨ (a ∉ support plRows ∧ b ∉ support plRows) :=
-  synEquiv_iff_of_separates _ minimal_PL a b
+  synEquiv_iff_of_separates plRows minimal_PL a b
 
 /-! ### BPL -/
 
@@ -163,7 +163,7 @@ theorem minimal_BPL : ∀ a b : (jamSpec (Fin 2) .planar).A, a ∈ support bplRo
 
 theorem synEquiv_BPL_iff (a b : (jamSpec (Fin 2) .planar).A) :
     SynEquiv bplRows a b ↔ a = b ∨ (a ∉ support bplRows ∧ b ∉ support bplRows) :=
-  synEquiv_iff_of_separates _ minimal_BPL a b
+  synEquiv_iff_of_separates bplRows minimal_BPL a b
 
 /-! ### BU -/
 
@@ -183,7 +183,7 @@ theorem minimal_BU : ∀ a b : (jamSpec (Fin 2) .buckled).A, a ∈ support buRow
 
 theorem synEquiv_BU_iff (a b : (jamSpec (Fin 2) .buckled).A) :
     SynEquiv buRows a b ↔ a = b ∨ (a ∉ support buRows ∧ b ∉ support buRows) :=
-  synEquiv_iff_of_separates _ minimal_BU a b
+  synEquiv_iff_of_separates buRows minimal_BU a b
 
 /-! ### BBU -/
 
@@ -203,7 +203,7 @@ theorem minimal_BBU : ∀ a b : (jamSpec (Fin 2) .buckled).A, a ∈ support bbuR
 
 theorem synEquiv_BBU_iff (a b : (jamSpec (Fin 2) .buckled).A) :
     SynEquiv bbuRows a b ↔ a = b ∨ (a ∉ support bbuRows ∧ b ∉ support bbuRows) :=
-  synEquiv_iff_of_separates _ minimal_BBU a b
+  synEquiv_iff_of_separates bbuRows minimal_BBU a b
 
 /-! ### opt5 -/
 
@@ -223,7 +223,7 @@ theorem minimal_opt5 : ∀ a b : (jamSpec (Fin 2) .planar).A, a ∈ support opt5
 
 theorem synEquiv_opt5_iff (a b : (jamSpec (Fin 2) .planar).A) :
     SynEquiv opt5Rows a b ↔ a = b ∨ (a ∉ support opt5Rows ∧ b ∉ support opt5Rows) :=
-  synEquiv_iff_of_separates _ minimal_opt5 a b
+  synEquiv_iff_of_separates opt5Rows minimal_opt5 a b
 
 /-! ### opt6 -/
 
@@ -243,7 +243,7 @@ theorem minimal_opt6 : ∀ a b : (jamSpec (Fin 2) .buckled).A, a ∈ support opt
 
 theorem synEquiv_opt6_iff (a b : (jamSpec (Fin 2) .buckled).A) :
     SynEquiv opt6Rows a b ↔ a = b ∨ (a ∉ support opt6Rows ∧ b ∉ support opt6Rows) :=
-  synEquiv_iff_of_separates _ minimal_opt6 a b
+  synEquiv_iff_of_separates opt6Rows minimal_opt6 a b
 
 /-! ### opt7 -/
 
@@ -298,6 +298,6 @@ theorem minimal_opt8 : ∀ a b : (jamSpec (Fin 3) .buckled).A, a ∈ support opt
 
 theorem synEquiv_opt8_iff (a b : (jamSpec (Fin 3) .buckled).A) :
     SynEquiv opt8Rows a b ↔ a = b ∨ (a ∉ support opt8Rows ∧ b ∉ support opt8Rows) :=
-  synEquiv_iff_of_separates _ minimal_opt8 a b
+  synEquiv_iff_of_separates opt8Rows minimal_opt8 a b
 
 end Strata.Instances.JAM

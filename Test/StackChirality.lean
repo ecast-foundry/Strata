@@ -97,7 +97,7 @@ theorem card_mul_numAchiral_stack :
   simp only [mem_rotSub_r, not_true_eq_false, ↓reduceIte, Finset.sum_const_zero, zero_add,
     not_mem_rotSub_sr, not_false_eq_true]
   refine Finset.sum_congr rfl fun i _ => ?_
-  exact RowSystem.natCard_fixed_subtype _ _
+  exact ProductSpec.natCard_fixed_subtype _ _
 
 /-- **Achiral non-polar stacks**: `k · a_F(k) = Σ_i |Fix(sr i)|`. -/
 theorem flips_achiral :
