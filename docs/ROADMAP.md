@@ -318,8 +318,10 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
 - [x] Phase 5: periodic stacks on `ColumnarSpec`, without the trivial
       site group: `stackSpec n H ρ κ` has `G := H`, `siteAct := 1`
       (`Test/Stack*.lean`); all statements unchanged except that group
-      elements are `h` instead of `(1, h)`. The necklaces of
-      `Test/Necklaces*.lean` (`periodicSpec`) still use `ProductSpec`.
+      elements are `h` instead of `(1, h)`. Likewise the necklaces and
+      bracelets (`periodicSpec`, `Test/Necklace*.lean`: `G := H × ℤ/2`).
+      `Test/BinaryWords.lean` keeps `P = S₁`: it is a `FlipSpec`, whose
+      own structure has a site group.
 
 ### J. Other geometries (started 2026-11-30)
 

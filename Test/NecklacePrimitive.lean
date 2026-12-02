@@ -49,7 +49,7 @@ section OneLength
 variable (n : ℕ) (H : Type) [Group H] (ρ : H →* DihedralGroup (n + 1))
 
 /-- The layer action of a periodic spec on its own period is `D_{n+1}`. -/
-lemma periodic_layerAct (t : (periodicSpec n H ρ).K) :
+lemma periodic_layerAct (t : (periodicSpec n H ρ).G) :
     ((periodicSpec n H ρ).layerAct (n + 1) t : Equiv.Perm (ZMod (n + 1))) =
       dihPerm (n + 1) (ρ t.1) := by
   ext y
@@ -61,24 +61,24 @@ def word (c : (periodicSpec n H ρ).Chain (n + 1)) : ZMod (n + 1) → Bool :=
   fun x => c.rows x (site0 n H ρ)
 
 lemma word_injective : Injective (word n H ρ) := fun c d h =>
-  ProductSpec.Chain.ext fun i j => by
+  ColumnarSpec.Chain.ext fun i j => by
     rw [eq_site0 n H ρ j]
     exact congrFun h i
 
 /-- The action on words: permute the positions, then act on the atoms. -/
-lemma word_smul (g : (periodicSpec n H ρ).P × (periodicSpec n H ρ).K)
+lemma word_smul (g : (periodicSpec n H ρ).G)
     (c : (periodicSpec n H ρ).Chain (n + 1)) (x : ZMod (n + 1)) :
     word n H ρ (g • c) x =
-      involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) g.2.2
-        (word n H ρ c (((periodicSpec n H ρ).layerAct (n + 1) g.2)⁻¹ x)) := by
+      involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) g.2
+        (word n H ρ c (((periodicSpec n H ρ).layerAct (n + 1) g)⁻¹ x)) := by
   unfold word
-  show (periodicSpec n H ρ).atomAct g.2 (c.rows _
-    (((periodicSpec n H ρ).colAct g.1)⁻¹ (site0 n H ρ))) = _
-  rw [eq_site0 n H ρ (((periodicSpec n H ρ).colAct g.1)⁻¹ (site0 n H ρ))]
+  show (periodicSpec n H ρ).atomAct g (c.rows _
+    (((periodicSpec n H ρ).siteAct g)⁻¹ (site0 n H ρ))) = _
+  rw [eq_site0 n H ρ (((periodicSpec n H ρ).siteAct g)⁻¹ (site0 n H ρ))]
   rfl
 
 /-- The inverse layer action, as a map of `ZMod (n + 1)`. -/
-lemma layerAct_inv_apply (t : (periodicSpec n H ρ).K) (x : ZMod (n + 1)) :
+lemma layerAct_inv_apply (t : (periodicSpec n H ρ).G) (x : ZMod (n + 1)) :
     ((periodicSpec n H ρ).layerAct (n + 1) t)⁻¹ x = (dihPerm (n + 1) (ρ t.1))⁻¹ x := by
   rw [← periodic_layerAct]
   rfl
@@ -86,7 +86,7 @@ lemma layerAct_inv_apply (t : (periodicSpec n H ρ).K) (x : ZMod (n + 1)) :
 variable (rot : H) (hrot : ρ rot = r 1)
 
 /-- The one-step rotation, as an element of the group. -/
-def rotElt : (periodicSpec n H ρ).P × (periodicSpec n H ρ).K := (1, (rot, 1))
+def rotElt : (periodicSpec n H ρ).G := (rot, 1)
 
 include hrot in
 /-- **`m` rotation steps shift the word by `m`.** -/
@@ -96,8 +96,8 @@ lemma word_rot_iterate (m : ℕ) (c : (periodicSpec n H ρ).Chain (n + 1)) (x : 
   | zero => simp
   | succ m ih =>
     rw [iterate_succ_apply', word_smul, layerAct_inv_apply, ih,
-      show (rotElt n H ρ rot).2.2 = 1 from rfl, involutionHom_one, Equiv.Perm.one_apply,
-      show (rotElt n H ρ rot).2.1 = rot from rfl, hrot]
+      show (rotElt n H ρ rot).2 = 1 from rfl, involutionHom_one, Equiv.Perm.one_apply,
+      show (rotElt n H ρ rot).1 = rot from rfl, hrot]
     congr 1
     simp [dihPerm, Equiv.Perm.inv_def]
     ring
@@ -123,7 +123,7 @@ lemma isPeriodicPt_rot_iff (m : ℕ) (c : (periodicSpec n H ρ).Chain (n + 1)) :
 include hrot in
 /-- **The minimal period is invariant under the whole group**: a rotation or
 a reflection of the positions, and a colour swap, preserve periodicity. -/
-lemma period_smul (g : (periodicSpec n H ρ).P × (periodicSpec n H ρ).K)
+lemma period_smul (g : (periodicSpec n H ρ).G)
     (c : (periodicSpec n H ρ).Chain (n + 1)) :
     period n H ρ rot (g • c) = period n H ρ rot c := by
   unfold period
@@ -131,8 +131,8 @@ lemma period_smul (g : (periodicSpec n H ρ).P × (periodicSpec n H ρ).K)
   intro m
   rw [isPeriodicPt_rot_iff n H ρ rot hrot, isPeriodicPt_rot_iff n H ρ rot hrot]
   simp only [word_smul, layerAct_inv_apply, EmbeddingLike.apply_eq_iff_eq]
-  obtain ⟨i, hi⟩ | ⟨i, hi⟩ : (∃ i, ρ g.2.1 = r i) ∨ ∃ i, ρ g.2.1 = sr i := by
-    rcases ρ g.2.1 with i | i
+  obtain ⟨i, hi⟩ | ⟨i, hi⟩ : (∃ i, ρ g.1 = r i) ∨ ∃ i, ρ g.1 = sr i := by
+    rcases ρ g.1 with i | i
     · exact Or.inl ⟨i, rfl⟩
     · exact Or.inr ⟨i, rfl⟩
   · have hT : ∀ y, (dihPerm (n + 1) (r i))⁻¹ y = y - i := fun y => by
@@ -177,7 +177,7 @@ lemma period_mem_divisors (c : (periodicSpec n H ρ).Chain (n + 1)) :
 noncomputable def periodX : (allRows n H ρ).chains (n + 1) → ℕ := fun c => period n H ρ rot c.1
 
 include hrot in
-lemma periodX_smul (g : (periodicSpec n H ρ).P × (periodicSpec n H ρ).K)
+lemma periodX_smul (g : (periodicSpec n H ρ).G)
     (c : (allRows n H ρ).chains (n + 1)) :
     periodX n H ρ rot (g • c) = periodX n H ρ rot c :=
   period_smul n H ρ rot hrot g c.1
@@ -186,10 +186,10 @@ include hrot in
 /-- **The orbits split by minimal period**: `N(k) = Σ_{d ∣ k} N_d(k)`, where
 `N_d(k)` counts the orbits of stacks of length `k` and minimal period `d`. -/
 theorem card_orbits_eq_sum_period :
-    Nat.card (Quotient (orbitRel ((periodicSpec n H ρ).P × (periodicSpec n H ρ).K)
+    Nat.card (Quotient (orbitRel ((periodicSpec n H ρ).G)
         ((allRows n H ρ).chains (n + 1)))) =
       ∑ d ∈ (n + 1).divisors, Nat.card (Quotient (orbitRel
-        ((periodicSpec n H ρ).P × (periodicSpec n H ρ).K)
+        ((periodicSpec n H ρ).G)
         (fiber (periodX n H ρ rot) (periodX_smul n H ρ rot hrot) d))) :=
   card_orbits_eq_sum_fibers _ _ _ fun c => period_mem_divisors n H ρ rot hrot c.1
 
@@ -249,24 +249,23 @@ variable {n e : ℕ} (hd : e + 1 ∣ n + 1)
   (πH : H →* H') (hπH : Surjective πH) (hρπ : ∀ h, ρ' (πH h) = dihRed hd (ρ h))
 
 /-- The group of period `n + 1` maps onto the group of period `e + 1`. -/
-def piG : (periodicSpec n H ρ).P × (periodicSpec n H ρ).K →*
-    (periodicSpec e H' ρ').P × (periodicSpec e H' ρ').K :=
-  MonoidHom.prodMap (MonoidHom.id (Equiv.Perm (Fin 1)))
-    (MonoidHom.prodMap πH (MonoidHom.id (Multiplicative (ZMod 2))))
+def piG : (periodicSpec n H ρ).G →*
+    (periodicSpec e H' ρ').G :=
+  MonoidHom.prodMap πH (MonoidHom.id (Multiplicative (ZMod 2)))
 
 include hπH in
 lemma piG_surjective : Surjective (piG H ρ H' ρ' πH) := by
-  rintro ⟨p, h', s⟩
+  rintro ⟨h', s⟩
   obtain ⟨h, rfl⟩ := hπH h'
-  exact ⟨(p, h, s), rfl⟩
+  exact ⟨(h, s), rfl⟩
 
 /-- Repeat a stack of length `e + 1` to length `n + 1`. -/
 def extend (u : (periodicSpec e H' ρ').Chain (e + 1)) : (periodicSpec n H ρ).Chain (n + 1) :=
-  ProductSpec.Chain.mk fun x _ => u.rows (red hd x) (site0 e H' ρ')
+  ColumnarSpec.Chain.mk fun x _ => u.rows (red hd x) (site0 e H' ρ')
 
 /-- The first `e + 1` layers of a stack of length `n + 1`. -/
 def restrict (c : (periodicSpec n H ρ).Chain (n + 1)) : (periodicSpec e H' ρ').Chain (e + 1) :=
-  ProductSpec.Chain.mk fun y _ => c.rows ((@ZMod.val (e + 1) y : ℕ) : ZMod (n + 1)) (site0 n H ρ)
+  ColumnarSpec.Chain.mk fun y _ => c.rows ((@ZMod.val (e + 1) y : ℕ) : ZMod (n + 1)) (site0 n H ρ)
 
 lemma word_extend (u : (periodicSpec e H' ρ').Chain (e + 1)) (x : ZMod (n + 1)) :
     word n H ρ (extend hd H ρ H' ρ' u) x = word e H' ρ' u (red hd x) := rfl
@@ -321,14 +320,14 @@ lemma period_extend (u : (periodicSpec e H' ρ').Chain (e + 1)) :
 
 include hρπ in
 /-- **Repeating is equivariant** along `piG`. -/
-lemma extend_smul (g : (periodicSpec n H ρ).P × (periodicSpec n H ρ).K)
+lemma extend_smul (g : (periodicSpec n H ρ).G)
     (u : (periodicSpec e H' ρ').Chain (e + 1)) :
     extend hd H ρ H' ρ' (piG H ρ H' ρ' πH g • u) = g • extend hd H ρ H' ρ' u := by
   apply word_injective n H ρ
   funext x
   rw [word_extend, word_smul, word_smul, layerAct_inv_apply, layerAct_inv_apply, word_extend,
-    show (piG H ρ H' ρ' πH g).2.2 = g.2.2 from rfl,
-    show (piG H ρ H' ρ' πH g).2.1 = πH g.2.1 from rfl, hρπ, red_dihPerm_inv]
+    show (piG H ρ H' ρ' πH g).2 = g.2 from rfl,
+    show (piG H ρ H' ρ' πH g).1 = πH g.1 from rfl, hρπ, red_dihPerm_inv]
 
 lemma isPeriodicPt_of_period (c : (periodicSpec n H ρ).Chain (n + 1))
     (hc : period n H ρ rot c = e + 1) : IsPeriodicPt (rotElt n H ρ rot • ·) (e + 1) c :=
@@ -359,9 +358,9 @@ include hρπ hπH in
 `e + 1`, under the group of period `n + 1`, have as many orbits as the
 primitive stacks of length `e + 1` under the group of period `e + 1`. -/
 theorem card_orbits_fiber_eq :
-    Nat.card (Quotient (orbitRel ((periodicSpec n H ρ).P × (periodicSpec n H ρ).K)
+    Nat.card (Quotient (orbitRel ((periodicSpec n H ρ).G)
         (fiber (periodX n H ρ rot) (periodX_smul n H ρ rot hrot) (e + 1)))) =
-      Nat.card (Quotient (orbitRel ((periodicSpec e H' ρ').P × (periodicSpec e H' ρ').K)
+      Nat.card (Quotient (orbitRel ((periodicSpec e H' ρ').G)
         (fiber (periodX e H' ρ' rot') (periodX_smul e H' ρ' rot' hrot') (e + 1)))) := by
   refine card_orbits_eq_of_surjective (piG H ρ H' ρ' πH) (piG_surjective H ρ H' ρ' πH hπH)
     (fiberEquiv hd H ρ rot hrot H' ρ' rot' hrot') fun g c => ?_
@@ -379,14 +378,14 @@ end Transport
 /-- The number of **primitive** binary bracelets of length `e + 1` (minimal
 period `e + 1`), colours interchangeable. -/
 noncomputable abbrev primBracelets (e : ℕ) : ℕ :=
-  Nat.card (Quotient (orbitRel ((braceletSpec e).P × (braceletSpec e).K)
+  Nat.card (Quotient (orbitRel ((braceletSpec e).G)
     (fiber (periodX e (DihedralGroup (e + 1)) (MonoidHom.id _) (r 1))
       (periodX_smul e _ _ (r 1) rfl) (e + 1))))
 
 /-- The number of **primitive** binary necklaces of length `e + 1`, colours
 interchangeable. -/
 noncomputable abbrev primNecklaces (e : ℕ) : ℕ :=
-  Nat.card (Quotient (orbitRel ((necklaceSpec e).P × (necklaceSpec e).K)
+  Nat.card (Quotient (orbitRel ((necklaceSpec e).G)
     (fiber (periodX e (Multiplicative (ZMod (e + 1))) (rotHom (e + 1))
         (Multiplicative.ofAdd 1))
       (periodX_smul e _ _ (Multiplicative.ofAdd 1) rfl) (e + 1))))

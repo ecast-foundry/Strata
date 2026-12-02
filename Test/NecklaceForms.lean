@@ -64,7 +64,7 @@ lemma minimalPeriod_add {A : Type*} [AddCommGroup A] (i x : A) :
   exact ⟨fun h => by simpa using h, fun h => by rw [h, add_zero]⟩
 
 /-- The layer action of `necklaceSpec n` on its own period is a rotation. -/
-lemma necklace_layerAct (n : ℕ) (t : (necklaceSpec n).K) :
+lemma necklace_layerAct (n : ℕ) (t : (necklaceSpec n).G) :
     ⇑((necklaceSpec n).layerAct (n + 1) t) =
       (fun y : ZMod (n + 1) => y + Multiplicative.toAdd t.1) := by
   funext y
@@ -85,16 +85,16 @@ lemma eq_site0 (j : Fin (periodicSpec n H ρ).r) : j = site0 n H ρ :=
 
 /-- **Fixed rows**: a row is fixed by `g` iff the colour swap of `g` is
 trivial; then both rows are fixed, otherwise none. -/
-lemma card_fixedRows (g : (periodicSpec n H ρ).P × (periodicSpec n H ρ).K) :
-    Nat.card {w : allRows n H ρ // g • w = w} = if g.2.2 = 1 then 2 else 0 := by
+lemma card_fixedRows (g : (periodicSpec n H ρ).G) :
+    Nat.card {w : allRows n H ρ // g • w = w} = if g.2 = 1 then 2 else 0 := by
   have h2 : ∀ x : (periodicSpec n H ρ).Row, (g • x) (site0 n H ρ) =
-      involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) g.2.2
+      involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) g.2
         (x (site0 n H ρ)) := fun x => by
-    rw [ProductSpec.row_smul_apply,
-      eq_site0 n H ρ (((periodicSpec n H ρ).colAct g.1)⁻¹ (site0 n H ρ))]
+    rw [ColumnarSpec.row_smul_apply,
+      eq_site0 n H ρ (((periodicSpec n H ρ).siteAct g)⁻¹ (site0 n H ρ))]
     rfl
   have e : {w : allRows n H ρ // g • w = w} ≃
-      {b : Bool // involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) g.2.2 b
+      {b : Bool // involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) g.2 b
         = b} :=
     { toFun := fun w => ⟨w.1.1 (site0 n H ρ), by
         have := congrArg (fun x : allRows n H ρ => x.1 (site0 n H ρ)) w.2
@@ -111,7 +111,7 @@ lemma card_fixedRows (g : (periodicSpec n H ρ).P × (periodicSpec n H ρ).K) :
         rw [eq_site0 n H ρ j]
       right_inv := fun _ => rfl }
   rw [Nat.card_congr e]
-  rcases Z2.eq_one_or_eq_v g.2.2 with h | h
+  rcases Z2.eq_one_or_eq_v g.2 with h | h
   · rw [h, involutionHom_one, show (if (1 : Multiplicative (ZMod 2)) = 1 then 2 else 0) = 2 from rfl,
       Nat.card_eq_fintype_card]
     decide
@@ -148,21 +148,21 @@ lemma sum_addOrderOf (k : ℕ) [NeZero k] (F : ℕ → ℕ) :
 
 /-- The fixed chains of `g`, cycle by cycle, for a necklace: every cycle has
 length `ord(a)`, where `a` is the rotation of `g`. -/
-lemma prod_fix_necklace (n : ℕ) (g : (necklaceSpec n).P × (necklaceSpec n).K) :
-    ∏ O : Cycles ((necklaceSpec n).layerAct (n + 1) g.2),
+lemma prod_fix_necklace (n : ℕ) (g : (necklaceSpec n).G) :
+    ∏ O : Cycles ((necklaceSpec n).layerAct (n + 1) g),
         Nat.card {w : allRows n _ (rotHom (n + 1)) //
-          (g ^ minimalPeriod ((necklaceSpec n).layerAct (n + 1) g.2)
-            (cycleRep ((necklaceSpec n).layerAct (n + 1) g.2) O)) • w = w} =
-      (if g.2.2 ^ addOrderOf (Multiplicative.toAdd g.2.1) = 1 then 2 else 0) ^
-        ((n + 1) / addOrderOf (Multiplicative.toAdd g.2.1)) := by
-  have hL : ∀ x, minimalPeriod ((necklaceSpec n).layerAct (n + 1) g.2) x =
-      addOrderOf (Multiplicative.toAdd g.2.1) := fun x => by
+          (g ^ minimalPeriod ((necklaceSpec n).layerAct (n + 1) g)
+            (cycleRep ((necklaceSpec n).layerAct (n + 1) g) O)) • w = w} =
+      (if g.2 ^ addOrderOf (Multiplicative.toAdd g.1) = 1 then 2 else 0) ^
+        ((n + 1) / addOrderOf (Multiplicative.toAdd g.1)) := by
+  have hL : ∀ x, minimalPeriod ((necklaceSpec n).layerAct (n + 1) g) x =
+      addOrderOf (Multiplicative.toAdd g.1) := fun x => by
     rw [necklace_layerAct]
     exact minimalPeriod_add _ _
   refine (prod_cycles_of_period_eq _ hL
     (fun m => Nat.card {w : allRows n _ (rotHom (n + 1)) // (g ^ m) • w = w})).trans ?_
-  rw [card_fixedRows, Nat.card_eq_fintype_card, Fintype.card_fin, Prod.pow_snd]
-  rfl
+  rw [card_fixedRows, Nat.card_eq_fintype_card, Fintype.card_fin]
+  erw [Prod.pow_snd]
 
 /-- The contribution of one rotation, both colour choices together. -/
 lemma sum_colour (L k : ℕ) (hL : 0 < L) (hLk : L ∣ k) (hk : 0 < k) :
@@ -184,24 +184,20 @@ theorem necklaces_closed (n : ℕ) :
     necklaces n * (2 * (n + 1)) =
       ∑ d ∈ (n + 1).divisors,
         Nat.totient d * (2 ^ ((n + 1) / d) + if Even d then 2 ^ ((n + 1) / d) else 0) := by
-  have h := ProductSpec.burnside_cycles (allRows n _ (rotHom (n + 1))) (k := n + 1)
-  have hG : Nat.card ((necklaceSpec n).P × (necklaceSpec n).K) = 2 * (n + 1) := by
+  have h := RowSystem.burnside_cycles (allRows n _ (rotHom (n + 1))) (k := n + 1)
+  have hG : Nat.card ((necklaceSpec n).G) = 2 * (n + 1) := by
     rw [Nat.card_eq_fintype_card]
-    change Fintype.card (Equiv.Perm (Fin 1) × (Multiplicative (ZMod (n + 1)) ×
-      Multiplicative (ZMod 2))) = _
-    rw [Fintype.card_prod, Fintype.card_prod, Fintype.card_perm, Fintype.card_fin,
-      Fintype.card_multiplicative, Fintype.card_multiplicative, ZMod.card, ZMod.card,
-      Nat.factorial_one]
+    change Fintype.card (Multiplicative (ZMod (n + 1)) × Multiplicative (ZMod 2)) = _
+    rw [Fintype.card_prod, Fintype.card_multiplicative, Fintype.card_multiplicative, ZMod.card,
+      ZMod.card]
     ring
   rw [hG] at h
   rw [necklaces, h]
   refine Eq.trans (Finset.sum_congr rfl fun g _ => prod_fix_necklace n g) ?_
-  change ∑ g : Equiv.Perm (Fin 1) × (Multiplicative (ZMod (n + 1)) × Multiplicative (ZMod 2)),
-      (if g.2.2 ^ addOrderOf (Multiplicative.toAdd g.2.1) = 1 then 2 else 0) ^
-        ((n + 1) / addOrderOf (Multiplicative.toAdd g.2.1)) = _
+  change ∑ g : Multiplicative (ZMod (n + 1)) × Multiplicative (ZMod 2),
+      (if g.2 ^ addOrderOf (Multiplicative.toAdd g.1) = 1 then 2 else 0) ^
+        ((n + 1) / addOrderOf (Multiplicative.toAdd g.1)) = _
   rw [Fintype.sum_prod_type]
-  dsimp only
-  rw [Fintype.sum_subsingleton _ (1 : Equiv.Perm (Fin 1)), Fintype.sum_prod_type]
   dsimp only
   have hk : 0 < n + 1 := Nat.succ_pos n
   rw [Finset.sum_congr rfl fun a _ => sum_colour _ _ (addOrderOf_pos _) (by
@@ -301,7 +297,7 @@ lemma card_fixed_refl_zero (m : ℕ) :
 
 /-- The layer action of `braceletSpec n` on its own period is `D_{n+1}` acting on
 the positions. -/
-lemma bracelet_layerAct (n : ℕ) (t : (braceletSpec n).K) :
+lemma bracelet_layerAct (n : ℕ) (t : (braceletSpec n).G) :
     ((braceletSpec n).layerAct (n + 1) t : Equiv.Perm (ZMod (n + 1))) = dihPerm (n + 1) t.1 := by
   ext y
   simp [braceletSpec, periodicSpec, layerDih, dihAct]
@@ -313,23 +309,23 @@ abbrev colourFix (s : Multiplicative (ZMod 2)) : ℕ := if s = 1 then 2 else 0
 /-- **Fixed chains of a reflection.** For `k = n + 1` even and `i` even the
 reflection is conjugate to `x ↦ -x` (two fixed positions); otherwise to the
 reversal `Fin.rev`. -/
-lemma card_fix_refl (n : ℕ) (g : (braceletSpec n).P × (braceletSpec n).K) (i : ZMod (n + 1))
-    (hg : g.2.1 = DihedralGroup.sr i) :
+lemma card_fix_refl (n : ℕ) (g : (braceletSpec n).G) (i : ZMod (n + 1))
+    (hg : g.1 = DihedralGroup.sr i) :
     Nat.card {c : (braceletSpec n).Chain (n + 1) //
         c ∈ (allRows n (DihedralGroup (n + 1)) (MonoidHom.id _)).chains (n + 1) ∧ g • c = c} =
-      if Even (n + 1) ∧ Even (ZMod.val i) then colourFix g.2.2 ^ 2 * 2 ^ ((n + 1 - 2) / 2)
-      else 2 ^ ((n + 1) / 2) * colourFix g.2.2 ^ ((n + 1) % 2) := by
+      if Even (n + 1) ∧ Even (ZMod.val i) then colourFix g.2 ^ 2 * 2 ^ ((n + 1 - 2) / 2)
+      else 2 ^ ((n + 1) / 2) * colourFix g.2 ^ ((n + 1) % 2) := by
   set R := allRows n (DihedralGroup (n + 1)) (MonoidHom.id _)
-  have hτ : (braceletSpec n).layerAct (n + 1) g.2 = refl (n + 1) i := by
+  have hτ : (braceletSpec n).layerAct (n + 1) g = refl (n + 1) i := by
     rw [bracelet_layerAct, hg]
-  have hf1 : Nat.card {w : R // g • w = w} = colourFix g.2.2 := card_fixedRows _ _ _ g
+  have hf1 : Nat.card {w : R // g • w = w} = colourFix g.2 := card_fixedRows _ _ _ g
   have hf2 : Nat.card {w : R // g • g • w = w} = 2 := by
     have h := card_fixedRows _ _ _ (g * g)
     simp only [mul_smul] at h
     rw [h]
-    show (if g.2.2 * g.2.2 = 1 then 2 else 0) = 2
-    rcases Z2.eq_one_or_eq_v g.2.2 with h' | h' <;> rw [h'] <;> decide
-  rw [ProductSpec.card_fixed_chains_eq_semiconj R g, hτ]
+    show (if g.2 * g.2 = 1 then 2 else 0) = 2
+    rcases Z2.eq_one_or_eq_v g.2 with h' | h' <;> rw [h'] <;> decide
+  rw [RowSystem.card_fixed_chains_eq_semiconj R g, hτ]
   split_ifs with hc
   · obtain ⟨⟨m', hm'⟩, ⟨q, hq⟩⟩ := hc
     obtain ⟨m, rfl⟩ : ∃ m, n = 2 * m + 1 := ⟨(n - 1) / 2, by omega⟩
@@ -374,20 +370,20 @@ lemma card_fix_refl (n : ℕ) (g : (braceletSpec n).P × (braceletSpec n).K) (i 
     rw [refl_one_eq_rev, card_semiconj_rev, hf1, hf2]
 
 /-- **Fixed chains of a rotation**, in the bracelet spec. -/
-lemma card_fix_rot (n : ℕ) (g : (braceletSpec n).P × (braceletSpec n).K) (a : ZMod (n + 1))
-    (hg : g.2.1 = DihedralGroup.r a) :
+lemma card_fix_rot (n : ℕ) (g : (braceletSpec n).G) (a : ZMod (n + 1))
+    (hg : g.1 = DihedralGroup.r a) :
     Nat.card {c : (braceletSpec n).Chain (n + 1) //
         c ∈ (allRows n (DihedralGroup (n + 1)) (MonoidHom.id _)).chains (n + 1) ∧ g • c = c} =
-      (if g.2.2 ^ addOrderOf a = 1 then 2 else 0) ^ ((n + 1) / addOrderOf a) := by
-  have hL : ∀ x, minimalPeriod ((braceletSpec n).layerAct (n + 1) g.2) x = addOrderOf a :=
+      (if g.2 ^ addOrderOf a = 1 then 2 else 0) ^ ((n + 1) / addOrderOf a) := by
+  have hL : ∀ x, minimalPeriod ((braceletSpec n).layerAct (n + 1) g) x = addOrderOf a :=
     fun x => by
       rw [bracelet_layerAct, hg]
       exact minimalPeriod_add a x
-  rw [ProductSpec.card_fixed_chains]
+  rw [RowSystem.card_fixed_chains]
   refine (prod_cycles_of_period_eq _ hL (fun m => Nat.card {w : allRows n _ (MonoidHom.id _) //
     (g ^ m) • w = w})).trans ?_
-  rw [card_fixedRows, Nat.card_eq_fintype_card, Fintype.card_fin, Prod.pow_snd]
-  rfl
+  rw [card_fixedRows, Nat.card_eq_fintype_card, Fintype.card_fin]
+  erw [Prod.pow_snd]
 
 /-- Both colour choices of one reflection contribute `2^(k/2 + 1)`, for
 either parity of `k`. -/
@@ -411,9 +407,6 @@ lemma refl_colour_sum (n : ℕ) (c : Prop) [Decidable c] (hc : c → Even (n + 1
     · rw [h2]
       ring
 
-instance (n : ℕ) : Subsingleton (braceletSpec n).P :=
-  inferInstanceAs (Subsingleton (Equiv.Perm (Fin 1)))
-
 /-- **Binary bracelets of length `k = n + 1`, colours interchangeable
 (OEIS A000011), for every `k`**:
 `4k · B(k) = Σ_{d ∣ k} φ(d) (2^(k/d) + [d even] 2^(k/d)) + k · 2^(k/2 + 1)`.
@@ -424,34 +417,32 @@ theorem bracelets_closed (n : ℕ) :
       (∑ d ∈ (n + 1).divisors,
         Nat.totient d * (2 ^ ((n + 1) / d) + if Even d then 2 ^ ((n + 1) / d) else 0)) +
       (n + 1) * 2 ^ ((n + 1) / 2 + 1) := by
-  have h := ProductSpec.burnside_fixed (allRows n (DihedralGroup (n + 1)) (MonoidHom.id _))
+  have h := RowSystem.burnside_fixed (allRows n (DihedralGroup (n + 1)) (MonoidHom.id _))
     (k := n + 1)
-  have hG : Nat.card ((braceletSpec n).P × (braceletSpec n).K) = 4 * (n + 1) := by
+  have hG : Nat.card ((braceletSpec n).G) = 4 * (n + 1) := by
     rw [Nat.card_eq_fintype_card]
-    change Fintype.card (Equiv.Perm (Fin 1) × (DihedralGroup (n + 1) ×
-      Multiplicative (ZMod 2))) = _
-    rw [Fintype.card_prod, Fintype.card_prod, Fintype.card_perm, Fintype.card_fin,
-      DihedralGroup.card, Fintype.card_multiplicative, ZMod.card, Nat.factorial_one]
+    change Fintype.card (DihedralGroup (n + 1) × Multiplicative (ZMod 2)) = _
+    rw [Fintype.card_prod, DihedralGroup.card, Fintype.card_multiplicative, ZMod.card]
     ring
   rw [hG] at h
-  rw [bracelets, h, Fintype.sum_prod_type, Fintype.sum_subsingleton _ (1 : (braceletSpec n).P)]
+  rw [bracelets, h]
   change ∑ t : DihedralGroup (n + 1) × Multiplicative (ZMod 2),
       Nat.card {c : (braceletSpec n).Chain (n + 1) //
         c ∈ (allRows n (DihedralGroup (n + 1)) (MonoidHom.id _)).chains (n + 1) ∧
-          (((1 : (braceletSpec n).P), t) : (braceletSpec n).P × (braceletSpec n).K) • c = c} = _
+          (show (braceletSpec n).G from t) • c = c} = _
   rw [Fintype.sum_prod_type]
   rw [← Fintype.sum_equiv DihedralGroup.equivSum.symm _ _ fun _ => rfl, Fintype.sum_sum_type]
   congr 1
   · simp only [DihedralGroup.equivSum_symm_apply]
     rw [Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun s _ =>
-      card_fix_rot n ((1 : (braceletSpec n).P), (DihedralGroup.r a, s)) a rfl]
+      card_fix_rot n (DihedralGroup.r a, s) a rfl]
     rw [Finset.sum_congr rfl fun a _ => sum_colour _ _ (addOrderOf_pos _) (by
       simpa [ZMod.card] using addOrderOf_dvd_card (x := a)) (Nat.succ_pos n)]
     exact sum_addOrderOf (n + 1)
       (fun d => 2 ^ ((n + 1) / d) + if Even d then 2 ^ ((n + 1) / d) else 0)
   · simp only [DihedralGroup.equivSum_symm_apply]
     rw [Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun s _ =>
-      card_fix_refl n ((1 : (braceletSpec n).P), (DihedralGroup.sr i, s)) i rfl]
+      card_fix_refl n (DihedralGroup.sr i, s) i rfl]
     rw [Finset.sum_congr rfl fun i _ => refl_colour_sum n _ fun h => h.1, Finset.sum_const,
       Finset.card_univ, ZMod.card, smul_eq_mul]
 

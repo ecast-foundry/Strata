@@ -28,7 +28,7 @@ the divisors of `k`.
 ## Main definitions
 
 - `dihAct k`: `D_k` acting on `ℤ/k` (rotations and reflections).
-- `periodicSpec n H ρ`: one site, alphabet `Bool`, layer group `H × ℤ/2`,
+- `periodicSpec n H ρ`: one site, alphabet `Bool`, group `G = H × ℤ/2`,
   with `H` acting on the `n + 1` positions through `ρ : H →* D_{n+1}` and
   `ℤ/2` swapping the colours.
 - `braceletSpec n` (`H = D_{n+1}`, turning over allowed) and
@@ -90,30 +90,26 @@ section Periodic
 variable (n : ℕ) (H : Type) [Group H] (ρ : H →* DihedralGroup (n + 1))
 
 /-- **Periodic binary stacks of period `n + 1`**: one site, alphabet `Bool`,
-layer group `H × ℤ/2`. `H` acts on the positions through `ρ`; the `ℤ/2`
+group `H × ℤ/2`. `H` acts on the positions through `ρ`; the `ℤ/2`
 factor swaps the two colours. -/
-def periodicSpec : ProductSpec where
+def periodicSpec : ColumnarSpec where
   A := Bool
   r := 1
-  P := Equiv.Perm (Fin 1)
-  K := H × Multiplicative (ZMod 2)
-  colAct := MonoidHom.id _
+  G := H × Multiplicative (ZMod 2)
+  siteAct := 1
   atomAct := (involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true)).comp
     (MonoidHom.snd _ _)
   layerAct k' := ((layerDih n k').comp ρ).comp (MonoidHom.fst _ _)
 
 instance : Fintype (periodicSpec n H ρ).A := inferInstanceAs (Fintype Bool)
 instance : DecidableEq (periodicSpec n H ρ).A := inferInstanceAs (DecidableEq Bool)
-instance : Fintype (periodicSpec n H ρ).P := inferInstanceAs (Fintype (Equiv.Perm (Fin 1)))
-instance : DecidableEq (periodicSpec n H ρ).P :=
-  inferInstanceAs (DecidableEq (Equiv.Perm (Fin 1)))
-instance [Fintype H] : Fintype (periodicSpec n H ρ).K :=
+instance [Fintype H] : Fintype (periodicSpec n H ρ).G :=
   inferInstanceAs (Fintype (H × Multiplicative (ZMod 2)))
-instance [DecidableEq H] : DecidableEq (periodicSpec n H ρ).K :=
+instance [DecidableEq H] : DecidableEq (periodicSpec n H ρ).G :=
   inferInstanceAs (DecidableEq (H × Multiplicative (ZMod 2)))
 instance (k : ℕ) : DecidableEq ((periodicSpec n H ρ).Chain k) := fun c d =>
   decidable_of_iff (∀ i j, c.rows i j = d.rows i j)
-    ⟨ProductSpec.Chain.ext, fun h _ _ => h ▸ rfl⟩
+    ⟨ColumnarSpec.Chain.ext, fun h _ _ => h ▸ rfl⟩
 
 /-- Every row is valid: both stacking choices are allowed at every layer. -/
 abbrev allRows : RowSystem (periodicSpec n H ρ) := ⊤
@@ -121,12 +117,12 @@ abbrev allRows : RowSystem (periodicSpec n H ρ) := ⊤
 /-- **Burnside for periodic stacks**, as a sum the kernel can evaluate:
 `|X/G| · |G| = Σ_g #{chains fixed by g}`. -/
 theorem burnside_periodic [Fintype H] [DecidableEq H] (k : ℕ) :
-    Nat.card (Quotient (MulAction.orbitRel ((periodicSpec n H ρ).P × (periodicSpec n H ρ).K)
+    Nat.card (Quotient (MulAction.orbitRel (periodicSpec n H ρ).G
         ((allRows n H ρ).chains k))) *
-        Nat.card ((periodicSpec n H ρ).P × (periodicSpec n H ρ).K) =
-      ∑ g : (periodicSpec n H ρ).P × (periodicSpec n H ρ).K,
+        Nat.card (periodicSpec n H ρ).G =
+      ∑ g : (periodicSpec n H ρ).G,
         (Finset.univ.filter fun c : (periodicSpec n H ρ).Chain k => g • c = c).card := by
-  rw [ProductSpec.burnside_fixed (allRows n H ρ)]
+  rw [RowSystem.burnside_fixed (allRows n H ρ)]
   refine Finset.sum_congr rfl fun g _ => ?_
   rw [Nat.card_congr (Equiv.subtypeEquivRight fun c =>
       (⟨fun h => h.2, fun h => ⟨fun _ => trivial, h⟩⟩ :
@@ -135,10 +131,10 @@ theorem burnside_periodic [Fintype H] [DecidableEq H] (k : ℕ) :
 
 /-- The orbit count from the kernel-evaluated Burnside sum. -/
 theorem card_orbits_of_sum [Fintype H] [DecidableEq H] (k v m : ℕ)
-    (hG : Nat.card ((periodicSpec n H ρ).P × (periodicSpec n H ρ).K) = m) (hm : 0 < m)
-    (hs : (∑ g : (periodicSpec n H ρ).P × (periodicSpec n H ρ).K,
+    (hG : Nat.card (periodicSpec n H ρ).G = m) (hm : 0 < m)
+    (hs : (∑ g : (periodicSpec n H ρ).G,
         (Finset.univ.filter fun c : (periodicSpec n H ρ).Chain k => g • c = c).card) = v * m) :
-    Nat.card (Quotient (MulAction.orbitRel ((periodicSpec n H ρ).P × (periodicSpec n H ρ).K)
+    Nat.card (Quotient (MulAction.orbitRel (periodicSpec n H ρ).G
         ((allRows n H ρ).chains k))) = v := by
   have h := burnside_periodic n H ρ k
   rw [hG, hs] at h
@@ -147,21 +143,21 @@ theorem card_orbits_of_sum [Fintype H] [DecidableEq H] (k v m : ℕ)
 end Periodic
 
 /-- **Bracelets**: turning over allowed (non-polar layers). -/
-abbrev braceletSpec (n : ℕ) : ProductSpec :=
+abbrev braceletSpec (n : ℕ) : ColumnarSpec :=
   periodicSpec n (DihedralGroup (n + 1)) (MonoidHom.id _)
 
 /-- **Necklaces**: rotations only (polar layers). -/
-abbrev necklaceSpec (n : ℕ) : ProductSpec :=
+abbrev necklaceSpec (n : ℕ) : ColumnarSpec :=
   periodicSpec n (Multiplicative (ZMod (n + 1))) (rotHom (n + 1))
 
 /-- The number of binary bracelets of length `n + 1`, colours interchangeable. -/
 noncomputable abbrev bracelets (n : ℕ) : ℕ :=
-  Nat.card (Quotient (MulAction.orbitRel ((braceletSpec n).P × (braceletSpec n).K)
+  Nat.card (Quotient (MulAction.orbitRel (braceletSpec n).G
     ((allRows n (DihedralGroup (n + 1)) (MonoidHom.id _)).chains (n + 1))))
 
 /-- The number of binary necklaces of length `n + 1`, colours interchangeable. -/
 noncomputable abbrev necklaces (n : ℕ) : ℕ :=
-  Nat.card (Quotient (MulAction.orbitRel ((necklaceSpec n).P × (necklaceSpec n).K)
+  Nat.card (Quotient (MulAction.orbitRel (necklaceSpec n).G
     ((allRows n (Multiplicative (ZMod (n + 1))) (rotHom (n + 1))).chains (n + 1))))
 
 /-! ## Bracelets (A000011) -/
