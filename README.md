@@ -96,6 +96,7 @@ Strata/
     Cycles.lean          counting maps c . tau = f . c by the cycles of tau
     FixedPoints.lean     |Fix(g)| by layer cycles; Burnside for any spec
     SubgroupLattice.lean subgroups by generation on a Cayley model (bit masks); marks of G/S
+    OrbitCount.lean      orbits along a surjective hom; splitting orbits by an invariant function
   Alphabets/
     Slots.lean           slot model: alphabet = local configurations (Theorem A)
     RowOrbits.lean       valid rows = sets of row orbits; S_r: K-classes of multisets (Theorem B)
@@ -162,6 +163,8 @@ Test/
   BinaryWords.lean       framework test: binary words up to reverse-complement, a known count
   Necklaces.lean         periodic stacks: binary necklaces and bracelets (OEIS A000011, A000013), k <= 8
   NecklaceForms.lean     closed forms of the necklace and bracelet counts for every k
+  NecklacePrimitive.lean primitive stacks: N(k) = sum over d | k of primitive counts, Moebius,
+                         Salzmann et al.'s Table 1 (OEIS A000046, A000048) for k <= 15
 ```
 
 The 6 conjugacy classes of **elements** are the input of Burnside's lemma

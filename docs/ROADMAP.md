@@ -330,7 +330,15 @@ equivalence; BPL/BU; table of marks).
   - [x] Bracelets (`bracelets_closed`): `4k · B(k) = 2k · N(k) + k · 2^(k/2+1)`;
         every reflection is conjugate to `Fin.rev` or (even `k`, even `i`)
         to `x ↦ −x`, and both classes contribute `2^(k/2+1)`.
-- [ ] Periodic stacks, level 3: primitive counts (Möbius inversion).
+- [x] Periodic stacks, level 3 (2026-12-01): primitive counts.
+      `Framework/OrbitCount.lean` (orbits along a surjective homomorphism
+      and a compatible bijection; splitting orbits by an invariant
+      function). `Test/NecklacePrimitive.lean`: the minimal period is
+      invariant; stacks of length `k` and minimal period `d` correspond to
+      primitive stacks of length `d` (repetition, compatible with
+      `D_k → D_d`); `B(k) = Σ_{d∣k} B_prim(d)`, `N(k) = Σ_{d∣k} N_prim(d)`;
+      Möbius inversion; Salzmann et al.'s Table 1 reproduced for
+      `k = 1, …, 15`.
 - [ ] Periodic stacks, level 4: buckled periodic options (flip coupled with
       the alphabet), isomorphism between options, orbit types.
 

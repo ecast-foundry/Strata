@@ -11,6 +11,7 @@ public import Strata.Framework.Columns
 public import Strata.Framework.Cycles
 public import Strata.Framework.FixedPoints
 public import Strata.Framework.SubgroupLattice
+public import Strata.Framework.OrbitCount
 public import Strata.Instances.JAM.Spec
 public import Strata.Instances.JAM.Canonical
 public import Strata.Instances.JAM.Columns
