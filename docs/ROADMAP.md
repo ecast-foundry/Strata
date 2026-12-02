@@ -315,6 +315,10 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       The open question answered: not every equality of counts is a
       twist (`JAM/NoTwist.lean`, `no_twist_BPL_BU`: every automorphism of
       `S₃ × ℤ/2` fixes the central `v`). Guarded.
+      Rectangle (`Rectangle/Twist.lean`): the six pairs with equal counts
+      (three planar, three buckled) are twists by `swapD2 a b × id`, an
+      outer automorphism of `D₂ × ℤ/2` exchanging two involutions of `D₂`.
+      Guarded.
 - [x] Phase 5: periodic stacks on `ColumnarSpec`, without the trivial
       site group: `stackSpec n H ρ κ` has `G := H`, `siteAct := 1`
       (`Test/Stack*.lean`); all statements unchanged except that group

@@ -24,6 +24,7 @@ public import Strata.Instances.PbO.LayerGroup
 public import Strata.Instances.PbO.Substrate
 public import Strata.Instances.PbO.Twist
 public import Strata.Instances.Square.Twist
+public import Strata.Instances.Rectangle.Twist
 public import Strata.Instances.JAM.NoTwist
 
 /-!
@@ -645,6 +646,14 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Instances.Square.orbits_adjP_eq_diagB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.Square.orbits_adjP_eq_diagB
+
+/-- info: 'Strata.Instances.Rectangle.orbits_shortP_eq_diagP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.Rectangle.orbits_shortP_eq_diagP
+
+/-- info: 'Strata.Instances.Rectangle.orbits_longB_eq_shortB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.Rectangle.orbits_longB_eq_shortB
 
 /-- info: 'Strata.Instances.JAM.no_twist_BPL_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

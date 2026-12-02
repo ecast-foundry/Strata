@@ -54,6 +54,7 @@ public import Strata.Instances.Rectangle.Options
 public import Strata.Instances.Rectangle.NonIso
 public import Strata.Instances.Rectangle.Subgroups
 public import Strata.Instances.Rectangle.OrbitTypes
+public import Strata.Instances.Rectangle.Twist
 public import Strata.Instances.PbO.Group
 public import Strata.Instances.PbO.Vertical
 public import Strata.Instances.PbO.Stacks

@@ -156,6 +156,7 @@ Strata/
       NonIso.lean        planar: pairwise distinct; buckled: isomorphic iff n even
       Subgroups.lean     16 subgroups of D2 x Z/2 (abelian, 16 classes) and their table of marks
       OrbitTypes.lean    symmetry types of the 6 options and how many stacks of each, every n
+      Twist.lean         the equal counts are twists: swap two involutions of D2 (outer automorphism)
     PbO/
       Group.lean         PbO/FeSe-type cell: the scaffold group (order 64) as a fibre product; C2z fixes the sites
       Vertical.lean      vertical slots: same counts as the square cell; FeSe-type and Janus rows
@@ -302,7 +303,7 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Subgroup Classification | `Instances/JAM/SubgroupClassification.lean` | DONE |
 | Orbit-type multiplicities (USCI-CF), every `n ≥ 2`, 8 options | `Instances/JAM/OrbitTypes.lean` (`usci_*`) | DONE |
 | Square cell (`P = D₄`, vertical buckling): the Column Theorem fails; illustrative options with counts for every `n`; 27 subgroup classes of `D₄ × ℤ/2`, table of marks and Marks Lemma; adjacent-planar ≇ diagonal-buckled for every `n ≥ 1` despite equal counts | `Instances/Square/` | DONE (first instance with `P < S_r`) |
-| Rectangular cell (`P = D₂ ≤ D₄`, `\|G\| = 8`): long and short edges separate; within each family the three options have equal counts; planar: never isomorphic; buckled: isomorphic iff `n` even; 16 subgroups of `D₂ × ℤ/2` (abelian), 16 × 16 table of marks in closed form and Marks Lemma; symmetry types of the 6 options for every `n` | `Instances/Rectangle/`, `Alphabets/FlipMarks.lean` | DONE |
+| Rectangular cell (`P = D₂ ≤ D₄`, `\|G\| = 8`): long and short edges separate; within each family the three options have equal counts; planar: never isomorphic; buckled: isomorphic iff `n` even; all six pairs isomorphic up to an outer automorphism of `D₂ × ℤ/2`; 16 subgroups of `D₂ × ℤ/2` (abelian), 16 × 16 table of marks in closed form and Marks Lemma; symmetry types of the 6 options for every `n` | `Instances/Rectangle/`, `Alphabets/FlipMarks.lean` | DONE |
 | Chiral Split Theorem | `Alphabets/Chirality.lean`, `Instances/JAM/Chirality.lean` | DONE, general; sphericity of the 10 classes |
 | Options 5–8 (extended: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | DONE: rows, q, Closed-Form Theorem for every `n ≥ 2` |
 | Canonical filter | `Framework/Filter.lean`, `Instances/JAM/Filter.lean` | DONE, general correctness (complete, irredundant, same output with the computable and fast `κ`; count = `\|X/G\|`) |

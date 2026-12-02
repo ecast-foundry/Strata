@@ -175,11 +175,18 @@ Implemented (2026-12-02), `Strata/Instances/PbO/`:
   counts for every `n ≥ 2`, but no isomorphism `S₃ × ℤ/2 ≃* S₃ × ℤ/2`
   carries one stabilizer onto the other: every automorphism fixes the
   central `v`, which fixes every BPL row and no BU row. Survey of the
-  library (by evaluation, not formalized except where named): the
-  rectangle's planar options are pairwise twisted-isomorphic, and so are
-  its buckled options (although these are honestly isomorphic only for
-  even `n`); the square's adjP/diagB and the PbO polar/antipolar pairs are
-  twisted-isomorphic (formalized); JAM's BPL/BU is not.
+  library: the rectangle's planar options are pairwise twisted-isomorphic,
+  and so are its buckled options (although these are honestly isomorphic
+  only for even `n`); the square's adjP/diagB and the PbO polar/antipolar
+  pairs are twisted-isomorphic; JAM's BPL/BU is not. All formalized.
+
+- `Instances/Rectangle/Twist.lean`: the rectangle's twists. The three
+  non-identity elements of `D₂ ≅ (ℤ/2)²` are the symmetries keeping the
+  long-edge, short-edge and diagonal pairs; `swapD2 a b × id` (an outer
+  automorphism: `D₂` is abelian) exchanges two of them, keeps the actions
+  on layers and atoms (both through `ℤ/2`), and carries one stabilizer onto
+  the other, in both families: six equalities of counts by twisted
+  bijections (`orbits_longP_eq_shortP`, …, `orbits_shortB_eq_diagB`).
 
   So equal counts arise in three ways: (1) an isomorphism of groups
   matching the stabilizers, a bijection for every `n`; (2) BPL/BU:
