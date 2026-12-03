@@ -14,7 +14,7 @@ exactly when `P` realizes every permutation of the sites:
   some `t ∈ K` makes their column multisets equal (the Column Theorem,
   for any `r`);
 - conversely, if the column multiset is a complete `P`-invariant and the
-  alphabet has `r` distinct atoms, then `S` is fully symmetric.
+  alphabet has `r` distinct tokens, then `S` is fully symmetric.
 
 So the Column Theorem is precisely the `P = S_r` statement; for a proper
 subgroup (square or rectangular cells) the complete invariant is the
@@ -22,7 +22,7 @@ subgroup (square or rectangular cells) the complete invariant is the
 
 ## Main definitions
 
-- `ColumnarSpec.IsSiteSubgroup N`: `N ≤ G` fixes the layers and the atoms.
+- `ColumnarSpec.IsSiteSubgroup N`: `N ≤ G` fixes the layers and the tokens.
 - `ColumnarSpec.Chain.cols c`, `ProductSpec.Chain.cols c`: the multiset of the `r` columns of `c`.
 
 ## Main results
@@ -37,7 +37,7 @@ subgroup (square or rectangular cells) the complete invariant is the
   multisets come from some `p ∈ P`.
 - **`equiv_iff_cols`** (the Column Theorem, any `r`): for fully symmetric specs,
   `(∃ g, g • a = b) ↔ ∃ t ∈ K, cols (t • a) = cols b`.
-- **`fullySymmetric_iff_cols_complete`**: given `r` distinct atoms, the
+- **`fullySymmetric_iff_cols_complete`**: given `r` distinct tokens, the
   column multiset is a complete `P`-invariant iff `S` is fully symmetric.
 
 ## References
@@ -61,11 +61,11 @@ def Chain.cols (c : S.Chain k) : Multiset (Fin k → S.A) :=
   Finset.univ.val.map c.column
 
 /-- A **site subgroup**: a subgroup of `G` that moves neither the layers
-nor the atoms, so that it only relabels the sites (for a product spec,
+nor the tokens, so that it only relabels the sites (for a product spec,
 `P × 1`). -/
 structure IsSiteSubgroup (N : Subgroup S.G) : Prop where
   layer : ∀ (k : ℕ), ∀ n ∈ N, S.layerAct k n = 1
-  atom : ∀ n ∈ N, S.atomAct n = 1
+  token : ∀ n ∈ N, S.tokenAct n = 1
 
 variable {N : Subgroup S.G}
 
@@ -75,7 +75,7 @@ lemma cols_smul_of_mem (hN : IsSiteSubgroup N) {n : S.G} (hn : n ∈ N) (c : S.C
   unfold Chain.cols
   have h : (n • c).column = c.column ∘ ⇑((S.siteAct n)⁻¹) := by
     funext j i
-    rw [column_smul, hN.atom n hn, hN.layer k n hn]
+    rw [column_smul, hN.token n hn, hN.layer k n hn]
     rfl
   rw [h, map_univ_comp_equiv]
 
@@ -89,7 +89,7 @@ lemma exists_of_cols_eq (hN : IsSiteSubgroup N)
   obtain ⟨σ, hσ⟩ := exists_equiv_of_map_univ_eq h
   obtain ⟨n, hn, hp⟩ := hsurj σ
   refine ⟨n, hn, Chain.ext fun i j => ?_⟩
-  rw [smul_apply, hN.atom n hn, hN.layer k n hn, inv_one, hp]
+  rw [smul_apply, hN.token n hn, hN.layer k n hn, inv_one, hp]
   have := congrFun (hσ (σ⁻¹ j)) i
   simp only [Chain.column] at this
   rw [show σ (σ⁻¹ j) = j from Equiv.apply_symm_apply σ j] at this
@@ -127,7 +127,7 @@ def Chain.cols (c : S.Chain k) : Multiset (Fin k → S.A) :=
 lemma cols_smul_P (p : S.P) (c : S.Chain k) :
     (((p, 1) : S.P × S.K) • c).cols = c.cols := by
   unfold Chain.cols
-  have h : (((p, 1) : S.P × S.K) • c).column = c.column ∘ ⇑((S.colAct p)⁻¹) :=
+  have h : (((p, 1) : S.P × S.K) • c).column = c.column ∘ ⇑((S.siteAct p)⁻¹) :=
     funext (column_smul_P S p c)
   rw [h, map_univ_comp_equiv]
 
@@ -162,7 +162,7 @@ theorem equiv_iff_cols (hS : S.FullySymmetric) (a b : S.Chain k) :
     (∃ g : S.P × S.K, g • a = b) ↔
       ∃ t : S.K, (((1, t) : S.P × S.K) • a).cols = b.cols := by
   have hN : ColumnarSpec.IsSiteSubgroup (S := S.toSpec) (MonoidHom.inl S.P S.K).range :=
-    ⟨fun k _ ⟨_, hp⟩ => hp ▸ map_one (S.layerAct k), fun _ ⟨_, hp⟩ => hp ▸ map_one S.atomAct⟩
+    ⟨fun k _ ⟨_, hp⟩ => hp ▸ map_one (S.layerAct k), fun _ ⟨_, hp⟩ => hp ▸ map_one S.tokenAct⟩
   refine (ColumnarSpec.equiv_iff_cols hN (fun σ => ?_)
     (Set.range fun t : S.K => ((1, t) : S.P × S.K)) (fun g => ?_) a b).trans
     ⟨fun ⟨_, ⟨t, ht⟩, h⟩ => ⟨t, by subst ht; exact h⟩, fun ⟨t, h⟩ => ⟨_, ⟨t, rfl⟩, h⟩⟩
@@ -171,7 +171,7 @@ theorem equiv_iff_cols (hS : S.FullySymmetric) (a b : S.Chain k) :
   · exact ⟨(g.1, 1), ⟨g.1, rfl⟩, (1, g.2), ⟨g.2, rfl⟩, by simp⟩
 
 /-- **The column multiset is a complete `P`-invariant iff `P = S_r`.**
-If the alphabet has `r` distinct atoms (an injection `Fin r → A`), then
+If the alphabet has `r` distinct tokens (an injection `Fin r → A`), then
 "equal column multisets ⇒ same `P`-orbit" holds for all chains iff the
 spec is fully symmetric. One layer already detects the difference. -/
 theorem fullySymmetric_iff_cols_complete (e : Fin S.r → S.A) (he : Function.Injective e) :
@@ -187,7 +187,7 @@ theorem fullySymmetric_iff_cols_complete (e : Fin S.r → S.A) (he : Function.In
     rw [this, map_univ_comp_equiv]
   obtain ⟨p, hp⟩ := H 1 a b hab
   refine ⟨p, ?_⟩
-  have hinv : (S.colAct p)⁻¹ = σ⁻¹ := by
+  have hinv : (S.siteAct p)⁻¹ = σ⁻¹ := by
     ext j
     have := congrArg (fun c : S.Chain 1 => c.rows 0 j) hp
     simp only [smul_apply, map_one, inv_one, Equiv.Perm.one_apply] at this

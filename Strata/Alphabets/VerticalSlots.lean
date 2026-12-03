@@ -28,7 +28,7 @@ spec does not allow.
 
 - `heightSlots L`: the slot model with `2L + 1` heights.
 - `heightReflection L Atom`: the vertical reflection of its configurations.
-- `heightFlip P colAct L Atom`: a flip spec with this alphabet.
+- `heightFlip P siteAct L Atom`: a flip spec with this alphabet.
 
 ## Main results
 
@@ -88,13 +88,13 @@ lemma heightReflection_mul_self (L : ℕ) (Atom : Type) :
   exact (map_mul _ _ _).symm.trans ((congrArg _ hv).trans (map_one _))
 
 /-- **A flip spec with vertical buckling on `2L + 1` heights**, for any site
-group (`P`, `colAct`). -/
-def heightFlip (P : Type) [Group P] {r : ℕ} (colAct : P →* Equiv.Perm (Fin r)) (L : ℕ)
+group (`P`, `siteAct`). -/
+def heightFlip (P : Type) [Group P] {r : ℕ} (siteAct : P →* Equiv.Perm (Fin r)) (L : ℕ)
     (Atom : Type) : FlipSpec where
   A := (heightSlots L).Config Atom
   r := r
   P := P
-  colAct := colAct
+  siteAct := siteAct
   σ := heightReflection L Atom
   hσ := heightReflection_mul_self L Atom
 

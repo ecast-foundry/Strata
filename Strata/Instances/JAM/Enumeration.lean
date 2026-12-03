@@ -121,7 +121,7 @@ theorem card_fixed_jam (n : ℕ) (g : Gs Atom o) :
     · rfl
     · contradiction
   · have hτ : (jamSpec Atom o).layerAct n t = Fin.revPerm := by
-      rw [jamSpec_layerAct, h]; exact layerFlip_v
+      rw [jamSpec_layerAct, h]; exact flipLayers_v
     have hne : ¬ t = 1 := fun e =>
       (by decide : ¬ (Z2.v : Multiplicative (ZMod 2)) = 1) (h ▸ e)
     rw [hτ, card_semiconj_rev]

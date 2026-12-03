@@ -24,7 +24,7 @@ hand:
 
 ## Main definitions
 
-- `layerFlip k : ℤ/2 →* Perm (Fin k)`, `atomAct o : ℤ/2 →* Perm (Token Atom)`.
+- `tokenAct o : ℤ/2 →* Perm (Token Atom)`.
 - `jamSpec Atom o : ProductSpec`: the JAM spec for the alphabet
   `Token Atom` and the option type `o` (planar / buckled).
 - `plSpec`, `bplSpec`, `buSpec`, `bbuSpec`: the specs of the four binary
@@ -71,17 +71,13 @@ open Strata Strata.Framework
 
 /-! ## The actions of `K = ℤ/2` -/
 
-/-- `v` reverses the stacking order of a `k`-layer chain. -/
-def layerFlip (k : ℕ) : Multiplicative (ZMod 2) →* Equiv.Perm (Fin k) :=
-  involutionHom Fin.revPerm (by ext i; simp)
-
 /-- `Token.sign` as a permutation of the token alphabet. -/
 def signPerm (Atom : Type) : Equiv.Perm (Token Atom) :=
   Function.Involutive.toPerm Token.sign Token.sign_sign
 
 /-- The action of `K = ℤ/2` on tokens: trivial for planar options, the
 sign flip for buckled options. -/
-def atomAct (Atom : Type) : OptionType → Multiplicative (ZMod 2) →* Equiv.Perm (Token Atom)
+def tokenAct (Atom : Type) : OptionType → Multiplicative (ZMod 2) →* Equiv.Perm (Token Atom)
   | .planar => 1
   | .buckled => involutionHom (signPerm Atom) (by ext t; exact Token.sign_sign t)
 
@@ -95,7 +91,7 @@ Kept as a `def` (not `abbrev`) on purpose: instance search must see
 instances (`MulAction (S.P × S.K) (S.Chain k)`, …) apply. The `rfl`
 lemmas `jamSpec_*` unfold it when needed. -/
 def jamSpec (Atom : Type) (o : OptionType) : ProductSpec :=
-  ProductSpec.symmetric (Token Atom) 3 (Multiplicative (ZMod 2)) (atomAct Atom o) layerFlip
+  ProductSpec.symmetric (Token Atom) 3 (Multiplicative (ZMod 2)) (tokenAct Atom o) flipLayers
 
 variable {Atom : Type} {o : OptionType} {k : ℕ}
 
@@ -107,12 +103,12 @@ instance : Fintype (jamSpec Atom o).P := (Equiv.instFintype : Fintype (Equiv.Per
 instance : Fintype (jamSpec Atom o).K :=
   (Multiplicative.fintype : Fintype (Multiplicative (ZMod 2)))
 
-lemma jamSpec_colAct (π : (jamSpec Atom o).P) :
-    (jamSpec Atom o).colAct π = (show Equiv.Perm (Fin 3) from π) := rfl
+lemma jamSpec_siteAct (π : (jamSpec Atom o).P) :
+    (jamSpec Atom o).siteAct π = (show Equiv.Perm (Fin 3) from π) := rfl
 
-lemma jamSpec_atomAct : (jamSpec Atom o).atomAct = atomAct Atom o := rfl
+lemma jamSpec_tokenAct : (jamSpec Atom o).tokenAct = tokenAct Atom o := rfl
 
-lemma jamSpec_layerAct : (jamSpec Atom o).layerAct k = layerFlip k := rfl
+lemma jamSpec_layerAct : (jamSpec Atom o).layerAct k = flipLayers k := rfl
 
 /-- JAM is fully symmetric: `P = S₃` realizes all permutations of the
 three Wyckoff sites. -/
@@ -120,13 +116,12 @@ lemma jamSpec_fullySymmetric (Atom : Type) (o : OptionType) :
     (jamSpec Atom o).FullySymmetric :=
   ProductSpec.symmetric_fullySymmetric _ _ _ _ _
 
-@[simp] lemma layerFlip_v : layerFlip k Z2.v = Fin.revPerm := by
-  simp [layerFlip]
+attribute [simp] flipLayers_v
 
-@[simp] lemma atomAct_planar_v : atomAct Atom .planar Z2.v = 1 := rfl
+@[simp] lemma tokenAct_planar_v : tokenAct Atom .planar Z2.v = 1 := rfl
 
-@[simp] lemma atomAct_buckled_v : atomAct Atom .buckled Z2.v = signPerm Atom := by
-  simp [atomAct]
+@[simp] lemma tokenAct_buckled_v : tokenAct Atom .buckled Z2.v = signPerm Atom := by
+  simp [tokenAct]
 
 /-- **The action of `v`** on a JAM chain: reverse the layers, and for
 buckled options sign-flip every token. -/
@@ -135,24 +130,24 @@ lemma smul_v_apply (c : (jamSpec Atom o).Chain k) (i : Fin k) (j : Fin 3) :
       match o with
       | .planar => c.rows (Fin.rev i) j
       | .buckled => Token.sign (c.rows (Fin.rev i) j) := by
-  change (jamSpec Atom o).atomAct Z2.v
-      (c.rows (((jamSpec Atom o).layerAct k Z2.v)⁻¹ i) (((jamSpec Atom o).colAct 1)⁻¹ j)) = _
-  rw [jamSpec_atomAct, jamSpec_layerAct, map_one]
+  change (jamSpec Atom o).tokenAct Z2.v
+      (c.rows (((jamSpec Atom o).layerAct k Z2.v)⁻¹ i) (((jamSpec Atom o).siteAct 1)⁻¹ j)) = _
+  rw [jamSpec_tokenAct, jamSpec_layerAct, map_one]
   cases o <;> simp [Equiv.Perm.inv_def] <;> rfl
 
 /-! ## Pointwise lemmas on the action -/
 
-lemma atomAct_one_apply (t : Token Atom) : atomAct Atom o 1 t = t := by
+lemma tokenAct_one_apply (t : Token Atom) : tokenAct Atom o 1 t = t := by
   rw [map_one]; rfl
 
-lemma layerFlip_one_inv_apply (i : Fin k) : (layerFlip k 1)⁻¹ i = i := by
+lemma flipLayers_one_inv_apply (i : Fin k) : (flipLayers k 1)⁻¹ i = i := by
   rw [map_one]; rfl
 
-lemma layerFlip_v_inv_apply (i : Fin k) : (layerFlip k Z2.v)⁻¹ i = Fin.rev i := by
+lemma flipLayers_v_inv_apply (i : Fin k) : (flipLayers k Z2.v)⁻¹ i = Fin.rev i := by
   simp [Equiv.Perm.inv_def]
 
-lemma atomAct_v_apply (t : Token Atom) :
-    atomAct Atom o Z2.v t = match o with
+lemma tokenAct_v_apply (t : Token Atom) :
+    tokenAct Atom o Z2.v t = match o with
       | .planar => t
       | .buckled => Token.sign t := by
   cases o

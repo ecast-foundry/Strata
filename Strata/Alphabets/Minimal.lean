@@ -128,9 +128,9 @@ theorem synEquiv_of_saturated {B : Type*} (π : S.A → B)
 /-! ## Compatibility with `G` -/
 
 /-- Substitution commutes with the action: `g` moves site `j` to
-`siteAct g j` and transforms the token by `atomAct g`. -/
+`siteAct g j` and transforms the token by `tokenAct g`. -/
 lemma smul_subst (g : S.G) (w : S.Row) (j : Fin S.r) (a : S.A) :
-    g • subst w j a = subst (g • w) (S.siteAct g j) (S.atomAct g a) := by
+    g • subst w j a = subst (g • w) (S.siteAct g j) (S.tokenAct g a) := by
   apply rowFun_injective
   funext i
   rw [rowFun_smul, rowFun_subst, rowFun_subst]
@@ -147,7 +147,7 @@ lemma smul_mem_iff (g : S.G) (w : S.Row) : g • w ∈ R ↔ w ∈ R :=
 to equivalent tokens (in particular the vertical symmetries of a product
 spec, `g = (1, t)`). -/
 theorem synEquiv_smul {a b : S.A} (h : SynEquiv R a b) (g : S.G) :
-    SynEquiv R (S.atomAct g a) (S.atomAct g b) := by
+    SynEquiv R (S.tokenAct g a) (S.tokenAct g b) := by
   intro w j
   -- move the context back by `g⁻¹`
   obtain ⟨w₀, rfl⟩ : ∃ w₀, g • w₀ = w := ⟨g⁻¹ • w, smul_inv_smul g w⟩
@@ -167,7 +167,7 @@ instance [Fintype S.Row] [DecidableEq S.A] [DecidablePred (· ∈ R)] :
 omit [DecidableEq (Fin S.r)] in
 /-- The support is `G`-invariant. -/
 theorem smul_mem_support {a : S.A} (ha : a ∈ support R) (g : S.G) :
-    S.atomAct g a ∈ support R := by
+    S.tokenAct g a ∈ support R := by
   obtain ⟨w, hw, j, rfl⟩ := ha
   exact ⟨g • w, R.smul_mem _ hw, S.siteAct g j, by rw [rowFun_smul]; simp⟩
 

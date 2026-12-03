@@ -41,7 +41,7 @@ abbrev binarySpec : FlipSpec where
   A := Bool
   r := 1
   P := Equiv.Perm (Fin 1)
-  colAct := MonoidHom.id _
+  siteAct := MonoidHom.id _
   σ := Equiv.swap false true
   hσ := Equiv.swap_mul_self false true
 

@@ -26,7 +26,7 @@ Two views of the same chains are power actions:
 
 1. **Cells view**: domain `Fin k × Fin r` (layers × sites), colours `A`
    (atoms), `G` acting on the domain by `layerAct k × siteAct` and on the
-   colours by `atomAct`. All chains, no validity.
+   colours by `tokenAct`. All chains, no validity.
 2. **Rows view**: domain `Fin k` (layers), colours the valid rows `R`,
    `G` acting on the domain by `layerAct k` and on the colours by its
    action on rows. The valid chains of a row system.

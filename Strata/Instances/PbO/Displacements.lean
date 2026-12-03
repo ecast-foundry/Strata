@@ -150,12 +150,12 @@ lemma dispSmul_inv_one_up :
 
 /-- `vert` commutes with the actions of the scaffold. -/
 lemma vert_smul (g : (vSpec Atom).G) (c : (vSpec Atom).A) :
-    vert Atom ((vSpec Atom).atomAct g c) = (lSpec Atom).atomAct g (vert Atom c) := by
+    vert Atom ((vSpec Atom).tokenAct g c) = (lSpec Atom).tokenAct g (vert Atom c) := by
   apply SlotModel.Config.ext
   intro d
   obtain ⟨g0, t⟩ := g
   rcases Z2.eq_one_or_eq_v t with rfl | rfl
-  · have h1 : (vSpec Atom).atomAct (g0, 1) = 1 :=
+  · have h1 : (vSpec Atom).tokenAct (g0, 1) = 1 :=
       show (heightSlots 1).configPerm Atom 1 = 1 from map_one _
     rw [h1, Equiv.Perm.one_apply]
     rcases d with _ | _ | _ | i
@@ -167,13 +167,13 @@ lemma vert_smul (g : (vSpec Atom).G) (c : (vSpec Atom).A) :
 
 /-- A row system of the vertical cell, in the displacement cell. -/
 def vertRows (R : RowSystem (vSpec Atom)) : RowSystem (lSpec Atom) :=
-  RowSystem.map (S := vSpec Atom) (β := (lSpec Atom).atomAct) R vert_smul
+  RowSystem.map (S := vSpec Atom) (β := (lSpec Atom).tokenAct) R vert_smul
 
 /-- **Embedding the vertical slots keeps every count.** -/
 theorem card_orbits_vertRows (R : RowSystem (vSpec Atom)) (k : ℕ) :
     Nat.card (Quotient (MulAction.orbitRel (vSpec Atom).G (R.chains k))) =
       Nat.card (Quotient (MulAction.orbitRel (lSpec Atom).G ((vertRows R).chains k))) :=
-  (RowSystem.card_orbits_map (S := vSpec Atom) (β := (lSpec Atom).atomAct) R vert_smul
+  (RowSystem.card_orbits_map (S := vSpec Atom) (β := (lSpec Atom).tokenAct) R vert_smul
     vert_injective k :)
 
 /-! ## Atoms displaced in the plane -/
@@ -185,7 +185,7 @@ def feLat (i : ZMod 4) : dispModel.Config (Fin 3) :=
 
 /-- **`C₂z` acts on the atoms**: it turns Fe displaced along `+x` into Fe
 displaced along `−x`, although it fixes every site (`c2z_siteAct`). -/
-theorem c2z_moves : (show dispModel.Config (Fin 3) from (lSpec (Fin 3)).atomAct c2z (feLat 0)) =
+theorem c2z_moves : (show dispModel.Config (Fin 3) from (lSpec (Fin 3)).tokenAct c2z (feLat 0)) =
     feLat 2 := by
   decide
 

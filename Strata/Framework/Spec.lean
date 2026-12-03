@@ -9,19 +9,19 @@ public import Mathlib.GroupTheory.GroupAction.SubMulAction
 /-!
 # Spec: the data of a columnar `G`-set
 
-A layered material is described by an alphabet `A` of atoms (tokens), `r`
+A layered material is described by an alphabet `A` of tokens, `r`
 sites per layer (Wyckoff positions), and **one** symmetry group `G` acting
 through three homomorphisms:
 
 - `siteAct : G →* Perm (Fin r)`: how `g` relabels the sites;
-- `atomAct : G →* Perm A`: how `g` transforms the atoms (e.g. the sign
+- `tokenAct : G →* Perm A`: how `g` transforms the tokens (e.g. the sign
   flip `+ ↔ −` of buckled layers);
 - `layerAct k : G →* Perm (Fin k)`: how `g` permutes the layers of a
   `k`-layer chain (e.g. reversal of the stacking order).
 
 A chain of `k` layers is a `k × r` matrix over `A` (`Core.Chain A r k`),
 and `G` acts on it by
-`(g • c) i j = atomAct g (c ((layerAct k g)⁻¹ i) ((siteAct g)⁻¹ j))`.
+`(g • c) i j = tokenAct g (c ((layerAct k g)⁻¹ i) ((siteAct g)⁻¹ j))`.
 
 The direct product `G = P × K` of a site group and a layer group, in
 which the layer group does not move the sites, is the special case
@@ -45,7 +45,7 @@ layers does (ADR-0016).
 
 - `ColumnarSpec.smul_apply`: the action, entrywise.
 - `ColumnarSpec.column_smul`: the `j`-th column of `g • c` is the image
-  under `g` (on layers and atoms) of the `(siteAct g)⁻¹ j`-th column of
+  under `g` (on layers and tokens) of the `(siteAct g)⁻¹ j`-th column of
   `c`.
 - `ColumnarSpec.row_smul`: `(g • c).row i = g • c.row ((layerAct k g)⁻¹ i)`.
 - `RowSystem.generated_le`: `generated B` is the least row system
@@ -76,9 +76,9 @@ namespace Strata.Framework
 open Strata.Core
 
 /-- The data of a columnar `G`-set: an alphabet, `r` sites, and one group
-`G` acting on the sites, the atoms and the layers. -/
+`G` acting on the sites, the tokens and the layers. -/
 structure ColumnarSpec where
-  /-- The alphabet of atoms (tokens). -/
+  /-- The alphabet of tokens. -/
   A : Type
   /-- The number of sites (columns) per layer. -/
   r : ℕ
@@ -87,8 +87,8 @@ structure ColumnarSpec where
   [instGroup : Group G]
   /-- The action of `G` on the sites. -/
   siteAct : G →* Equiv.Perm (Fin r)
-  /-- The action of `G` on the atoms. -/
-  atomAct : G →* Equiv.Perm A
+  /-- The action of `G` on the tokens. -/
+  tokenAct : G →* Equiv.Perm A
   /-- The action of `G` on the layers of a `k`-layer chain. -/
   layerAct : (k : ℕ) → G →* Equiv.Perm (Fin k)
 
@@ -106,7 +106,7 @@ def Chain (k : ℕ) : Type := Core.Chain S.A S.r k
 instance [Fintype S.A] : Fintype (S.Chain k) :=
   inferInstanceAs (Fintype (Core.Chain S.A S.r k))
 
-/-- The underlying matrix of a chain: `c.rows i j` is the atom at layer
+/-- The underlying matrix of a chain: `c.rows i j` is the token at layer
 `i` and site `j`. -/
 def Chain.rows {S : ColumnarSpec} (c : S.Chain k) : Fin k → Fin S.r → S.A :=
   Core.Chain.rows c
@@ -122,44 +122,44 @@ def Chain.mk {S : ColumnarSpec} (f : Fin k → Fin S.r → S.A) : S.Chain k :=
     (h : ∀ i j, c.rows i j = d.rows i j) : c = d :=
   Core.Chain.ext (funext fun i => funext fun j => h i j)
 
-/-- The `j`-th column of a chain: the `k` atoms at site `j`. -/
+/-- The `j`-th column of a chain: the `k` tokens at site `j`. -/
 def Chain.column {S : ColumnarSpec} (c : S.Chain k) (j : Fin S.r) : Fin k → S.A :=
   fun i => c.rows i j
 
 /-- The action of `G` on chains:
-`(g • c) i j = atomAct g (c ((layerAct k g)⁻¹ i) ((siteAct g)⁻¹ j))`. -/
+`(g • c) i j = tokenAct g (c ((layerAct k g)⁻¹ i) ((siteAct g)⁻¹ j))`. -/
 instance instMulActionChain : MulAction S.G (S.Chain k) where
   smul g c := Chain.mk fun i j =>
-    S.atomAct g (c.rows ((S.layerAct k g)⁻¹ i) ((S.siteAct g)⁻¹ j))
+    S.tokenAct g (c.rows ((S.layerAct k g)⁻¹ i) ((S.siteAct g)⁻¹ j))
   one_smul c := by
     ext i j
-    show S.atomAct 1 (c.rows ((S.layerAct k 1)⁻¹ i) ((S.siteAct 1)⁻¹ j)) = c.rows i j
+    show S.tokenAct 1 (c.rows ((S.layerAct k 1)⁻¹ i) ((S.siteAct 1)⁻¹ j)) = c.rows i j
     simp
   mul_smul g h c := by
     ext i j
-    show S.atomAct (g * h)
+    show S.tokenAct (g * h)
         (c.rows ((S.layerAct k (g * h))⁻¹ i) ((S.siteAct (g * h))⁻¹ j))
-      = S.atomAct g (S.atomAct h
+      = S.tokenAct g (S.tokenAct h
           (c.rows ((S.layerAct k h)⁻¹ ((S.layerAct k g)⁻¹ i))
             ((S.siteAct h)⁻¹ ((S.siteAct g)⁻¹ j))))
     simp [Equiv.Perm.mul_apply]
 
 @[simp] lemma smul_apply (g : S.G) (c : S.Chain k) (i : Fin k) (j : Fin S.r) :
     (g • c).rows i j =
-      S.atomAct g (c.rows ((S.layerAct k g)⁻¹ i) ((S.siteAct g)⁻¹ j)) :=
+      S.tokenAct g (c.rows ((S.layerAct k g)⁻¹ i) ((S.siteAct g)⁻¹ j)) :=
   rfl
 
 /-- **Column view of the action.** The `j`-th column of `g • c` is
 obtained from the `(siteAct g)⁻¹ j`-th column of `c` by letting `g` act
-on the layers and on the atoms. -/
+on the layers and on the tokens. -/
 lemma column_smul (g : S.G) (c : S.Chain k) (j : Fin S.r) :
     (g • c).column j =
-      fun i => S.atomAct g (c.column ((S.siteAct g)⁻¹ j) ((S.layerAct k g)⁻¹ i)) :=
+      fun i => S.tokenAct g (c.column ((S.siteAct g)⁻¹ j) ((S.layerAct k g)⁻¹ i)) :=
   rfl
 
 /-! ## Rows (single layers) -/
 
-/-- A single row (layer) of the spec `S`: an assignment of atoms to the
+/-- A single row (layer) of the spec `S`: an assignment of tokens to the
 `r` sites. -/
 def Row : Type := Fin S.r → S.A
 
@@ -169,21 +169,21 @@ instance [DecidableEq S.A] : DecidableEq S.Row :=
   inferInstanceAs (DecidableEq (Fin S.r → S.A))
 
 /-- The action of `G` on a single row: `g` permutes the sites and acts on
-the atoms. (`G` acts on layer *indices* only at the level of chains.) -/
+the tokens. (`G` acts on layer *indices* only at the level of chains.) -/
 instance instMulActionRow : MulAction S.G S.Row where
-  smul g w := fun j => S.atomAct g (w ((S.siteAct g)⁻¹ j))
+  smul g w := fun j => S.tokenAct g (w ((S.siteAct g)⁻¹ j))
   one_smul w := by
     funext j
-    show S.atomAct 1 (w ((S.siteAct 1)⁻¹ j)) = w j
+    show S.tokenAct 1 (w ((S.siteAct 1)⁻¹ j)) = w j
     simp
   mul_smul g h w := by
     funext j
-    show S.atomAct (g * h) (w ((S.siteAct (g * h))⁻¹ j))
-      = S.atomAct g (S.atomAct h (w ((S.siteAct h)⁻¹ ((S.siteAct g)⁻¹ j))))
+    show S.tokenAct (g * h) (w ((S.siteAct (g * h))⁻¹ j))
+      = S.tokenAct g (S.tokenAct h (w ((S.siteAct h)⁻¹ ((S.siteAct g)⁻¹ j))))
     simp [Equiv.Perm.mul_apply]
 
 lemma row_smul_apply (g : S.G) (w : S.Row) (j : Fin S.r) :
-    (g • w) j = S.atomAct g (w ((S.siteAct g)⁻¹ j)) :=
+    (g • w) j = S.tokenAct g (w ((S.siteAct g)⁻¹ j)) :=
   rfl
 
 /-- The `i`-th row of a chain, as an element of `S.Row`. -/

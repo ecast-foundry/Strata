@@ -13,7 +13,7 @@ subgroup of `S_r`: four sites at the corners of a square cell, numbered
 cyclically `0, 1, 2, 3` (elements of `ℤ/4`), permuted by the eight
 symmetries of the square, `D₄ ≤ S₄` (8 of the 24 permutations). The
 layer group is `ℤ/2` reversing the stack, with a vertical reflection of
-the atoms (a flip spec): `|G| = 16`.
+the tokens (a flip spec): `|G| = 16`.
 
 Only vertical buckling is modelled here (atoms displaced along the
 stacking axis), which `P` does not move. Lateral displacements would rotate
@@ -70,7 +70,7 @@ def squareSpec (A : Type) (σ : Equiv.Perm A) (hσ : σ * σ = 1) : FlipSpec whe
   A := A
   r := 4
   P := DihedralGroup 4
-  colAct := d4Act
+  siteAct := d4Act
   σ := σ
   hσ := hσ
 

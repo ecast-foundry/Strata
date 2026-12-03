@@ -19,8 +19,8 @@ colour fixed by `g^|O|` (`card_semiconj`).
 The chains of a columnar spec are colourings in two ways (ADR-0018):
 
 - **cells view**: the domain is `Fin k × Fin r` (layers × sites), the
-  colours are the atoms; `G` acts on the domain by `layerAct k × siteAct`
-  and on the colours by `atomAct` (`ColumnarSpec.toPower`);
+  colours are the tokens; `G` acts on the domain by `layerAct k × siteAct`
+  and on the colours by `tokenAct` (`ColumnarSpec.toPower`);
 - **rows view**: the domain is `Fin k` (layers), the colours are the valid
   rows of a row system (`RowSystem.toPower`).
 
@@ -171,13 +171,13 @@ def cellAct : S.G →* Perm (Fin k × Fin S.r) where
   map_one' := by ext ⟨i, j⟩ <;> simp
   map_mul' g h := by ext ⟨i, j⟩ <;> simp [Perm.mul_apply]
 
-/-- The chains of `S` as a power action: cells coloured by atoms. -/
+/-- The chains of `S` as a power action: cells coloured by tokens. -/
 def toPower : PowerSpec where
   G := S.G
   D := Fin k × Fin S.r
   C := S.A
   dom := S.cellAct k
-  col := S.atomAct
+  col := S.tokenAct
 
 /-- `S.G` acts on the colourings of the cells (it is `(S.toPower k).G`). -/
 instance : MulAction S.G (S.toPower k).Fun :=

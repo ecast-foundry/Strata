@@ -10,7 +10,7 @@ This module defines the two operations on chains that underlie the
 Column Theorem (`jamEquiv_iff_cols`): the extraction of a single column, and
 the multiset of all columns.
 
-A column of `a : Chain A r k` is the `k`-tuple of atoms at a fixed
+A column of `a : Chain A r k` is the `k`-tuple of tokens at a fixed
 Wyckoff site `j : Fin r`. The **column multiset** `Chain.cols a` is the
 multiset of the `r` columns of `a`. The Column Theorem says that
 two chains are equivalent (under the symmetry group `G = S_r × K`) if and

@@ -68,13 +68,13 @@ structure ColumnarSpec where
   G : Type
   [instGroup : Group G]
   siteAct  : G →* Equiv.Perm (Fin r)
-  atomAct  : G →* Equiv.Perm A
+  tokenAct  : G →* Equiv.Perm A
   layerAct : (k : ℕ) → G →* Equiv.Perm (Fin k)
 ```
 
 acting on chains by
 
-  `(g • c) i j = atomAct g (c ((layerAct k g)⁻¹ i) ((siteAct g)⁻¹ j))`,
+  `(g • c) i j = tokenAct g (c ((layerAct k g)⁻¹ i) ((siteAct g)⁻¹ j))`,
 
 with rows, row systems (`RowSystem S := SubMulAction S.G S.Row`),
 `RowSystem.generated`, `RowSystem.chains`, and the row and column views
@@ -86,15 +86,15 @@ object of the theory of columnar `G`-sets: one group `G`, not a pair.
 ### 2. The product case is `ProductSpec`
 
 `Strata/Framework/ProductSpec.lean`: the former `ColumnarSpec`, renamed,
-with the same fields (`P`, `K`, `colAct`, `atomAct`, `layerAct`) and API
+with the same fields (`P`, `K`, `siteAct`, `tokenAct`, `layerAct`) and API
 (`FullySymmetric`, `symmetric`, `smul_comm_factors`, `column_smul_P`, …),
 plus
 
 ```lean
 def ProductSpec.toSpec (S : ProductSpec) : ColumnarSpec where
   G := S.P × S.K
-  siteAct := S.colAct.comp (MonoidHom.fst _ _)
-  atomAct := S.atomAct.comp (MonoidHom.snd _ _)
+  siteAct := S.siteAct.comp (MonoidHom.fst _ _)
+  tokenAct := S.tokenAct.comp (MonoidHom.snd _ _)
   layerAct k := (S.layerAct k).comp (MonoidHom.snd _ _)
 ```
 
@@ -163,7 +163,7 @@ occurrences in 24 files).
   `decidableMemGenerated`, passing the general instance explicitly.
 - A `rw` with a general lemma does not see `S.toSpec.layerAct k g` as
   `S.layerAct k g.2`: rewrite with `ProductSpec.toSpec_layerAct` (and
-  `toSpec_siteAct`, `toSpec_atomAct`), or close with `exact`, which
+  `toSpec_siteAct`, `toSpec_tokenAct`), or close with `exact`, which
   unifies up to definitional unfolding. Where many product proofs rewrite
   with the same general lemma (the Burnside lemmas of
   `Framework/FixedPoints.lean`), a product-phrased copy in namespace

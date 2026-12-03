@@ -77,7 +77,7 @@ def rectSpec (A : Type) (σ : Equiv.Perm A) (hσ : σ * σ = 1) : FlipSpec where
   A := A
   r := 4
   P := D2
-  colAct := d4Act.comp D2.subtype
+  siteAct := d4Act.comp D2.subtype
   σ := σ
   hσ := hσ
 

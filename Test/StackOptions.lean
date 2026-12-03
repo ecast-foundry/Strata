@@ -144,7 +144,7 @@ def stackSpec : ColumnarSpec where
   r := 1
   G := H
   siteAct := 1
-  atomAct := (involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true)).comp κ
+  tokenAct := (involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true)).comp κ
   layerAct k' := (layerDih n k').comp ρ
 
 instance : Fintype (stackSpec n H ρ κ).A := inferInstanceAs (Fintype Bool)

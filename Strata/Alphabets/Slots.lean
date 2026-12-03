@@ -36,7 +36,7 @@ space of a slot model, equivariantly.
 - `SlotModel.Config M Atom`: the admissible configurations, with the
   action of `K` (`(h • c) s = c (h⁻¹ • s)`).
 - `SlotModel.configPerm`: the action as a homomorphism
-  `K →* Perm (Config M Atom)`, ready to be the `atomAct` of a
+  `K →* Perm (Config M Atom)`, ready to be the `tokenAct` of a
   `ProductSpec`.
 - `SlotModel.toSpec`: the product spec whose alphabet is derived from the
   slot model.
@@ -123,7 +123,7 @@ lemma smul_apply (h : M.K) (c : M.Config Atom) (s : M.Slot) :
 variable (M Atom)
 
 /-- The action of `K` on configurations, as a homomorphism into the
-permutations of the alphabet (the `atomAct` of a columnar spec). -/
+permutations of the alphabet (the `tokenAct` of a columnar spec). -/
 def configPerm : M.K →* Equiv.Perm (M.Config Atom) := MulAction.toPermHom M.K (M.Config Atom)
 
 instance [Fintype M.Slot] [DecidableEq M.Slot] [Fintype Atom] [DecidableEq Atom]
@@ -133,16 +133,16 @@ instance [Fintype M.Slot] [DecidableEq M.Slot] [Fintype Atom] [DecidableEq Atom]
 
 /-- **The columnar spec with a derived alphabet**: the atoms of the chains
 are the local configurations of the slot model, and `K` acts on them
-through the slots. The site data (`r`, `P`, `colAct`) and the action on
+through the slots. The site data (`r`, `P`, `siteAct`) and the action on
 the layers are supplied separately. -/
-def toSpec (r : ℕ) (P : Type) [Group P] (colAct : P →* Equiv.Perm (Fin r))
+def toSpec (r : ℕ) (P : Type) [Group P] (siteAct : P →* Equiv.Perm (Fin r))
     (layerAct : (k : ℕ) → M.K →* Equiv.Perm (Fin k)) : Framework.ProductSpec where
   A := M.Config Atom
   r := r
   P := P
   K := M.K
-  colAct := colAct
-  atomAct := M.configPerm Atom
+  siteAct := siteAct
+  tokenAct := M.configPerm Atom
   layerAct := layerAct
 
 /-- **The columnar spec of one group with a derived alphabet** (ADR-0017):
@@ -158,15 +158,15 @@ def toColumnarSpec (r : ℕ) (G : Type) [Group G] (siteAct : G →* Equiv.Perm (
   r := r
   G := G
   siteAct := siteAct
-  atomAct := (M.configPerm Atom).comp lin
+  tokenAct := (M.configPerm Atom).comp lin
   layerAct := layerAct
 
 /-- The product spec of a slot model is its one-group spec with
 `G = P × K`, the slots moved by the second factor. -/
-lemma toSpec_toSpec (r : ℕ) (P : Type) [Group P] (colAct : P →* Equiv.Perm (Fin r))
+lemma toSpec_toSpec (r : ℕ) (P : Type) [Group P] (siteAct : P →* Equiv.Perm (Fin r))
     (layerAct : (k : ℕ) → M.K →* Equiv.Perm (Fin k)) :
-    (M.toSpec Atom r P colAct layerAct).toSpec =
-      M.toColumnarSpec Atom r (P × M.K) (colAct.comp (MonoidHom.fst _ _)) (MonoidHom.snd _ _)
+    (M.toSpec Atom r P siteAct layerAct).toSpec =
+      M.toColumnarSpec Atom r (P × M.K) (siteAct.comp (MonoidHom.fst _ _)) (MonoidHom.snd _ _)
         (fun k => (layerAct k).comp (MonoidHom.snd _ _)) :=
   rfl
 

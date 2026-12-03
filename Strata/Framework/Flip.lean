@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Group.TypeTags.Finite
 # Flip specs: stacks whose layer group reverses the stacking order
 
 A large family of layered materials has the same layer group: `K = ℤ/2`,
-whose generator `v` reverses the order of the layers and acts on the atoms
+whose generator `v` reverses the order of the layers and acts on the tokens
 by a *vertical reflection* (trivial for planar layers, `+ ↔ −` for buckled
 ones). Only the site group `P`, the number of sites `r` and the alphabet
 change from one material to another.
@@ -24,7 +24,7 @@ from a slot model with several heights).
 
 - `FlipSpec`: `P` acting on `Fin r`, an alphabet `A` with an involution `σ`
   (the vertical reflection).
-- `FlipSpec.toSpec`: the columnar spec, with `K = ℤ/2`, `v ↦ σ` on atoms and
+- `FlipSpec.toSpec`: the columnar spec, with `K = ℤ/2`, `v ↦ σ` on tokens and
   `v ↦ reversal` on the layers.
 - `fixRows`, `fixCount`, `profile`, `fixOfProfile`.
 
@@ -51,17 +51,11 @@ from a slot model with several heights).
 
 namespace Strata.Framework
 
-/-- `v` reverses the stacking order. -/
-def flipLayers (k : ℕ) : Multiplicative (ZMod 2) →* Equiv.Perm (Fin k) :=
-  involutionHom Fin.revPerm (by ext i; simp)
-
-lemma flipLayers_v {k : ℕ} : flipLayers k Z2.v = Fin.revPerm := by simp [flipLayers]
-
 /-! ## Flip specs with one group
 
 A columnar spec is a **flip spec through `ε : G →* ℤ/2`** if `g` keeps the
 layers when `ε g = 1` and reverses them otherwise. Nothing is assumed on
-how `g` acts on the sites and the atoms: the operation that turns a layer
+how `g` acts on the sites and the tokens: the operation that turns a layer
 over may permute the sites (FeSe/PbO-type layers, ADR-0016). The counting
 results below hold for every such spec; `FlipSpec` is the product case
 `G = P × ℤ/2`, `ε = snd`. -/
@@ -197,8 +191,8 @@ structure FlipSpec where
   P : Type
   [instGroupP : Group P]
   /-- The action of `P` on the sites. -/
-  colAct : P →* Equiv.Perm (Fin r)
-  /-- The vertical reflection of the atoms (`1` for planar layers). -/
+  siteAct : P →* Equiv.Perm (Fin r)
+  /-- The vertical reflection of the tokens (`1` for planar layers). -/
   σ : Equiv.Perm A
   /-- The reflection is an involution. -/
   hσ : σ * σ = 1
@@ -215,8 +209,8 @@ def toSpec : ProductSpec where
   r := F.r
   P := F.P
   K := Multiplicative (ZMod 2)
-  colAct := F.colAct
-  atomAct := involutionHom F.σ F.hσ
+  siteAct := F.siteAct
+  tokenAct := involutionHom F.σ F.hσ
   layerAct := flipLayers
 
 /-- The symmetry group `G = P × ℤ/2`. -/

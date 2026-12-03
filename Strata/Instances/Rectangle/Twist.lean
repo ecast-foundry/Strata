@@ -18,7 +18,7 @@ the symmetries that keep, respectively, the long-edge, short-edge and
 diagonal pairs of corners. `Aut(D₂) = S₃` permutes them freely; since
 `D₂` is abelian these automorphisms are all outer, so no symmetry of the
 rectangle realizes them. The swap of two of them, times the identity on
-`ℤ/2` (`rectTwist`), keeps the action on the layers and on the atoms (both
+`ℤ/2` (`rectTwist`), keeps the action on the layers and on the tokens (both
 go through the `ℤ/2` factor only) and carries the stabilizer of one base
 row onto that of the other:
 

@@ -9,11 +9,11 @@ public import Strata.Framework.OrbitCount
 A columnar spec can be given a new alphabet `B`, acted on by its group
 through `β : G →* Perm B`, keeping the sites, the layers and the group
 (`withAlphabet`). An injective map `f : A → B` that commutes with the two
-actions on the atoms carries every row system `R` to a row system
+actions on the tokens carries every row system `R` to a row system
 `R.map f` with **the same number of orbits of valid chains** for every
 number of layers (`card_orbits_map`): enlarging the alphabet (more
 slots, more displacements, more species) does not change the count of a
-row system that does not use the new atoms.
+row system that does not use the new tokens.
 
 ## Main definitions
 
@@ -45,7 +45,7 @@ def withAlphabet (S : ColumnarSpec) (B : Type) (β : S.G →* Equiv.Perm B) : Co
   r := S.r
   G := S.G
   siteAct := S.siteAct
-  atomAct := β
+  tokenAct := β
   layerAct := S.layerAct
 
 end ColumnarSpec
@@ -56,22 +56,22 @@ open ColumnarSpec
 
 variable {S : ColumnarSpec} {B : Type} {β : S.G →* Equiv.Perm B} (f : S.A → B)
 
-/-- The image of a row, atom by atom. -/
+/-- The image of a row, token by token. -/
 def mapRow (w : S.Row) : (S.withAlphabet B β).Row := fun j => f (w j)
 
-/-- The image of a chain, atom by atom. -/
+/-- The image of a chain, token by token. -/
 def mapChain {k : ℕ} (c : S.Chain k) : (S.withAlphabet B β).Chain k :=
   Chain.mk fun i j => f (c.rows i j)
 
 variable {f}
 
 /-- `f` commutes with the action on rows. -/
-lemma mapRow_smul (hf : ∀ (g : S.G) a, f (S.atomAct g a) = β g (f a)) (g : S.G) (w : S.Row) :
+lemma mapRow_smul (hf : ∀ (g : S.G) a, f (S.tokenAct g a) = β g (f a)) (g : S.G) (w : S.Row) :
     mapRow (β := β) f (g • w) = (show (S.withAlphabet B β).G from g) • mapRow f w :=
   funext fun _ => hf _ _
 
 /-- The image of a row system: the images of its valid rows. -/
-def map (R : RowSystem S) (hf : ∀ (g : S.G) a, f (S.atomAct g a) = β g (f a)) :
+def map (R : RowSystem S) (hf : ∀ (g : S.G) a, f (S.tokenAct g a) = β g (f a)) :
     RowSystem (S.withAlphabet B β) where
   carrier := {w' | ∃ w ∈ R, mapRow f w = w'}
   smul_mem' g := by
@@ -81,7 +81,7 @@ def map (R : RowSystem S) (hf : ∀ (g : S.G) a, f (S.atomAct g a) = β g (f a))
 /-- **Changing the alphabet along an injective map keeps the count**: for
 every number of layers, `R` and its image have the same number of orbits
 of valid chains. -/
-theorem card_orbits_map (R : RowSystem S) (hf : ∀ (g : S.G) a, f (S.atomAct g a) = β g (f a))
+theorem card_orbits_map (R : RowSystem S) (hf : ∀ (g : S.G) a, f (S.tokenAct g a) = β g (f a))
     (hinj : Function.Injective f) (k : ℕ) :
     Nat.card (Quotient (MulAction.orbitRel S.G (R.chains k))) =
       Nat.card (Quotient (MulAction.orbitRel (S.withAlphabet B β).G ((R.map hf).chains k))) := by

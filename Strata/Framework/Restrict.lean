@@ -50,7 +50,7 @@ def restrict (H : Subgroup S.G) : ColumnarSpec where
   r := S.r
   G := H
   siteAct := S.siteAct.comp H.subtype
-  atomAct := S.atomAct.comp H.subtype
+  tokenAct := S.tokenAct.comp H.subtype
   layerAct k := (S.layerAct k).comp H.subtype
 
 variable {S} {H : Subgroup S.G} {k : ℕ}

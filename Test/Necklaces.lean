@@ -97,7 +97,7 @@ def periodicSpec : ColumnarSpec where
   r := 1
   G := H × Multiplicative (ZMod 2)
   siteAct := 1
-  atomAct := (involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true)).comp
+  tokenAct := (involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true)).comp
     (MonoidHom.snd _ _)
   layerAct k' := ((layerDih n k').comp ρ).comp (MonoidHom.fst _ _)
 

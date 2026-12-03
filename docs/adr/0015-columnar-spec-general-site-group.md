@@ -48,7 +48,7 @@ The formalization has, so far, only treated `P = S_r` in substance:
 2. **`P : Subgroup (Equiv.Perm (Fin r))`.** Rejected as the primary
    interface: it forces a faithful action, and loses the abstract group
    (e.g. `D₄` as `DihedralGroup 4`) and its computational presentation.
-   It is still available as the special case `colAct = P.subtype`.
+   It is still available as the special case `siteAct = P.subtype`.
 3. **Bundle the actions as homomorphisms into permutation groups.**
    Accepted.
 
@@ -67,13 +67,13 @@ structure ColumnarSpec where
   K : Type                       -- layer / atom group
   [instGroupP : Group P]
   [instGroupK : Group K]
-  colAct  : P →* Equiv.Perm (Fin r)   -- site relabellings (any P, not only S_r)
+  siteAct  : P →* Equiv.Perm (Fin r)   -- site relabellings (any P, not only S_r)
   rowAct  : K →* Equiv.Perm (Fin k)   -- layer reversal, etc.
-  atomAct : K →* Equiv.Perm A         -- sign flip (buckled) or trivial (planar)
+  tokenAct : K →* Equiv.Perm A         -- sign flip (buckled) or trivial (planar)
 ```
 
 The action of `P × K` on `Core.Chain A r k` is defined from the three
-homomorphisms (`g • c = fun i j => atomAct g.2 (c (rowAct g.2⁻¹ i) (colAct g.1⁻¹ j))`),
+homomorphisms (`g • c = fun i j => tokenAct g.2 (c (rowAct g.2⁻¹ i) (siteAct g.1⁻¹ j))`),
 on a type synonym `Chain S := Core.Chain S.A S.r S.k`, so that several
 specs over the same alphabet coexist. Material variants (PL, BPL, BU, BBU,
 options 5–8, square, rectangular cells, …) are **values** of type
@@ -99,8 +99,8 @@ all of whose rows lie in `R`, a `SubMulAction`.
 | H0 | any finite `G` acting on a finite linearly ordered `X` | `κ` = orbit minimum; `κ_eq_iff`; `κComputable_eq_κ` when `elems` lists `G` | `Canonical.lean` |
 | H0 | any `P`, `K` | orbit of `P × K` = ⋃ over `K` of `P`-orbits; `κ a = min_{t ∈ K} κ_P (t • a)` | `jamEquiv_iff_orbit_union`, `κ_eq_min_κS3` |
 | H0 | any `P`, `K` | `a ~ b → cols a = t • cols b` for some `t ∈ K` (necessary condition) | half of `jamEquiv_iff_cols` |
-| H0 | any `P`, `K` | **Fixed points by cycles**: `|Fix(p, t)| = ∏` over the cycles of `(i, j) ↦ (rowAct t i, colAct p j)` on `Fin k × Fin r` of `|Fix_A(atomAct t ^ L)|`; with a row set `R`, the product is over the cycles of `rowAct t` on `Fin k` of `|Fix_R((p, t)^L)|` | numerical Fixed-Point Table |
-| H1 | `colAct` surjective (`P` realises all of `S_r`) | `a ~ b ↔ ∃ t, cols a = cols (t • b)` (sufficiency); `κ_P` = sort the columns | `jamEquiv_iff_cols`, `ListPermEquiv` |
+| H0 | any `P`, `K` | **Fixed points by cycles**: `|Fix(p, t)| = ∏` over the cycles of `(i, j) ↦ (rowAct t i, siteAct p j)` on `Fin k × Fin r` of `|Fix_A(tokenAct t ^ L)|`; with a row set `R`, the product is over the cycles of `rowAct t` on `Fin k` of `|Fix_R((p, t)^L)|` | numerical Fixed-Point Table |
+| H1 | `siteAct` surjective (`P` realises all of `S_r`) | `a ~ b ↔ ∃ t, cols a = cols (t • b)` (sufficiency); `κ_P` = sort the columns | `jamEquiv_iff_cols`, `ListPermEquiv` |
 | H2 | `P` cyclic / dihedral on a cycle of sites | `κ_P` = least rotation (Booth) / least rotation-or-reflection | new (square, hexagonal cells) |
 
 H1 needs the bridge "`univ.val.map f = univ.val.map g` (as multisets) →
@@ -110,18 +110,18 @@ found in the pinned Mathlib; it is the natural upstream contribution.
 
 Converse remark (to be stated as a lemma): if `Column` has at least `r`
 elements, then "equal column multisets ⇒ same `P`-orbit" holds for all
-chains **iff** `colAct` is surjective. So the Column Theorem is exactly the
+chains **iff** `siteAct` is surjective. So the Column Theorem is exactly the
 `S_r` case, and for `P < S_r` the complete invariant is the `P`-orbit of
 the column assignment `Fin r → Column` (a necklace/bracelet-type object).
 
 ### 4. Instances
 
-- `Instances/JAM/`: `P = Equiv.Perm (Fin 3)`, `colAct = MonoidHom.id`,
+- `Instances/JAM/`: `P = Equiv.Perm (Fin 3)`, `siteAct = MonoidHom.id`,
   `K = ℤ/2` (or `Bool` for computation, ADR-0001), `rowAct` = reversal,
-  `atomAct` trivial (PL, BPL) or `Token.sign` (BU, BBU). The current
+  `tokenAct` trivial (PL, BPL) or `Token.sign` (BU, BBU). The current
   theorems become corollaries of H0/H1.
 - `Instances/Square/` (new, first non-`S_r` instance): `r = 4` corners,
-  `P = DihedralGroup 4`, `colAct` the action on the corners.
+  `P = DihedralGroup 4`, `siteAct` the action on the corners.
 - `Instances/Rect/`: `P = ℤ/2 × ℤ/2`.
 - A trivial instance in `Test/` to keep the framework honest (done:
   `Test/BinaryWords.lean`, 2026-12-01).
@@ -155,7 +155,7 @@ standalone computations.
 - Supersedes the migration plan of ADR-0012 (the target is `Framework/`
   + `Instances/`, not `Core/` + `Instances/JAM/`), and the
   `OptionType` mechanism of ADR-0002 (planar/buckled becomes a choice of
-  `atomAct`). Those ADRs are marked superseded when this one is accepted.
+  `tokenAct`). Those ADRs are marked superseded when this one is accepted.
 
 ## Lessons from the implementation
 

@@ -121,7 +121,7 @@ def ofInvariant {β : Type*} (f : S.Row → β) (hf : ∀ (g : S.G) w, f (g • 
 def rowFun (w : S.Row) : Fin S.r → S.A := w
 
 lemma rowFun_smul (g : S.G) (w : S.Row) (j : Fin S.r) :
-    rowFun (g • w) j = S.atomAct g (rowFun w ((S.siteAct g)⁻¹ j)) := rfl
+    rowFun (g • w) j = S.tokenAct g (rowFun w ((S.siteAct g)⁻¹ j)) := rfl
 
 lemma rowFun_injective : Function.Injective (rowFun (S := S)) := fun _ _ h => h
 
@@ -141,7 +141,7 @@ def tokens (w : S.Row) : Multiset S.A := Finset.univ.val.map (rowFun w)
 /-- The column group does not change the tokens of a row. -/
 lemma tokens_smul_P (p : S.P) (w : S.Row) : tokens (((p, 1) : S.P × S.K) • w) = tokens w := by
   unfold tokens
-  have h : rowFun (((p, 1) : S.P × S.K) • w) = rowFun w ∘ ⇑((S.colAct p)⁻¹) := by
+  have h : rowFun (((p, 1) : S.P × S.K) • w) = rowFun w ∘ ⇑((S.siteAct p)⁻¹) := by
     funext j
     rw [rowFun_smul]
     simp

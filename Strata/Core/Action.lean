@@ -9,11 +9,11 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 This module defines the action of `P × K` on `Chain A r k`, where:
 
 - `P` acts on the columns (`Fin r`), by permuting Wyckoff sites.
-- `K` acts on the rows (`Fin k`) and on the atoms `A`, by flipping the
-  layer order and (optionally) the atom signs.
+- `K` acts on the rows (`Fin k`) and on the tokens `A`, by flipping the
+  layer order and (optionally) the token signs.
 
 The two actions commute because they modify disjoint coordinates of the
-matrix (columns vs. rows+atoms). This is the structural reason why the
+matrix (columns vs. rows+tokens). This is the structural reason why the
 symmetry group `G` of the JAM framework is a direct product `S_r × K`,
 and not a more complex semidirect product.
 
@@ -32,7 +32,7 @@ The action is defined by pre-composition and post-composition:
 
 - `g.1⁻¹ • j` and `g.2⁻¹ • i` pre-compose the permutation and the flip
   (contravariant action).
-- `g.2 • _` post-composes the sign flip on the atom (covariant action).
+- `g.2 • _` post-composes the sign flip on the token (covariant action).
 
 This is the standard convention for group actions on function spaces
 (permuting the domain contravariantly, transforming the codomain
@@ -67,7 +67,7 @@ variable [MulAction P (Fin r)] [MulAction K (Fin k)] [MulAction K A]
 
   - `P` acts on the columns (`Fin r`), by permuting Wyckoff sites
     (contravariantly, via `g.1⁻¹ • j`).
-  - `K` acts on the rows (`Fin k`, via `g.2⁻¹ • i`) and on the atoms
+  - `K` acts on the rows (`Fin k`, via `g.2⁻¹ • i`) and on the tokens
     `A` (covariantly, via `g.2 • _`).
 
   Because the two factors modify disjoint coordinates, the actions
@@ -75,7 +75,7 @@ variable [MulAction P (Fin r)] [MulAction K (Fin k)] [MulAction K A]
 
   This is the general form of the JAM action: for JAM, `P = S₃` acts
   on the 3 Wyckoff positions, and `K = Bool` flips the layer order and
-  (for buckled options) sign-flips the atoms. See
+  (for buckled options) sign-flips the tokens. See
   `Instances/JAM/Instances.lean` for the concrete instance. -/
 instance : MulAction (P × K) (Chain A r k) where
   smul g c := ⟨fun i j => g.2 • (c.rows (g.2⁻¹ • i) (g.1⁻¹ • j))⟩

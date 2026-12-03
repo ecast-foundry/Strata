@@ -131,7 +131,7 @@ choice according to `κ`. -/
 lemma stack_smul_rows (g : (stackSpec n H ρ κ).G)
     (c : (stackSpec n H ρ κ).Chain (n + 1)) (x : Fin (n + 1)) (j : Fin (stackSpec n H ρ κ).r) :
     (g • c).rows x j = swapPow (κ g) (c.rows ((dihPerm (n + 1) (ρ g))⁻¹ x) j) := by
-  show (stackSpec n H ρ κ).atomAct g (c.rows (((stackSpec n H ρ κ).layerAct (n + 1) g)⁻¹ x)
+  show (stackSpec n H ρ κ).tokenAct g (c.rows (((stackSpec n H ρ κ).layerAct (n + 1) g)⁻¹ x)
     (((stackSpec n H ρ κ).siteAct g)⁻¹ j)) = _
   have hl : ((stackSpec n H ρ κ).layerAct (n + 1) g)⁻¹ x = (dihPerm (n + 1) (ρ g))⁻¹ x := by
     rw [← stack_layerAct]

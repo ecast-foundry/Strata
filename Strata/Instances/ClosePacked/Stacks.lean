@@ -48,7 +48,7 @@ abbrev cpSpec : FlipSpec where
   A := Bool
   r := 3
   P := Equiv.Perm (Fin 3)
-  colAct := MonoidHom.id _
+  siteAct := MonoidHom.id _
   σ := 1
   hσ := mul_one 1
 

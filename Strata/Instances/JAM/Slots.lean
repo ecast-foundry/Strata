@@ -35,7 +35,7 @@ the slot model (Theorem A of the theory of alphabets, for JAM).
 
 ## Main results
 
-- **`tokenEquiv_smul`**: `tokenEquiv (atomAct Atom o h t) = h • tokenEquiv t`.
+- **`tokenEquiv_smul`**: `tokenEquiv (tokenAct Atom o h t) = h • tokenEquiv t`.
 - `card_config_fin2`: `1 + 3m + m² = 11` configurations for `m = 2`.
 
 ## References
@@ -158,15 +158,15 @@ def tokenEquiv : Token Atom ≃ (jamSlots o).Config Atom where
 options `Token.sign` is the vertical reflection `up ↔ down` of the slots;
 for planar options both actions are trivial. -/
 theorem tokenEquiv_smul (h : Multiplicative (ZMod 2)) (t : Token Atom) :
-    (tokenEquiv (o := o) (atomAct Atom o h t)) =
+    (tokenEquiv (o := o) (tokenAct Atom o h t)) =
       (show (jamSlots o).K from h) • (tokenEquiv (o := o) t) := by
   apply SlotModel.Config.ext
   intro s
   rw [SlotModel.smul_apply]
   rcases Z2.eq_one_or_eq_v h with rfl | rfl
-  · erw [atomAct_one_apply, map_one]
+  · erw [tokenAct_one_apply, map_one]
     rfl
-  · erw [atomAct_v_apply]
+  · erw [tokenAct_v_apply]
     cases o
     · rfl
     · show tokenToFun t.sign s = tokenToFun t ((involutionHom slotFlip slotFlip_mul_self Z2.v)⁻¹ s)

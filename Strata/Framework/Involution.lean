@@ -3,12 +3,13 @@ module
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.Algebra.Group.TypeTags.Hom
+public import Mathlib.Data.Fin.Rev
 
 /-!
 # Involution: homomorphisms out of `ℤ/2`
 
 The layer group of a bilayer-type material is often `K = ℤ/2 = {e, v}`,
-and its actions (on the layer indices, on the atoms) are each determined
+and its actions (on the layer indices, on the tokens) are each determined
 by the image of `v`, which must be an involution. This module builds the
 homomorphism `Multiplicative (ZMod 2) →* G` from any `σ : G` with
 `σ * σ = 1`, so that instances specify an action by giving the involution
@@ -78,5 +79,11 @@ def involutionHom (σ : G) (hσ : σ * σ = 1) : Multiplicative (ZMod 2) →* G 
 lemma involutionHom_one (σ : G) (hσ : σ * σ = 1) :
     involutionHom σ hσ 1 = 1 :=
   map_one _
+
+/-- `v` reverses the stacking order of `k` layers. -/
+def flipLayers (k : ℕ) : Multiplicative (ZMod 2) →* Equiv.Perm (Fin k) :=
+  involutionHom Fin.revPerm (by ext i; simp)
+
+lemma flipLayers_v {k : ℕ} : flipLayers k Z2.v = Fin.revPerm := by simp [flipLayers]
 
 end Strata.Framework

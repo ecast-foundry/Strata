@@ -72,7 +72,7 @@ lemma word_smul (g : (periodicSpec n H ρ).G)
       involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) g.2
         (word n H ρ c (((periodicSpec n H ρ).layerAct (n + 1) g)⁻¹ x)) := by
   unfold word
-  show (periodicSpec n H ρ).atomAct g (c.rows _
+  show (periodicSpec n H ρ).tokenAct g (c.rows _
     (((periodicSpec n H ρ).siteAct g)⁻¹ (site0 n H ρ))) = _
   rw [eq_site0 n H ρ (((periodicSpec n H ρ).siteAct g)⁻¹ (site0 n H ρ))]
   rfl

@@ -26,7 +26,7 @@ The one-group framework is indispensable when the in-plane symmetries act
 on the atoms, which happens as soon as atoms may be displaced **within**
 the plane (1T′-type dimerization, puckered SnSe/GeS layers, in-plane
 displacements in the FeSe family): a rotation turns the displacement
-vectors. A product spec forbids it (its `atomAct` comes from `K` only).
+vectors. A product spec forbids it (its `tokenAct` comes from `K` only).
 The action on the atoms is still independent of the site: it is the
 linear part of the operation.
 

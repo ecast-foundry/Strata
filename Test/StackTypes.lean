@@ -68,7 +68,7 @@ lemma sword_smul (g : (stackSpec n H ρ κ).G)
       involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) (κ g)
         (sword n H ρ κ c (((stackSpec n H ρ κ).layerAct (n + 1) g)⁻¹ x)) := by
   unfold sword
-  show (stackSpec n H ρ κ).atomAct g (c.rows _
+  show (stackSpec n H ρ κ).tokenAct g (c.rows _
     (((stackSpec n H ρ κ).siteAct g)⁻¹ (site1 n H ρ κ))) = _
   rw [eq_site1 n H ρ κ (((stackSpec n H ρ κ).siteAct g)⁻¹ (site1 n H ρ κ))]
   rfl

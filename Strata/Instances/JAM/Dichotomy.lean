@@ -211,7 +211,7 @@ lemma layerAct_of_eq_one {Atom : Type} {o : OptionType} {n : ℕ} {t : (jamSpec 
 
 lemma layerAct_of_eq_v {Atom : Type} {o : OptionType} {n : ℕ} {t : (jamSpec Atom o).K}
     (h : t = Z2.v) : (jamSpec Atom o).layerAct n t = Fin.revPerm := by
-  rw [jamSpec_layerAct, h]; exact layerFlip_v
+  rw [jamSpec_layerAct, h]; exact flipLayers_v
 
 /-- **Marks of every subgroup coincide for even `n`.** -/
 theorem chainMark_BPL_BU (n : ℕ) (hn2 : 2 ≤ n) (hn : n % 2 = 0) (H : Subgroup GJ) :
