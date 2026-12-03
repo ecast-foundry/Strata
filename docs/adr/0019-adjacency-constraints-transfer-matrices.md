@@ -157,7 +157,11 @@ chain that intertwines the reversal); `card_refl_vertex_vertex`,
 **`cpPoly_values`** (`0, 1, 1, 2, 1, 4, 3, 8, 8, 18, 21, 48, 63, 133` for
 `k = 1, …, 14`, the kernel evaluating `12k` closed-form terms) and
 **`cpPoly_eq_sum_primitive`**: these are the divisor sums of McLarnan's
-primitive counts. The matrix statement of the twisted trace is not
+primitive counts. Polar layers (`ℤ/k × S₃`, `dihRot`): the ZnS
+polytypes, **`polarPoly_values`** (`0, 1, 1, 2, 1, 4, 3, 8, 11, 20, 31, 64,
+105, 202`) and **`polarPoly_eq_sum_primitive`** (McLarnan's ZnS table,
+OEIS A011957); both groups go through one proof over any `H →* D_k`
+(`genPoly_of_sum`). The matrix statement of the twisted trace is not
 needed for `≠` and stays with phase 3.
 
 ### Phase 3: composition with adjacency

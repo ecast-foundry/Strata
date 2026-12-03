@@ -450,7 +450,8 @@ Left out of phase 4, each its own instance or direction:
       stacks [x] (`Framework/Adjacency.lean`, close-packed stacks
       `cp_count`); phase 2 periodic [x] (2026-12-02;
       `Framework/AdjacencyPeriodic.lean`, close-packed polytypes against
-      McLarnan's table, `Instances/ClosePacked/Polytypes.lean`); phase 3
+      McLarnan's tables, Barlow and polar ZnS,
+      `Instances/ClosePacked/Polytypes.lean`); phase 3
       composition with adjacency.
 
 - [x] Framework test (2026-12-01): `Test/BinaryWords.lean`, a separate

@@ -192,7 +192,7 @@ Strata/
       SubstrateStacks.lean  stacks on an FeSe substrate: monolayer (64) and bulk (32, Janus polarity)
     ClosePacked/
       Stacks.lean        close packing A/B/C, no AA, under S3 x Z/2: 4 N_{n+1} = 2^n + 0^n + 2^(n/2+1)
-      Polytypes.lean     close-packed polytypes of period k <= 14 under D_k x S3; McLarnan's primitive table
+      Polytypes.lean     close-packed polytypes k <= 14: Barlow (D_k x S3) and polar ZnS (Z/k x S3), McLarnan's tables
   Burnside/
     ElementClasses.lean  6 conjugacy classes of elements of G = S3 x Z/2
     SubgroupClasses.lean 10 conjugacy classes of subgroups of G (Burnside ring)
@@ -344,7 +344,7 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Several kinds of layers on any flip spec; TMD family MoS₂/WS₂/MoSe₂/WSe₂, every `n ≥ 1` | `Framework/Kinds.lean` (`card_mul_kGen`), `Instances/JAM/TMD.lean` (`tmd4Poly`) | DONE |
 | Stacks on a substrate by composition; FeSe/FeTe on FeSe, monolayer and bulk substrate, every `n` | `Framework/KindsSubstrate.lean` (`card_mul_subGen`), `Instances/PbO/SubstrateStacks.lean` (`subFeTePoly`, `bulkPoly`) | DONE |
 | Constraints between adjacent layers: fixed points as walks (transfer matrices), Burnside; "adjacent rows differ" in closed form from the flip profile; close-packed stacks for every `n` | `Framework/Adjacency.lean` (`burnside_adj`, `FlipSpec.burnside_ne`), `Instances/ClosePacked/Stacks.lean` (`cp_count`) | DONE (ADR-0019 phase 1) |
-| Periodic stacks with adjacency constraints (polytypes): rotations as twisted blocks, reflections cut open, Burnside; "adjacent rows differ" in closed form; close-packed polytypes against McLarnan's table, `k ≤ 14` | `Framework/AdjacencyPeriodic.lean` (`burnside_periodic_ne`), `Instances/ClosePacked/Polytypes.lean` (`cpPoly_values`, `cpPoly_eq_sum_primitive`) | DONE (ADR-0019 phase 2) |
+| Periodic stacks with adjacency constraints (polytypes): rotations as twisted blocks, reflections cut open, Burnside; "adjacent rows differ" in closed form; close-packed polytypes against McLarnan's tables, `k ≤ 14`: Barlow packings and polar (ZnS) polytypes | `Framework/AdjacencyPeriodic.lean` (`burnside_periodic_ne`), `Instances/ClosePacked/Polytypes.lean` (`cpPoly_eq_sum_primitive`, `polarPoly_eq_sum_primitive`) | DONE (ADR-0019 phase 2) |
 
 ### Numerical values (Closed-Form Theorem)
 
@@ -427,7 +427,9 @@ grep -rn "sorry" Strata/
   Phase 2: periodic stacks (polytypes), the constraint also between the
   last layer and the first; close-packed polytypes of period `k ≤ 14`,
   whose primitive counts are McLarnan's table
-  (`1, 1, 1, 1, 2, 3, 6, 7, 16, 21, 43, 63, 129` for `k = 2, …, 14`).
+  (`1, 1, 1, 1, 2, 3, 6, 7, 16, 21, 43, 63, 129` for `k = 2, …, 14`);
+  polar layers (no turning over): the ZnS polytypes
+  (`1, 1, 1, 1, 2, 3, 6, 10, 18, 31, 59, 105, 198`).
 - **Legacy removal** (2026-12-01, ADR-0012): the root-level legacy layer is
   retired; all results live in `Framework/`, `Instances/` and `Burnside/`.
 - **Kernel only** (2026-12-01): every `native_decide` replaced by kernel

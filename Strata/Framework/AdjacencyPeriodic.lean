@@ -57,6 +57,13 @@ def dihPerm (k : ℕ) : DihedralGroup k → Equiv.Perm (ZMod k)
   | r i => Equiv.addRight i
   | sr i => ⟨fun x => -x - i, fun x => -x - i, fun x => by ring, fun x => by ring⟩
 
+/-- The rotations of `D_k`: `ℤ/k` for polar layers, which cannot be
+turned over. -/
+def dihRot (k : ℕ) : Multiplicative (ZMod k) →* DihedralGroup k where
+  toFun a := r (Multiplicative.toAdd a)
+  map_one' := one_def.symm
+  map_mul' _ _ := (r_mul_r _ _).symm
+
 /-- **`D_k` acting on the `k` positions of a period.** -/
 def dihAct (k : ℕ) : DihedralGroup k →* Equiv.Perm (ZMod k) where
   toFun := dihPerm k
