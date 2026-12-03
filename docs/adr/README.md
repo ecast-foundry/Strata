@@ -39,7 +39,7 @@ decision, following the format proposed by Michael Nygard (2011).
 | [0016](0016-one-group-three-homomorphisms.md) | `ColumnarSpec` with one group `G` and three homomorphisms; the product case becomes `ProductSpec` | Accepted (phases 1–5 implemented 2026-12-02; phase 4 in ADR-0017) |
 | [0017](0017-scaffold-group-restriction-slots.md) | The scaffold group, restriction to subgroups, and slot models acted on by one group | Accepted (§1–3 implemented 2026-12-02, with twists; closes ADR-0016 phase 4; §4 in ADR-0018) |
 | [0018](0018-polya-de-bruijn-bridge.md) | The bridge to Pólya–de Bruijn: a columnar `G`-set is a power action | Accepted (phases 1–4 implemented 2026-12-02) |
-| [0019](0019-adjacency-constraints-transfer-matrices.md) | Constraints between adjacent layers: transfer matrices | Accepted (phases 1–2 implemented 2026-12-02) |
+| [0019](0019-adjacency-constraints-transfer-matrices.md) | Constraints between adjacent layers: transfer matrices | Accepted (phases 1–2 and geometric phase 3 implemented 2026-12-02) |
 
 ## Template
 

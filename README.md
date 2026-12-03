@@ -120,6 +120,7 @@ Strata/
     Adjacency.lean       constraints between adjacent layers: fixed points as walks, Burnside
     PeriodicWalks.lean   periodic sequences: twisted blocks (rotations), reflections cut open
     AdjacencyPeriodic.lean  periodic stacks (polytypes) with adjacency constraints; ≠ in closed form
+    AdjacencyKinds.lean  heterostacks: a geometric constraint and free kinds; Burnside factorises by cycles
   Alphabets/
     Slots.lean           slot model: alphabet = local configurations (Theorem A)
     RowOrbits.lean       valid rows = sets of row orbits; S_r: K-classes of multisets (Theorem B)
@@ -193,6 +194,7 @@ Strata/
     ClosePacked/
       Stacks.lean        close packing A/B/C, no AA, under S3 x Z/2: 4 N_{n+1} = 2^n + 0^n + 2^(n/2+1)
       Polytypes.lean     close-packed polytypes k <= 14: Barlow (D_k x S3) and polar ZnS (Z/k x S3), McLarnan's tables
+      Hetero.lean        close-packed heterostacks (several kinds of layers), open and periodic, every n and k
   Burnside/
     ElementClasses.lean  6 conjugacy classes of elements of G = S3 x Z/2
     SubgroupClasses.lean 10 conjugacy classes of subgroups of G (Burnside ring)
@@ -345,6 +347,7 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Stacks on a substrate by composition; FeSe/FeTe on FeSe, monolayer and bulk substrate, every `n` | `Framework/KindsSubstrate.lean` (`card_mul_subGen`), `Instances/PbO/SubstrateStacks.lean` (`subFeTePoly`, `bulkPoly`) | DONE |
 | Constraints between adjacent layers: fixed points as walks (transfer matrices), Burnside; "adjacent rows differ" in closed form from the flip profile; close-packed stacks for every `n` | `Framework/Adjacency.lean` (`burnside_adj`, `FlipSpec.burnside_ne`), `Instances/ClosePacked/Stacks.lean` (`cp_count`) | DONE (ADR-0019 phase 1) |
 | Periodic stacks with adjacency constraints (polytypes): rotations as twisted blocks, reflections cut open, Burnside; "adjacent rows differ" in closed form; close-packed polytypes against McLarnan's tables, `k ≤ 14`: Barlow packings and polar (ZnS) polytypes | `Framework/AdjacencyPeriodic.lean` (`burnside_periodic_ne`), `Instances/ClosePacked/Polytypes.lean` (`cpPoly_eq_sum_primitive`, `polarPoly_eq_sum_primitive`, closed forms for every `k`: `cpPoly_closed`, `polarPoly_closed`) | DONE (ADR-0019 phase 2) |
+| Several kinds of layers on constrained stacks (geometric constraint, free kinds): Burnside by composition factorises into the fixed constrained stacks and the cycles of the layers; close-packed heterostacks, open and periodic (Barlow, ZnS), every `n` and `k` | `Framework/AdjacencyKinds.lean` (`hetero_poly`, `hetero_adj_poly`, `hetero_periodic_poly`), `Instances/ClosePacked/Hetero.lean` (`cpHetero_open`, `cpHetero_closed`, `polarHetero_closed`) | DONE (ADR-0019 phase 3, geometric case) |
 
 ### Numerical values (Closed-Form Theorem)
 
@@ -431,7 +434,10 @@ grep -rn "sorry" Strata/
   polar layers (no turning over): the ZnS polytypes
   (`1, 1, 1, 1, 2, 3, 6, 10, 18, 31, 59, 105, 198`). Closed forms for
   every period: `12k · N(k) = Σ_{d ∣ k} φ(d) T(d, k/d) + R(k)` (Barlow),
-  `6k · N(k) = Σ_{d ∣ k} φ(d) T(d, k/d)` (ZnS).
+  `6k · N(k) = Σ_{d ∣ k} φ(d) T(d, k/d)` (ZnS). Phase 3: several kinds of
+  layers under a geometric constraint; with `p_j = Σ_i X_i^j`, close-packed
+  heterostacks `4P = 2ⁿ p₁^(n+1) + 0ⁿ p₁^(n+1) + 2^(⌊n/2⌋+1) p₁^((n+1) mod 2) p₂^⌊(n+1)/2⌋`
+  and heteropolytypes `12k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d) + R(k)`.
 - **Legacy removal** (2026-12-01, ADR-0012): the root-level legacy layer is
   retired; all results live in `Framework/`, `Instances/` and `Burnside/`.
 - **Kernel only** (2026-12-01): every `native_decide` replaced by kernel

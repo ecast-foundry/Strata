@@ -28,6 +28,7 @@ public import Strata.Instances.JAM.TMD
 public import Strata.Instances.PbO.SubstrateStacks
 public import Strata.Instances.ClosePacked.Stacks
 public import Strata.Instances.ClosePacked.Polytypes
+public import Strata.Instances.ClosePacked.Hetero
 public import Strata.Instances.Square.Twist
 public import Strata.Instances.Rectangle.Twist
 public import Strata.Instances.JAM.NoTwist
@@ -905,5 +906,37 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Instances.ClosePacked.cpPoly_polarPoly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.ClosePacked.cpPoly_polarPoly
+
+/-- info: 'Strata.Framework.hetero_poly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.hetero_poly
+
+/-- info: 'Strata.Framework.coeff_heteroGen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.coeff_heteroGen
+
+/-- info: 'Strata.Framework.hetero_adj_poly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.hetero_adj_poly
+
+/-- info: 'Strata.Framework.hetero_periodic_poly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.hetero_periodic_poly
+
+/-- info: 'Strata.Framework.card_refl_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.card_refl_fixed
+
+/-- info: 'Strata.Instances.ClosePacked.cpHetero_open' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.ClosePacked.cpHetero_open
+
+/-- info: 'Strata.Instances.ClosePacked.cpHetero_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.ClosePacked.cpHetero_closed
+
+/-- info: 'Strata.Instances.ClosePacked.polarHetero_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.ClosePacked.polarHetero_closed
 
 end Strata.Audit

@@ -618,6 +618,16 @@ noncomputable def periodicNeTerm (ρ : G →* DihedralGroup k) (g : G) : ℤ :=
       (-1) ^ Nat.gcd s.val k * (Nat.card {y : Y // g • y = y} - 1)
   | sr s => reflNe k s.val (Nat.card {y : Y // g • y = y}) (Nat.card {y : Y // (g * g) • y = y})
 
+/-- The fixed constrained periodic stacks of `g` when adjacent rows differ. -/
+theorem card_fixed_periodic_ne [Fintype Y] [NeZero k] (hA : IsAdjInvariantP ρ A)
+    (hne : ∀ x y, A x y ↔ x ≠ y) (g : G) :
+    (Nat.card {c : Periodic Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} : ℤ) =
+      periodicNeTerm (Y := Y) ρ g := by
+  unfold periodicNeTerm
+  split
+  · next s hs => exact card_fixed_rot_ne A g hA hne s hs
+  · next s hs => exact card_fixed_refl_ne A hA hne g s hs
+
 /-- **Periodic stacks whose adjacent rows differ (polytypes)**: Burnside
 with the closed fixed-point counts of rotations and reflections. -/
 theorem burnside_periodic_ne [Fintype G] [Fintype Y] [NeZero k] (hA : IsAdjInvariantP ρ A)
@@ -625,10 +635,6 @@ theorem burnside_periodic_ne [Fintype G] [Fintype Y] [NeZero k] (hA : IsAdjInvar
     (Nat.card (Quotient (MulAction.orbitRel G (chainsP ρ A hA))) * Nat.card G : ℤ) =
       ∑ g : G, periodicNeTerm (Y := Y) ρ g := by
   rw [← Nat.cast_mul, burnside_periodic A hA, Nat.cast_sum]
-  refine Finset.sum_congr rfl fun g _ => ?_
-  unfold periodicNeTerm
-  split
-  · next s hs => exact card_fixed_rot_ne A g hA hne s hs
-  · next s hs => exact card_fixed_refl_ne A hA hne g s hs
+  exact Finset.sum_congr rfl fun g _ => card_fixed_periodic_ne A hA hne g
 
 end Strata.Framework

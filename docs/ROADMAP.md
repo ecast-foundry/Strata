@@ -451,8 +451,11 @@ Left out of phase 4, each its own instance or direction:
       `cp_count`); phase 2 periodic [x] (2026-12-02;
       `Framework/AdjacencyPeriodic.lean`, close-packed polytypes against
       McLarnan's tables, Barlow and polar ZnS, closed forms for every `k`,
-      `Instances/ClosePacked/Polytypes.lean`); phase 3
-      composition with adjacency.
+      `Instances/ClosePacked/Polytypes.lean`); phase 3 composition with
+      adjacency: geometric case [x] (2026-12-02; `Framework/AdjacencyKinds.lean`,
+      close-packed heterostacks, `Instances/ClosePacked/Hetero.lean`); a rule
+      that depends on the kinds [ ] (weighted transfer matrices, with the JAM
+      rule).
 
 - [x] Framework test (2026-12-01): `Test/BinaryWords.lean`, a separate
       `Test` library (built by default). One site, `Bool`, `σ = not`:
