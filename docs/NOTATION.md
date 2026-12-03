@@ -130,7 +130,7 @@ exported structure. Tokens are written as in JAM: `+0`, `+x`, `-x`, `*x`,
 | stabilizer | `Stab(c)` | estabilizador | stabilizer | `stabilizer` | `exact_stabilizer` | `Stabilizer` (by size) → `stabilizer` |
 | orbit type (conjugacy class of the stabilizer) | `U_1…U_10` | tipo de órbita | orbit type | `Instances/JAM/OrbitTypes.lean` | `stabilizer_conjclass` | → `OrbitType` |
 | achiral / chiral pair | | aquiral / par quiral | achiral / chiral pair | `achiral_*`, `numChiral` | — | → `achiral`, `chiral_pairs` |
-| proper symmetries | `G⁺ = ker ε` | simetrías propias | proper symmetries | `properSub` (JAM) | — | — |
+| proper symmetries | `G⁺ = ker ε` | simetrías propias | proper symmetries | `properSub` (`ColumnarSpec`, `FlipSpec`, JAM) | — | — |
 
 **Chirality is of the stacking.** An element is **improper** when it flips
 the stack (`ε g ≠ 1`); the proper symmetries are `G⁺ = ker ε`, of index 2

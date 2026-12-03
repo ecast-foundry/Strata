@@ -19,6 +19,8 @@ public import Strata.Instances.Rectangle.NonIso
 public import Strata.Instances.JAM.Instances
 public import Strata.Framework.Restrict
 public import Strata.Instances.PbO.Stacks
+public import Strata.Instances.PbO.Chirality
+public import Strata.Instances.Rectangle.Chirality
 public import Strata.Instances.PbO.Lateral
 public import Strata.Instances.PbO.LayerGroup
 public import Strata.Instances.PbO.Substrate
@@ -594,6 +596,54 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Instances.PbO.orbits_janus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.PbO.orbits_janus
+
+/-- info: 'Strata.Framework.ColumnarSpec.achiral_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.ColumnarSpec.achiral_of_profile
+
+/-- info: 'Strata.Framework.FlipSpec.achiral_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.FlipSpec.achiral_of_profile
+
+/-- info: 'Strata.Instances.Square.achiral_adjP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.Square.achiral_adjP
+
+/-- info: 'Strata.Instances.Square.achiral_diagP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.Square.achiral_diagP
+
+/-- info: 'Strata.Instances.Square.achiral_adjB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.Square.achiral_adjB
+
+/-- info: 'Strata.Instances.Square.achiral_diagB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.Square.achiral_diagB
+
+/-- info: 'Strata.Instances.Rectangle.achiral_rectP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.Rectangle.achiral_rectP
+
+/-- info: 'Strata.Instances.Rectangle.achiral_rectB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.Rectangle.achiral_rectB
+
+/-- info: 'Strata.Instances.PbO.achiral_fese' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.achiral_fese
+
+/-- info: 'Strata.Instances.PbO.achiral_janus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.achiral_janus
+
+/-- info: 'Strata.Instances.PbO.achiral_fese_eq_adjP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.achiral_fese_eq_adjP
+
+/-- info: 'Strata.Instances.PbO.achiral_janus_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.achiral_janus_odd
 
 /-- info: 'Strata.Framework.RowSystem.card_orbits_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

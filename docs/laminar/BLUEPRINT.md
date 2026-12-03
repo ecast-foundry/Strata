@@ -73,7 +73,7 @@ the properties are what must agree:
 | `profile(g)` | `profile`, `fixOfProfile` (`Framework/Flip.lean`) | for flip specs: `(flips?, a_g, b_g)` with `a_g`, `b_g` the rows fixed by `g`, `g²` |
 | `fixed_count` for flip specs | `card_fixed_flip` | `a_g^n` if `g` keeps the layers, `b_g^⌊n/2⌋ · a_g^(n mod 2)` if it flips them |
 | `burnside_sum(n)` | `burnside_profile` | `\|G\| · N(n) = Σ_g fixed_count(g, n)` |
-| `achiral`, `chiral_pairs` | `card_mul_numAchiral` (`Alphabets/Chirality.lean`) | the chiral/achiral split, Burnside twisted by a sign |
+| `achiral`, `chiral_pairs` | `card_mul_numAchiral` (`Alphabets/Chirality.lean`); from the profile: `achiral_of_profile` (`Alphabets/FlipChirality.lean`) | the chiral/achiral split, Burnside twisted by a sign |
 | `orbit_type` | `mark_eq_sum_orbits` (`Alphabets/OrbitTypes.lean`), `marks_system` (`Instances/JAM/OrbitTypes.lean`) | how many materials have each conjugacy class of stabilizer |
 
 Counting needs only the rows: the profile is computed once per element of
@@ -158,7 +158,9 @@ the repository): `strata-jam.json` today, extended stage by stage.
 4. **Other cells.** Square, rectangular and PbO instances. Test:
    - square: `orbits_adjP`, `orbits_diagB`, …;
    - rectangular: `orbits_rectP`, `orbits_rectB`;
-   - PbO: `orbits_fese`, `orbits_janus`, `orbits_polar`.
+   - PbO: `orbits_fese`, `orbits_janus`, `orbits_polar`;
+   - achiral counts: `achiral_adjP`…, `achiral_rectP`, `achiral_rectB`,
+     `achiral_fese`, `achiral_janus`.
 5. **Adjacency.**
    - Implement `chains_adj` and transfer matrices.
    - Close packing: test against `cp_values`.

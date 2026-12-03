@@ -136,6 +136,7 @@ Strata/
     FlipMarks.lean       (non-)isomorphism proofs for flip specs; the "iso iff n even" dichotomy
     Minimal.lean         syntactic congruence: minimal description alphabet (Theorem C)
     Chirality.lean       chiral/achiral split (sign-twisted Burnside)
+    FlipChirality.lean   the split from the profile for any flip spec: G+ = ker eps
     OrbitTypes.lean      marks decompose by orbits; orbit types; Burnside-ring identity (generic)
     VerticalSlots.lean   vertical buckling with 2L+1 heights (L = 1 is JAM)
   Audit/
@@ -176,12 +177,14 @@ Strata/
     Square/
       Spec.lean          square cell: D4 on 4 corners; the Column Theorem fails
       Options.lean       illustrative options (adjacent/diagonal, planar/buckled)
+      Chirality.lean     achiral counts of the 4 options, every n
       Subgroups.lean     27 subgroup classes of D4 x Z/2 and their table of marks
       NonIso.lean        adjacent-planar and diagonal-buckled: equal counts, never isomorphic
       Twist.lean         ... but isomorphic up to an automorphism of D4 x Z/2 (m_z -> m_z C2)
     Rectangle/
       Spec.lean          rectangular cell: D2 = {1, r2, sr1, sr3} <= D4; the Column Theorem fails
       Options.lean       long edge / short edge / diagonal, planar and buckled; counts for every n
+      Chirality.lean     achiral counts of the planar and buckled families, every n
       NonIso.lean        planar: pairwise distinct; buckled: isomorphic iff n even
       Subgroups.lean     16 subgroups of D2 x Z/2 (abelian, 16 classes) and their table of marks
       OrbitTypes.lean    symmetry types of the 6 options and how many stacks of each, every n
@@ -190,6 +193,7 @@ Strata/
       Group.lean         PbO/FeSe-type cell: the scaffold group (order 64) as a fibre product; C2z fixes the sites
       Vertical.lean      vertical slots: same counts as the square cell; FeSe-type and Janus rows
       Stacks.lean        stacks of FeSe-type and Janus layers: closed forms for every n
+      Chirality.lean     achiral counts: FeSe-type splits as the square; odd Janus stacks are chiral
       Displacements.lean in-plane displacement slots under 4/mmm; C2z moves atoms; the vertical model embeds
       Lateral.lean       polar and antipolar Fe displacements: different orbits, same counts for every n
       LayerGroup.lean    group of one layer (stabilizer): counts with registries distinguished; shift by one layer
@@ -340,6 +344,7 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Square cell (`P = D₄`, vertical buckling): the Column Theorem fails; illustrative options with counts for every `n`; 27 subgroup classes of `D₄ × ℤ/2`, table of marks and Marks Lemma; adjacent-planar ≇ diagonal-buckled for every `n ≥ 1` despite equal counts | `Instances/Square/` | DONE (first instance with `P < S_r`) |
 | Rectangular cell (`P = D₂ ≤ D₄`, `\|G\| = 8`): long and short edges separate; within each family the three options have equal counts; planar: never isomorphic; buckled: isomorphic iff `n` even; all six pairs isomorphic up to an outer automorphism of `D₂ × ℤ/2`; 16 subgroups of `D₂ × ℤ/2` (abelian), 16 × 16 table of marks in closed form and Marks Lemma; symmetry types of the 6 options for every `n` | `Instances/Rectangle/`, `Alphabets/FlipMarks.lean` | DONE |
 | Chiral Split Theorem | `Alphabets/Chirality.lean`, `Instances/JAM/Chirality.lean` | DONE, general; sphericity of the 10 classes |
+| Chiral split from the profile on any flip spec (`G⁺ = ker ε`); achiral counts of the square, rectangular and PbO-type options, every `n` | `Alphabets/FlipChirality.lean`, `Instances/{Square,Rectangle,PbO}/Chirality.lean` | DONE |
 | Options 5–8 (extended: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | DONE: rows, q, Closed-Form Theorem for every `n ≥ 2` |
 | Canonical filter | `Framework/Filter.lean`, `Instances/JAM/Filter.lean` | DONE, general correctness (complete, irredundant, same output with the computable and fast `κ`; count = `\|X/G\|`) |
 | Bridge `List.Perm → Equiv.Perm` | `Framework/ListPermEquiv.lean` | DONE |

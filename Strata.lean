@@ -32,6 +32,7 @@ public import Strata.Framework.Filter
 public import Strata.Instances.JAM.Filter
 public import Strata.Alphabets.Chirality
 public import Strata.Alphabets.ChiralityTransport
+public import Strata.Alphabets.FlipChirality
 public import Strata.Instances.JAM.Chirality
 public import Strata.Instances.JAM.ChainMarks
 public import Strata.Instances.JAM.Isomorphisms
@@ -58,11 +59,13 @@ public import Strata.Framework.AdjacencyKinds
 public import Strata.Alphabets.VerticalSlots
 public import Strata.Instances.Square.Spec
 public import Strata.Instances.Square.Options
+public import Strata.Instances.Square.Chirality
 public import Strata.Instances.Square.Subgroups
 public import Strata.Instances.Square.NonIso
 public import Strata.Instances.Square.Twist
 public import Strata.Instances.Rectangle.Spec
 public import Strata.Instances.Rectangle.Options
+public import Strata.Instances.Rectangle.Chirality
 public import Strata.Instances.Rectangle.NonIso
 public import Strata.Instances.Rectangle.Subgroups
 public import Strata.Instances.Rectangle.OrbitTypes
@@ -70,6 +73,7 @@ public import Strata.Instances.Rectangle.Twist
 public import Strata.Instances.PbO.Group
 public import Strata.Instances.PbO.Vertical
 public import Strata.Instances.PbO.Stacks
+public import Strata.Instances.PbO.Chirality
 public import Strata.Instances.PbO.Displacements
 public import Strata.Instances.PbO.Lateral
 public import Strata.Instances.PbO.LayerGroup

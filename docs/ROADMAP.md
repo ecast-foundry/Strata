@@ -162,6 +162,12 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
 - [x] JAM: `Instances/JAM/Chirality.lean` (explicit achiral counts for the
       four binary profiles; BPL and BU have the same split for all `n`;
       BBU with odd `n` has no achiral stacking).
+- [x] Any flip spec (2026-12-03): `Alphabets/FlipChirality.lean`
+      (`G⁺ = ker ε`, `achiral_of_profile` for `ColumnarSpec` and
+      `FlipSpec`); square, rectangular and PbO-type options in
+      `Instances/{Square,Rectangle,PbO}/Chirality.lean` (FeSe-type stacks
+      split as the adjacent-planar square option; every Janus stack with an
+      odd number of layers is chiral).
 - [x] Homospheric / enantiospheric classification of the 10 subgroup
       classes (`sphericity`).
 - [x] USCI-CF, phase 1: marks of all ten subgroup classes on `X_n` for
