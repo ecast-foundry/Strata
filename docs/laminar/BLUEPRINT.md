@@ -160,7 +160,7 @@ the repository): `strata-jam.json` today, extended stage by stage.
    - rectangular: `orbits_rectP`, `orbits_rectB`;
    - PbO: `orbits_fese`, `orbits_fete`, `orbits_janus`, `orbits_polar`;
    - achiral counts: `achiral_adjP`…, `achiral_rectP`, `achiral_rectB`,
-     `achiral_fese`, `achiral_janus`.
+     `achiral_fese`, `achiral_janus`, `achiral_polar`, `achiral_antipolar`.
 5. **Adjacency.**
    - Implement `chains_adj` and transfer matrices.
    - Close packing: test against `cp_values`.

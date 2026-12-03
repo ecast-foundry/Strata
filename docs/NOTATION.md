@@ -109,6 +109,14 @@ has no geometry, and Laminar places layer `0` at the bottom of the
 exported structure. Tokens are written as in JAM: `+0`, `+x`, `-x`, `*x`,
 `(+x-y)`.
 
+The displacement cell of the PbO type adds one more token. An atom in the
+plane displaced along an in-plane direction is written `*x@d`, with
+`d ∈ {+x, +y, -x, -y}`. These are the slots `Disp.lat 0, 1, 2, 3` of
+`Instances/PbO/Displacements.lean`. Examples: `*Fe@+x` is Fe displaced
+along `+x`, and the antipolar layer is `*Fe@+x+Se*Fe@-x-Se`. The vertical
+reflection fixes such a token, and the in-plane part of a symmetry turns
+`d` as `D₄` turns the corners of the square (`d4Perm`).
+
 ## 5. The group and its actions
 
 | concept | article | español | English | Strata (Lean) | canonJAM | Laminar now → target |

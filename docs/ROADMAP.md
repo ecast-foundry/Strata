@@ -167,7 +167,9 @@ only. Options 5–8 use the extended alphabet (`*x`, `(+x-y)`).
       `FlipSpec`); square, rectangular and PbO-type options in
       `Instances/{Square,Rectangle,PbO}/Chirality.lean` (FeSe-type stacks
       split as the adjacent-planar square option; every Janus stack with an
-      odd number of layers is chiral).
+      odd number of layers is chiral; polar and antipolar layers, with Fe
+      displaced in the plane, split alike: `achiral_polar`,
+      `achiral_antipolar`).
 - [x] Homospheric / enantiospheric classification of the 10 subgroup
       classes (`sphericity`).
 - [x] USCI-CF, phase 1: marks of all ten subgroup classes on `X_n` for

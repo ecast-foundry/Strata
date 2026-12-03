@@ -1,10 +1,11 @@
 module
 
 public import Strata.Instances.PbO.Heterostacks
+public import Strata.Instances.PbO.Lateral
 public import Strata.Instances.Square.Chirality
 
 /-!
-# Chiral and achiral stacks of FeSe-type and Janus layers
+# Chiral and achiral stacks of FeSe-type, Janus and displaced layers
 
 The proper symmetries of the PbO-type cell are `G⁺ = ker eps`
 (`ColumnarSpec.properSub`): the elements that keep the layer order,
@@ -20,6 +21,9 @@ improper half of the profile (`ColumnarSpec.achiral_of_profile`).
   orbit count (`orbits_fese`).
 - **`achiral_janus_odd`**: every Janus stack with an odd number of layers
   is chiral.
+- `achiral_polar`, `achiral_antipolar`: closed forms of `64 · a` for the
+  layers with Fe displaced in the plane (`Lateral.lean`); the two split
+  alike, as they count alike (same profile).
 
 ## References
 
@@ -53,6 +57,14 @@ lemma sum_improper_janus : (profileJanus.map (fixImproper n)).sum =
     smul_eq_mul, zph n hn, zero_mul]
   omega
 
+lemma sum_improper_polar : (profilePolar.map (fixImproper n)).sum =
+    16 ^ (n / 2) * 16 ^ (n % 2) + 2 * (16 ^ (n / 2) * 8 ^ (n % 2)) +
+      17 * (16 ^ (n / 2) * 0 ^ (n % 2)) := by
+  simp only [profilePolar, Multiset.map_add, Multiset.map_replicate, Multiset.sum_add,
+    Multiset.sum_replicate, fixImproper, ite_true, Bool.false_eq_true, ite_false,
+    smul_eq_mul, zph n hn, zero_mul]
+  omega
+
 /-- **FeSe-type stacks.** -/
 theorem achiral_fese :
     16 * ColumnarSpec.numAch eps feseRows n =
@@ -76,6 +88,24 @@ theorem achiral_janus :
     16 * ColumnarSpec.numAch eps janusRows n = 12 * (8 ^ (n / 2) * 0 ^ (n % 2)) := by
   have h := ColumnarSpec.achiral_of_profile janusRows n (pboSpec_isFlip _ _ _) eps_surjective
   rw [natCard_vSpec_G, profile_janus, sum_improper_janus n hn] at h
+  omega
+
+/-- **Stacks of polar layers** (both Fe displaced along `+x`). -/
+theorem achiral_polar :
+    64 * ColumnarSpec.numAch eps polarRows n =
+      2 * (16 ^ (n / 2) * 16 ^ (n % 2) + 2 * (16 ^ (n / 2) * 8 ^ (n % 2)) +
+        17 * (16 ^ (n / 2) * 0 ^ (n % 2))) := by
+  have h := ColumnarSpec.achiral_of_profile polarRows n (pboSpec_isFlip _ _ _) eps_surjective
+  rw [natCard_lSpec_G, profile_polar, sum_improper_polar n hn] at h
+  omega
+
+/-- **Stacks of antipolar layers**: the split of the polar ones. -/
+theorem achiral_antipolar :
+    64 * ColumnarSpec.numAch eps antipolarRows n =
+      2 * (16 ^ (n / 2) * 16 ^ (n % 2) + 2 * (16 ^ (n / 2) * 8 ^ (n % 2)) +
+        17 * (16 ^ (n / 2) * 0 ^ (n % 2))) := by
+  have h := ColumnarSpec.achiral_of_profile antipolarRows n (pboSpec_isFlip _ _ _) eps_surjective
+  rw [natCard_lSpec_G, profile_antipolar, sum_improper_polar n hn] at h
   omega
 
 /-- **FeSe-type stacks split as the adjacent-planar square option.** -/

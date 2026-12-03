@@ -193,7 +193,7 @@ Strata/
       Group.lean         PbO/FeSe-type cell: the scaffold group (order 64) as a fibre product; C2z fixes the sites
       Vertical.lean      vertical slots: same counts as the square cell; FeSe-type and Janus rows
       Stacks.lean        stacks of FeSe-type and Janus layers: closed forms for every n
-      Chirality.lean     achiral counts: FeSe-type splits as the square; odd Janus stacks are chiral
+      Chirality.lean     achiral counts: FeSe-type splits as the square; odd Janus stacks are chiral; polar = antipolar
       Displacements.lean in-plane displacement slots under 4/mmm; C2z moves atoms; the vertical model embeds
       Lateral.lean       polar and antipolar Fe displacements: different orbits, same counts for every n
       LayerGroup.lean    group of one layer (stabilizer): counts with registries distinguished; shift by one layer
