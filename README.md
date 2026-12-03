@@ -115,6 +115,9 @@ Strata/
     PolyaWeight.lean     Pólya's theorem with weights; content in several kinds (MvPolynomial)
     Kinds.lean           several kinds of layers on any flip spec, by composition
     KindsSubstrate.lean  the same on a substrate: pairs (substrate position, stack)
+    Walks.lean           chained sequences = walks in a graph (transfer matrices); closed form for ≠
+    HalfWalks.lean       chained maps intertwining the reversal: the lower half of the stack
+    Adjacency.lean       constraints between adjacent layers: fixed points as walks, Burnside
   Alphabets/
     Slots.lean           slot model: alphabet = local configurations (Theorem A)
     RowOrbits.lean       valid rows = sets of row orbits; S_r: K-classes of multisets (Theorem B)
@@ -185,6 +188,8 @@ Strata/
       Twist.lean         polar and antipolar: not isomorphic G-sets, isomorphic up to exchanging m_z and inversion
       Heterostacks.lean  FeSe/FeTe and FeSe/Janus FeSeTe stacks by composition, every n
       SubstrateStacks.lean  stacks on an FeSe substrate: monolayer (64) and bulk (32, Janus polarity)
+    ClosePacked/
+      Stacks.lean        close packing A/B/C, no AA, under S3 x Z/2: 4 N_{n+1} = 2^n + 0^n + 2^(n/2+1)
   Burnside/
     ElementClasses.lean  6 conjugacy classes of elements of G = S3 x Z/2
     SubgroupClasses.lean 10 conjugacy classes of subgroups of G (Burnside ring)
@@ -335,6 +340,7 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Pólya's theorem with weights; content in several kinds | `Framework/PolyaWeight.lean` (`polya_weight`, `kinds_poly`) | DONE, general (ADR-0018 phase 3) |
 | Several kinds of layers on any flip spec; TMD family MoS₂/WS₂/MoSe₂/WSe₂, every `n ≥ 1` | `Framework/Kinds.lean` (`card_mul_kGen`), `Instances/JAM/TMD.lean` (`tmd4Poly`) | DONE |
 | Stacks on a substrate by composition; FeSe/FeTe on FeSe, monolayer and bulk substrate, every `n` | `Framework/KindsSubstrate.lean` (`card_mul_subGen`), `Instances/PbO/SubstrateStacks.lean` (`subFeTePoly`, `bulkPoly`) | DONE |
+| Constraints between adjacent layers: fixed points as walks (transfer matrices), Burnside; "adjacent rows differ" in closed form from the flip profile; close-packed stacks for every `n` | `Framework/Adjacency.lean` (`burnside_adj`, `FlipSpec.burnside_ne`), `Instances/ClosePacked/Stacks.lean` (`cp_count`) | DONE (ADR-0019 phase 1) |
 
 ### Numerical values (Closed-Form Theorem)
 
@@ -410,6 +416,10 @@ grep -rn "sorry" Strata/
   FeSe/Janus FeSeTe (PbO-type cell). Phase 3: Pólya's theorem with
   weights, several kinds of layers; the TMD family MoS₂/WS₂/MoSe₂/WSe₂.
   Phase 4: stacks on a substrate (monolayer and bulk FeSe).
+- **Adjacency constraints** (2026-12-02, ADR-0019): stacks whose adjacent
+  layers satisfy a relation; fixed points are walks (transfer matrices),
+  reversals by the lower half. Phase 1: open stacks; "adjacent rows differ"
+  in closed form; close-packed stacks `1, 1, 2, 3, 6, 10, 20, 36, 72, 136`.
 - **Legacy removal** (2026-12-01, ADR-0012): the root-level legacy layer is
   retired; all results live in `Framework/`, `Instances/` and `Burnside/`.
 - **Kernel only** (2026-12-01): every `native_decide` replaced by kernel

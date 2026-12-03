@@ -1,0 +1,175 @@
+module
+
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Fin
+
+/-!
+# Walks: sequences whose consecutive terms are related
+
+A sequence `d : Fin n → α` is **chained** for a relation `A` when
+`A (d i) (d (i + 1))` for every `i` (`Chained`). The chained sequences of
+length `n + 1` that start at `x` and end in a set `P` are counted by the
+walks of length `n` from `x` into `P` in the graph of `A`, the entries of
+the powers of its transfer matrix (`walksTo`, `sum_chained`). For the
+relation `≠` (two consecutive terms differ) the count is explicit:
+`|P| · (|α| − 1)ⁿ` walks of length `n` end in `P` (`sum_walksTo_of_ne`).
+
+This is the combinatorial core of ADR-0019 (constraints between adjacent
+layers); it knows nothing of groups.
+
+## Main definitions
+
+- `Chained A d`, `walksTo A P n x`.
+
+## Main results
+
+- **`sum_chained`**, `sum_chained_all`: chained sequences = walks.
+- `card_chained`: the same, as a cardinality.
+- **`sum_walksTo_of_ne`**: for `≠`, `Σ_x walksTo n x = |P| · (|α| − 1)ⁿ`.
+
+## References
+
+- [ADR-0019](../../docs/adr/0019-adjacency-constraints-transfer-matrices.md).
+-/
+
+@[expose] public section
+
+namespace Strata.Framework
+
+variable {α : Type*} (A : α → α → Prop)
+
+/-- `d` is **chained** for `A`: every term is related to the next one. -/
+def Chained {n : ℕ} (d : Fin n → α) : Prop := ∀ i j : Fin n, j.val = i.val + 1 → A (d i) (d j)
+
+instance [DecidableRel A] {n : ℕ} (d : Fin n → α) : Decidable (Chained A d) := by
+  unfold Chained
+  infer_instance
+
+/-- A sequence of one term is chained. -/
+lemma chained_one (d : Fin 1 → α) : Chained A d := fun i j h => by
+  have := j.isLt
+  have := i.isLt
+  omega
+
+/-- **Chained, term by term**: `x :: d` is chained iff `A x (d 0)` and `d`
+is chained. -/
+lemma chained_cons {n : ℕ} (x : α) (d : Fin (n + 1) → α) :
+    Chained A (Fin.cons x d : Fin (n + 2) → α) ↔ A x (d 0) ∧ Chained A d := by
+  constructor
+  · intro h
+    refine ⟨?_, fun i j hij => ?_⟩
+    · simpa using h 0 (Fin.succ 0) (by simp)
+    · simpa using h i.succ j.succ (by simp [hij])
+  · rintro ⟨h0, h⟩ i j hij
+    cases i using Fin.cases with
+    | zero =>
+      have hj : j = Fin.succ 0 := Fin.ext (by simp at hij; simp [hij])
+      subst hj
+      simpa using h0
+    | succ i =>
+      cases j using Fin.cases with
+      | zero => simp at hij
+      | succ j =>
+        simp only [Fin.cons_succ]
+        exact h i j (by simp at hij; omega)
+
+variable [Fintype α] [DecidableRel A] (P : α → Prop) [DecidablePred P]
+
+/-- The walks of length `n` from `x` that end in `P`. -/
+def walksTo : ℕ → α → ℕ
+  | 0, x => if P x then 1 else 0
+  | n + 1, x => ∑ y, if A x y then walksTo n y else 0
+
+variable [DecidableEq α]
+
+/-- **Chained sequences are walks**: the chained sequences of length
+`n + 1` from `x` ending in `P` are the walks of length `n` from `x` into
+`P`. -/
+theorem sum_chained (n : ℕ) (x : α) :
+    (∑ d : Fin (n + 1) → α,
+        if Chained A d ∧ d 0 = x ∧ P (d (Fin.last n)) then 1 else 0) = walksTo A P n x := by
+  induction n generalizing x with
+  | zero =>
+    rw [← Fintype.sum_equiv (Equiv.funUnique (Fin 1) α).symm (fun a =>
+      if Chained A (fun _ : Fin 1 => a) ∧ a = x ∧ P a then 1 else 0) _ (fun _ => rfl)]
+    simp only [chained_one, true_and, walksTo]
+    rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, smul_eq_mul, mul_one]
+    split_ifs with hx
+    · rw [Finset.card_eq_one]
+      exact ⟨x, by ext a; simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+        Finset.mem_singleton]; exact ⟨fun h => h.1, fun h => ⟨h, h ▸ hx⟩⟩⟩
+    · rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+      rintro a - ⟨rfl, ha⟩
+      exact hx ha
+  | succ n ih =>
+    rw [← Fintype.sum_equiv (Fin.consEquiv fun _ => α) (fun p => if Chained A
+      (Fin.cons p.1 p.2 : Fin (n + 2) → α) ∧ p.1 = x ∧ P (p.2 (Fin.last n)) then 1 else 0) _
+      (fun p => by simp [Fin.consEquiv, Fin.last]; rfl)]
+    rw [Fintype.sum_prod_type]
+    simp only [chained_cons]
+    have h1 : ∀ d : Fin (n + 1) → α, (if A x (d 0) ∧ Chained A d ∧ P (d (Fin.last n))
+        then 1 else 0) = ∑ y, if A x y then
+          (if Chained A d ∧ d 0 = y ∧ P (d (Fin.last n)) then 1 else 0) else 0 := by
+      intro d
+      rw [Finset.sum_eq_single (d 0)]
+      · by_cases ha : A x (d 0) <;> simp [ha]
+      · intro y _ hy
+        simp [Ne.symm hy]
+      · simp
+    calc (∑ a, ∑ d : Fin (n + 1) → α, if (A a (d 0) ∧ Chained A d) ∧ a = x ∧
+          P (d (Fin.last n)) then 1 else 0)
+        = ∑ d : Fin (n + 1) → α, if A x (d 0) ∧ Chained A d ∧ P (d (Fin.last n)) then 1 else 0 := by
+          rw [Finset.sum_eq_single x]
+          · refine Finset.sum_congr rfl fun d _ => ?_
+            exact if_congr (by tauto) rfl rfl
+          · intro a _ ha
+            exact Finset.sum_eq_zero fun d _ => ite_eq_right (by tauto)
+          · simp
+      _ = ∑ y, if A x y then walksTo A P n y else 0 := by
+          simp only [h1]
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun y _ => ?_
+          split_ifs with hy
+          · exact ih y
+          · simp
+      _ = walksTo A P (n + 1) x := rfl
+
+/-- All chained sequences of length `n + 1` ending in `P`. -/
+theorem sum_chained_all (n : ℕ) :
+    (∑ d : Fin (n + 1) → α, if Chained A d ∧ P (d (Fin.last n)) then 1 else 0) =
+      ∑ x, walksTo A P n x := by
+  rw [← Finset.sum_congr rfl fun x _ => sum_chained A P n x, Finset.sum_comm]
+  refine Finset.sum_congr rfl fun d _ => ?_
+  rw [Finset.sum_eq_single (d 0)]
+  · simp
+  · intro y _ hy
+    simp [Ne.symm hy]
+  · simp
+
+/-- The chained sequences of length `n + 1` ending in `P`, as a cardinality. -/
+theorem card_chained (n : ℕ) :
+    Fintype.card {d : Fin (n + 1) → α // Chained A d ∧ P (d (Fin.last n))} =
+      ∑ x, walksTo A P n x := by
+  rw [Fintype.card_subtype, Finset.card_filter, sum_chained_all]
+
+/-- **Walks with distinct consecutive terms**: when `A x y ↔ x ≠ y`,
+`|P| · (|α| − 1)ⁿ` walks of length `n` end in `P`. -/
+theorem sum_walksTo_of_ne (hA : ∀ x y, A x y ↔ x ≠ y) (n : ℕ) :
+    ∑ x, walksTo A P n x = (Finset.univ.filter P).card * (Fintype.card α - 1) ^ n := by
+  induction n with
+  | zero =>
+    simp [walksTo, Finset.sum_boole]
+  | succ n ih =>
+    simp only [walksTo]
+    rw [Finset.sum_comm]
+    have h : ∀ y : α, (∑ x : α, if A x y then walksTo A P n y else 0) =
+        (Fintype.card α - 1) * walksTo A P n y := by
+      intro y
+      rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, smul_eq_mul]
+      congr 1
+      rw [Finset.filter_congr (fun x _ => hA x y), Finset.filter_ne' Finset.univ y,
+        Finset.card_erase_of_mem (Finset.mem_univ y), Finset.card_univ]
+    rw [Finset.sum_congr rfl fun y _ => h y, ← Finset.mul_sum, ih, pow_succ]
+    ac_rfl
+
+end Strata.Framework

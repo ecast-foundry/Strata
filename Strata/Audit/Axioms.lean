@@ -26,6 +26,7 @@ public import Strata.Instances.PbO.Twist
 public import Strata.Instances.PbO.Heterostacks
 public import Strata.Instances.JAM.TMD
 public import Strata.Instances.PbO.SubstrateStacks
+public import Strata.Instances.ClosePacked.Stacks
 public import Strata.Instances.Square.Twist
 public import Strata.Instances.Rectangle.Twist
 public import Strata.Instances.JAM.NoTwist
@@ -835,5 +836,29 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Instances.PbO.bulkPoly_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.PbO.bulkPoly_two
+
+/-- info: 'Strata.Framework.RowSystem.burnside_adj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.RowSystem.burnside_adj
+
+/-- info: 'Strata.Framework.RowSystem.card_fixed_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.RowSystem.card_fixed_ne
+
+/-- info: 'Strata.Framework.FlipSpec.burnside_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.FlipSpec.burnside_ne
+
+/-- info: 'Strata.Instances.ClosePacked.cp_profile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.ClosePacked.cp_profile
+
+/-- info: 'Strata.Instances.ClosePacked.cp_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.ClosePacked.cp_count
+
+/-- info: 'Strata.Instances.ClosePacked.cp_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.ClosePacked.cp_values
 
 end Strata.Audit

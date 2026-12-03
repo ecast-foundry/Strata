@@ -49,6 +49,9 @@ public import Strata.Framework.TwoKinds
 public import Strata.Framework.PolyaWeight
 public import Strata.Framework.Kinds
 public import Strata.Framework.KindsSubstrate
+public import Strata.Framework.Walks
+public import Strata.Framework.HalfWalks
+public import Strata.Framework.Adjacency
 public import Strata.Alphabets.VerticalSlots
 public import Strata.Instances.Square.Spec
 public import Strata.Instances.Square.Options
@@ -83,6 +86,7 @@ public import Strata.Instances.JAM.Instances
 public import Strata.Instances.JAM.NoTwist
 public import Strata.Instances.JAM.Heterostacks
 public import Strata.Instances.JAM.TMD
+public import Strata.Instances.ClosePacked.Stacks
 public import Strata.Instances.JAM.ClosedForms
 public import Strata.Instances.JAM.ValidRows
 public import Strata.Burnside.ElementClasses

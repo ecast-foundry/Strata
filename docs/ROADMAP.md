@@ -446,7 +446,10 @@ Left out of phase 4, each its own instance or direction:
 - [ ] Lateral buckling: atoms acted on by `P` too (one group `G` with three
       homomorphisms), pending physical confirmation.
 - [ ] Constraints between adjacent layers (transfer matrices), periodic
-      stacking (polytypes).
+      stacking (polytypes): ADR-0019 (accepted 2026-12-02). Phase 1 open
+      stacks [x] (`Framework/Adjacency.lean`, close-packed stacks
+      `cp_count`); phase 2 periodic (close-packed polytypes, McLarnan),
+      phase 3 composition with adjacency.
 
 - [x] Framework test (2026-12-01): `Test/BinaryWords.lean`, a separate
       `Test` library (built by default). One site, `Bool`, `σ = not`:
