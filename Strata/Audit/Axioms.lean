@@ -894,4 +894,16 @@ open Strata.Instances.JAM
 #guard_msgs in
 #print axioms Strata.Instances.ClosePacked.polarPoly_eq_sum_primitive
 
+/-- info: 'Strata.Instances.ClosePacked.cpPoly_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.ClosePacked.cpPoly_closed
+
+/-- info: 'Strata.Instances.ClosePacked.polarPoly_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.ClosePacked.polarPoly_closed
+
+/-- info: 'Strata.Instances.ClosePacked.cpPoly_polarPoly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.ClosePacked.cpPoly_polarPoly
+
 end Strata.Audit

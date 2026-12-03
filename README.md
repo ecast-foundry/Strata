@@ -344,7 +344,7 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Several kinds of layers on any flip spec; TMD family MoS₂/WS₂/MoSe₂/WSe₂, every `n ≥ 1` | `Framework/Kinds.lean` (`card_mul_kGen`), `Instances/JAM/TMD.lean` (`tmd4Poly`) | DONE |
 | Stacks on a substrate by composition; FeSe/FeTe on FeSe, monolayer and bulk substrate, every `n` | `Framework/KindsSubstrate.lean` (`card_mul_subGen`), `Instances/PbO/SubstrateStacks.lean` (`subFeTePoly`, `bulkPoly`) | DONE |
 | Constraints between adjacent layers: fixed points as walks (transfer matrices), Burnside; "adjacent rows differ" in closed form from the flip profile; close-packed stacks for every `n` | `Framework/Adjacency.lean` (`burnside_adj`, `FlipSpec.burnside_ne`), `Instances/ClosePacked/Stacks.lean` (`cp_count`) | DONE (ADR-0019 phase 1) |
-| Periodic stacks with adjacency constraints (polytypes): rotations as twisted blocks, reflections cut open, Burnside; "adjacent rows differ" in closed form; close-packed polytypes against McLarnan's tables, `k ≤ 14`: Barlow packings and polar (ZnS) polytypes | `Framework/AdjacencyPeriodic.lean` (`burnside_periodic_ne`), `Instances/ClosePacked/Polytypes.lean` (`cpPoly_eq_sum_primitive`, `polarPoly_eq_sum_primitive`) | DONE (ADR-0019 phase 2) |
+| Periodic stacks with adjacency constraints (polytypes): rotations as twisted blocks, reflections cut open, Burnside; "adjacent rows differ" in closed form; close-packed polytypes against McLarnan's tables, `k ≤ 14`: Barlow packings and polar (ZnS) polytypes | `Framework/AdjacencyPeriodic.lean` (`burnside_periodic_ne`), `Instances/ClosePacked/Polytypes.lean` (`cpPoly_eq_sum_primitive`, `polarPoly_eq_sum_primitive`, closed forms for every `k`: `cpPoly_closed`, `polarPoly_closed`) | DONE (ADR-0019 phase 2) |
 
 ### Numerical values (Closed-Form Theorem)
 
@@ -429,7 +429,9 @@ grep -rn "sorry" Strata/
   whose primitive counts are McLarnan's table
   (`1, 1, 1, 1, 2, 3, 6, 7, 16, 21, 43, 63, 129` for `k = 2, …, 14`);
   polar layers (no turning over): the ZnS polytypes
-  (`1, 1, 1, 1, 2, 3, 6, 10, 18, 31, 59, 105, 198`).
+  (`1, 1, 1, 1, 2, 3, 6, 10, 18, 31, 59, 105, 198`). Closed forms for
+  every period: `12k · N(k) = Σ_{d ∣ k} φ(d) T(d, k/d) + R(k)` (Barlow),
+  `6k · N(k) = Σ_{d ∣ k} φ(d) T(d, k/d)` (ZnS).
 - **Legacy removal** (2026-12-01, ADR-0012): the root-level legacy layer is
   retired; all results live in `Framework/`, `Instances/` and `Burnside/`.
 - **Kernel only** (2026-12-01): every `native_decide` replaced by kernel

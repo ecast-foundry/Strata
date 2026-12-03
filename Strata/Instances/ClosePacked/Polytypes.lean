@@ -4,6 +4,9 @@ public import Strata.Framework.AdjacencyPeriodic
 public import Mathlib.GroupTheory.Perm.Fin
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 public import Mathlib.NumberTheory.Divisors
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Close-packed polytypes
@@ -40,6 +43,14 @@ kernel evaluates `12 k` small integers.
 - **`cpPoly_values`**: `k = 1, …, 14`.
 - **`cpPoly_eq_sum_primitive`**: the divisor sums of McLarnan's table.
 - **`polarPoly_values`**, **`polarPoly_eq_sum_primitive`**: ZnS polytypes.
+- **`cpPoly_closed`**, **`polarPoly_closed`**: every period `k`,
+  `12k · N(k) = Σ_{d ∣ k} φ(d) T(d, k/d) + R(k)` and
+  `6k · N_polar(k) = Σ_{d ∣ k} φ(d) T(d, k/d)`, with
+  `T(d, D) = 2^D + 2(−1)^D + [2 ∣ d] 3·2^D + [3 ∣ d] 2(2^D − (−1)^D)`
+  (the rotations of order `d`) and `R(k) = 3k·2^(k/2)` (`k` even),
+  `2k (2^L − (−1)^L)` (`k = 2L + 1`) (the reflections).
+- `cpPoly_polarPoly`: `6k (2N − N_polar) = R(k)`, the polytypes equal to
+  their reverse.
 
 ## References
 
@@ -108,13 +119,19 @@ lemma term_eq (g : H × Equiv.Perm (Fin 3)) :
   generalize ρ₀ g.1 = d
   cases d <;> simp only [cpTerm, card_fix, Prod.pow_snd, Prod.snd_mul]
 
+/-- Burnside with the computable terms. -/
+theorem genPoly_sum [Fintype H] [NeZero k] :
+    (genPoly ρ₀ * Nat.card (H × Equiv.Perm (Fin 3)) : ℤ) =
+      ∑ g : H × Equiv.Perm (Fin 3), cpTerm k (ρ₀ g.1) g.2 := by
+  have h := burnside_periodic_ne (Y := CPos) (ρ := genρ ρ₀) _ (ne_adj ρ₀) (fun _ _ => Iff.rfl)
+  simpa only [term_eq] using h
+
 /-- The orbit count from the kernel-evaluated Burnside sum. -/
 theorem genPoly_of_sum [Fintype H] [NeZero k] (v m : ℕ)
     (hm : Nat.card (H × Equiv.Perm (Fin 3)) = m) (hm0 : 0 < m)
     (hs : (∑ g : H × Equiv.Perm (Fin 3), cpTerm k (ρ₀ g.1) g.2) = v * m) : genPoly ρ₀ = v := by
-  have h := burnside_periodic_ne (Y := CPos) (ρ := genρ ρ₀) _ (ne_adj ρ₀) (fun _ _ => Iff.rfl)
-  simp only [term_eq, hm] at h
-  rw [hs] at h
+  have h := genPoly_sum ρ₀
+  rw [hm, hs] at h
   have hm' : (m : ℤ) ≠ 0 := by exact_mod_cast hm0.ne'
   exact_mod_cast mul_right_cancel₀ hm' h
 
@@ -243,5 +260,187 @@ theorem polarPoly_eq_sum_primitive :
       (List.range 14).map fun i => ∑ d ∈ (i + 1).divisors, primitiveZnS d := by
   rw [polarPoly_values]
   decide +kernel
+
+/-! ## Closed forms for every period -/
+
+section Closed
+
+/-- The rows fixed by a power of a permutation of three positions, from
+the rows the permutation fixes: the identity (3), a transposition (1:
+its even powers fix all), a three-cycle (0: powers divisible by 3 fix
+all). -/
+def powFix (f q : ℕ) : ℕ :=
+  if f = 3 then 3 else if f = 1 then (if 2 ∣ q then 3 else 1) else (if 3 ∣ q then 3 else 0)
+
+lemma fixCount_pow (π : Equiv.Perm (Fin 3)) (q : ℕ) :
+    fixCount (π ^ q) = powFix (fixCount π) q := by
+  have h6 : ∀ π : Equiv.Perm (Fin 3), π ^ 6 = 1 := by decide
+  have hr : ∀ π : Equiv.Perm (Fin 3), ∀ r < 6, fixCount (π ^ r) = powFix (fixCount π) r := by
+    decide
+  have hq : π ^ q = π ^ (q % 6) := by
+    conv_lhs => rw [← Nat.mod_add_div q 6]
+    rw [pow_add, pow_mul, h6, one_pow, mul_one]
+  rw [hq, hr π _ (Nat.mod_lt _ (by norm_num))]
+  unfold powFix
+  simp only [Nat.dvd_mod_iff (by norm_num : 2 ∣ 6), Nat.dvd_mod_iff (by norm_num : 3 ∣ 6)]
+
+/-- A sum over `S₃` of a function of the fixed positions: one identity,
+three transpositions, two three-cycles. -/
+lemma sum_perm3 (F : ℕ → ℤ) :
+    ∑ π : Equiv.Perm (Fin 3), F (fixCount π) = F 3 + 3 * F 1 + 2 * F 0 := by
+  rw [Finset.sum_comp, show (Finset.univ : Finset (Equiv.Perm (Fin 3))).image fixCount =
+    {3, 1, 0} from by decide, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_singleton,
+    show (Finset.univ.filter fun π : Equiv.Perm (Fin 3) => fixCount π = 3).card = 1 from by decide,
+    show (Finset.univ.filter fun π : Equiv.Perm (Fin 3) => fixCount π = 1).card = 3 from by decide,
+    show (Finset.univ.filter fun π : Equiv.Perm (Fin 3) => fixCount π = 0).card = 2 from by decide]
+  simp only [nsmul_eq_mul, Nat.cast_ofNat, Nat.cast_one, one_mul]
+  ring
+
+/-- The contribution of the rotations of order `d` (blocks of `D = k / d`
+layers), all of `S₃` together. -/
+def polyRot (d D : ℕ) : ℤ :=
+  2 ^ D + 2 * (-1) ^ D + (if 2 ∣ d then 3 * 2 ^ D else 0) +
+    (if 3 ∣ d then 2 * (2 ^ D - (-1) ^ D) else 0)
+
+/-- The contribution of all the reflections, all of `S₃` together. -/
+def polyRefl (k : ℕ) : ℤ :=
+  if k % 2 = 0 then 3 * k * 2 ^ (k / 2) else 2 * k * (2 ^ (k / 2) - (-1) ^ (k / 2))
+
+lemma sum_rot_perm (k : ℕ) (s : ZMod k) (hD : 0 < Nat.gcd s.val k) :
+    ∑ π : Equiv.Perm (Fin 3), cpTerm k (r s) π =
+      polyRot (k / Nat.gcd s.val k) (Nat.gcd s.val k) := by
+  simp only [cpTerm, fixCount_pow]
+  rw [sum_perm3 (fun f => ((powFix f (k / Nat.gcd s.val k) : ℕ) - 1 : ℤ) ^ Nat.gcd s.val k +
+    (-1) ^ Nat.gcd s.val k * ((f : ℤ) - 1))]
+  unfold polyRot powFix
+  generalize k / Nat.gcd s.val k = q
+  obtain ⟨D, hD'⟩ : ∃ D, Nat.gcd s.val k = D + 1 := ⟨_, (Nat.succ_pred_eq_of_pos hD).symm⟩
+  rw [hD']
+  by_cases h2 : 2 ∣ q <;> by_cases h3 : 3 ∣ q <;>
+    simp only [h2, h3, ↓reduceIte, show ¬ ((1 : ℕ) = 3) by decide, show ¬ ((0 : ℕ) = 3) by decide,
+      show ¬ ((0 : ℕ) = 1) by decide, show ((3 : ℕ) : ℤ) = 3 from rfl,
+      show ((1 : ℕ) : ℤ) = 1 from rfl, show ((0 : ℕ) : ℤ) = 0 from rfl] <;> ring
+
+lemma sum_refl_perm (k : ℕ) (s : ZMod k) :
+    ∑ π : Equiv.Perm (Fin 3), cpTerm k (sr s) π =
+      reflNe k s.val 3 3 + 3 * reflNe k s.val 1 3 + 2 * reflNe k s.val 0 0 := by
+  simp only [cpTerm, ← pow_two, fixCount_pow]
+  rw [sum_perm3 (fun f => reflNe k s.val f (powFix f 2))]
+  simp [powFix]
+
+lemma reflNe_zero (k s : ℕ) : reflNe k s 0 0 = 0 := by
+  unfold reflNe
+  split_ifs <;> ring
+
+/-- A sum over `ℤ/k` as a sum over `0, …, k − 1`. -/
+lemma sum_zmod_val (k : ℕ) [NeZero k] (F : ℕ → ℤ) :
+    ∑ s : ZMod k, F s.val = ∑ i ∈ Finset.range k, F i := by
+  obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, (Nat.succ_pred_eq_of_pos (NeZero.pos k)).symm⟩
+  exact Fin.sum_univ_eq_sum_range (fun i => F i) (n + 1)
+
+lemma sum_range_parity (L : ℕ) (a b : ℤ) :
+    ∑ i ∈ Finset.range (2 * L), (if i % 2 = 0 then a else b) = L * (a + b) := by
+  induction L with
+  | zero => simp
+  | succ L ih =>
+    rw [show 2 * (L + 1) = 2 * L + 1 + 1 by ring, Finset.sum_range_succ, Finset.sum_range_succ, ih]
+    simp only [show 2 * L % 2 = 0 by omega, show (2 * L + 1) % 2 = 1 by omega,
+      show ¬ ((1 : ℕ) = 0) by decide, ↓reduceIte]
+    push_cast
+    ring
+
+lemma sum_refl (k : ℕ) [NeZero k] :
+    ∑ s : ZMod k, (reflNe k s.val 3 3 + 3 * reflNe k s.val 1 3 + 2 * reflNe k s.val 0 0) =
+      polyRefl k := by
+  rw [sum_zmod_val k (fun i => reflNe k i 3 3 + 3 * reflNe k i 1 3 + 2 * reflNe k i 0 0)]
+  simp only [reflNe_zero, mul_zero, add_zero]
+  unfold polyRefl reflNe
+  have hg := fun L => mul_gW (3 : ℤ) L
+  rcases Nat.even_or_odd' k with ⟨L, rfl | rfl⟩
+  · simp only [show 2 * L % 2 = 0 by omega, show ¬ ((0 : ℕ) = 1) by decide, ↓reduceIte,
+      show 2 * L / 2 = L by omega]
+    refine (Finset.sum_congr rfl (g := fun i => if i % 2 = 0 then 12 * gW 3 L + 6 * (-1) ^ L else
+      12 * gW 3 (L - 1) + 6 * (-1) ^ (L - 1)) fun i _ => by split_ifs <;> ring).trans ?_
+    rw [sum_range_parity]
+    rcases L with _ | L
+    · simp
+    · simp only [Nat.add_sub_cancel]
+      have h1 := hg (L + 1)
+      have h0 := hg L
+      push_cast
+      linear_combination (4 * (L + 1 : ℤ)) * h1 + (4 * (L + 1 : ℤ)) * h0
+  · simp only [show (2 * L + 1) % 2 = 1 by omega, ↓reduceIte, show (2 * L + 1) / 2 = L by omega]
+    rw [Finset.sum_const, Finset.card_range]
+    have h1 := hg L
+    simp only [nsmul_eq_mul]
+    push_cast
+    linear_combination (2 * (2 * L + 1 : ℤ)) * h1
+
+/-- A sum over `ℤ/k` of a function of the order, grouped by the order. -/
+lemma sum_addOrderOf_int (k : ℕ) [NeZero k] (F : ℕ → ℤ) :
+    ∑ a : ZMod k, F (addOrderOf a) = ∑ d ∈ k.divisors, (Nat.totient d : ℤ) * F d := by
+  rw [← Finset.sum_fiberwise_of_maps_to (g := addOrderOf) (t := k.divisors)
+    (fun a _ => Nat.mem_divisors.2 ⟨by simpa [ZMod.card] using addOrderOf_dvd_card (x := a),
+      NeZero.ne k⟩)]
+  refine Finset.sum_congr rfl fun d hd => ?_
+  rw [Finset.sum_congr rfl fun a ha => by rw [(Finset.mem_filter.1 ha).2], Finset.sum_const,
+    nsmul_eq_mul]
+  congr 1
+  have := IsAddCyclic.card_addOrderOf_eq_totient (α := ZMod k) (d := d)
+    (by simpa [ZMod.card] using Nat.dvd_of_mem_divisors hd)
+  exact_mod_cast (by simpa using this)
+
+lemma sum_rot (k : ℕ) [NeZero k] :
+    ∑ s : ZMod k, polyRot (k / Nat.gcd s.val k) (Nat.gcd s.val k) =
+      ∑ d ∈ k.divisors, (Nat.totient d : ℤ) * polyRot d (k / d) := by
+  rw [← sum_addOrderOf_int k (fun d => polyRot d (k / d))]
+  refine Finset.sum_congr rfl fun s _ => ?_
+  have ho : addOrderOf s = k / Nat.gcd s.val k := by
+    conv_lhs => rw [← ZMod.natCast_zmod_val s]
+    rw [ZMod.addOrderOf_coe _ (NeZero.ne k), Nat.gcd_comm]
+  rw [ho, Nat.div_div_self (Nat.gcd_dvd_right _ _) (NeZero.ne k)]
+
+lemma sum_rot_all (k : ℕ) [NeZero k] :
+    ∑ s : ZMod k, ∑ π : Equiv.Perm (Fin 3), cpTerm k (r s) π =
+      ∑ d ∈ k.divisors, (Nat.totient d : ℤ) * polyRot d (k / d) := by
+  rw [← sum_rot k]
+  exact Finset.sum_congr rfl fun s _ =>
+    sum_rot_perm k s (Nat.gcd_pos_of_pos_right _ (NeZero.pos k))
+
+/-- **Close-packed polytypes (Barlow packings), every period `k`**:
+`12k · N(k) = Σ_{d ∣ k} φ(d) T(d, k/d) + R(k)`, with `T` the rotations of
+order `d` (`polyRot`) and `R` the reflections (`polyRefl`):
+`3k · 2^(k/2)` for even `k`, `2k (2^⌊k/2⌋ − (−1)^⌊k/2⌋)` for odd `k`. -/
+theorem cpPoly_closed (k : ℕ) [NeZero k] :
+    (12 * k * cpPoly k : ℤ) =
+      (∑ d ∈ k.divisors, (Nat.totient d : ℤ) * polyRot d (k / d)) + polyRefl k := by
+  have h := genPoly_sum (MonoidHom.id (DihedralGroup k))
+  rw [card_polyG, Fintype.sum_prod_type] at h
+  rw [← sum_rot_all, ← sum_refl, show (12 * k * cpPoly k : ℤ) = cpPoly k * ((12 * k : ℕ) : ℤ) by
+    push_cast; ring, h, ← Equiv.sum_comp DihedralGroup.equivSum.symm, Fintype.sum_sum_type]
+  simp only [MonoidHom.id_apply, DihedralGroup.equivSum, Equiv.coe_fn_symm_mk]
+  congr 1
+  exact Finset.sum_congr rfl fun s _ => sum_refl_perm k s
+
+/-- **Polar close-packed polytypes (ZnS), every period `k`**:
+`6k · N(k) = Σ_{d ∣ k} φ(d) T(d, k/d)`. -/
+theorem polarPoly_closed (k : ℕ) [NeZero k] :
+    (6 * k * polarPoly k : ℤ) = ∑ d ∈ k.divisors, (Nat.totient d : ℤ) * polyRot d (k / d) := by
+  have h := genPoly_sum (dihRot k)
+  rw [card_polarG, Fintype.sum_prod_type] at h
+  rw [← sum_rot_all, show (6 * k * polarPoly k : ℤ) = polarPoly k * ((6 * k : ℕ) : ℤ) by
+    push_cast; ring, h]
+  exact Fintype.sum_equiv Multiplicative.toAdd _ _ fun _ => rfl
+
+/-- **Polytypes equal to their reverse**: a polytype that can be turned
+over onto itself is one polar polytype, a pair of reverses is two, so
+`2 N − N_polar` counts the first kind, and it is `R(k) / 6k`:
+`2^(k/2 − 1)` for even `k`, `(2^⌊k/2⌋ − (−1)^⌊k/2⌋) / 3` for odd `k`. -/
+theorem cpPoly_polarPoly (k : ℕ) [NeZero k] :
+    (6 * k * (2 * cpPoly k - polarPoly k) : ℤ) = polyRefl k := by
+  linear_combination cpPoly_closed k - polarPoly_closed k
+
+end Closed
 
 end Strata.Instances.ClosePacked

@@ -161,7 +161,15 @@ primitive counts. Polar layers (`ℤ/k × S₃`, `dihRot`): the ZnS
 polytypes, **`polarPoly_values`** (`0, 1, 1, 2, 1, 4, 3, 8, 11, 20, 31, 64,
 105, 202`) and **`polarPoly_eq_sum_primitive`** (McLarnan's ZnS table,
 OEIS A011957); both groups go through one proof over any `H →* D_k`
-(`genPoly_of_sum`). The matrix statement of the twisted trace is not
+(`genPoly_of_sum`). Closed forms for every `k` (**`cpPoly_closed`**,
+**`polarPoly_closed`**): `12k · N(k) = Σ_{d ∣ k} φ(d) T(d, k/d) + R(k)` and
+`6k · N_polar(k) = Σ_{d ∣ k} φ(d) T(d, k/d)`, with
+`T(d, D) = 2^D + 2(−1)^D + [2 ∣ d] 3·2^D + [3 ∣ d] 2(2^D − (−1)^D)` (a
+permutation of the positions enters through the parity and the
+divisibility by 3 of the order `d` of the rotation) and `R(k) = 3k·2^(k/2)`
+for even `k`, `2k (2^L − (−1)^L)` for `k = 2L + 1`; their difference
+(`cpPoly_polarPoly`) counts the polytypes equal to their reverse. The
+matrix statement of the twisted trace is not
 needed for `≠` and stays with phase 3.
 
 ### Phase 3: composition with adjacency
