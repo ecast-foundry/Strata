@@ -448,8 +448,10 @@ Left out of phase 4, each its own instance or direction:
 - [ ] Constraints between adjacent layers (transfer matrices), periodic
       stacking (polytypes): ADR-0019 (accepted 2026-12-02). Phase 1 open
       stacks [x] (`Framework/Adjacency.lean`, close-packed stacks
-      `cp_count`); phase 2 periodic (close-packed polytypes, McLarnan),
-      phase 3 composition with adjacency.
+      `cp_count`); phase 2 periodic [x] (2026-12-02;
+      `Framework/AdjacencyPeriodic.lean`, close-packed polytypes against
+      McLarnan's table, `Instances/ClosePacked/Polytypes.lean`); phase 3
+      composition with adjacency.
 
 - [x] Framework test (2026-12-01): `Test/BinaryWords.lean`, a separate
       `Test` library (built by default). One site, `Bool`, `σ = not`:
@@ -534,9 +536,11 @@ Left out of phase 4, each its own instance or direction:
       `refl_parity_odd`); counting stabilizers, for `k = 2^a q`:
       `T = 2^(k/2) − 2^((q−1)/2)`, `B = 2^(k/2−1) − 2^((q−1)/2)`,
       `M = 2^((q+1)/2)` (`classes_closed`).
-- [ ] Periodic stacks: the closure
+- [x] Periodic stacks: the closure
       condition of close packings (`#+ − #−` divisible by 3) is a global
-      constraint outside the columnar model.
+      constraint outside the columnar model. Closed (2026-12-02, ADR-0019
+      phase 2): in the `A, B, C` alphabet the constraint is local and the
+      period closes by itself (`Instances/ClosePacked/Polytypes.lean`).
 
 ### G. Migration and cleanup
 

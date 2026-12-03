@@ -1,7 +1,7 @@
 # ADR 0019: Constraints between adjacent layers: transfer matrices
 
 ## Status
-Accepted (2026-12-02). Phase 1 implemented (2026-12-02).
+Accepted (2026-12-02). Phases 1 and 2 implemented (2026-12-02).
 
 ## Context
 
@@ -27,7 +27,7 @@ ABC alphabet it is the other way round: the constraint is **local**
 check (close packing, group `S₃ × ℤ/2` acting on A, B, C and turning
 over) gives the primitive periodic counts `1, 1, 1, 1, 2, 3, 6, 7, 16, 21,
 43, 63, 129` for `k = 2, …, 14`, the published table of close-packed
-polytypes (to be checked against McLarnan's table in the implementation).
+polytypes (McLarnan; OEIS A011768), now a theorem (phase 2).
 
 The mathematical requirement: a relation `A` on rows (which rows may lie
 directly on top of which), and the orbits of the chains whose consecutive
@@ -133,6 +133,32 @@ instance: close-packed polytypes, primitive counts by Möbius inversion
 over the divisors of `k`, checked against McLarnan's table. This closes
 the ROADMAP item on the closure condition: in the ABC alphabet there is
 none.
+
+**Implemented (phase 2).** `Framework/PeriodicWalks.lean`: periodic
+sequences `ℤ → Y`; `twistedEquiv` (a chained sequence with
+`e (n + D) = τ (e n)` is a block of `D` rows with `A (b (D−1)) (τ (b 0))`);
+`reflEquiv0`, `reflEquiv1`, `reflShift`, `reflPeriod`, `reflMove` (a
+reflection, its axis moved through a layer or through a gap, is an open
+chain that intertwines the reversal); `card_refl_vertex_vertex`,
+`card_refl_vertex_edge`, `card_refl_edge_edge` (walks in `Fix(h²)`).
+`Framework/Walks.lean` adds `card_chained_ends`, `walksTo_congr` and the
+`≠` walk counts `walksTo_ne_point`, `sum_walksTo_ne_sets`,
+`sum_walksTo_ne_close` (`b W_L = (b − 1)^L − (−1)^L`, `gW`).
+`Framework/AdjacencyPeriodic.lean`: `Periodic Y ρ` (`ρ : G →* D_k`),
+`IsAdjInvariantP`, `chainsP`, `burnside_periodic`; rotations by `s`
+(`D = gcd(s, k)`, `q = k/D`, `t` with `t·(s/D) ≡ 1 mod q`): `rotReduce`
+(values in `Fix(g^q)`, `e (n + D) = g^t e n`), `card_fixed_rot`, and for `≠`
+**`card_fixed_rot_ne`**: `(m − 1)^D + (−1)^D (f − 1)`, `m = |Fix g^q|`,
+`f = |Fix g|`; reflections: `fixedReflEquiv`, **`card_fixed_refl_ne`**
+(`reflNe`: `k = 2L + 1`: `f (b − f) W_L`; `k = 2L` through two layers:
+`f² W_L + (−1)^L f`; through two gaps: `(b − f)² W_{L−1} + (−1)^{L−1}(b − f)`,
+`b = |Fix g²|`); **`burnside_periodic_ne`**.
+`Instances/ClosePacked/Polytypes.lean`: `D_k × S₃` on `A, B, C`;
+**`cpPoly_values`** (`0, 1, 1, 2, 1, 4, 3, 8, 8, 18, 21, 48, 63, 133` for
+`k = 1, …, 14`, the kernel evaluating `12k` closed-form terms) and
+**`cpPoly_eq_sum_primitive`**: these are the divisor sums of McLarnan's
+primitive counts. The matrix statement of the twisted trace is not
+needed for `≠` and stays with phase 3.
 
 ### Phase 3: composition with adjacency
 

@@ -27,6 +27,7 @@ public import Strata.Instances.PbO.Heterostacks
 public import Strata.Instances.JAM.TMD
 public import Strata.Instances.PbO.SubstrateStacks
 public import Strata.Instances.ClosePacked.Stacks
+public import Strata.Instances.ClosePacked.Polytypes
 public import Strata.Instances.Square.Twist
 public import Strata.Instances.Rectangle.Twist
 public import Strata.Instances.JAM.NoTwist
@@ -860,5 +861,29 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Instances.ClosePacked.cp_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.ClosePacked.cp_values
+
+/-- info: 'Strata.Framework.burnside_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.burnside_periodic
+
+/-- info: 'Strata.Framework.card_fixed_rot_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.card_fixed_rot_ne
+
+/-- info: 'Strata.Framework.card_fixed_refl_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.card_fixed_refl_ne
+
+/-- info: 'Strata.Framework.burnside_periodic_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Framework.burnside_periodic_ne
+
+/-- info: 'Strata.Instances.ClosePacked.cpPoly_values' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.ClosePacked.cpPoly_values
+
+/-- info: 'Strata.Instances.ClosePacked.cpPoly_eq_sum_primitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.ClosePacked.cpPoly_eq_sum_primitive
 
 end Strata.Audit
