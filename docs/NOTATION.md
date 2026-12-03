@@ -39,8 +39,11 @@ Rules:
    tokens of JAM are built from atoms). The symbols of an alphabet are
    **tokens**, and the group acts on them through `tokenAct`.
 3. **"Cell" means the lateral cell** (hexagonal, square, rectangular,
-   PbO-type), never the repeat unit of a periodic chain; that is the
-   **period**.
+   PbO-type). The repeat unit of a periodic chain is its **period**.
+   Laminar's `Cell` is something else: the four combinatorial cells of
+   *Stacking as Words* (S₃-palindromic or not × periodic or not), a
+   classification of words. It keeps the name of its source until the
+   maintainer chooses another one (§4).
 
 ## 2. One letter per meaning
 
@@ -89,7 +92,8 @@ Rules:
 | column (a site written) | `c_{·j}` | columna | column | `Chain.column` | `sort_cols` | — |
 | chains with adjacency rule | `X_n^A` | cadenas con regla de adyacencia | constrained chains | `R.chainsAdj`, `chainsNe` | — | — → `chains_adj` |
 | periodic chain | `ℤ/k → R` | cadena periódica | periodic chain | `PeriodicChain` | — | — → `PeriodicChain<S>` |
-| repeat unit of a word | | periodo | period | `period` (Test) | — | `Cell`, `period` → `Period` |
+| minimal period of a word | | periodo mínimo | period | `minimalPeriod`, `period` (Test) | — | `period_word`, `period` |
+| combinatorial cell of a word (*Stacking as Words*: S₃-palindromic × periodic) | | celda combinatoria | combinatorial cell | — | — | `Cell` (`PP`, `Pp`, `pP`, `Ap`) → name to choose, so that "cell" stays the lateral cell |
 
 ## 5. The group and its actions
 

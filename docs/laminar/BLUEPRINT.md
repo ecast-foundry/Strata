@@ -100,9 +100,11 @@ before `N(n)` does; accumulate in `u128`.
 | polytypes | `cpPoly_closed`, `polarPoly_closed`, `cpPoly_values`, `polarPoly_values` (`Instances/ClosePacked/Polytypes.lean`) | McLarnan's tables (Barlow, ZnS) for `k ≤ 14` and closed forms for every `k` |
 | periodic options without a rule | `Test/Necklaces.lean`, `Test/StackOptions.lean` | necklaces, bracelets, Hägg type |
 
-"Period" is the word for the repeat unit of a periodic chain. Laminar's
-current `Cell` (the repeat unit of a word) becomes `Period`; "cell" is the
-lateral cell (hexagonal, square, PbO-type).
+"Period" is the word for the repeat unit of a periodic chain; "cell" is the
+lateral cell (hexagonal, square, PbO-type). Laminar's current `Cell` is
+the combinatorial cell of *Stacking as Words* (S₃-palindromic × periodic,
+a classification of words, `cells.rs`); it needs a name that does not say
+"cell" (the maintainer chooses it).
 
 ## 6. Several kinds of layer
 
@@ -137,7 +139,8 @@ the repository): `strata-jam.json` today, extended stage by stage.
 
 1. **Vocabulary.** Rename to `NOTATION.md`:
    - `JamChain → Chain<JamSpec>` and `JamOption →` an instance selector;
-   - `Cell → Period`;
+   - a new name for `Cell` (the combinatorial cells of *Stacking as
+     Words*), so that "cell" stays the lateral cell;
    - `Stabilizer`, which classifies by size, becomes a conjugacy class
      `U1…U10`;
    - `is_buckled`, which is wrong for Janus 1H and unused, is removed.
