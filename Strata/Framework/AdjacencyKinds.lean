@@ -13,7 +13,7 @@ geometric (on the stack, for instance on the lateral positions) and the
 kinds decorate the layers freely: the group moves the layers, and with them
 the kinds, but never turns one kind into another. The heterostacks are the
 product `X × (D → ι)` of the constrained stacks `X` and the kind words on
-the layers `D`, with the diagonal action (`Hetero`).
+the layers `D`, with the diagonal action (`HeteroChain`).
 
 Counted by composition (the monomial `∏ X_i^{s_i}` of a heterostack with
 `s_i` layers of kind `i`, `heteroGen`), Burnside with weights factorises:
@@ -69,7 +69,7 @@ variable (X : Type) [MulAction G X]
 
 /-- **Heterostacks**: a stack and a kind for every layer, the group acting on
 both. -/
-abbrev Hetero : Type := X × (kindWords ι σ).Fun
+abbrev HeteroChain : Type := X × (kindWords ι σ).Fun
 
 variable (R : Type) [CommSemiring R] {ι σ}
 
@@ -83,7 +83,7 @@ noncomputable def kWeight [Fintype D] (f : (kindWords ι σ).Fun) : MvPolynomial
   ∏ d, MvPolynomial.X ((f : D → ι) d)
 
 /-- The monomial of the composition of a heterostack, on the orbits. -/
-noncomputable def heteroW [Fintype D] : Quotient (orbitRel G (Hetero ι σ X)) → MvPolynomial ι R :=
+noncomputable def heteroW [Fintype D] : Quotient (orbitRel G (HeteroChain ι σ X)) → MvPolynomial ι R :=
   Quotient.lift (fun x => kWeight ι σ R x.2)
     fun a b h => by
       obtain ⟨g, rfl⟩ := h
@@ -91,7 +91,7 @@ noncomputable def heteroW [Fintype D] : Quotient (orbitRel G (Hetero ι σ X)) �
       exact PowerSpec.weight_smul (kind_inv R) g b.2
 
 noncomputable instance [Finite X] [Finite D] [Finite ι] :
-    Fintype (Quotient (orbitRel G (Hetero ι σ X))) := Fintype.ofFinite _
+    Fintype (Quotient (orbitRel G (HeteroChain ι σ X))) := Fintype.ofFinite _
 
 /-- The generating polynomial of the heterostacks by composition. -/
 noncomputable def heteroGen [Finite X] [Fintype D] [Finite ι] : MvPolynomial ι R :=
@@ -116,7 +116,7 @@ theorem hetero_poly [Fintype G] [Finite X] [Fintype D] [DecidableEq D] [Fintype 
   let _ : Fintype (kindWords ι σ).Fun := inferInstanceAs (Fintype (D → ι))
   rw [← nsmul_eq_mul, heteroGen, ← sum_fixed_weight (heteroW ι σ X R)]
   refine Finset.sum_congr rfl fun g _ => ?_
-  have hf : (Finset.univ.filter fun p : Hetero ι σ X => g • p = p) =
+  have hf : (Finset.univ.filter fun p : HeteroChain ι σ X => g • p = p) =
       (Finset.univ.filter fun x : X => g • x = x) ×ˢ
         (Finset.univ.filter fun f : (kindWords ι σ).Fun => g • f = f) := by
     ext ⟨x, f⟩
@@ -136,7 +136,7 @@ theorem hetero_poly [Fintype G] [Finite X] [Fintype D] [DecidableEq D] [Fintype 
 heterostacks with composition `s`. -/
 theorem coeff_heteroGen [Finite X] [Fintype D] [Finite ι] (s : ι →₀ ℕ) :
     (heteroGen ι σ X ℕ).coeff s =
-      Nat.card {Ω : Quotient (orbitRel G (Hetero ι σ X)) //
+      Nat.card {Ω : Quotient (orbitRel G (HeteroChain ι σ X)) //
         heteroW ι σ X ℕ Ω = MvPolynomial.monomial s 1} := by
   classical
   rw [heteroGen, MvPolynomial.coeff_sum, Nat.card_eq_fintype_card, Fintype.card_subtype,
@@ -293,7 +293,7 @@ variable {G : Type} [Group G] {Y : Type} [MulAction G Y] {k : ℕ} (ρ : G →* 
   (A : Y → Y → Prop) (hA : IsAdjInvariantP ρ A) (ι : Type) [Fintype ι] [DecidableEq ι]
   (K : Type) [CommSemiring K]
 
-instance [Finite Y] [NeZero k] : Finite (Periodic Y ρ) := inferInstanceAs (Finite (ZMod k → Y))
+instance [Finite Y] [NeZero k] : Finite (PeriodicChain Y ρ) := inferInstanceAs (Finite (ZMod k → Y))
 
 /-- The factor of the kinds for periodic stacks: `p_d^(k/d)` for a rotation
 of order `d`, `p₁^f p₂^((k−f)/2)` for a reflection with `f` fixed
@@ -307,7 +307,7 @@ noncomputable def perKind : DihedralGroup k → MvPolynomial ι K
 theorem hetero_periodic_poly [Fintype G] [Finite Y] [NeZero k] :
     (Fintype.card G : MvPolynomial ι K) *
         heteroGen ι ((dihAct k).comp ρ) (chainsP ρ A hA) K =
-      ∑ g : G, (Nat.card {c : Periodic Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} :
+      ∑ g : G, (Nat.card {c : PeriodicChain Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} :
         MvPolynomial ι K) * perKind ι K (ρ g) := by
   rw [hetero_poly]
   refine Finset.sum_congr rfl fun g _ => ?_

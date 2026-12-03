@@ -65,11 +65,11 @@ abbrev positions : RowSystem cpSpec.toSpec :=
   RowSystem.generated ((({posA} : Finset cpSpec.toSpec.Row)) : Set _)
 
 /-- The close-packed stacks of `n` layers: adjacent layers differ. -/
-abbrev cpStacks (n : ℕ) := cpSpec.chainsNe positions n
+abbrev cpChains (n : ℕ) := cpSpec.chainsNe positions n
 
 /-- The number of close-packed polytypes of `n` layers. -/
 noncomputable abbrev cpN (n : ℕ) : ℕ :=
-  Nat.card (Quotient (MulAction.orbitRel cpSpec.G (cpStacks n)))
+  Nat.card (Quotient (MulAction.orbitRel cpSpec.G (cpChains n)))
 
 lemma card_P : Nat.card cpSpec.P = 6 := by
   change Nat.card (Equiv.Perm (Fin 3)) = 6

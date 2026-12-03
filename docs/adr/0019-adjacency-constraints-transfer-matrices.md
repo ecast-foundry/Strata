@@ -145,7 +145,7 @@ chain that intertwines the reversal); `card_refl_vertex_vertex`,
 `Framework/Walks.lean` adds `card_chained_ends`, `walksTo_congr` and the
 `≠` walk counts `walksTo_ne_point`, `sum_walksTo_ne_sets`,
 `sum_walksTo_ne_close` (`b W_L = (b − 1)^L − (−1)^L`, `gW`).
-`Framework/AdjacencyPeriodic.lean`: `Periodic Y ρ` (`ρ : G →* D_k`),
+`Framework/AdjacencyPeriodic.lean`: `PeriodicChain Y ρ` (`ρ : G →* D_k`),
 `IsAdjInvariantP`, `chainsP`, `burnside_periodic`; rotations by `s`
 (`D = gcd(s, k)`, `q = k/D`, `t` with `t·(s/D) ≡ 1 mod q`): `rotReduce`
 (values in `Fix(g^q)`, `e (n + D) = g^t e n`), `card_fixed_rot`, and for `≠`
@@ -186,7 +186,7 @@ the case where the constraint is geometric (on the stack, for instance the
 lateral positions) and the kinds decorate the layers freely; a rule that
 depends on the kinds waits for the choice of the physical rule.
 Heterostacks are the product of the constrained stacks and the kind words
-on the layers (`Hetero`), and Burnside with weights factorises
+on the layers (`HeteroChain`), and Burnside with weights factorises
 (`Framework/AdjacencyKinds.lean`, **`hetero_poly`**):
 `|G| · P = Σ_g |Fix(g)| · ∏_{cycles O of g on the layers} p_{|O|}`,
 `p_j = Σ_i X_i^j`, the coefficient of `∏ X_i^{s_i}` counting the

@@ -14,10 +14,10 @@ choice of origin kept (ADR-0017, §1: every criterion of equivalence is a
 subgroup).
 
 - For an FeSe-type layer the stabilizer has order 16: the layer group
-  P4/nmm modulo its lattice (`card_feseLayer`). Its `n`-glide, inversion
+  P4/nmm modulo its lattice (`card_feseLayerGroup`). Its `n`-glide, inversion
   and `-4` turn the stack over.
 - For a Janus layer it has order 8, P4mm: no element turns a Janus layer
-  over (`card_janusLayer`).
+  over (`card_janusLayerGroup`).
 
 The restriction has the same valid rows, so its profile is the profile of
 the scaffold group at the elements of the subgroup
@@ -35,11 +35,11 @@ group. For every `n` (no `0ⁿ` terms):
 ## Main definitions
 
 - `layerGroup b`: the stabilizer of a row in the group of the scaffold.
-- `feseLayer`, `janusLayer`.
+- `feseLayerGroup`, `janusLayerGroup`.
 
 ## Main results
 
-- `card_feseLayer`, `card_janusLayer`: 16 and 8.
+- `card_feseLayerGroup`, `card_janusLayerGroup`: 16 and 8.
 - **`orbits_fese_layer`**, **`orbits_janus_layer`**: the closed forms.
 - **`orbits_fese_layer_eq_succ`**: `n` FeSe-type layers up to the layer
   group are as many as `n + 1` up to the scaffold group.
@@ -67,68 +67,68 @@ instance (b : (vSpec (Fin 3)).Row) : Fintype ((vSpec (Fin 3)).restrict (layerGro
   inferInstanceAs (Fintype (layerGroup b))
 
 /-- The group of an FeSe-type layer: P4/nmm modulo its lattice. -/
-abbrev feseLayer : Subgroup (vSpec (Fin 3)).G := layerGroup feseRow
+abbrev feseLayerGroup : Subgroup (vSpec (Fin 3)).G := layerGroup feseRow
 
 /-- The group of a Janus layer: P4mm modulo its lattice. -/
-abbrev janusLayer : Subgroup (vSpec (Fin 3)).G := layerGroup janusRow
+abbrev janusLayerGroup : Subgroup (vSpec (Fin 3)).G := layerGroup janusRow
 
-theorem card_feseLayer : Fintype.card feseLayer = 16 := by decide +kernel
+theorem card_feseLayerGroup : Fintype.card feseLayerGroup = 16 := by decide +kernel
 
-theorem card_janusLayer : Fintype.card janusLayer = 8 := by decide +kernel
+theorem card_janusLayerGroup : Fintype.card janusLayerGroup = 8 := by decide +kernel
 
 /-- The profile of FeSe-type layers under their layer group. -/
-def profileFeSeLayer : Multiset (Bool × ℕ × ℕ) :=
+def profileFeSeLayerGroup : Multiset (Bool × ℕ × ℕ) :=
   Multiset.replicate 4 (true, 4, 4) + Multiset.replicate 4 (false, 4, 4) +
   Multiset.replicate 4 (true, 2, 4) + Multiset.replicate 4 (false, 2, 4)
 
 /-- The profile of Janus layers under their layer group. -/
-def profileJanusLayer : Multiset (Bool × ℕ × ℕ) :=
+def profileJanusLayerGroup : Multiset (Bool × ℕ × ℕ) :=
   Multiset.replicate 4 (true, 8, 8) + Multiset.replicate 4 (true, 4, 8)
 
-theorem profile_feseLayer :
-    (Finset.univ : Finset ((vSpec (Fin 3)).restrict feseLayer).G).val.map
-        (((vSpec (Fin 3)).restrict feseLayer).profile (eps.comp feseLayer.subtype)
-          (feseRows.restrict feseLayer)) =
-      profileFeSeLayer := by
-  refine Eq.trans (ColumnarSpec.profile_restrict (ε := eps) (H := feseLayer) feseRows) ?_
+theorem profile_feseLayerGroup :
+    (Finset.univ : Finset ((vSpec (Fin 3)).restrict feseLayerGroup).G).val.map
+        (((vSpec (Fin 3)).restrict feseLayerGroup).profile (eps.comp feseLayerGroup.subtype)
+          (feseRows.restrict feseLayerGroup)) =
+      profileFeSeLayerGroup := by
+  refine Eq.trans (ColumnarSpec.profile_restrict (ε := eps) (H := feseLayerGroup) feseRows) ?_
   simp only [ColumnarSpec.profile,
     ColumnarSpec.fixRows_eq_orbitFix feseRows feseRow (fun _ => mem_generated_single)]
   decide +kernel
 
-theorem profile_janusLayer :
-    (Finset.univ : Finset ((vSpec (Fin 3)).restrict janusLayer).G).val.map
-        (((vSpec (Fin 3)).restrict janusLayer).profile (eps.comp janusLayer.subtype)
-          (janusRows.restrict janusLayer)) =
-      profileJanusLayer := by
-  refine Eq.trans (ColumnarSpec.profile_restrict (ε := eps) (H := janusLayer) janusRows) ?_
+theorem profile_janusLayerGroup :
+    (Finset.univ : Finset ((vSpec (Fin 3)).restrict janusLayerGroup).G).val.map
+        (((vSpec (Fin 3)).restrict janusLayerGroup).profile (eps.comp janusLayerGroup.subtype)
+          (janusRows.restrict janusLayerGroup)) =
+      profileJanusLayerGroup := by
+  refine Eq.trans (ColumnarSpec.profile_restrict (ε := eps) (H := janusLayerGroup) janusRows) ?_
   simp only [ColumnarSpec.profile,
     ColumnarSpec.fixRows_eq_orbitFix janusRows janusRow (fun _ => mem_generated_single)]
   decide +kernel
 
 /-- **Stacks of FeSe-type layers, registries distinguished**, for every `n`. -/
 theorem orbits_fese_layer (n : ℕ) :
-    Nat.card (Quotient (MulAction.orbitRel ((vSpec (Fin 3)).restrict feseLayer).G
-        ((feseRows.restrict feseLayer).chains n))) * 4 =
+    Nat.card (Quotient (MulAction.orbitRel ((vSpec (Fin 3)).restrict feseLayerGroup).G
+        ((feseRows.restrict feseLayerGroup).chains n))) * 4 =
       4 ^ n + 2 ^ n + 4 ^ (n / 2) * 4 ^ (n % 2) + 4 ^ (n / 2) * 2 ^ (n % 2) := by
-  have h := ((vSpec (Fin 3)).restrict feseLayer).burnside_profile (eps.comp feseLayer.subtype)
-    (feseRows.restrict feseLayer) ((pboSpec_isFlip _ _ _).restrict feseLayer) n
-  rw [profile_feseLayer, Nat.card_eq_fintype_card (α := ((vSpec (Fin 3)).restrict feseLayer).G), show Fintype.card
-    ((vSpec (Fin 3)).restrict feseLayer).G = 16 from card_feseLayer] at h
-  simp only [profileFeSeLayer, Multiset.map_add, Multiset.map_replicate, Multiset.sum_add,
+  have h := ((vSpec (Fin 3)).restrict feseLayerGroup).burnside_profile (eps.comp feseLayerGroup.subtype)
+    (feseRows.restrict feseLayerGroup) ((pboSpec_isFlip _ _ _).restrict feseLayerGroup) n
+  rw [profile_feseLayerGroup, Nat.card_eq_fintype_card (α := ((vSpec (Fin 3)).restrict feseLayerGroup).G), show Fintype.card
+    ((vSpec (Fin 3)).restrict feseLayerGroup).G = 16 from card_feseLayerGroup] at h
+  simp only [profileFeSeLayerGroup, Multiset.map_add, Multiset.map_replicate, Multiset.sum_add,
     Multiset.sum_replicate, ColumnarSpec.fixOfProfile, ite_true, Bool.false_eq_true, ite_false,
     smul_eq_mul] at h
   omega
 
 /-- **Stacks of Janus layers, registries distinguished**, for every `n`. -/
 theorem orbits_janus_layer (n : ℕ) :
-    Nat.card (Quotient (MulAction.orbitRel ((vSpec (Fin 3)).restrict janusLayer).G
-        ((janusRows.restrict janusLayer).chains n))) * 2 =
+    Nat.card (Quotient (MulAction.orbitRel ((vSpec (Fin 3)).restrict janusLayerGroup).G
+        ((janusRows.restrict janusLayerGroup).chains n))) * 2 =
       8 ^ n + 4 ^ n := by
-  have h := ((vSpec (Fin 3)).restrict janusLayer).burnside_profile (eps.comp janusLayer.subtype)
-    (janusRows.restrict janusLayer) ((pboSpec_isFlip _ _ _).restrict janusLayer) n
-  rw [profile_janusLayer, Nat.card_eq_fintype_card (α := ((vSpec (Fin 3)).restrict janusLayer).G), show Fintype.card
-    ((vSpec (Fin 3)).restrict janusLayer).G = 8 from card_janusLayer] at h
-  simp only [profileJanusLayer, Multiset.map_add, Multiset.map_replicate, Multiset.sum_add,
+  have h := ((vSpec (Fin 3)).restrict janusLayerGroup).burnside_profile (eps.comp janusLayerGroup.subtype)
+    (janusRows.restrict janusLayerGroup) ((pboSpec_isFlip _ _ _).restrict janusLayerGroup) n
+  rw [profile_janusLayerGroup, Nat.card_eq_fintype_card (α := ((vSpec (Fin 3)).restrict janusLayerGroup).G), show Fintype.card
+    ((vSpec (Fin 3)).restrict janusLayerGroup).G = 8 from card_janusLayerGroup] at h
+  simp only [profileJanusLayerGroup, Multiset.map_add, Multiset.map_replicate, Multiset.sum_add,
     Multiset.sum_replicate, ColumnarSpec.fixOfProfile, ite_true, smul_eq_mul] at h
   omega
 
@@ -136,8 +136,8 @@ theorem orbits_janus_layer (n : ℕ) :
 layers up to their layer group as stacks of `n + 1` up to the group of the
 scaffold. -/
 theorem orbits_fese_layer_eq_succ (n : ℕ) (hn : 1 ≤ n) :
-    Nat.card (Quotient (MulAction.orbitRel ((vSpec (Fin 3)).restrict feseLayer).G
-        ((feseRows.restrict feseLayer).chains n))) =
+    Nat.card (Quotient (MulAction.orbitRel ((vSpec (Fin 3)).restrict feseLayerGroup).G
+        ((feseRows.restrict feseLayerGroup).chains n))) =
       Nat.card (Quotient (MulAction.orbitRel (vSpec (Fin 3)).G (feseRows.chains (n + 1)))) := by
   have h1 := orbits_fese_layer n
   have h2 := orbits_fese (n + 1) (by omega)

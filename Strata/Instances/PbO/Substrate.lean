@@ -59,11 +59,11 @@ def feseBase : feseRows := ⟨feseRow, mem_generated_single.2 ⟨1, one_smul _ _
 layers up to their layer group are the pairs (substrate layer, stack of
 `n`) up to the group of the scaffold. -/
 theorem orbits_fese_layer_eq_substrate (n : ℕ) :
-    Nat.card (Quotient (MulAction.orbitRel ((vSpec (Fin 3)).restrict feseLayer).G
-        ((feseRows.restrict feseLayer).chains n))) =
+    Nat.card (Quotient (MulAction.orbitRel ((vSpec (Fin 3)).restrict feseLayerGroup).G
+        ((feseRows.restrict feseLayerGroup).chains n))) =
       Nat.card (Quotient (MulAction.orbitRel (vSpec (Fin 3)).G (feseRows × feseRows.chains n))) := by
   rw [card_orbits_prod_eq_stabilizer feseBase
-    (fun x => (mem_generated_single.1 x.2).imp fun g hg => Subtype.ext hg) feseLayer
+    (fun x => (mem_generated_single.1 x.2).imp fun g hg => Subtype.ext hg) feseLayerGroup
     (fun g => MulAction.mem_stabilizer_iff.trans ⟨fun h => Subtype.ext h, congrArg Subtype.val⟩)]
   exact card_orbits_eq_of_surjective (MonoidHom.id _) Function.surjective_id
     { toFun := fun x => ⟨x.1, x.2⟩

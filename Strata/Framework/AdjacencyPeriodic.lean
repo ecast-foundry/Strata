@@ -13,7 +13,7 @@ public import Mathlib.Data.Int.GCD
 A **periodic stack** of period `k` (a polytype) is a map `c : ℤ/k → Y`
 into a `G`-set of rows. The group acts on the positions through
 `ρ : G →* D_k` (rotations shift the period, reflections turn it over) and
-on the rows (`Periodic Y ρ`). A relation `A` between rows is imposed on
+on the rows (`PeriodicChain Y ρ`). A relation `A` between rows is imposed on
 every pair of adjacent positions, the last and the first included
 (`chainsP`).
 
@@ -90,12 +90,12 @@ def dihSign (k : ℕ) : DihedralGroup k →* Multiplicative (ZMod 2) where
 
 variable {G : Type*} [Group G] (Y : Type*) [MulAction G Y] {k : ℕ} (ρ : G →* DihedralGroup k)
 
-/-- **Periodic stacks** of period `k`: maps from the positions `ℤ/k` to the
+/-- **Periodic chains** of period `k`: maps from the positions `ℤ/k` to the
 rows. `G` moves the positions through `ρ` and acts on the rows. -/
 @[nolint unusedArguments]
-def Periodic (_ρ : G →* DihedralGroup k) : Type _ := ZMod k → Y
+def PeriodicChain (_ρ : G →* DihedralGroup k) : Type _ := ZMod k → Y
 
-instance : MulAction G (Periodic Y ρ) where
+instance : MulAction G (PeriodicChain Y ρ) where
   smul g c := fun i => g • (c : ZMod k → Y) ((dihAct k (ρ g))⁻¹ i)
   one_smul c := by
     funext i
@@ -109,8 +109,8 @@ instance : MulAction G (Periodic Y ρ) where
 
 variable {Y}
 
-lemma periodic_smul_apply (g : G) (c : Periodic Y ρ) (i : ZMod k) :
-    (g • c : Periodic Y ρ) i = g • (c : ZMod k → Y) ((dihAct k (ρ g))⁻¹ i) := rfl
+lemma periodic_smul_apply (g : G) (c : PeriodicChain Y ρ) (i : ZMod k) :
+    (g • c : PeriodicChain Y ρ) i = g • (c : ZMod k → Y) ((dihAct k (ρ g))⁻¹ i) := rfl
 
 variable (A : Y → Y → Prop)
 
@@ -121,7 +121,7 @@ def IsAdjInvariantP : Prop :=
 
 /-- **Constrained periodic stacks**: every pair of adjacent positions, the
 last and the first included, satisfies `A`. -/
-def chainsP (hA : IsAdjInvariantP ρ A) : SubMulAction G (Periodic Y ρ) where
+def chainsP (hA : IsAdjInvariantP ρ A) : SubMulAction G (PeriodicChain Y ρ) where
   carrier := {c | ∀ i, A ((c : ZMod k → Y) i) ((c : ZMod k → Y) (i + 1))}
   smul_mem' g c hc i := by
     rw [periodic_smul_apply, periodic_smul_apply]
@@ -146,10 +146,10 @@ variable {ρ}
 /-- **Burnside's lemma for constrained periodic stacks.** -/
 theorem burnside_periodic [Fintype G] [Finite Y] [NeZero k] (hA : IsAdjInvariantP ρ A) :
     Nat.card (Quotient (MulAction.orbitRel G (chainsP ρ A hA))) * Nat.card G =
-      ∑ g : G, Nat.card {c : Periodic Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} := by
+      ∑ g : G, Nat.card {c : PeriodicChain Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} := by
   classical
   let _ : Fintype Y := Fintype.ofFinite _
-  let _ : Fintype (Periodic Y ρ) := inferInstanceAs (Fintype (ZMod k → Y))
+  let _ : Fintype (PeriodicChain Y ρ) := inferInstanceAs (Fintype (ZMod k → Y))
   let _ : Fintype (chainsP ρ A hA) := Fintype.ofFinite _
   let _ : Fintype (Quotient (MulAction.orbitRel G (chainsP ρ A hA))) := Fintype.ofFinite _
   rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card,
@@ -186,7 +186,7 @@ def zEquiv : (ZMod k → Y) ≃ {e : ℤ → Y // ∀ n, e (n + k) = e n} where
 lemma forall_zmod {P : ZMod k → Prop} : (∀ i, P i) ↔ ∀ n : ℤ, P n :=
   ⟨fun h n => h n, fun h i => by simpa using h (i.val : ℤ)⟩
 
-lemma mem_chainsP_iff (hA : IsAdjInvariantP ρ A) (c : Periodic Y ρ) :
+lemma mem_chainsP_iff (hA : IsAdjInvariantP ρ A) (c : PeriodicChain Y ρ) :
     c ∈ chainsP ρ A hA ↔ ZChained A (fun n : ℤ => (c : ZMod k → Y) n) := by
   show (∀ i, _) ↔ _
   rw [forall_zmod]
@@ -194,7 +194,7 @@ lemma mem_chainsP_iff (hA : IsAdjInvariantP ρ A) (c : Periodic Y ρ) :
   push_cast
   rfl
 
-lemma fixed_rot_iff (g : G) (s : ZMod k) (hg : ρ g = r s) (c : Periodic Y ρ) :
+lemma fixed_rot_iff (g : G) (s : ZMod k) (hg : ρ g = r s) (c : PeriodicChain Y ρ) :
     g • c = c ↔ ∀ n : ℤ, (c : ZMod k → Y) ((n + s.val : ℤ)) = g • (c : ZMod k → Y) n := by
   have hinv : ∀ i, (dihAct k (ρ g))⁻¹ i = i - s := fun i => by
     rw [hg, Equiv.Perm.inv_def]
@@ -215,12 +215,12 @@ lemma fixed_rot_iff (g : G) (s : ZMod k) (hg : ρ g = r s) (c : Periodic Y ρ) :
 /-- **Fixed constrained stacks of a rotation** by `s`, as periodic
 sequences: `e (n + s) = g • e n`. -/
 def fixedRotEquiv (hA : IsAdjInvariantP ρ A) (g : G) (s : ZMod k) (hg : ρ g = r s) :
-    {c : Periodic Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} ≃
+    {c : PeriodicChain Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} ≃
       {e : ℤ → Y // (∀ n, e (n + k) = e n) ∧ (∀ n, e (n + s.val) = g • e n) ∧ ZChained A e} :=
-  (Equiv.subtypeEquiv (p := fun c : Periodic Y ρ => c ∈ chainsP ρ A hA ∧ g • c = c)
+  (Equiv.subtypeEquiv (p := fun c : PeriodicChain Y ρ => c ∈ chainsP ρ A hA ∧ g • c = c)
       (q := fun e : {e : ℤ → Y // ∀ n, e (n + k) = e n} =>
         (∀ n, e.1 (n + s.val) = g • e.1 n) ∧ ZChained A e.1)
-      (zEquiv (Y := Y) (k := k) : Periodic Y ρ ≃ _) fun c => by
+      (zEquiv (Y := Y) (k := k) : PeriodicChain Y ρ ≃ _) fun c => by
     rw [mem_chainsP_iff, fixed_rot_iff g s hg, and_comm]
     rfl).trans (Equiv.subtypeSubtypeEquivSubtypeInter (fun e : ℤ → Y => ∀ n, e (n + k) = e n)
       (fun e => (∀ n, e (n + s.val) = g • e n) ∧ ZChained A e))
@@ -389,7 +389,7 @@ fixed by `g ^ a` that close up through `g ^ t`. -/
 theorem card_fixed_rot [NeZero k] [Fintype Y] (hA : IsAdjInvariantP ρ A) (s : ZMod k)
     (hg : ρ g = r s) (hD : 0 < D) (hk : k = D * a) (hs : s.val = D * b)
     (htm : (t * b : ℤ) = 1 + a * m) :
-    Nat.card {c : Periodic Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} =
+    Nat.card {c : PeriodicChain Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} =
       ∑ x : FixPow Y g a, walksTo (fun x y : FixPow Y g a => A x.1 y.1)
         (fun y => A y.1 (twistPerm Y g a t x).1) (D - 1) x := by
   obtain ⟨L, rfl⟩ : ∃ L, D = L + 1 := ⟨D - 1, by omega⟩
@@ -411,7 +411,7 @@ theorem card_fixed_rot [NeZero k] [Fintype Y] (hA : IsAdjInvariantP ρ A) (s : Z
 fixed by `g ^ (k / D)`, `f` those fixed by `g`. -/
 theorem card_fixed_rot_ne [NeZero k] [Fintype Y] (hA : IsAdjInvariantP ρ A)
     (hne : ∀ x y, A x y ↔ x ≠ y) (s : ZMod k) (hg : ρ g = r s) :
-    (Nat.card {c : Periodic Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} : ℤ) =
+    (Nat.card {c : PeriodicChain Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} : ℤ) =
       (Nat.card {y : Y // g ^ (k / Nat.gcd s.val k) • y = y} - 1) ^ Nat.gcd s.val k +
         (-1) ^ Nat.gcd s.val k * (Nat.card {y : Y // g • y = y} - 1) := by
   classical
@@ -445,7 +445,7 @@ section Reflection
 
 variable [NeZero k]
 
-lemma fixed_refl_iff (g : G) (s : ZMod k) (hg : ρ g = sr s) (c : Periodic Y ρ) :
+lemma fixed_refl_iff (g : G) (s : ZMod k) (hg : ρ g = sr s) (c : PeriodicChain Y ρ) :
     g • c = c ↔ ∀ n : ℤ, (c : ZMod k → Y) ((-n - s.val : ℤ)) = g • (c : ZMod k → Y) n := by
   have hinv : ∀ i, (dihAct k (ρ g))⁻¹ i = -i - s := fun i => by
     rw [hg, Equiv.Perm.inv_def]
@@ -470,12 +470,12 @@ lemma fixed_refl_iff (g : G) (s : ZMod k) (hg : ρ g = sr s) (c : Periodic Y ρ)
 /-- **Fixed constrained stacks of a reflection** `x ↦ -x - s`, as periodic
 sequences: `e (-n - s) = g • e n`. -/
 def fixedReflEquiv (hA : IsAdjInvariantP ρ A) (g : G) (s : ZMod k) (hg : ρ g = sr s) :
-    {c : Periodic Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} ≃
+    {c : PeriodicChain Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} ≃
       {e : ℤ → Y // (∀ n, e (n + k) = e n) ∧ (∀ n, e (-n - s.val) = g • e n) ∧ ZChained A e} :=
-  (Equiv.subtypeEquiv (p := fun c : Periodic Y ρ => c ∈ chainsP ρ A hA ∧ g • c = c)
+  (Equiv.subtypeEquiv (p := fun c : PeriodicChain Y ρ => c ∈ chainsP ρ A hA ∧ g • c = c)
       (q := fun e : {e : ℤ → Y // ∀ n, e (n + k) = e n} =>
         (∀ n, e.1 (-n - s.val) = g • e.1 n) ∧ ZChained A e.1)
-      (zEquiv (Y := Y) (k := k) : Periodic Y ρ ≃ _) fun c => by
+      (zEquiv (Y := Y) (k := k) : PeriodicChain Y ρ ≃ _) fun c => by
     rw [mem_chainsP_iff, fixed_refl_iff g s hg, and_comm]
     rfl).trans (Equiv.subtypeSubtypeEquivSubtypeInter (fun e : ℤ → Y => ∀ n, e (n + k) = e n)
       (fun e => (∀ n, e (-n - s.val) = g • e n) ∧ ZChained A e))
@@ -533,7 +533,7 @@ open Classical in
 `a = |Fix g|` and `b = |Fix g²|`, `reflNe k s a b`. -/
 theorem card_fixed_refl_ne [Fintype Y] (hA : IsAdjInvariantP ρ A)
     (hne : ∀ x y, A x y ↔ x ≠ y) (g : G) (s : ZMod k) (hg : ρ g = sr s) :
-    (Nat.card {c : Periodic Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} : ℤ) =
+    (Nat.card {c : PeriodicChain Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} : ℤ) =
       reflNe k s.val (Nat.card {y : Y // g • y = y}) (Nat.card {y : Y // (g * g) • y = y}) := by
   have hB : ∀ x y, A x y → A (g • y) (g • x) := fun x y hxy => by
     have := hA g x y hxy
@@ -621,7 +621,7 @@ noncomputable def periodicNeTerm (ρ : G →* DihedralGroup k) (g : G) : ℤ :=
 /-- The fixed constrained periodic stacks of `g` when adjacent rows differ. -/
 theorem card_fixed_periodic_ne [Fintype Y] [NeZero k] (hA : IsAdjInvariantP ρ A)
     (hne : ∀ x y, A x y ↔ x ≠ y) (g : G) :
-    (Nat.card {c : Periodic Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} : ℤ) =
+    (Nat.card {c : PeriodicChain Y ρ // c ∈ chainsP ρ A hA ∧ g • c = c} : ℤ) =
       periodicNeTerm (Y := Y) ρ g := by
   unfold periodicNeTerm
   split

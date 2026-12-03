@@ -40,32 +40,32 @@ namespace ColumnarSpec
 variable {S : ColumnarSpec} [Fintype S.G] [Fintype S.A] [DecidableEq S.A]
   {ι : Type*} [Fintype ι] (b : ι → S.Row) (s : S.Row) (n : ℕ)
 
-/-- The pairs (substrate position, stack). -/
-abbrev SubStack : Type _ := rowsOf s × (kP b n).Fun
+/-- The pairs (substrate row, chain). -/
+abbrev SubChain : Type _ := rowsOf s × (kP b n).Fun
 
 instance : MulAction (kP b n).G (rowsOf s) := inferInstanceAs (MulAction S.G (rowsOf s))
 
-noncomputable instance : Fintype (SubStack b s n) :=
+noncomputable instance : Fintype (SubChain b s n) :=
   inferInstanceAs (Fintype (rowsOf s × ((kP b n).D → (kP b n).C)))
 
-instance : DecidableEq (SubStack b s n) :=
+instance : DecidableEq (SubChain b s n) :=
   inferInstanceAs (DecidableEq (rowsOf s × ((kP b n).D → (kP b n).C)))
 
 noncomputable instance :
-    Fintype (Quotient (orbitRel (kP b n).G (SubStack b s n))) := Fintype.ofFinite _
+    Fintype (Quotient (orbitRel (kP b n).G (SubChain b s n))) := Fintype.ofFinite _
 
 variable {b}
 
 /-- The weight of a pair: the monomial of the composition of the stack. -/
-noncomputable def subW (p : SubStack b s n) : MvPolynomial ι ℕ :=
+noncomputable def subW (p : SubChain b s n) : MvPolynomial ι ℕ :=
   PowerSpec.weight (fun c => (MvPolynomial.X (kind b n c) : MvPolynomial ι ℕ)) p.2
 
 omit [Fintype S.A] in
-lemma subW_smul (hb : Distinct b) (g : (kP b n).G) (p : SubStack b s n) : subW s n (g • p) = subW s n p :=
+lemma subW_smul (hb : Distinct b) (g : (kP b n).G) (p : SubChain b s n) : subW s n (g • p) = subW s n p :=
   PowerSpec.weight_smul (PowerSpec.kindW_invariant (kind_invariant n hb)) g p.2
 
 /-- The weight of an orbit of pairs. -/
-noncomputable def subWQ (hb : Distinct b) : Quotient (orbitRel (kP b n).G (SubStack b s n)) → MvPolynomial ι ℕ :=
+noncomputable def subWQ (hb : Distinct b) : Quotient (orbitRel (kP b n).G (SubChain b s n)) → MvPolynomial ι ℕ :=
   Quotient.lift (subW s n) fun p q h => by
     obtain ⟨g, rfl⟩ := h
     exact subW_smul s n hb g q
@@ -78,7 +78,7 @@ noncomputable def subGen (hb : Distinct b) : MvPolynomial ι ℕ := ∑ Ω, subW
 whose stack has composition `m`. -/
 lemma coeff_subGen (hb : Distinct b) (m : ι →₀ ℕ) :
     (subGen s n hb).coeff m =
-      Nat.card {Ω : Quotient (orbitRel (kP b n).G (SubStack b s n)) //
+      Nat.card {Ω : Quotient (orbitRel (kP b n).G (SubChain b s n)) //
         subWQ s n hb Ω = MvPolynomial.monomial m 1} := by
   classical
   rw [subGen, MvPolynomial.coeff_sum, Nat.card_eq_fintype_card, Fintype.card_subtype,
@@ -111,7 +111,7 @@ theorem card_mul_subGen (hb : Distinct b) (hε : S.IsFlip ε) :
   rw [show (Fintype.card S.G : MvPolynomial ι ℕ) = (Fintype.card (kP b n).G : MvPolynomial ι ℕ)
     from rfl, ← nsmul_eq_mul, subGen, ← sum_fixed_weight (subWQ s n hb)]
   refine Finset.sum_congr rfl fun g _ => ?_
-  have hfilter : Finset.univ.filter (fun p : SubStack b s n => g • p = p) =
+  have hfilter : Finset.univ.filter (fun p : SubChain b s n => g • p = p) =
       (Finset.univ.filter fun y : rowsOf s => g • y = y) ×ˢ
         (Finset.univ.filter fun f : (kP b n).Fun => g • f = f) := by
     ext p

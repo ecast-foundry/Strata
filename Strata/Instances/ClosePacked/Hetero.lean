@@ -52,7 +52,7 @@ lemma three_ne : (3 : MvPolynomial ι ℤ) ≠ 0 := fun h => by
 
 /-- Close-packed heterostacks of `n` layers, by composition. -/
 noncomputable abbrev cpHeteroGen (n : ℕ) : MvPolynomial ι ℤ :=
-  heteroGen ι (cpSpec.toSpec.toSpec.layerAct n) (cpStacks n) ℤ
+  heteroGen ι (cpSpec.toSpec.toSpec.layerAct n) (cpChains n) ℤ
 
 /-- **Close-packed heterostacks, every length**. -/
 theorem cpHetero_open (n : ℕ) :
