@@ -72,7 +72,7 @@ structure ColumnarSpec where
   tokenAct : K →* Equiv.Perm A         -- sign flip (buckled) or trivial (planar)
 ```
 
-The action of `P × K` on `Core.Chain A r k` is defined from the three
+The action of `P × K` on `Core.Chain A r n` is defined from the three
 homomorphisms (`g • c = fun i j => tokenAct g.2 (c (rowAct g.2⁻¹ i) (siteAct g.1⁻¹ j))`),
 on a type synonym `Chain S := Core.Chain S.A S.r S.k`, so that several
 specs over the same alphabet coexist. Material variants (PL, BPL, BU, BBU,
@@ -183,7 +183,7 @@ standalone computations.
    linear order; `κ_eq_iff` (the Canonical Form Theorem), `κList_eq_κ` (correctness of the
    computable `κ`).
 3. DONE: `Framework/Product.lean`: `κ_prod` (the Product Theorem for any `P`, `K`),
-   `κ_prod_Z2`; order on `S.Chain k`. `Instances/JAM/Canonical.lean`:
+   `κ_prod_Z2`; order on `S.Chain n`. `Instances/JAM/Canonical.lean`:
    the Canonical Form and Product Theorems for JAM as corollaries (`κ_eq_iff_jamEquiv`,
    `κ_eq_min_κP`).
 4. DONE: `Framework/Cycles.lean`: `card_semiconj` (maps intertwining a

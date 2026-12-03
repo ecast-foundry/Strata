@@ -6,7 +6,7 @@ Accepted
 ## Context
 
 The canonical representative `κ` requires a **total
-order** `s` on `Chain A r k`. The canonical form is defined as the
+order** `s` on `Chain A r n`. The canonical form is defined as the
 minimum of the orbit under this order:
 
 $$
@@ -54,7 +54,7 @@ def piLexLe [LinearOrder A] : ∀ {n : ℕ}, (Fin n → A) → (Fin n → A) →
 This is the standard lexicographic order on tuples, computable if `A` has
 a decidable `LinearOrder`.
 
-**Layer 2: `chainLexLe` on `Chain A r k`.**
+**Layer 2: `chainLexLe` on `Chain A r n`.**
 
 ```lean
 def chainLexLe_go [LinearOrder A] :
@@ -67,7 +67,7 @@ def chainLexLe_go [LinearOrder A] :
       else true
     else false
 
-def chainLexLe [LinearOrder A] (a b : Chain A r k) : Bool :=
+def chainLexLe [LinearOrder A] (a b : Chain A r n) : Bool :=
   chainLexLe_go k a.rows b.rows
 ```
 
@@ -80,15 +80,15 @@ Prove by induction on `k` (using `piLexLe_*` in each step):
 - `chainLexLe_go_total`
 - `chainLexLe_go_trans`
 
-Then lift to `Chain A r k`:
+Then lift to `Chain A r n`:
 - `chainLexLe_antisymm`
 - `chainLexLe_total`
 - `chainLexLe_trans`
 
-**Layer 4: `LinearOrder (Chain A r k)`.**
+**Layer 4: `LinearOrder (Chain A r n)`.**
 
 ```lean
-instance [LinearOrder A] : LinearOrder (Chain A r k) where
+instance [LinearOrder A] : LinearOrder (Chain A r n) where
   le a b := chainLexLe a b = true
   lt a b := chainLexLe a b = true ∧ chainLexLe b a = false
   le_refl := chainLexLe_refl
@@ -107,7 +107,7 @@ instance [LinearOrder A] : LinearOrder (Chain A r k) where
   on `κ`, `numOrbitsPL`, and all downstream computations.
 - Reuses the 4 `piLexLe_*` lemmas for the row level: only the 3
   `chainLexLe_go_*` lemmas need fresh proofs.
-- The order is defined for `Chain A r k` for any `A` with `LinearOrder A`,
+- The order is defined for `Chain A r n` for any `A` with `LinearOrder A`,
   so it is general (not JAM-specific). The same order is used in `Core/`
   and in `Instances/JAM/`.
 

@@ -7,8 +7,8 @@ Accepted; **implemented 2026-12-01** (see "Outcome" below)
 
 The repository has two layers of files:
 
-1. **General** (`Core/`, `Orbits/`, `Canonical/`): `Chain A r k` with
-   `A`, `r`, `k` free; `MulAction (P × K)` with `P`, `K` free; no
+1. **General** (`Core/`, `Orbits/`, `Canonical/`): `Chain A r n` with
+   `A`, `r`, `n` free; `MulAction (P × K)` with `P`, `K` free; no
    `OptionType`; no JAM-specific types.
 
 2. **JAM-specific** (`Instances/JAM/`, `Burnside/`): concrete instances

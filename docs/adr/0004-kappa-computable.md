@@ -39,7 +39,7 @@ Define a computable version of `κ` using `foldr` over the explicit list
 `allElems` (the 12 elements of `JAMP × JAMK`):
 
 ```lean
-def κComputable (elems : List (P × K)) (a : Chain A r k) : Chain A r k :=
+def κComputable (elems : List (P × K)) (a : Chain A r n) : Chain A r n :=
   elems.foldr (fun g acc => if chainLexLe (g • a) acc then (g • a) else acc) a
 ```
 

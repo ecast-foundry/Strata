@@ -48,7 +48,7 @@ def Chain.rowSignInvolution (o : OptionType) (c : Chain o Atom k) : Chain o Atom
 ```
 
 For the new general formalization (`Core/Chain.lean`), `Chain` is **not**
-indexed by `OptionType`: it is `Chain A r k` with `A`, `r`, `k` free. The
+indexed by `OptionType`: it is `Chain A r n` with `A`, `r`, `n` free. The
 `OptionType` distinction is a JAM-specific concern, handled in
 `Instances/JAM/` by choosing the appropriate `MulAction` instance
 (trivial sign for planar, sign flip for buckled).
@@ -60,7 +60,7 @@ indexed by `OptionType`: it is `Chain A r k` with `A`, `r`, `k` free. The
 - One `Chain` structure, two `OptionType` indices. No duplication of generic
   lemmas (`ext`, `Fintype`, `CoeFun`).
 - The `MulAction` instance knows, at the type level, which action to apply.
-- In the general formalization, `Chain A r k` is `OptionType`-free, which
+- In the general formalization, `Chain A r n` is `OptionType`-free, which
   keeps `Core/` JAM-agnostic.
 
 ### Negative
@@ -73,7 +73,7 @@ indexed by `OptionType`: it is `Chain A r k` with `A`, `r`, `k` free. The
 ### Neutral
 
 - The legacy files in the root use `Chain o Atom k`. The new general files
-  use `Chain A r k`. Both coexist; migration is pending (see ADR-0012).
+  use `Chain A r n`. Both coexist; migration is pending (see ADR-0012).
 
 ## References
 

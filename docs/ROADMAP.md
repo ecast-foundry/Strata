@@ -575,6 +575,9 @@ Left out of phase 4, each its own instance or direction:
 
 ## When (and only when) the formalization above is complete
 
+- [x] One vocabulary for the article, Strata, canonJAM and Laminar
+      (2026-12-03, ADR-0020): `docs/NOTATION.md`; Strata renamed to follow
+      it; the Laminar blueprint `docs/laminar/BLUEPRINT.md`.
 - [ ] Resolve `canonJAM` vs `Strata`: different artifacts.
 - [ ] Zenodo DOI (direct upload, no GitHub required).
 - [x] GitHub repo (2026-12-01): https://github.com/ecast-foundry/Strata.

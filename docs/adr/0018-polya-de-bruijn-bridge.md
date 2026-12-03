@@ -79,7 +79,7 @@ The bridge, for a spec `S` and a row system `R`:
 
 - `ColumnarSpec.cellAct S k : S.G →* Perm (Fin k × Fin S.r)`
   (`layerAct k × siteAct`), `ColumnarSpec.toPower S k`,
-  `ColumnarSpec.powerEquiv : S.Chain k ≃ (S.toPower k).Fun`,
+  `ColumnarSpec.powerEquiv : S.Chain k ≃ (S.toPower n).Fun`,
   `powerEquiv_smul`; **`card_orbits_toPower`**: the chains and the
   colourings of the cells have the same number of orbits.
 - `RowSystem.toPower R k` (domain `Fin k`, colours `R`),

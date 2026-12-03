@@ -35,6 +35,12 @@ works them out for the JAM case study (`G = S₃ × ℤ/2`, three sites, eight
 options), for square and rectangular cells, for the PbO/FeSe-type scaffold
 (order 64) and for periodic stacks (polytypes).
 
+**Vocabulary.** [`docs/NOTATION.md`](docs/NOTATION.md) fixes the words and
+symbols shared by the article, Strata, canonJAM and Laminar: a physical
+level (site, layer, stack, material) and a written one (column, token, row,
+chain). [`docs/laminar/BLUEPRINT.md`](docs/laminar/BLUEPRINT.md) says how to
+build Laminar (Rust) on Strata.
+
 ---
 
 ## 1. Status
@@ -135,9 +141,9 @@ Strata/
   Audit/
     Axioms.lean          axiom guards for every main result (the build fails if one changes)
   Core/
-    Chain.lean           Chain A r k (A, r, k free)
-    Action.lean          MulAction (P × K) (Chain A r k) (P, K free)
-    Order.lean           piLexLe + chainLexLe + LinearOrder (Chain A r k)
+    Chain.lean           Chain A r n (A, r, n free)
+    Action.lean          MulAction (P × K) (Chain A r n) (P, K free)
+    Order.lean           piLexLe + chainLexLe + LinearOrder (Chain A r n)
   Orbits/
     Columns.lean         Chain.column, Chain.cols (over Fin r)
     Equivalence.lean     OrbitEquiv (P, K free)
@@ -290,7 +296,7 @@ flips layers **and** sign-flips tokens):
 
 `chainLexLe` is defined by recursion on `n`, with `piLexLe` on each row. It
 reuses the four properties of `piLexLe` (`refl`, `antisymm`, `total`,
-`trans`) to build `chainLexLe_*` and the instance `LinearOrder (Chain A r k)`.
+`trans`) to build `chainLexLe_*` and the instance `LinearOrder (Chain A r n)`.
 
 ### 5.4. `kappaComputable` by `foldr`
 
@@ -399,7 +405,7 @@ grep -rn "sorry" Strata/
 
 - **Module system**: migration to the Lean module system; overall layout.
 - **Core**: `Core/Action.lean`, `Orbits/Equivalence.lean`, `Core/Order.lean`
-  (`chainLexLe_antisymm/total/trans`, `LinearOrder (Chain A r k)`),
+  (`chainLexLe_antisymm/total/trans`, `LinearOrder (Chain A r n)`),
   `Canonical/Computable.lean`.
 - **JAM**: `Instances/JAM` (PL checked for `n = 2, 3, 4`), `ValidRows.lean`
   with the 4 binary alphabets, `ListPermEquiv.lean` and `jamEquiv_iff_cols`.

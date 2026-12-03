@@ -6,8 +6,10 @@ every language. Lean uses camelCase, Python and Rust use snake_case; the
 words do not change. The article writes the mathematics with symbols, the
 code writes them with identifiers, and this file pairs them.
 
-**Status:** draft (2026-12-02). The rename table at the end (§10) lists
-what still has to change in Strata to follow these rules.
+**Status:** adopted (2026-12-03). Strata follows it; the rename table at
+the end (§10) records what changed. canonJAM and Laminar keep their current
+names until they are aligned; their columns give the current name and the
+target one.
 
 ## 1. The two levels
 
@@ -86,7 +88,7 @@ Rules:
 | valid chains | `X_n = R^n` | cadenas válidas | valid chains | `R.chains n` | `all_chains` | `augment_to` (orbits only) → `chains` |
 | column (a site written) | `c_{·j}` | columna | column | `Chain.column` | `sort_cols` | — |
 | chains with adjacency rule | `X_n^A` | cadenas con regla de adyacencia | constrained chains | `R.chainsAdj`, `chainsNe` | — | — → `chains_adj` |
-| periodic chain | `ℤ/k → R` | cadena periódica | periodic chain | `Periodic` (→ `PeriodicChain`) | — | — → `PeriodicChain<S>` |
+| periodic chain | `ℤ/k → R` | cadena periódica | periodic chain | `PeriodicChain` | — | — → `PeriodicChain<S>` |
 | repeat unit of a word | | periodo | period | `period` (Test) | — | `Cell`, `period` → `Period` |
 
 ## 5. The group and its actions
@@ -94,10 +96,10 @@ Rules:
 | concept | article | español | English | Strata (Lean) | canonJAM | Laminar now → target |
 |---|---|---|---|---|---|---|
 | symmetry group | `G` | grupo de simetría | symmetry group | `S.G` | `elements_S`, `generate_group` | `Group`, `GroupElement` → `S::G` |
-| action on sites | `s` | acción en sitios | site action | `siteAct` (`ProductSpec.colAct` → `siteAct`) | `rot`, `transp` | `Perm3` → `site_act` |
-| action on tokens | `a` | acción en tokens | token action | `atomAct` (→ `tokenAct`) | `sign` | `v_is_planar` → `token_act` |
+| action on sites | `s` | acción en sitios | site action | `siteAct` | `rot`, `transp` | `Perm3` → `site_act` |
+| action on tokens | `a` | acción en tokens | token action | `tokenAct` | `sign` | `v_is_planar` → `token_act` |
 | action on layers | `λ_n` | acción en capas | layer action | `layerAct n` | `flip` | → `layer_act` |
-| flip of the stack | `v` | volteo | flip | `Z2.v`, `flipLayers` (JAM `layerFlip` → `flipLayers`) | `flip`, `v_of` | → `flip` |
+| flip of the stack | `v` | volteo | flip | `Z2.v`, `flipLayers` | `flip`, `v_of` | → `flip` |
 | which elements flip | `ε` | | flip sign | `IsFlip ε` | `v_of` | → `eps` |
 | element classes of `S₃ × ℤ/2` | `e, v, τ, τv, ω, ωv` | clases | element classes | `Burnside/ElementClasses.lean` | `element_index` | — → `e, v, tau, tau_v, omega, omega_v` |
 
@@ -127,7 +129,7 @@ Rules:
 | concept | article | español | English | Strata (Lean) | canonJAM | Laminar now → target |
 |---|---|---|---|---|---|---|
 | kind of layer | `i ∈ ι` | tipo de capa | kind | `ι`, `kind` | — | — → `Kind` |
-| heterostack, written | chain + kind word | heterocadena | hetero chain | `Hetero` (→ `HeteroChain`) | — | — → `HeteroChain<S>` |
+| heterostack, written | chain + kind word | heterocadena | hetero chain | `HeteroChain` | — | — → `HeteroChain<S>` |
 | count by composition | `N_n(X)` | polinomio por composición | composition polynomial | `heteroGen` | — | — |
 | power sum | `p_j = Σ_i X_i^j` | suma de potencias | power sum | `pKind` | — | — |
 
@@ -139,9 +141,9 @@ Rules:
 | transfer walks | `walks` | caminos | walks | `Framework/Walks.lean` | — | — |
 | close-packed positions | `A, B, C` | posiciones compactas | close-packed positions | `positions`, `CPos` | — | — |
 | polytype (periodic close-packed stack) | `N(k)` | politipo | polytype | `cpPoly`, `polarPoly`, `genPoly` | — | — |
-| group of a periodic option | `Γ`, `ρ`, `χ` | | | Test `stackSpec n H ρ κ` (→ `Γ`, `χ`) | — | — |
+| group of a periodic option | `Γ`, `ρ`, `χ` | | | Test `stackSpec n Γ ρ χ` | — | — |
 
-## 10. Rename table (Strata)
+## 10. Rename table (Strata, applied 2026-12-03)
 
 Grouped by theme; each group is one commit with a full build. Derived
 names follow their base (`card_feseLayer → card_feseLayerGroup`,

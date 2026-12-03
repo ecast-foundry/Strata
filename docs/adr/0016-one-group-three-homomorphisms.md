@@ -99,7 +99,7 @@ def ProductSpec.toSpec (S : ProductSpec) : ColumnarSpec where
 ```
 
 `ProductSpec.Chain S k` and `ProductSpec.Row S` are defined as
-`S.toSpec.Chain k` and `S.toSpec.Row`, and the action of `S.P × S.K` on
+`S.toSpec.Chain n` and `S.toSpec.Row`, and the action of `S.P × S.K` on
 them is the general one (`inferInstanceAs`). Hence every general result
 applies to a product spec by definitional unfolding, and the product
 statements stay as they are. The rename is mechanical (about 100

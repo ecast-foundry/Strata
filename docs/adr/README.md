@@ -40,6 +40,7 @@ decision, following the format proposed by Michael Nygard (2011).
 | [0017](0017-scaffold-group-restriction-slots.md) | The scaffold group, restriction to subgroups, and slot models acted on by one group | Accepted (§1–3 implemented 2026-12-02, with twists; closes ADR-0016 phase 4; §4 in ADR-0018) |
 | [0018](0018-polya-de-bruijn-bridge.md) | The bridge to Pólya–de Bruijn: a columnar `G`-set is a power action | Accepted (phases 1–4 implemented 2026-12-02) |
 | [0019](0019-adjacency-constraints-transfer-matrices.md) | Constraints between adjacent layers: transfer matrices | Accepted (phases 1–2 and geometric phase 3 implemented 2026-12-02) |
+| [0020](0020-unified-terminology-laminar-blueprint.md) | One vocabulary for the article, Strata, canonJAM and Laminar; the Laminar blueprint | Accepted (2026-12-03) |
 
 ## Template
 
