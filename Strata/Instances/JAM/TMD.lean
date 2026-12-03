@@ -44,7 +44,7 @@ lemma tmd_distinct : Distinct tmdBase := by
 
 /-- The profile: every kind behaves as BPL. -/
 theorem tmd4Profile_eq :
-    (Finset.univ : Finset (Gs (Fin 4) .buckled)).val.map (kprofile tmdBase epsJ) =
+    (Finset.univ : Finset (Gs (Fin 4) .buckled)).val.map (profileKinds tmdBase epsJ) =
       {(true, fun _ => 6, fun _ => 6), (false, fun _ => 6, fun _ => 6),
         (true, fun _ => 0, fun _ => 6), (false, fun _ => 0, fun _ => 6),
         (true, fun _ => 0, fun _ => 6), (false, fun _ => 0, fun _ => 6),

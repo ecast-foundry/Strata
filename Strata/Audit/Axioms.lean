@@ -931,12 +931,12 @@ open Strata.Instances.JAM
 #guard_msgs in
 #print axioms Strata.Instances.ClosePacked.cpHetero_open
 
-/-- info: 'Strata.Instances.ClosePacked.cpHetero_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Strata.Instances.ClosePacked.cpPolyHetero_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Strata.Instances.ClosePacked.cpHetero_closed
+#print axioms Strata.Instances.ClosePacked.cpPolyHetero_closed
 
-/-- info: 'Strata.Instances.ClosePacked.polarHetero_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Strata.Instances.ClosePacked.polarPolyHetero_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Strata.Instances.ClosePacked.polarHetero_closed
+#print axioms Strata.Instances.ClosePacked.polarPolyHetero_closed
 
 end Strata.Audit

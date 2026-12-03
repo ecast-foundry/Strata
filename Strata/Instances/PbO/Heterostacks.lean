@@ -109,9 +109,9 @@ def profileFeTe : Multiset (Bool × ℕ × ℕ × ℕ × ℕ) :=
   Multiset.replicate 12 (true, 0, 0, 4, 4) + Multiset.replicate 12 (false, 0, 0, 4, 4)
 
 theorem profile_feTe :
-    (Finset.univ : Finset (vSpec (Fin 3)).G).val.map (tprofile feseRow feteRow eps) =
+    (Finset.univ : Finset (vSpec (Fin 3)).G).val.map (profileTwoKinds feseRow feteRow eps) =
       profileFeTe := by
-  rw [tprofile_eq_list (bN := feseRow) (bT := feteRow) (ε := eps) feseList feteList feseList_nodup feteList_nodup fese_mem fese_reach
+  rw [profileTwoKinds_eq_list (bN := feseRow) (bT := feteRow) (ε := eps) feseList feteList feseList_nodup feteList_nodup fese_mem fese_reach
     fete_mem fete_reach]
   decide +kernel
 
@@ -181,9 +181,9 @@ def profileSeTe : Multiset (Bool × ℕ × ℕ × ℕ × ℕ) :=
   Multiset.replicate 12 (true, 0, 0, 8, 4) + Multiset.replicate 12 (false, 0, 0, 8, 4)
 
 theorem profile_seTe :
-    (Finset.univ : Finset (vSpec (Fin 3)).G).val.map (tprofile feseRow janusRow eps) =
+    (Finset.univ : Finset (vSpec (Fin 3)).G).val.map (profileTwoKinds feseRow janusRow eps) =
       profileSeTe := by
-  rw [tprofile_eq_list (bN := feseRow) (bT := janusRow) (ε := eps) feseList janusList feseList_nodup janusList_nodup fese_mem fese_reach
+  rw [profileTwoKinds_eq_list (bN := feseRow) (bT := janusRow) (ε := eps) feseList janusList feseList_nodup janusList_nodup fese_mem fese_reach
     janus_mem janus_reach]
   decide +kernel
 

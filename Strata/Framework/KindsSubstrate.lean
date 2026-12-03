@@ -9,7 +9,7 @@ A stack on a substrate is a pair (substrate position, stack): the
 substrate positions are the orbit of a row `s`, the group acts on both,
 and only the stack is weighed (`subGen`). By weighted Burnside,
 
-  `|G| · P_n = Σ_g s(g) · kterm n (kprofile g)`        (`card_mul_subGen`),
+  `|G| · P_n = Σ_g s(g) · kterm n (profileKinds g)`        (`card_mul_subGen`),
 
 with `s(g) = orbitFix s g` the substrate positions fixed by `g`: a pair is
 fixed when both parts are. With the full group this is "registries
@@ -103,10 +103,10 @@ lemma card_fixed_sub (g : S.G) :
   rw [← fixRows_eq_orbitFix (rowsOf s) s (fun _ => mem_generated_singleton) g, ← natCard_fixRows,
     Nat.card_eq_fintype_card, Fintype.card_subtype]
 
-/-- **Stacks on a substrate**: `|G| · P_n = Σ_g s(g) · kterm n (kprofile g)`. -/
+/-- **Stacks on a substrate**: `|G| · P_n = Σ_g s(g) · kterm n (profileKinds g)`. -/
 theorem card_mul_subGen (hb : Distinct b) (hε : S.IsFlip ε) :
     (Fintype.card S.G : MvPolynomial ι ℕ) * subGen s n hb =
-      ∑ g : S.G, (orbitFix s g : MvPolynomial ι ℕ) * kterm n (kprofile b ε g) := by
+      ∑ g : S.G, (orbitFix s g : MvPolynomial ι ℕ) * kterm n (profileKinds b ε g) := by
   classical
   rw [show (Fintype.card S.G : MvPolynomial ι ℕ) = (Fintype.card (kP b n).G : MvPolynomial ι ℕ)
     from rfl, ← nsmul_eq_mul, subGen, ← sum_fixed_weight (subWQ s n hb)]
@@ -127,7 +127,7 @@ theorem card_mul_subGen (hb : Distinct b) (hε : S.IsFlip ε) :
 /-- The formula through the multiset of profiles, with the substrate count. -/
 theorem card_mul_subGen_eq (hb : Distinct b) (hε : S.IsFlip ε)
     {p : Multiset (ℕ × Bool × (ι → ℕ) × (ι → ℕ))}
-    (hp : (Finset.univ : Finset S.G).val.map (fun g => (orbitFix s g, kprofile b ε g)) = p) :
+    (hp : (Finset.univ : Finset S.G).val.map (fun g => (orbitFix s g, profileKinds b ε g)) = p) :
     (Fintype.card S.G : MvPolynomial ι ℕ) * subGen s n hb =
       (p.map fun x => (x.1 : MvPolynomial ι ℕ) * kterm n x.2).sum := by
   rw [card_mul_subGen s n hb hε, Finset.sum_eq_multiset_sum, ← hp, Multiset.map_map]

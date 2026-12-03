@@ -17,12 +17,12 @@ number of inequivalent stacks with `s_i` layers of kind `i`
 On a flip spec (`IsFlip ε`), Pólya's theorem with weights
 (`PowerSpec.kinds_poly`) gives
 
-  `|G| · P_n = Σ_g kterm n (kprofile g)`        (`card_mul_kGen`),
+  `|G| · P_n = Σ_g kterm n (profileKinds g)`        (`card_mul_kGen`),
 
 `kterm n (true, a, _)  = (Σ_i a_i X_i)ⁿ`,
 `kterm n (false, a, b) = (Σ_i a_i X_i)^(n mod 2) · (Σ_i b_i X_i²)^⌊n/2⌋`,
 
-where the **profile** of `g` (`kprofile`) is whether it keeps the layers
+where the **profile** of `g` (`profileKinds`) is whether it keeps the layers
 and the rows of each kind fixed by `g` (`a`) and by `g²` (`b`), computed on
 the group (`orbitFix`). Two kinds is `Framework/TwoKinds.lean`.
 
@@ -124,20 +124,20 @@ variable (ε : S.G →* Multiplicative (ZMod 2)) (b)
 
 /-- The profile of `g` by kinds: whether it keeps the layers, and the rows
 of each kind fixed by `g` and by `g²`. -/
-def kprofile (g : S.G) : Bool × (ι → ℕ) × (ι → ℕ) :=
+def profileKinds (g : S.G) : Bool × (ι → ℕ) × (ι → ℕ) :=
   (decide (ε g = 1), fun i => orbitFix (b i) g, fun i => orbitFix (b i) (g * g))
 
 /-- The profile by kinds from explicit lists of the orbits (cheaper for the
 kernel than `orbitFix`). -/
-def kprofileL (L : ι → List S.Row) (g : S.G) : Bool × (ι → ℕ) × (ι → ℕ) :=
+def profileKindsL (L : ι → List S.Row) (g : S.G) : Bool × (ι → ℕ) × (ι → ℕ) :=
   (decide (ε g = 1), fun i => ((L i).filter fun w => decide (g • w = w)).length,
     fun i => ((L i).filter fun w => decide ((g * g) • w = w)).length)
 
 omit [Fintype ι] in
-lemma kprofile_eq_list (L : ι → List S.Row) (hL : ∀ i, (L i).Nodup)
+lemma profileKinds_eq_list (L : ι → List S.Row) (hL : ∀ i, (L i).Nodup)
     (h1 : ∀ i (x : S.G), x • b i ∈ L i) (h2 : ∀ i, ∀ w ∈ L i, ∃ x : S.G, x • b i = w) :
-    kprofile b ε = kprofileL ε L := funext fun g => by
-  simp only [kprofile, kprofileL, orbitFix_eq_list _ _ (hL _) (h1 _) (h2 _)]
+    profileKinds b ε = profileKindsL ε L := funext fun g => by
+  simp only [profileKinds, profileKindsL, orbitFix_eq_list _ _ (hL _) (h1 _) (h2 _)]
 
 /-- The contribution of `g` to the generating polynomial, from its profile. -/
 noncomputable def kterm (x : Bool × (ι → ℕ) × (ι → ℕ)) : MvPolynomial ι ℕ :=
@@ -154,7 +154,7 @@ lemma prod_cycles_eq_kterm (hε : S.IsFlip ε) (hb : Distinct b) (g : S.G) :
             (g ^ minimalPeriod ((kP b n).dom g) (cycleRep ((kP b n).dom g) O)) c = c},
           (MvPolynomial.X (kind b n c) : MvPolynomial ι ℕ) ^
             minimalPeriod ((kP b n).dom g) (cycleRep ((kP b n).dom g) O) =
-      kterm n (kprofile b ε g) := by
+      kterm n (profileKinds b ε g) := by
   let F : ℕ → MvPolynomial ι ℕ := fun L =>
     ∑ c : {c : (kP b n).C // (kP b n).col (g ^ L) c = c},
       (MvPolynomial.X (kind b n c) : MvPolynomial ι ℕ) ^ L
@@ -164,9 +164,9 @@ lemma prod_cycles_eq_kterm (hε : S.IsFlip ε) (hb : Distinct b) (g : S.G) :
   show ∏ O : Cycles ((kP b n).dom g), F (minimalPeriod _ (cycleRep _ O)) = _
   by_cases h : ε g = 1
   · refine (prod_cycles_of_eq_one n F ((kP b n).dom g) (hε.layerAct_of_eq_one h)).trans ?_
-    simp only [hF, kterm, kprofile, pow_one, h, decide_true, ite_true]
+    simp only [hF, kterm, profileKinds, pow_one, h, decide_true, ite_true]
   · refine (prod_cycles_of_eq_rev n F ((kP b n).dom g) (hε.layerAct_of_ne_one h)).trans ?_
-    simp only [hF, kterm, kprofile, pow_one, sq, h, decide_false, Bool.false_eq_true,
+    simp only [hF, kterm, profileKinds, pow_one, sq, h, decide_false, Bool.false_eq_true,
       ite_false]
 
 variable (b)
@@ -190,10 +190,10 @@ lemma coeff_kGen (hb : Distinct b) (s : ι →₀ ℕ) :
           MvPolynomial.monomial s 1} :=
   PowerSpec.coeff_kinds_poly (kind_invariant n hb) s
 
-/-- **The formula by kinds**: `|G| · P_n = Σ_g kterm n (kprofile g)`. -/
+/-- **The formula by kinds**: `|G| · P_n = Σ_g kterm n (profileKinds g)`. -/
 theorem card_mul_kGen (hε : S.IsFlip ε) (hb : Distinct b) :
     (Fintype.card S.G : MvPolynomial ι ℕ) * kGen n hb =
-      ∑ g : S.G, kterm n (kprofile b ε g) := by
+      ∑ g : S.G, kterm n (profileKinds b ε g) := by
   rw [show (Fintype.card S.G : MvPolynomial ι ℕ) = (Fintype.card (kP b n).G : MvPolynomial ι ℕ)
     from rfl, kGen, PowerSpec.kinds_poly (kind_invariant n hb)]
   exact Finset.sum_congr rfl fun g _ => prod_cycles_eq_kterm n hε hb g
@@ -201,10 +201,10 @@ theorem card_mul_kGen (hε : S.IsFlip ε) (hb : Distinct b) :
 /-- The formula through the multiset of profiles. -/
 theorem card_mul_kGen_eq (hε : S.IsFlip ε) (hb : Distinct b)
     {p : Multiset (Bool × (ι → ℕ) × (ι → ℕ))}
-    (hp : (Finset.univ : Finset S.G).val.map (kprofile b ε) = p) :
+    (hp : (Finset.univ : Finset S.G).val.map (profileKinds b ε) = p) :
     (Fintype.card S.G : MvPolynomial ι ℕ) * kGen n hb = (p.map (kterm n)).sum := by
   rw [card_mul_kGen n hε hb, Finset.sum_eq_multiset_sum,
-    show (fun g => kterm n (kprofile b ε g)) = kterm n ∘ kprofile b ε from rfl,
+    show (fun g => kterm n (profileKinds b ε g)) = kterm n ∘ profileKinds b ε from rfl,
     ← Multiset.map_map, hp]
 
 end Kinds

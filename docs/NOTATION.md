@@ -181,6 +181,7 @@ names follow their base (`card_feseLayer → card_feseLayerGroup`,
 | now | new | rule |
 |---|---|---|
 | `squareSpec` | `sqSpec` | instance prefixes: `jam`, `cp`, `pbo`, `sq`, `rect` |
+| PbO `sqSpec` (square cell over the height alphabet) | `vSqSpec` | frees `sqSpec`; parallel to `vSpec` |
 | `tprofile`, `kprofile` (+ `…L`) | `profileTwoKinds`, `profileKinds` | framework profiles: `profile` + what it profiles |
 | `cpHeteroGen` | `cpHetero` | the heterostack version of `X` is `XHetero` |
 | `genHetero` | `genPolyHetero` | of `genPoly` |

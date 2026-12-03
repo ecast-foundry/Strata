@@ -35,7 +35,7 @@ Two models of the substrate:
    `P₂ = 10p₁²` (`bulkPoly_one`, `bulkPoly_two`).
 
 The profiles are computed on explicit lists of the orbits
-(`kprofile_eq_list`, `orbitFix_eq_list`).
+(`profileKinds_eq_list`, `orbitFix_eq_list`).
 
 ## References
 
@@ -83,12 +83,12 @@ def profileSubFeTe : Multiset (ℕ × Bool × (Fin 2 → ℕ) × (Fin 2 → ℕ)
 
 theorem profile_subFeTe :
     (Finset.univ : Finset (vSpec (Fin 3)).G).val.map
-        (fun g => (orbitFix feseRow g, kprofile feTeKinds eps g)) = profileSubFeTe := by
-  have e : (fun g => (orbitFix feseRow g, kprofile feTeKinds eps g)) =
+        (fun g => (orbitFix feseRow g, profileKinds feTeKinds eps g)) = profileSubFeTe := by
+  have e : (fun g => (orbitFix feseRow g, profileKinds feTeKinds eps g)) =
       fun g => ((feseList.filter fun w => decide (g • w = w)).length,
-        kprofileL eps feTeLists g) := by
+        profileKindsL eps feTeLists g) := by
     funext g
-    rw [kprofile_eq_list feTeKinds eps feTeLists feTeLists_nodup feTeLists_mem feTeLists_reach,
+    rw [profileKinds_eq_list feTeKinds eps feTeLists feTeLists_nodup feTeLists_mem feTeLists_reach,
       orbitFix_eq_list feseRow feseList feseList_nodup fese_mem fese_reach]
   rw [e]
   decide +kernel
@@ -193,13 +193,13 @@ def profileBulk : Multiset (ℕ × Bool × (Fin 4 → ℕ) × (Fin 4 → ℕ)) :
 theorem profile_bulk :
     (Finset.univ : Finset bulkSpec.G).val.map
         (fun g => (orbitFix (S := bulkSpec) feseRow g,
-          kprofile bulkKinds (eps.comp polar.subtype) g)) = profileBulk := by
+          profileKinds bulkKinds (eps.comp polar.subtype) g)) = profileBulk := by
   have e : (fun g => (orbitFix (S := bulkSpec) feseRow g,
-        kprofile bulkKinds (eps.comp polar.subtype) g)) =
+        profileKinds bulkKinds (eps.comp polar.subtype) g)) =
       fun g => (((bulkLists 0).filter fun w => decide (g • w = w)).length,
-        kprofileL (eps.comp polar.subtype) bulkLists g) := by
+        profileKindsL (eps.comp polar.subtype) bulkLists g) := by
     funext g
-    rw [kprofile_eq_list bulkKinds (eps.comp polar.subtype) bulkLists bulkLists_nodup bulkLists_mem bulkLists_reach,
+    rw [profileKinds_eq_list bulkKinds (eps.comp polar.subtype) bulkLists bulkLists_nodup bulkLists_mem bulkLists_reach,
       orbitFix_eq_list (S := bulkSpec) feseRow (bulkLists 0) (bulkLists_nodup 0)
         (bulkLists_mem 0) (bulkLists_reach 0)]
   rw [e]

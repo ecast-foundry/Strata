@@ -15,7 +15,7 @@ into the other. Every stack is counted by its number of layers of the
 The general formula is `ColumnarSpec.card_mul_twoGen`
 (`Framework/TwoKinds.lean`); here the spec is a flip spec through `epsJ`
 (`jam_isFlip`), and the twelve group elements enter through the two-kind
-profile `tprofile`, computed by the kernel on the group.
+profile `profileTwoKinds`, computed by the kernel on the group.
 
 Two instances:
 
@@ -69,7 +69,7 @@ lemma card_G3 : (Fintype.card (Gs (Fin 3) .buckled) : ℕ[X]) = 12 := by
 /-- `12 · P_n` through a multiset of profiles. -/
 lemma twelve_mul_twoGen_eq {bN bT : Row3} (n : ℕ) (hne : ∀ x : Gs (Fin 3) .buckled, x • bN ≠ bT)
     {p : Multiset (Bool × ℕ × ℕ × ℕ × ℕ)}
-    (hp : (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (tprofile bN bT epsJ) = p) :
+    (hp : (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (profileTwoKinds bN bT epsJ) = p) :
     (12 : ℕ[X]) * twoGen bN bT n = (p.map (hterm n)).sum := by
   rw [← card_G3]
   exact card_mul_twoGen_eq n (jam_isFlip _) hne hp
@@ -93,7 +93,7 @@ lemma h1_ne_janus : ∀ x : Gs (Fin 3) .buckled, x • h1Base ≠ janusBase := b
   decide +kernel
 
 theorem hprofile_eq :
-    (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (tprofile h1Base janusBase epsJ) =
+    (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (profileTwoKinds h1Base janusBase epsJ) =
       {(true, 12, 6, 12, 6), (false, 0, 6, 12, 6), (true, 0, 0, 12, 6), (false, 0, 0, 12, 6),
         (true, 0, 0, 12, 6), (false, 0, 0, 12, 6), (true, 0, 0, 0, 0), (false, 0, 0, 0, 0),
         (true, 0, 0, 12, 6), (false, 0, 0, 12, 6), (true, 0, 0, 0, 0), (false, 0, 0, 0, 0)} := by
@@ -159,7 +159,7 @@ lemma mo_ne_w : ∀ x : Gs (Fin 3) .buckled, x • moBase ≠ wBase := by
   decide +kernel
 
 theorem tmdProfile_eq :
-    (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (tprofile moBase wBase epsJ) =
+    (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (profileTwoKinds moBase wBase epsJ) =
       {(true, 6, 6, 6, 6), (false, 6, 6, 6, 6), (true, 0, 0, 6, 6), (false, 0, 0, 6, 6),
         (true, 0, 0, 6, 6), (false, 0, 0, 6, 6), (true, 0, 0, 0, 0), (false, 0, 0, 0, 0),
         (true, 0, 0, 6, 6), (false, 0, 0, 6, 6), (true, 0, 0, 0, 0), (false, 0, 0, 0, 0)} := by

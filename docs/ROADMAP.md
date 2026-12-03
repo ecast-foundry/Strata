@@ -362,7 +362,7 @@ Left out of phase 4, each its own instance or direction:
 - [x] Two kinds on any flip spec (2026-12-02): `Framework/TwoKinds.lean`
       (`card_mul_twoGen`; JAM is a flip spec, `jam_isFlip`). Orbit lists
       for the kernel: `orbitFix_eq_list`, `reach_of_card`,
-      `tprofile_eq_list` (the group of order 64 is too large for
+      `profileTwoKinds_eq_list` (the group of order 64 is too large for
       `orbitFix` four times per element).
 - [x] PbO-type heterostacks (2026-12-02), scaffold group:
       `Instances/PbO/Heterostacks.lean`. FeSe/FeTe:

@@ -17,8 +17,8 @@ layers of kind `i`), with `p_j = Σ_i X_i^j`:
 
 - **open stacks** of `n + 1` layers (`cpHetero_open`):
   `4 P = 2ⁿ p₁^(n+1) + 0ⁿ p₁^(n+1) + 2^(⌊n/2⌋+1) p₁^((n+1) mod 2) p₂^⌊(n+1)/2⌋`;
-- **polytypes** of period `k`, Barlow (`cpHetero_closed`) and polar ZnS
-  type (`polarHetero_closed`):
+- **polytypes** of period `k`, Barlow (`cpPolyHetero_closed`) and polar ZnS
+  type (`polarPolyHetero_closed`):
   `12k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d) + R(k)`,
   `6k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d)`,
   `T` the rotation term of `Polytypes.lean` and `R(k)` the reflections:
@@ -51,12 +51,12 @@ lemma three_ne : (3 : MvPolynomial ι ℤ) ≠ 0 := fun h => by
 /-! ## Open stacks -/
 
 /-- Close-packed heterostacks of `n` layers, by composition. -/
-noncomputable abbrev cpHeteroGen (n : ℕ) : MvPolynomial ι ℤ :=
+noncomputable abbrev cpHetero (n : ℕ) : MvPolynomial ι ℤ :=
   heteroGen ι (cpSpec.toSpec.toSpec.layerAct n) (cpChains n) ℤ
 
 /-- **Close-packed heterostacks, every length**. -/
 theorem cpHetero_open (n : ℕ) :
-    4 * cpHeteroGen ι (n + 1) =
+    4 * cpHetero ι (n + 1) =
       2 ^ n * pKind ι ℤ 1 ^ (n + 1) + 0 ^ n * pKind ι ℤ 1 ^ (n + 1) +
         2 ^ (n / 2 + 1) * pKind ι ℤ 1 ^ ((n + 1) % 2) * pKind ι ℤ 2 ^ ((n + 1) / 2) := by
   have h := hetero_adj_poly positions (ColumnarSpec.isAdjInvariant_ne _) cpSpec.isFlip ι ℤ
@@ -82,7 +82,7 @@ theorem cpHetero_open (n : ℕ) :
   simp only [Multiset.insert_eq_cons, Multiset.map_cons, Multiset.sum_cons,
     Multiset.map_singleton, Multiset.sum_singleton, RowSystem.neTerm, openKind, ↓reduceIte,
     Bool.false_eq_true] at h
-  have key : (3 : MvPolynomial ι ℤ) * (4 * cpHeteroGen ι (n + 1)) =
+  have key : (3 : MvPolynomial ι ℤ) * (4 * cpHetero ι (n + 1)) =
       3 * (2 ^ n * pKind ι ℤ 1 ^ (n + 1) + 0 ^ n * pKind ι ℤ 1 ^ (n + 1) +
         2 ^ (n / 2 + 1) * pKind ι ℤ 1 ^ ((n + 1) % 2) * pKind ι ℤ 2 ^ ((n + 1) / 2)) := by
     rcases Nat.even_or_odd' n with ⟨m, rfl | rfl⟩
@@ -107,12 +107,12 @@ section Periodic
 variable {k : ℕ} {H : Type} [Group H] (ρ₀ : H →* DihedralGroup k)
 
 /-- Close-packed heteropolytypes under `H × S₃`, by composition. -/
-noncomputable abbrev genHetero [NeZero k] : MvPolynomial ι ℤ :=
+noncomputable abbrev genPolyHetero [NeZero k] : MvPolynomial ι ℤ :=
   heteroGen ι ((dihAct k).comp (genρ ρ₀)) (genPeriodic ρ₀) ℤ
 
 /-- Burnside for heteropolytypes, summed over `S₃` first. -/
-theorem genHetero_sum [Fintype H] [NeZero k] :
-    (Fintype.card (H × Equiv.Perm (Fin 3)) : MvPolynomial ι ℤ) * genHetero ι ρ₀ =
+theorem genPolyHetero_sum [Fintype H] [NeZero k] :
+    (Fintype.card (H × Equiv.Perm (Fin 3)) : MvPolynomial ι ℤ) * genPolyHetero ι ρ₀ =
       ∑ h : H, ((∑ π : Equiv.Perm (Fin 3), cpTerm k (ρ₀ h) π : ℤ) : MvPolynomial ι ℤ) *
         perKind ι ℤ (ρ₀ h) := by
   rw [hetero_periodic_poly (genρ ρ₀) _ (ne_adj ρ₀) ι ℤ, Fintype.sum_prod_type]
@@ -255,18 +255,18 @@ lemma card_polyG' (k : ℕ) [NeZero k] :
 
 /-- **Close-packed heteropolytypes (Barlow), every period `k`**:
 `12k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d) + R(k)`. -/
-theorem cpHetero_closed (k : ℕ) [NeZero k] :
-    (12 * k : MvPolynomial ι ℤ) * genHetero ι (MonoidHom.id (DihedralGroup k)) =
+theorem cpPolyHetero_closed (k : ℕ) [NeZero k] :
+    (12 * k : MvPolynomial ι ℤ) * genPolyHetero ι (MonoidHom.id (DihedralGroup k)) =
       heteroRot ι k + heteroRefl ι k := by
-  rw [← card_polyG' ι k, genHetero_sum, ← sum_rot_hetero ι k, ← sum_refl_hetero ι k,
+  rw [← card_polyG' ι k, genPolyHetero_sum, ← sum_rot_hetero ι k, ← sum_refl_hetero ι k,
     ← Equiv.sum_comp DihedralGroup.equivSum.symm, Fintype.sum_sum_type]
   rfl
 
 /-- **Polar close-packed heteropolytypes (ZnS type), every period `k`**:
 `6k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d)`. -/
-theorem polarHetero_closed (k : ℕ) [NeZero k] :
-    (6 * k : MvPolynomial ι ℤ) * genHetero ι (dihRot k) = heteroRot ι k := by
-  rw [← card_polarG' ι k, genHetero_sum, ← sum_rot_hetero ι k]
+theorem polarPolyHetero_closed (k : ℕ) [NeZero k] :
+    (6 * k : MvPolynomial ι ℤ) * genPolyHetero ι (dihRot k) = heteroRot ι k := by
+  rw [← card_polarG' ι k, genPolyHetero_sum, ← sum_rot_hetero ι k]
   exact Fintype.sum_equiv Multiplicative.toAdd _ _ fun _ => rfl
 
 end Periodic

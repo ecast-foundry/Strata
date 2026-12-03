@@ -128,7 +128,7 @@ has the cycle lemmas the instance needs: `card_marked_eq_sum_cycles`
 `heteroPoly_two` (`16X² + 12X + 5`), `heteroPoly_three`
 (`144X³ + 222X² + 108X + 21`), and `hetero_no_janus` (no Janus layer: the
 BPL count, every `n ≥ 1`). The twelve group elements enter through a
-two-kind profile (`tprofile`), checked by the kernel on the group.
+two-kind profile (`profileTwoKinds`), checked by the kernel on the group.
 
 The instance file is general in the two kinds (`twoGen`,
 `twelve_mul_twoGen`: any two base rows of the buckled JAM spec over three
@@ -142,7 +142,7 @@ The two-kind formula is general (`Strata/Framework/TwoKinds.lean`,
 rows that no symmetry relates. JAM is a flip spec (`jam_isFlip`). For the
 PbO-type cell (group of order 64) the profile is computed from explicit
 lists of the orbits (`orbitFix_eq_list`, `reach_of_card`,
-`tprofile_eq_list`): `orbitFix` runs over the group, four times per element,
+`profileTwoKinds_eq_list`): `orbitFix` runs over the group, four times per element,
 which takes the kernel past 8 GB. `Strata/Instances/PbO/Heterostacks.lean`:
 FeSe/FeTe (`feTePoly`: `16 P_n = (4X+4)ⁿ + 2(2X+2)ⁿ + c_n (4X²+4)^⌊n/2⌋`,
 `c_n = 6` even, `8X + 8` odd; `P₂ = 3X²+3X+3`, `P₃ = 7X³+17X²+17X+7`;
@@ -168,7 +168,7 @@ in a commutative semiring, kept by `G`; a colouring weighs `∏_d w (f d)`.
 `Strata/Framework/Kinds.lean`: stacks of several kinds of layers on any
 flip spec, base rows `b : ι → Row` that no symmetry relates (`Distinct`):
 `kGen`, `coeff_kGen`, **`card_mul_kGen`**
-(`|G| · P_n = Σ_g kterm n (kprofile g)`), `card_mul_kGen_eq`.
+(`|G| · P_n = Σ_g kterm n (profileKinds g)`), `card_mul_kGen_eq`.
 
 Instance `Strata/Instances/JAM/TMD.lean`: MoS₂, WS₂, MoSe₂, WSe₂ over four
 species; every kind has the BPL profile and
@@ -182,11 +182,11 @@ they are, in one variable.
 `Strata/Framework/KindsSubstrate.lean`: a stack on a substrate is a pair
 (substrate position, stack), the substrate positions the orbit of a row
 `s`, only the stack weighed (`subGen`). Weighted Burnside on the pairs:
-**`card_mul_subGen`**, `|G| · P_n = Σ_g s(g) · kterm n (kprofile g)`,
+**`card_mul_subGen`**, `|G| · P_n = Σ_g s(g) · kterm n (profileKinds g)`,
 `s(g) = orbitFix s g`. With the full group this is "registries
 distinguished" (`Instances/PbO/Substrate.lean`); restricted to the elements
 that keep `z` it is a substrate that cannot be turned over.
-`kprofile_eq_list` (`Kinds.lean`) computes the profile on explicit orbit
+`profileKinds_eq_list` (`Kinds.lean`) computes the profile on explicit orbit
 lists.
 
 Instance `Strata/Instances/PbO/SubstrateStacks.lean`, FeSe substrate:

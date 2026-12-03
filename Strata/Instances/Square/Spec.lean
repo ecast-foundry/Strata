@@ -24,7 +24,7 @@ buckling", ROADMAP §I).
 
 - `d4Act : DihedralGroup 4 →* Perm (ZMod 4)`: rotations `x ↦ x + i`,
   reflections `x ↦ −x − i`.
-- `squareSpec A σ hσ`: the flip spec of the square cell over an alphabet
+- `sqSpec A σ hσ`: the flip spec of the square cell over an alphabet
   `A` with vertical reflection `σ`; `sqPlanar`, `sqBuckled` with the JAM
   tokens.
 
@@ -66,7 +66,7 @@ def d4Act : DihedralGroup 4 →* Equiv.Perm (ZMod 4) where
 /-! ## The square flip spec -/
 
 /-- **The square cell** over an alphabet `A` with vertical reflection `σ`. -/
-def squareSpec (A : Type) (σ : Equiv.Perm A) (hσ : σ * σ = 1) : FlipSpec where
+def sqSpec (A : Type) (σ : Equiv.Perm A) (hσ : σ * σ = 1) : FlipSpec where
   A := A
   r := 4
   P := DihedralGroup 4
@@ -75,26 +75,26 @@ def squareSpec (A : Type) (σ : Equiv.Perm A) (hσ : σ * σ = 1) : FlipSpec whe
   hσ := hσ
 
 /-- The planar square cell with the JAM tokens (no vertical reflection). -/
-abbrev sqPlanar (Atom : Type) : FlipSpec := squareSpec (Token Atom) 1 (mul_one 1)
+abbrev sqPlanar (Atom : Type) : FlipSpec := sqSpec (Token Atom) 1 (mul_one 1)
 
 /-- The buckled square cell with the JAM tokens (`v` flips `+ ↔ −`). -/
 abbrev sqBuckled (Atom : Type) : FlipSpec :=
-  squareSpec (Token Atom) (signPerm Atom) (by ext t; exact Token.sign_sign t)
+  sqSpec (Token Atom) (signPerm Atom) (by ext t; exact Token.sign_sign t)
 
-instance {A σ hσ} : Fintype (squareSpec A σ hσ).P := inferInstanceAs (Fintype (DihedralGroup 4))
-instance {A σ hσ} : DecidableEq (squareSpec A σ hσ).P :=
+instance {A σ hσ} : Fintype (sqSpec A σ hσ).P := inferInstanceAs (Fintype (DihedralGroup 4))
+instance {A σ hσ} : DecidableEq (sqSpec A σ hσ).P :=
   inferInstanceAs (DecidableEq (DihedralGroup 4))
 
-instance {A : Type} [Fintype A] {σ hσ} : Fintype (squareSpec A σ hσ).A := inferInstanceAs (Fintype A)
-instance {A : Type} [DecidableEq A] {σ hσ} : DecidableEq (squareSpec A σ hσ).A :=
+instance {A : Type} [Fintype A] {σ hσ} : Fintype (sqSpec A σ hσ).A := inferInstanceAs (Fintype A)
+instance {A : Type} [DecidableEq A] {σ hσ} : DecidableEq (sqSpec A σ hσ).A :=
   inferInstanceAs (DecidableEq A)
 
-lemma card_P {A σ hσ} : Nat.card (squareSpec A σ hσ).P = 8 := DihedralGroup.nat_card
+lemma card_P {A σ hσ} : Nat.card (sqSpec A σ hσ).P = 8 := DihedralGroup.nat_card
 
 /-! ## the Column Theorem fails for the square -/
 
 /-- **`D₄` does not realize all permutations of the corners**: `|D₄| = 8 < 24`. -/
-theorem square_not_fullySymmetric {A σ hσ} : ¬ (squareSpec A σ hσ).toSpec.FullySymmetric := by
+theorem square_not_fullySymmetric {A σ hσ} : ¬ (sqSpec A σ hσ).toSpec.FullySymmetric := by
   intro h
   have := Nat.card_le_card_of_surjective _ h
   change Nat.card (Equiv.Perm (Fin 4)) ≤ Nat.card (DihedralGroup 4) at this
@@ -106,9 +106,9 @@ of columns need not be related by a symmetry of the square. (Any alphabet
 with four distinct atoms; e.g. the JAM tokens.) -/
 theorem square_cols_not_complete {A : Type} [DecidableEq A] {σ hσ} (e : Fin 4 → A)
     (he : Function.Injective e) :
-    ¬ ∀ (k : ℕ) (a b : (squareSpec A σ hσ).toSpec.Chain k), a.cols = b.cols →
-      ∃ p, ((p, 1) : (squareSpec A σ hσ).toSpec.P × (squareSpec A σ hσ).toSpec.K) • a = b :=
+    ¬ ∀ (k : ℕ) (a b : (sqSpec A σ hσ).toSpec.Chain k), a.cols = b.cols →
+      ∃ p, ((p, 1) : (sqSpec A σ hσ).toSpec.P × (sqSpec A σ hσ).toSpec.K) • a = b :=
   fun h => square_not_fullySymmetric
-    ((ProductSpec.fullySymmetric_iff_cols_complete (S := (squareSpec A σ hσ).toSpec) e he).2 h)
+    ((ProductSpec.fullySymmetric_iff_cols_complete (S := (sqSpec A σ hσ).toSpec) e he).2 h)
 
 end Strata.Instances.Square

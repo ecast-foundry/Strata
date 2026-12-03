@@ -198,10 +198,10 @@ heterostacks of that composition (`coeff_heteroGen`). Open stacks
 `Instances/ClosePacked/Hetero.lean`: close packing with any number of
 kinds, **`cpHetero_open`**
 (`4P = 2ⁿ p₁^(n+1) + 0ⁿ p₁^(n+1) + 2^(⌊n/2⌋+1) p₁^((n+1) mod 2) p₂^⌊(n+1)/2⌋`),
-**`cpHetero_closed`** (`12k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d) + R(k)`,
+**`cpPolyHetero_closed`** (`12k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d) + R(k)`,
 `R(k) = 2k (2^L − (−1)^L) p₁ p₂^L` for `k = 2L + 1`,
 `L ((4·2^L + 2(−1)^L) p₁² p₂^(L−1) + (2·2^L − 2(−1)^L) p₂^L)` for `k = 2L`)
-and **`polarHetero_closed`** (`6k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d)`),
+and **`polarPolyHetero_closed`** (`6k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d)`),
 checked against brute force with two kinds (open `n ≤ 7`, periodic
 `k ≤ 8`). Pending: weighted transfer matrices for a rule that depends on
 the kinds, with the JAM rule.

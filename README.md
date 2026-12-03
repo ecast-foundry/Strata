@@ -339,7 +339,7 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Bridge `List.Perm → Equiv.Perm` | `Framework/ListPermEquiv.lean` | DONE |
 | Bridge to Pólya–de Bruijn: chains as power actions (cells and rows views), de Bruijn's fixed-point formula, Pólya's count | `Framework/Polya.lean` | DONE, general (ADR-0018 phase 1) |
 | Orbits by content (Pólya with weights): generating polynomial for every power action | `Framework/PolyaContent.lean` | DONE, general (ADR-0018 phase 2) |
-| Two kinds of layers on any flip spec: `|G| · P_n = Σ_g hterm n (tprofile g)` | `Framework/TwoKinds.lean` (`card_mul_twoGen`) | DONE, general |
+| Two kinds of layers on any flip spec: `|G| · P_n = Σ_g hterm n (profileTwoKinds g)` | `Framework/TwoKinds.lean` (`card_mul_twoGen`) | DONE, general |
 | Two-kind heterostacks by composition, every `n ≥ 1`: 1H/Janus 1H (`heteroPoly`) and MoS₂/WS₂ (`tmdPoly`) | `Instances/JAM/Heterostacks.lean` | DONE |
 | PbO-type heterostacks, every `n ≥ 1`: FeSe/FeTe (`feTePoly`) and FeSe/Janus FeSeTe (`seTePoly`) | `Instances/PbO/Heterostacks.lean` | DONE |
 | Pólya's theorem with weights; content in several kinds | `Framework/PolyaWeight.lean` (`polya_weight`, `kinds_poly`) | DONE, general (ADR-0018 phase 3) |
@@ -347,7 +347,7 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Stacks on a substrate by composition; FeSe/FeTe on FeSe, monolayer and bulk substrate, every `n` | `Framework/KindsSubstrate.lean` (`card_mul_subGen`), `Instances/PbO/SubstrateStacks.lean` (`subFeTePoly`, `bulkPoly`) | DONE |
 | Constraints between adjacent layers: fixed points as walks (transfer matrices), Burnside; "adjacent rows differ" in closed form from the flip profile; close-packed stacks for every `n` | `Framework/Adjacency.lean` (`burnside_adj`, `FlipSpec.burnside_ne`), `Instances/ClosePacked/Stacks.lean` (`cp_count`) | DONE (ADR-0019 phase 1) |
 | Periodic stacks with adjacency constraints (polytypes): rotations as twisted blocks, reflections cut open, Burnside; "adjacent rows differ" in closed form; close-packed polytypes against McLarnan's tables, `k ≤ 14`: Barlow packings and polar (ZnS) polytypes | `Framework/AdjacencyPeriodic.lean` (`burnside_periodic_ne`), `Instances/ClosePacked/Polytypes.lean` (`cpPoly_eq_sum_primitive`, `polarPoly_eq_sum_primitive`, closed forms for every `k`: `cpPoly_closed`, `polarPoly_closed`) | DONE (ADR-0019 phase 2) |
-| Several kinds of layers on constrained stacks (geometric constraint, free kinds): Burnside by composition factorises into the fixed constrained stacks and the cycles of the layers; close-packed heterostacks, open and periodic (Barlow, ZnS), every `n` and `k` | `Framework/AdjacencyKinds.lean` (`hetero_poly`, `hetero_adj_poly`, `hetero_periodic_poly`), `Instances/ClosePacked/Hetero.lean` (`cpHetero_open`, `cpHetero_closed`, `polarHetero_closed`) | DONE (ADR-0019 phase 3, geometric case) |
+| Several kinds of layers on constrained stacks (geometric constraint, free kinds): Burnside by composition factorises into the fixed constrained stacks and the cycles of the layers; close-packed heterostacks, open and periodic (Barlow, ZnS), every `n` and `k` | `Framework/AdjacencyKinds.lean` (`hetero_poly`, `hetero_adj_poly`, `hetero_periodic_poly`), `Instances/ClosePacked/Hetero.lean` (`cpHetero_open`, `cpPolyHetero_closed`, `polarPolyHetero_closed`) | DONE (ADR-0019 phase 3, geometric case) |
 
 ### Numerical values (Closed-Form Theorem)
 

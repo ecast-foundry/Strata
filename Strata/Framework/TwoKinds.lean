@@ -16,10 +16,10 @@ PbO-type cell are both.
 By Pólya's theorem with content (`PowerSpec.content_poly`) on the rows view
 (`RowSystem.toPower`),
 
-  `|G| · P_n(X) = Σ_g hterm n (tprofile g)`
+  `|G| · P_n(X) = Σ_g hterm n (profileTwoKinds g)`
 
 for every `n` (`card_mul_twoGen`), where the **two-kind profile** of `g`
-(`tprofile`) is whether it keeps the layers, and the marked and unmarked
+(`profileTwoKinds`) is whether it keeps the layers, and the marked and unmarked
 rows fixed by `g` and by `g²`, all computed on the group (`orbitFix`); and
 
   `hterm n (true,  a_T, a_N, _, _)    = (a_T X + a_N)ⁿ`,
@@ -32,7 +32,7 @@ stacks with `m` marked layers (`coeff_twoGen`).
 
 - `rowsOf b`, `twoRows bN bT`: the rows of one kind, of both.
 - `twoP bN bT n`: the stacks as a power action; `markT`: the marked rows.
-- `tprofile bN bT ε`, `hterm n`: the two-kind profile and its term.
+- `profileTwoKinds bN bT ε`, `hterm n`: the two-kind profile and its term.
 - `twoGen bN bT n`: the generating polynomial.
 
 ## Main results
@@ -144,7 +144,7 @@ variable (ε : S.G →* Multiplicative (ZMod 2)) (bN bT)
 
 /-- The two-kind profile of `g`: whether it keeps the layers, and the marked
 and unmarked rows fixed by `g` and by `g²`. -/
-def tprofile (g : S.G) : Bool × ℕ × ℕ × ℕ × ℕ :=
+def profileTwoKinds (g : S.G) : Bool × ℕ × ℕ × ℕ × ℕ :=
   (decide (ε g = 1), orbitFix bT g, orbitFix bN g, orbitFix bT (g * g), orbitFix bN (g * g))
 
 /-- **Fixed rows of an orbit, from an explicit list of it**: when the list
@@ -182,17 +182,17 @@ lemma reach_of_card (b : S.Row) (L : List S.Row) (hL : L.Nodup) (h1 : ∀ x : S.
   exact mem_generated_singleton.1 (Finset.mem_filter.1 hw').2
 
 /-- The two-kind profile from explicit lists of the two orbits. -/
-def tprofileL (LN LT : List S.Row) (g : S.G) : Bool × ℕ × ℕ × ℕ × ℕ :=
+def profileTwoKindsL (LN LT : List S.Row) (g : S.G) : Bool × ℕ × ℕ × ℕ × ℕ :=
   (decide (ε g = 1), (LT.filter fun w => decide (g • w = w)).length,
     (LN.filter fun w => decide (g • w = w)).length,
     (LT.filter fun w => decide ((g * g) • w = w)).length,
     (LN.filter fun w => decide ((g * g) • w = w)).length)
 
-lemma tprofile_eq_list (LN LT : List S.Row) (hN : LN.Nodup) (hT : LT.Nodup)
+lemma profileTwoKinds_eq_list (LN LT : List S.Row) (hN : LN.Nodup) (hT : LT.Nodup)
     (hN1 : ∀ x : S.G, x • bN ∈ LN) (hN2 : ∀ w ∈ LN, ∃ x : S.G, x • bN = w)
     (hT1 : ∀ x : S.G, x • bT ∈ LT) (hT2 : ∀ w ∈ LT, ∃ x : S.G, x • bT = w) :
-    tprofile bN bT ε = tprofileL ε LN LT := funext fun g => by
-  simp only [tprofile, tprofileL, orbitFix_eq_list bN LN hN hN1 hN2,
+    profileTwoKinds bN bT ε = profileTwoKindsL ε LN LT := funext fun g => by
+  simp only [profileTwoKinds, profileTwoKindsL, orbitFix_eq_list bN LN hN hN1 hN2,
     orbitFix_eq_list bT LT hT hT1 hT2]
 
 /-- The contribution of `g` to the generating polynomial, from its profile. -/
@@ -225,17 +225,17 @@ lemma prod_cycles_eq_hterm (hε : S.IsFlip ε) (hne : ∀ x : S.G, x • bN ≠ 
         (PowerSpec.unmarkedFix (markT bN bT n)
             (g ^ minimalPeriod ((twoP bN bT n).dom g) (cycleRep ((twoP bN bT n).dom g) O)) :
               ℕ[X])) =
-      hterm n (tprofile bN bT ε g) := by
+      hterm n (profileTwoKinds bN bT ε g) := by
   let F : ℕ → ℕ[X] := fun L =>
     (PowerSpec.markedFix (markT bN bT n) (g ^ L) : ℕ[X]) * X ^ L +
       (PowerSpec.unmarkedFix (markT bN bT n) (g ^ L) : ℕ[X])
   show ∏ O : Cycles ((twoP bN bT n).dom g), F (minimalPeriod _ (cycleRep _ O)) = _
   by_cases h : ε g = 1
   · refine (prod_cycles_of_eq_one n F ((twoP bN bT n).dom g) (hε.layerAct_of_eq_one h)).trans ?_
-    simp only [F, hterm, tprofile, pow_one, markedFix_eq, unmarkedFix_eq n hne, h, decide_true,
+    simp only [F, hterm, profileTwoKinds, pow_one, markedFix_eq, unmarkedFix_eq n hne, h, decide_true,
       ite_true]
   · refine (prod_cycles_of_eq_rev n F ((twoP bN bT n).dom g) (hε.layerAct_of_ne_one h)).trans ?_
-    simp only [F, hterm, tprofile, pow_one, sq, markedFix_eq, unmarkedFix_eq n hne, h,
+    simp only [F, hterm, profileTwoKinds, pow_one, sq, markedFix_eq, unmarkedFix_eq n hne, h,
       decide_false, Bool.false_eq_true, ite_false]
 
 variable (bN bT)
@@ -257,9 +257,9 @@ lemma coeff_twoGen (m : ℕ) :
 
 variable {bN bT}
 
-/-- **The two-kind formula**: `|G| · P_n = Σ_g hterm n (tprofile g)`. -/
+/-- **The two-kind formula**: `|G| · P_n = Σ_g hterm n (profileTwoKinds g)`. -/
 theorem card_mul_twoGen (hε : S.IsFlip ε) (hne : ∀ x : S.G, x • bN ≠ bT) :
-    (Fintype.card S.G : ℕ[X]) * twoGen bN bT n = ∑ g : S.G, hterm n (tprofile bN bT ε g) := by
+    (Fintype.card S.G : ℕ[X]) * twoGen bN bT n = ∑ g : S.G, hterm n (profileTwoKinds bN bT ε g) := by
   rw [show (Fintype.card S.G : ℕ[X]) = (Fintype.card (twoP bN bT n).G : ℕ[X]) from rfl,
     twoGen, PowerSpec.content_poly (markT_invariant bN bT n)]
   exact Finset.sum_congr rfl fun g _ => prod_cycles_eq_hterm n hε hne g
@@ -267,10 +267,10 @@ theorem card_mul_twoGen (hε : S.IsFlip ε) (hne : ∀ x : S.G, x • bN ≠ bT)
 /-- The two-kind formula through the multiset of profiles. -/
 theorem card_mul_twoGen_eq (hε : S.IsFlip ε) (hne : ∀ x : S.G, x • bN ≠ bT)
     {p : Multiset (Bool × ℕ × ℕ × ℕ × ℕ)}
-    (hp : (Finset.univ : Finset S.G).val.map (tprofile bN bT ε) = p) :
+    (hp : (Finset.univ : Finset S.G).val.map (profileTwoKinds bN bT ε) = p) :
     (Fintype.card S.G : ℕ[X]) * twoGen bN bT n = (p.map (hterm n)).sum := by
   rw [card_mul_twoGen n hε hne, Finset.sum_eq_multiset_sum,
-    show (fun g => hterm n (tprofile bN bT ε g)) = hterm n ∘ tprofile bN bT ε from rfl,
+    show (fun g => hterm n (profileTwoKinds bN bT ε g)) = hterm n ∘ profileTwoKinds bN bT ε from rfl,
     ← Multiset.map_map, hp]
 
 end TwoKinds
