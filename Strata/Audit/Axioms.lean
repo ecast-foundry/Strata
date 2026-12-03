@@ -633,6 +633,14 @@ open Strata.Instances.JAM
 #guard_msgs in
 #print axioms Strata.Instances.PbO.achiral_fese
 
+/-- info: 'Strata.Instances.PbO.orbits_fete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.orbits_fete
+
+/-- info: 'Strata.Instances.PbO.achiral_fete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.achiral_fete
+
 /-- info: 'Strata.Instances.PbO.achiral_janus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.PbO.achiral_janus

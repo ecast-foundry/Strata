@@ -158,7 +158,7 @@ the repository): `strata-jam.json` today, extended stage by stage.
 4. **Other cells.** Square, rectangular and PbO instances. Test:
    - square: `orbits_adjP`, `orbits_diagB`, …;
    - rectangular: `orbits_rectP`, `orbits_rectB`;
-   - PbO: `orbits_fese`, `orbits_janus`, `orbits_polar`;
+   - PbO: `orbits_fese`, `orbits_fete`, `orbits_janus`, `orbits_polar`;
    - achiral counts: `achiral_adjP`…, `achiral_rectP`, `achiral_rectB`,
      `achiral_fese`, `achiral_janus`.
 5. **Adjacency.**

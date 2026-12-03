@@ -1,6 +1,6 @@
 module
 
-public import Strata.Instances.PbO.Stacks
+public import Strata.Instances.PbO.Heterostacks
 public import Strata.Instances.Square.Chirality
 
 /-!
@@ -13,8 +13,8 @@ improper half of the profile (`ColumnarSpec.achiral_of_profile`).
 
 ## Main results
 
-- `achiral_fese`, `achiral_janus`: closed forms of `16 · a` for every
-  `n ≥ 2`.
+- `achiral_fese`, `achiral_fete`, `achiral_janus`: closed forms of `16 · a`
+  for every `n ≥ 2`.
 - **`achiral_fese_eq_adjP`**: FeSe-type stacks have the chiral/achiral
   split of the adjacent-planar option of the square cell, as they have its
   orbit count (`orbits_fese`).
@@ -60,6 +60,15 @@ theorem achiral_fese :
         2 * (4 ^ (n / 2) * 2 ^ (n % 2))) := by
   have h := ColumnarSpec.achiral_of_profile feseRows n (pboSpec_isFlip _ _ _) eps_surjective
   rw [natCard_vSpec_G, profile_fese, sum_improper_fese n hn] at h
+  omega
+
+/-- **FeTe stacks**: the profile of FeSe (`profile_fete`). -/
+theorem achiral_fete :
+    16 * ColumnarSpec.numAch eps feteRows n =
+      2 * (4 ^ (n / 2) * 4 ^ (n % 2) + 3 * (4 ^ (n / 2) * 0 ^ (n % 2)) +
+        2 * (4 ^ (n / 2) * 2 ^ (n % 2))) := by
+  have h := ColumnarSpec.achiral_of_profile feteRows n (pboSpec_isFlip _ _ _) eps_surjective
+  rw [natCard_vSpec_G, profile_fete, sum_improper_fese n hn] at h
   omega
 
 /-- **Janus stacks.** -/

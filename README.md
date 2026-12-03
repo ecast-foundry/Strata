@@ -199,7 +199,7 @@ Strata/
       LayerGroup.lean    group of one layer (stabilizer): counts with registries distinguished; shift by one layer
       Substrate.lean     registries distinguished = a stack on a substrate; a substrate is not one more layer
       Twist.lean         polar and antipolar: not isomorphic G-sets, isomorphic up to exchanging m_z and inversion
-      Heterostacks.lean  FeSe/FeTe and FeSe/Janus FeSeTe stacks by composition, every n
+      Heterostacks.lean  FeSe/FeTe and FeSe/Janus FeSeTe stacks by composition, every n; FeTe alone counts as FeSe
       SubstrateStacks.lean  stacks on an FeSe substrate: monolayer (64) and bulk (32, Janus polarity)
     ClosePacked/
       Stacks.lean        close packing A/B/C, no AA, under S3 x Z/2: 4 N_{n+1} = 2^n + 0^n + 2^(n/2+1)

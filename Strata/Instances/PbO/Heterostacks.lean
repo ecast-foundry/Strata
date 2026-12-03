@@ -31,6 +31,8 @@ and FeTe differ by about 5 % in lattice parameter).
 
 ## Main results
 
+- `card_feteRows`, `profile_fete`, **`orbits_fete`**: FeTe layers alone have
+  the profile and the count of FeSe-type layers (exchanging Se and Te).
 - **`feTePoly`**, `feTePoly_two`, `feTePoly_three`, **`fete_no_te`**.
 - **`seTePoly`**, `seTePoly_two`, `seTePoly_three`.
 
@@ -52,6 +54,31 @@ def teUp : (heightSlots 1).Config (Fin 3) :=
 
 /-- **The FeTe row**: as FeSe, with Te above and below. -/
 def feteRow : (vSpec (Fin 3)).Row := ![fe, teUp, fe, teDown]
+
+/-- FeTe rows: the orbit of `feteRow`. -/
+abbrev feteRows : RowSystem (vSpec (Fin 3)) :=
+  RowSystem.generated (({feteRow} : Finset _) : Set _)
+
+/-- **`q = 4`**, as for FeSe. -/
+theorem card_feteRows : (Finset.univ.filter (· ∈ feteRows)).card = 4 := by
+  rw [card_filter_mem]
+  decide +kernel
+
+/-- The profile of the FeTe rows is that of the FeSe-type rows. -/
+theorem profile_fete :
+    (Finset.univ : Finset (vSpec (Fin 3)).G).val.map ((vSpec (Fin 3)).profile eps feteRows) =
+      profileFeSe :=
+  (ColumnarSpec.profile_eq_orbit eps feteRows feteRow (fun _ => mem_generated_single)).trans
+    (by decide +kernel)
+
+/-- **Stacks of FeTe layers**: the count of FeSe-type stacks (`orbits_fese`). -/
+theorem orbits_fete (n : ℕ) (hn : 2 ≤ n) :
+    Nat.card (Quotient (MulAction.orbitRel (vSpec (Fin 3)).G (feteRows.chains n))) * 16 =
+      4 ^ n + 2 * 2 ^ n + 4 ^ (n / 2) * 4 ^ (n % 2) + 3 * (4 ^ (n / 2) * 0 ^ (n % 2)) +
+        2 * (4 ^ (n / 2) * 2 ^ (n % 2)) := by
+  have h := (vSpec (Fin 3)).burnside_profile eps feteRows (pboSpec_isFlip _ _ _) n
+  rw [natCard_vSpec_G, profile_fete, sum_profileFeSe n hn] at h
+  omega
 
 /-- The four FeSe-type rows (`feseRows`), listed. -/
 def feseList : List (vSpec (Fin 3)).Row :=
