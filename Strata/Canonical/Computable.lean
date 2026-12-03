@@ -24,7 +24,7 @@ elements, which makes it computable if:
 
 ## Main definitions
 
-- `κComputable (elems : List (P × K)) (a : Chain A r k) : Chain A r k`:
+- `κComputable (elems : List (P × K)) (a : Chain A r n) : Chain A r n`:
   the minimum of the orbit of `a` under `chainLexLe`, computed by `foldr`
   over `elems`.
 
@@ -64,9 +64,9 @@ the Closed-Form Theorem.
 
 namespace Strata.Core
 
-variable {A : Type} {r k : ℕ}
+variable {A : Type} {r n : ℕ}
 variable {P : Type} [Group P] {K : Type} [Group K]
-variable [MulAction P (Fin r)] [MulAction K (Fin k)] [MulAction K A]
+variable [MulAction P (Fin r)] [MulAction K (Fin n)] [MulAction K A]
 variable [LinearOrder A]
 
 /-- A **computable** version of the canonical representative `κ`: the
@@ -80,13 +80,13 @@ action is computable (ADR-0001), so it can be evaluated (`#eval`,
 `decide`).
 
 Correctness: `κComputable_eq_κ`. -/
-def κComputable (elems : List (P × K)) (a : Chain A r k) : Chain A r k :=
+def κComputable (elems : List (P × K)) (a : Chain A r n) : Chain A r n :=
   elems.foldr (fun g acc => if chainLexLe (g • a) acc then (g • a) else acc) a
 
 /-- `κComputable` is the general `κList` for the action of `P × K` on
 chains: each `if` step is `min` for the order `chainLexLe`, by definition
 (`min` unfolds to the same `if`, with the same decidability instance). -/
-theorem κComputable_eq_κList (elems : List (P × K)) (a : Chain A r k) :
+theorem κComputable_eq_κList (elems : List (P × K)) (a : Chain A r n) :
     κComputable elems a = Strata.Framework.κList elems a :=
   rfl
 
@@ -94,7 +94,7 @@ theorem κComputable_eq_κList (elems : List (P × K)) (a : Chain A r k) :
 `P × K`, it computes the canonical representative `κ`, the minimum of the
 orbit. -/
 theorem κComputable_eq_κ [Fintype P] [Fintype K] (elems : List (P × K))
-    (helems : ∀ g : P × K, g ∈ elems) (a : Chain A r k) :
+    (helems : ∀ g : P × K, g ∈ elems) (a : Chain A r n) :
     κComputable elems a = Strata.Framework.κ (P × K) a := by
   rw [κComputable_eq_κList, Strata.Framework.κList_eq_κ elems helems]
 

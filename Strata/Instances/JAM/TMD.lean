@@ -13,9 +13,9 @@ counted by their composition, one variable per kind
 (`Framework/Kinds.lean`, ADR-0018 phase 3): with the power sums
 `p₁ = X₀ + X₁ + X₂ + X₃`, `p₂ = X₀² + X₁² + X₂² + X₃²`, for every `n ≥ 1`
 
-  `12 · P_n = (6 p₁)ⁿ + c_n (6 p₂)^⌊n/2⌋`,  `c_n = 4` (even), `6 p₁` (odd)
+  `12 · N_n = (6 p₁)ⁿ + c_n (6 p₂)^⌊n/2⌋`,  `c_n = 4` (even), `6 p₁` (odd)
 
-(`tmd4Poly`). Every kind has the BPL profile, so `P_n` is symmetric in the
+(`tmd4Poly`). Every kind has the BPL profile, so `N_n` is symmetric in the
 four variables: it is the BPL count with the layers coloured. Two layers:
 `P₂ = 3 p₁² + 2 p₂` (`tmd4Poly_two`); e.g. 5 stackings of one kind
 (`3 + 2`), 6 of two given kinds. Setting the variables of MoSe₂ and WSe₂ to

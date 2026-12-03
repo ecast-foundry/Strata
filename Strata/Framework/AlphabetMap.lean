@@ -60,7 +60,7 @@ variable {S : ColumnarSpec} {B : Type} {β : S.G →* Equiv.Perm B} (f : S.A →
 def mapRow (w : S.Row) : (S.withAlphabet B β).Row := fun j => f (w j)
 
 /-- The image of a chain, token by token. -/
-def mapChain {k : ℕ} (c : S.Chain k) : (S.withAlphabet B β).Chain k :=
+def mapChain {n : ℕ} (c : S.Chain n) : (S.withAlphabet B β).Chain n :=
   Chain.mk fun i j => f (c.rows i j)
 
 variable {f}
@@ -82,16 +82,16 @@ def map (R : RowSystem S) (hf : ∀ (g : S.G) a, f (S.tokenAct g a) = β g (f a)
 every number of layers, `R` and its image have the same number of orbits
 of valid chains. -/
 theorem card_orbits_map (R : RowSystem S) (hf : ∀ (g : S.G) a, f (S.tokenAct g a) = β g (f a))
-    (hinj : Function.Injective f) (k : ℕ) :
-    Nat.card (Quotient (MulAction.orbitRel S.G (R.chains k))) =
-      Nat.card (Quotient (MulAction.orbitRel (S.withAlphabet B β).G ((R.map hf).chains k))) := by
+    (hinj : Function.Injective f) (n : ℕ) :
+    Nat.card (Quotient (MulAction.orbitRel S.G (R.chains n))) =
+      Nat.card (Quotient (MulAction.orbitRel (S.withAlphabet B β).G ((R.map hf).chains n))) := by
   classical
-  let φ : R.chains k → (R.map hf).chains k := fun c =>
+  let φ : R.chains n → (R.map hf).chains n := fun c =>
     ⟨mapChain f c.1, fun i => ⟨c.1.row i, c.2 i, rfl⟩⟩
   have hφ : Function.Bijective φ := by
     refine ⟨fun c d h => Subtype.ext (Chain.ext fun i j => hinj ?_), fun c' => ?_⟩
-    · exact congrArg (fun x => (x.1 : (S.withAlphabet B β).Chain k).rows i j) h
-    · have h' : ∀ i, ∃ w ∈ R, mapRow f w = (c'.1 : (S.withAlphabet B β).Chain k).row i :=
+    · exact congrArg (fun x => (x.1 : (S.withAlphabet B β).Chain n).rows i j) h
+    · have h' : ∀ i, ∃ w ∈ R, mapRow f w = (c'.1 : (S.withAlphabet B β).Chain n).row i :=
         fun i => c'.2 i
       choose w hw hwc using h'
       refine ⟨⟨Chain.mk w, hw⟩, Subtype.ext (Chain.ext fun i j => ?_)⟩

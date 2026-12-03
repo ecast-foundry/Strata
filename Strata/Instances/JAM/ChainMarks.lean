@@ -53,8 +53,8 @@ variable {Atom : Type} {o : OptionType}
 /-! ## The layer group reverses the stack -/
 
 /-- In JAM, `v` reverses the layers: the hypothesis of the generic formula. -/
-lemma jam_layerAct_rev : ∀ (k : ℕ) (t : (jamSpec Atom o).K), t ≠ 1 →
-    (jamSpec Atom o).layerAct k t = Fin.revPerm :=
+lemma jam_layerAct_rev : ∀ (n : ℕ) (t : (jamSpec Atom o).K), t ≠ 1 →
+    (jamSpec Atom o).layerAct n t = Fin.revPerm :=
   fun _ t ht => layerAct_of_eq_v ((Z2.eq_one_or_eq_v t).resolve_left ht)
 
 /-! ## The ten subgroup classes as subgroups -/

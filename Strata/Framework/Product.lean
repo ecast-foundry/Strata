@@ -27,7 +27,7 @@ it is a least-rotation problem.
 
 - `κP P K a`: the canonical form under the first factor alone, the
   minimum of `{(p, 1) • a | p ∈ P}`.
-- `LinearOrder (S.Chain k)`: chains of a columnar spec are ordered
+- `LinearOrder (S.Chain n)`: chains of a columnar spec are ordered
   lexicographically, from `Core/Order.lean`.
 
 ## Main results
@@ -148,18 +148,18 @@ end Z2
 
 namespace ColumnarSpec
 
-variable (S : ColumnarSpec) {k : ℕ}
+variable (S : ColumnarSpec) {n : ℕ}
 
 /-- Chains of a columnar spec are ordered lexicographically, layer by
 layer and site by site (ADR-0003). -/
-instance [LinearOrder S.A] : LinearOrder (S.Chain k) :=
-  inferInstanceAs (LinearOrder (Core.Chain S.A S.r k))
+instance [LinearOrder S.A] : LinearOrder (S.Chain n) :=
+  inferInstanceAs (LinearOrder (Core.Chain S.A S.r n))
 
 variable {S} [Fintype S.G] [LinearOrder S.A]
 
 /-- **The Canonical Form Theorem for any columnar spec**: two chains have
 the same canonical form iff they are equivalent under `G`. -/
-theorem κ_eq_iff (a b : S.Chain k) :
+theorem κ_eq_iff (a b : S.Chain n) :
     κ S.G a = κ S.G b ↔ ∃ g : S.G, g • a = b :=
   Framework.κ_eq_iff a b
 
@@ -167,25 +167,25 @@ end ColumnarSpec
 
 namespace ProductSpec
 
-variable (S : ProductSpec) {k : ℕ}
+variable (S : ProductSpec) {n : ℕ}
 
 /-- Chains of a columnar spec are ordered lexicographically, layer by
 layer and site by site (ADR-0003). -/
-instance [LinearOrder S.A] : LinearOrder (S.Chain k) :=
-  inferInstanceAs (LinearOrder (Core.Chain S.A S.r k))
+instance [LinearOrder S.A] : LinearOrder (S.Chain n) :=
+  inferInstanceAs (LinearOrder (Core.Chain S.A S.r n))
 
 variable {S} [Fintype S.P] [Fintype S.K] [LinearOrder S.A]
 
 /-- **The Canonical Form Theorem for a product spec** (`ColumnarSpec.κ_eq_iff`
 for `G = P × K`). -/
-theorem κ_eq_iff (a b : S.Chain k) :
+theorem κ_eq_iff (a b : S.Chain n) :
     κ (S.P × S.K) a = κ (S.P × S.K) b ↔ ∃ g : S.P × S.K, g • a = b :=
   Framework.κ_eq_iff a b
 
 /-- **The Product Theorem for any columnar spec**: the canonical form is the
 minimum over the layer group of the canonical forms under the column
 group. -/
-theorem κ_eq_inf'_κP (a : S.Chain k) :
+theorem κ_eq_inf'_κP (a : S.Chain n) :
     κ (S.P × S.K) a =
       Finset.univ.inf' Finset.univ_nonempty
         (fun t : S.K => κP S.P S.K (((1, t) : S.P × S.K) • a)) :=

@@ -29,12 +29,12 @@ namespace Strata.Instances.JAM
 
 open Strata Strata.Framework Strata.Framework.ProductSpec
 
-variable {Atom : Type} {o : OptionType} {k : ℕ} [DecidableEq Atom]
+variable {Atom : Type} {o : OptionType} {n : ℕ} [DecidableEq Atom]
 
 /-- **The Column Theorem for JAM**, from the framework: two chains are
 `JamEquiv` iff they have the same column multiset, or the first has the
 column multiset of `v` applied to the second. -/
-theorem jamEquiv_iff_cols (a b : (jamSpec Atom o).Chain k) :
+theorem jamEquiv_iff_cols (a b : (jamSpec Atom o).Chain n) :
     JamEquiv a b ↔
       a.cols = b.cols ∨ a.cols = (((1, Z2.v) : Gs Atom o) • b).cols := by
   unfold JamEquiv

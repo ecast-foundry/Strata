@@ -31,7 +31,7 @@ cannot be turned over): the group is `ℤ/k × S₃`, and the counts are the ZnS
 polytypes, `0, 1, 1, 2, 1, 4, 3, 8, 11, 20, 31, 64, 105, 202`
 (`polarPoly_values`), divisor sums of McLarnan's primitive ZnS table
 (OEIS A011957; `polarPoly_eq_sum_primitive`). Both cases are one proof
-over any group of the period `H →* D_k` (`genPoly_of_sum`).
+over any group of the period `Γ →* D_k` (`genPoly_of_sum`).
 
 The Burnside sum is `burnside_periodic_ne`: each symmetry contributes a
 closed form in the numbers of positions it (and its powers) fixes, so the
@@ -83,15 +83,15 @@ def cpTerm (k : ℕ) : DihedralGroup k → Equiv.Perm (Fin 3) → ℤ
 
 section General
 
-variable {k : ℕ} {H : Type} [Group H] (ρ₀ : H →* DihedralGroup k)
+variable {k : ℕ} {Γ : Type} [Group Γ] (ρ₀ : Γ →* DihedralGroup k)
 
 /-- `S₃` permutes the positions; the group of the period does not touch
 them. -/
-instance : MulAction (H × Equiv.Perm (Fin 3)) CPos :=
-  MulAction.compHom (Fin 3) (MonoidHom.snd H (Equiv.Perm (Fin 3)))
+instance : MulAction (Γ × Equiv.Perm (Fin 3)) CPos :=
+  MulAction.compHom (Fin 3) (MonoidHom.snd Γ (Equiv.Perm (Fin 3)))
 
 /-- The group of the period acts on the positions through `ρ₀`. -/
-abbrev genρ : H × Equiv.Perm (Fin 3) →* DihedralGroup k := ρ₀.comp (MonoidHom.fst _ _)
+abbrev genρ : Γ × Equiv.Perm (Fin 3) →* DihedralGroup k := ρ₀.comp (MonoidHom.fst _ _)
 
 lemma ne_adj : IsAdjInvariantP (genρ ρ₀) (fun x y : CPos => x ≠ y) := by
   intro g x y h
@@ -102,17 +102,17 @@ lemma ne_adj : IsAdjInvariantP (genρ ρ₀) (fun x y : CPos => x ≠ y) := by
 /-- The close-packed periodic stacks of period `k`. -/
 abbrev genPeriodic := chainsP (genρ ρ₀) (fun x y : CPos => x ≠ y) (ne_adj ρ₀)
 
-/-- The number of close-packed polytypes of period `k` under `H × S₃`. -/
+/-- The number of close-packed polytypes of period `k` under `Γ × S₃`. -/
 noncomputable abbrev genPoly : ℕ :=
-  Nat.card (Quotient (MulAction.orbitRel (H × Equiv.Perm (Fin 3)) (genPeriodic ρ₀)))
+  Nat.card (Quotient (MulAction.orbitRel (Γ × Equiv.Perm (Fin 3)) (genPeriodic ρ₀)))
 
-omit [Group H] in
-lemma card_fix [Group H] (g : H × Equiv.Perm (Fin 3)) :
+omit [Group Γ] in
+lemma card_fix [Group Γ] (g : Γ × Equiv.Perm (Fin 3)) :
     Nat.card {y : CPos // g • y = y} = fixCount g.2 := by
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
   rfl
 
-lemma term_eq (g : H × Equiv.Perm (Fin 3)) :
+lemma term_eq (g : Γ × Equiv.Perm (Fin 3)) :
     periodicNeTerm (Y := CPos) (genρ ρ₀) g = cpTerm k (ρ₀ g.1) g.2 := by
   unfold periodicNeTerm
   simp only [MonoidHom.comp_apply, MonoidHom.coe_fst]
@@ -120,16 +120,16 @@ lemma term_eq (g : H × Equiv.Perm (Fin 3)) :
   cases d <;> simp only [cpTerm, card_fix, Prod.pow_snd, Prod.snd_mul]
 
 /-- Burnside with the computable terms. -/
-theorem genPoly_sum [Fintype H] [NeZero k] :
-    (genPoly ρ₀ * Nat.card (H × Equiv.Perm (Fin 3)) : ℤ) =
-      ∑ g : H × Equiv.Perm (Fin 3), cpTerm k (ρ₀ g.1) g.2 := by
+theorem genPoly_sum [Fintype Γ] [NeZero k] :
+    (genPoly ρ₀ * Nat.card (Γ × Equiv.Perm (Fin 3)) : ℤ) =
+      ∑ g : Γ × Equiv.Perm (Fin 3), cpTerm k (ρ₀ g.1) g.2 := by
   have h := burnside_periodic_ne (Y := CPos) (ρ := genρ ρ₀) _ (ne_adj ρ₀) (fun _ _ => Iff.rfl)
   simpa only [term_eq] using h
 
 /-- The orbit count from the kernel-evaluated Burnside sum. -/
-theorem genPoly_of_sum [Fintype H] [NeZero k] (v m : ℕ)
-    (hm : Nat.card (H × Equiv.Perm (Fin 3)) = m) (hm0 : 0 < m)
-    (hs : (∑ g : H × Equiv.Perm (Fin 3), cpTerm k (ρ₀ g.1) g.2) = v * m) : genPoly ρ₀ = v := by
+theorem genPoly_of_sum [Fintype Γ] [NeZero k] (v m : ℕ)
+    (hm : Nat.card (Γ × Equiv.Perm (Fin 3)) = m) (hm0 : 0 < m)
+    (hs : (∑ g : Γ × Equiv.Perm (Fin 3), cpTerm k (ρ₀ g.1) g.2) = v * m) : genPoly ρ₀ = v := by
   have h := genPoly_sum ρ₀
   rw [hm, hs] at h
   have hm' : (m : ℤ) ≠ 0 := by exact_mod_cast hm0.ne'

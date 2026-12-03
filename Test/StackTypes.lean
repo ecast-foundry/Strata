@@ -49,81 +49,81 @@ open Strata Strata.Framework Strata.Alphabets Function DihedralGroup MulAction
 
 section SOneLength
 
-variable (n : ℕ) (H : Type) [Group H] (ρ : H →* DihedralGroup (n + 1))
-  (κ : H →* Multiplicative (ZMod 2))
+variable (n : ℕ) (Γ : Type) [Group Γ] (ρ : Γ →* DihedralGroup (n + 1))
+  (χ : Γ →* Multiplicative (ZMod 2))
 
 /-- The word of a stack: its choice at each position of the period. -/
-def sword (c : (stackSpec n H ρ κ).Chain (n + 1)) : ZMod (n + 1) → Bool :=
-  fun x => c.rows x (site1 n H ρ κ)
+def sword (c : (stackSpec n Γ ρ χ).Chain (n + 1)) : ZMod (n + 1) → Bool :=
+  fun x => c.rows x (site1 n Γ ρ χ)
 
-lemma sword_injective : Injective (sword n H ρ κ) := fun c d h =>
+lemma sword_injective : Injective (sword n Γ ρ χ) := fun c d h =>
   ColumnarSpec.Chain.ext fun i j => by
-    rw [eq_site1 n H ρ κ j]
+    rw [eq_site1 n Γ ρ χ j]
     exact congrFun h i
 
-/-- The action on words: permute the positions, then swap according to `κ`. -/
-lemma sword_smul (g : (stackSpec n H ρ κ).G)
-    (c : (stackSpec n H ρ κ).Chain (n + 1)) (x : ZMod (n + 1)) :
-    sword n H ρ κ (g • c) x =
-      involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) (κ g)
-        (sword n H ρ κ c (((stackSpec n H ρ κ).layerAct (n + 1) g)⁻¹ x)) := by
+/-- The action on words: permute the positions, then swap according to `χ`. -/
+lemma sword_smul (g : (stackSpec n Γ ρ χ).G)
+    (c : (stackSpec n Γ ρ χ).Chain (n + 1)) (x : ZMod (n + 1)) :
+    sword n Γ ρ χ (g • c) x =
+      involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) (χ g)
+        (sword n Γ ρ χ c (((stackSpec n Γ ρ χ).layerAct (n + 1) g)⁻¹ x)) := by
   unfold sword
-  show (stackSpec n H ρ κ).tokenAct g (c.rows _
-    (((stackSpec n H ρ κ).siteAct g)⁻¹ (site1 n H ρ κ))) = _
-  rw [eq_site1 n H ρ κ (((stackSpec n H ρ κ).siteAct g)⁻¹ (site1 n H ρ κ))]
+  show (stackSpec n Γ ρ χ).tokenAct g (c.rows _
+    (((stackSpec n Γ ρ χ).siteAct g)⁻¹ (site1 n Γ ρ χ))) = _
+  rw [eq_site1 n Γ ρ χ (((stackSpec n Γ ρ χ).siteAct g)⁻¹ (site1 n Γ ρ χ))]
   rfl
 
-lemma slayerAct_inv_apply (t : (stackSpec n H ρ κ).G) (x : ZMod (n + 1)) :
-    ((stackSpec n H ρ κ).layerAct (n + 1) t)⁻¹ x = (dihPerm (n + 1) (ρ t))⁻¹ x := by
+lemma slayerAct_inv_apply (t : (stackSpec n Γ ρ χ).G) (x : ZMod (n + 1)) :
+    ((stackSpec n Γ ρ χ).layerAct (n + 1) t)⁻¹ x = (dihPerm (n + 1) (ρ t))⁻¹ x := by
   rw [← stack_layerAct]
   rfl
 
-variable (rot : H) (hrot : ρ rot = r 1) (hκ : κ rot = 1)
+variable (rot : Γ) (hrot : ρ rot = r 1) (hχ : χ rot = 1)
 
 /-- The one-step rotation, as an element of the group. -/
-def srotElt : (stackSpec n H ρ κ).G := rot
+def srotElt : (stackSpec n Γ ρ χ).G := rot
 
-include hrot hκ in
+include hrot hχ in
 /-- **`m` rotation steps shift the word by `m`.** -/
-lemma sword_rot_iterate (m : ℕ) (c : (stackSpec n H ρ κ).Chain (n + 1)) (x : ZMod (n + 1)) :
-    sword n H ρ κ ((srotElt n H ρ κ rot • ·)^[m] c) x = sword n H ρ κ c (x - m) := by
+lemma sword_rot_iterate (m : ℕ) (c : (stackSpec n Γ ρ χ).Chain (n + 1)) (x : ZMod (n + 1)) :
+    sword n Γ ρ χ ((srotElt n Γ ρ χ rot • ·)^[m] c) x = sword n Γ ρ χ c (x - m) := by
   induction m generalizing x with
   | zero => simp
   | succ m ih =>
     rw [iterate_succ_apply', sword_smul, slayerAct_inv_apply, ih,
-      show srotElt n H ρ κ rot = rot from rfl, hκ, involutionHom_one, Equiv.Perm.one_apply,
+      show srotElt n Γ ρ χ rot = rot from rfl, hχ, involutionHom_one, Equiv.Perm.one_apply,
       hrot]
     congr 1
     simp [dihPerm, Equiv.Perm.inv_def]
     ring
 
 /-- The minimal period of a stack under the one-step rotation. -/
-noncomputable def speriod (c : (stackSpec n H ρ κ).Chain (n + 1)) : ℕ :=
-  minimalPeriod (srotElt n H ρ κ rot • ·) c
+noncomputable def speriod (c : (stackSpec n Γ ρ χ).Chain (n + 1)) : ℕ :=
+  minimalPeriod (srotElt n Γ ρ χ rot • ·) c
 
-include hrot hκ in
-lemma isPeriodicPt_srot_iff (m : ℕ) (c : (stackSpec n H ρ κ).Chain (n + 1)) :
-    IsPeriodicPt (srotElt n H ρ κ rot • ·) m c ↔
-      ∀ x, sword n H ρ κ c (x + m) = sword n H ρ κ c x := by
+include hrot hχ in
+lemma isPeriodicPt_srot_iff (m : ℕ) (c : (stackSpec n Γ ρ χ).Chain (n + 1)) :
+    IsPeriodicPt (srotElt n Γ ρ χ rot • ·) m c ↔
+      ∀ x, sword n Γ ρ χ c (x + m) = sword n Γ ρ χ c x := by
   constructor
   · intro h x
-    have := congrFun (congrArg (sword n H ρ κ) h) (x + m)
-    rw [sword_rot_iterate n H ρ κ rot hrot hκ, add_sub_cancel_right] at this
+    have := congrFun (congrArg (sword n Γ ρ χ) h) (x + m)
+    rw [sword_rot_iterate n Γ ρ χ rot hrot hχ, add_sub_cancel_right] at this
     exact this.symm
   · intro h
-    apply sword_injective n H ρ κ
+    apply sword_injective n Γ ρ χ
     funext x
-    rw [sword_rot_iterate n H ρ κ rot hrot hκ, ← h (x - m), sub_add_cancel]
+    rw [sword_rot_iterate n Γ ρ χ rot hrot hχ, ← h (x - m), sub_add_cancel]
 
-include hrot hκ in
+include hrot hχ in
 /-- **The minimal period is invariant under the whole group.** -/
-lemma speriod_smul (g : (stackSpec n H ρ κ).G)
-    (c : (stackSpec n H ρ κ).Chain (n + 1)) :
-    speriod n H ρ κ rot (g • c) = speriod n H ρ κ rot c := by
+lemma speriod_smul (g : (stackSpec n Γ ρ χ).G)
+    (c : (stackSpec n Γ ρ χ).Chain (n + 1)) :
+    speriod n Γ ρ χ rot (g • c) = speriod n Γ ρ χ rot c := by
   unfold speriod
   rw [minimalPeriod_eq_minimalPeriod_iff]
   intro m
-  rw [isPeriodicPt_srot_iff n H ρ κ rot hrot hκ, isPeriodicPt_srot_iff n H ρ κ rot hrot hκ]
+  rw [isPeriodicPt_srot_iff n Γ ρ χ rot hrot hχ, isPeriodicPt_srot_iff n Γ ρ χ rot hrot hχ]
   simp only [sword_smul, slayerAct_inv_apply, EmbeddingLike.apply_eq_iff_eq]
   obtain ⟨i, hi⟩ | ⟨i, hi⟩ : (∃ i, ρ g = r i) ∨ ∃ i, ρ g = sr i := by
     rcases ρ g with i | i
@@ -149,41 +149,41 @@ lemma speriod_smul (g : (stackSpec n H ρ κ).G)
       rw [sub_add_cancel] at this
       exact this.symm
 
-include hrot hκ in
-lemma speriod_dvd (c : (stackSpec n H ρ κ).Chain (n + 1)) : speriod n H ρ κ rot c ∣ n + 1 := by
+include hrot hχ in
+lemma speriod_dvd (c : (stackSpec n Γ ρ χ).Chain (n + 1)) : speriod n Γ ρ χ rot c ∣ n + 1 := by
   apply IsPeriodicPt.minimalPeriod_dvd
-  rw [isPeriodicPt_srot_iff n H ρ κ rot hrot hκ]
+  rw [isPeriodicPt_srot_iff n Γ ρ χ rot hrot hχ]
   intro x
   rw [show ((n + 1 : ℕ) : ZMod (n + 1)) = 0 from ZMod.natCast_self _, add_zero]
 
-include hrot hκ in
-lemma speriod_mem_divisors (c : (stackSpec n H ρ κ).Chain (n + 1)) :
-    speriod n H ρ κ rot c ∈ (n + 1).divisors :=
-  Nat.mem_divisors.2 ⟨speriod_dvd n H ρ κ rot hrot hκ c, Nat.succ_ne_zero n⟩
+include hrot hχ in
+lemma speriod_mem_divisors (c : (stackSpec n Γ ρ χ).Chain (n + 1)) :
+    speriod n Γ ρ χ rot c ∈ (n + 1).divisors :=
+  Nat.mem_divisors.2 ⟨speriod_dvd n Γ ρ χ rot hrot hχ c, Nat.succ_ne_zero n⟩
 
-lemma isPeriodicPt_of_speriod {e : ℕ} (c : (stackSpec n H ρ κ).Chain (n + 1))
-    (hc : speriod n H ρ κ rot c = e + 1) : IsPeriodicPt (srotElt n H ρ κ rot • ·) (e + 1) c :=
+lemma isPeriodicPt_of_speriod {e : ℕ} (c : (stackSpec n Γ ρ χ).Chain (n + 1))
+    (hc : speriod n Γ ρ χ rot c = e + 1) : IsPeriodicPt (srotElt n Γ ρ χ rot • ·) (e + 1) c :=
   hc ▸ isPeriodicPt_minimalPeriod _ _
 
 /-- The minimal period on the valid stacks (all stacks). -/
-noncomputable def speriodX : (stackRows n H ρ κ).chains (n + 1) → ℕ :=
-  fun c => speriod n H ρ κ rot c.1
+noncomputable def speriodX : (stackRows n Γ ρ χ).chains (n + 1) → ℕ :=
+  fun c => speriod n Γ ρ χ rot c.1
 
-include hrot hκ in
-lemma speriodX_smul (g : (stackSpec n H ρ κ).G)
-    (c : (stackRows n H ρ κ).chains (n + 1)) :
-    speriodX n H ρ κ rot (g • c) = speriodX n H ρ κ rot c :=
-  speriod_smul n H ρ κ rot hrot hκ g c.1
+include hrot hχ in
+lemma speriodX_smul (g : (stackSpec n Γ ρ χ).G)
+    (c : (stackRows n Γ ρ χ).chains (n + 1)) :
+    speriodX n Γ ρ χ rot (g • c) = speriodX n Γ ρ χ rot c :=
+  speriod_smul n Γ ρ χ rot hrot hχ g c.1
 
-include hrot hκ in
+include hrot hχ in
 /-- **The orbits split by minimal period.** -/
 theorem card_orbits_eq_sum_speriod :
-    Nat.card (Quotient (orbitRel ((stackSpec n H ρ κ).G)
-        ((stackRows n H ρ κ).chains (n + 1)))) =
+    Nat.card (Quotient (orbitRel ((stackSpec n Γ ρ χ).G)
+        ((stackRows n Γ ρ χ).chains (n + 1)))) =
       ∑ d ∈ (n + 1).divisors, Nat.card (Quotient (orbitRel
-        ((stackSpec n H ρ κ).G)
-        (fiber (speriodX n H ρ κ rot) (speriodX_smul n H ρ κ rot hrot hκ) d))) :=
-  card_orbits_eq_sum_fibers _ _ _ fun c => speriod_mem_divisors n H ρ κ rot hrot hκ c.1
+        ((stackSpec n Γ ρ χ).G)
+        (fiber (speriodX n Γ ρ χ rot) (speriodX_smul n Γ ρ χ rot hrot hχ) d))) :=
+  card_orbits_eq_sum_fibers _ _ _ fun c => speriod_mem_divisors n Γ ρ χ rot hrot hχ c.1
 
 end SOneLength
 
@@ -192,54 +192,54 @@ end SOneLength
 section STransport
 
 variable {n e : ℕ} (hd : e + 1 ∣ n + 1)
-  (H : Type) [Group H] (ρ : H →* DihedralGroup (n + 1)) (κ : H →* Multiplicative (ZMod 2))
-  (rot : H) (hrot : ρ rot = r 1) (hκ : κ rot = 1)
-  (H' : Type) [Group H'] (ρ' : H' →* DihedralGroup (e + 1)) (κ' : H' →* Multiplicative (ZMod 2))
-  (rot' : H') (hrot' : ρ' rot' = r 1) (hκ' : κ' rot' = 1)
-  (πH : H →* H') (hπH : Surjective πH) (hρπ : ∀ h, ρ' (πH h) = dihRed hd (ρ h))
-  (hκπ : ∀ h, κ' (πH h) = κ h)
+  (Γ : Type) [Group Γ] (ρ : Γ →* DihedralGroup (n + 1)) (χ : Γ →* Multiplicative (ZMod 2))
+  (rot : Γ) (hrot : ρ rot = r 1) (hχ : χ rot = 1)
+  (H' : Type) [Group H'] (ρ' : H' →* DihedralGroup (e + 1)) (χ' : H' →* Multiplicative (ZMod 2))
+  (rot' : H') (hrot' : ρ' rot' = r 1) (hχ' : χ' rot' = 1)
+  (πH : Γ →* H') (hπH : Surjective πH) (hρπ : ∀ h, ρ' (πH h) = dihRed hd (ρ h))
+  (hχπ : ∀ h, χ' (πH h) = χ h)
 
 /-- The group of period `n + 1` maps onto the group of period `e + 1`. -/
-def spiG : (stackSpec n H ρ κ).G →*
-    (stackSpec e H' ρ' κ').G :=
+def spiG : (stackSpec n Γ ρ χ).G →*
+    (stackSpec e H' ρ' χ').G :=
   πH
 
 include hπH in
-lemma spiG_surjective : Surjective (spiG H ρ κ H' ρ' κ' πH) := by
+lemma spiG_surjective : Surjective (spiG Γ ρ χ H' ρ' χ' πH) := by
   intro h'
   obtain ⟨h, rfl⟩ := hπH h'
   exact ⟨h, rfl⟩
 
 /-- Repeat a stack of length `e + 1` to length `n + 1`. -/
-def sextend (u : (stackSpec e H' ρ' κ').Chain (e + 1)) : (stackSpec n H ρ κ).Chain (n + 1) :=
-  ColumnarSpec.Chain.mk fun x _ => u.rows (red hd x) (site1 e H' ρ' κ')
+def sextend (u : (stackSpec e H' ρ' χ').Chain (e + 1)) : (stackSpec n Γ ρ χ).Chain (n + 1) :=
+  ColumnarSpec.Chain.mk fun x _ => u.rows (red hd x) (site1 e H' ρ' χ')
 
 /-- The first `e + 1` layers of a stack of length `n + 1`. -/
-def srestrict (c : (stackSpec n H ρ κ).Chain (n + 1)) : (stackSpec e H' ρ' κ').Chain (e + 1) :=
+def srestrict (c : (stackSpec n Γ ρ χ).Chain (n + 1)) : (stackSpec e H' ρ' χ').Chain (e + 1) :=
   ColumnarSpec.Chain.mk fun y _ =>
-    c.rows ((@ZMod.val (e + 1) y : ℕ) : ZMod (n + 1)) (site1 n H ρ κ)
+    c.rows ((@ZMod.val (e + 1) y : ℕ) : ZMod (n + 1)) (site1 n Γ ρ χ)
 
-lemma sword_sextend (u : (stackSpec e H' ρ' κ').Chain (e + 1)) (x : ZMod (n + 1)) :
-    sword n H ρ κ (sextend hd H ρ κ H' ρ' κ' u) x = sword e H' ρ' κ' u (red hd x) := rfl
+lemma sword_sextend (u : (stackSpec e H' ρ' χ').Chain (e + 1)) (x : ZMod (n + 1)) :
+    sword n Γ ρ χ (sextend hd Γ ρ χ H' ρ' χ' u) x = sword e H' ρ' χ' u (red hd x) := rfl
 
-lemma sword_srestrict (c : (stackSpec n H ρ κ).Chain (n + 1)) (y : ZMod (e + 1)) :
-    sword e H' ρ' κ' (srestrict H ρ κ H' ρ' κ' c) y =
-      sword n H ρ κ c ((ZMod.val y : ℕ) : ZMod (n + 1)) :=
+lemma sword_srestrict (c : (stackSpec n Γ ρ χ).Chain (n + 1)) (y : ZMod (e + 1)) :
+    sword e H' ρ' χ' (srestrict Γ ρ χ H' ρ' χ' c) y =
+      sword n Γ ρ χ c ((ZMod.val y : ℕ) : ZMod (n + 1)) :=
   rfl
 
-lemma srestrict_sextend (u : (stackSpec e H' ρ' κ').Chain (e + 1)) :
-    srestrict H ρ κ H' ρ' κ' (sextend hd H ρ κ H' ρ' κ' u) = u := by
-  apply sword_injective e H' ρ' κ'
+lemma srestrict_sextend (u : (stackSpec e H' ρ' χ').Chain (e + 1)) :
+    srestrict Γ ρ χ H' ρ' χ' (sextend hd Γ ρ χ H' ρ' χ' u) = u := by
+  apply sword_injective e H' ρ' χ'
   funext y
   rw [sword_srestrict, sword_sextend, map_natCast, ZMod.natCast_zmod_val]
 
-include hrot hκ in
-lemma sextend_srestrict (c : (stackSpec n H ρ κ).Chain (n + 1))
-    (hc : IsPeriodicPt (srotElt n H ρ κ rot • ·) (e + 1) c) :
-    sextend hd H ρ κ H' ρ' κ' (srestrict H ρ κ H' ρ' κ' c) = c := by
-  rw [isPeriodicPt_srot_iff n H ρ κ rot hrot hκ] at hc
+include hrot hχ in
+lemma sextend_srestrict (c : (stackSpec n Γ ρ χ).Chain (n + 1))
+    (hc : IsPeriodicPt (srotElt n Γ ρ χ rot • ·) (e + 1) c) :
+    sextend hd Γ ρ χ H' ρ' χ' (srestrict Γ ρ χ H' ρ' χ' c) = c := by
+  rw [isPeriodicPt_srot_iff n Γ ρ χ rot hrot hχ] at hc
   have hq : ∀ (q : ℕ) (y : ZMod (n + 1)),
-      sword n H ρ κ c (y + (q * (e + 1) : ℕ)) = sword n H ρ κ c y := by
+      sword n Γ ρ χ c (y + (q * (e + 1) : ℕ)) = sword n Γ ρ χ c y := by
     intro q
     induction q with
     | zero => simp
@@ -247,20 +247,20 @@ lemma sextend_srestrict (c : (stackSpec n H ρ κ).Chain (n + 1))
       intro y
       rw [show ((q + 1) * (e + 1) : ℕ) = q * (e + 1) + (e + 1) by ring, Nat.cast_add, ← add_assoc,
         hc, ih]
-  apply sword_injective n H ρ κ
+  apply sword_injective n Γ ρ χ
   funext x
   rw [sword_sextend, sword_srestrict, ZMod.castHom_apply, ZMod.cast_eq_val, ZMod.val_natCast]
   conv_rhs => rw [← ZMod.natCast_zmod_val x, ← Nat.mod_add_div (ZMod.val x) (e + 1), mul_comm,
     Nat.cast_add]
   exact (hq _ _).symm
 
-include hrot hκ hrot' hκ' in
-lemma speriod_sextend (u : (stackSpec e H' ρ' κ').Chain (e + 1)) :
-    speriod n H ρ κ rot (sextend hd H ρ κ H' ρ' κ' u) = speriod e H' ρ' κ' rot' u := by
+include hrot hχ hrot' hχ' in
+lemma speriod_sextend (u : (stackSpec e H' ρ' χ').Chain (e + 1)) :
+    speriod n Γ ρ χ rot (sextend hd Γ ρ χ H' ρ' χ' u) = speriod e H' ρ' χ' rot' u := by
   unfold speriod
   rw [minimalPeriod_eq_minimalPeriod_iff]
   intro m
-  rw [isPeriodicPt_srot_iff n H ρ κ rot hrot hκ, isPeriodicPt_srot_iff e H' ρ' κ' rot' hrot' hκ']
+  rw [isPeriodicPt_srot_iff n Γ ρ χ rot hrot hχ, isPeriodicPt_srot_iff e H' ρ' χ' rot' hrot' hχ']
   simp only [sword_sextend, map_add, map_natCast]
   constructor
   · intro h y
@@ -269,60 +269,60 @@ lemma speriod_sextend (u : (stackSpec e H' ρ' κ').Chain (e + 1)) :
   · intro h x
     exact h _
 
-include hρπ hκπ in
-lemma sextend_smul (g : (stackSpec n H ρ κ).G)
-    (u : (stackSpec e H' ρ' κ').Chain (e + 1)) :
-    sextend hd H ρ κ H' ρ' κ' (spiG H ρ κ H' ρ' κ' πH g • u) = g • sextend hd H ρ κ H' ρ' κ' u := by
-  apply sword_injective n H ρ κ
+include hρπ hχπ in
+lemma sextend_smul (g : (stackSpec n Γ ρ χ).G)
+    (u : (stackSpec e H' ρ' χ').Chain (e + 1)) :
+    sextend hd Γ ρ χ H' ρ' χ' (spiG Γ ρ χ H' ρ' χ' πH g • u) = g • sextend hd Γ ρ χ H' ρ' χ' u := by
+  apply sword_injective n Γ ρ χ
   funext x
   rw [sword_sextend, sword_smul, sword_smul, slayerAct_inv_apply, slayerAct_inv_apply,
-    sword_sextend, show spiG H ρ κ H' ρ' κ' πH g = πH g from rfl]
-  erw [hκπ g, hρπ g, red_dihPerm_inv]
+    sword_sextend, show spiG Γ ρ χ H' ρ' χ' πH g = πH g from rfl]
+  erw [hχπ g, hρπ g, red_dihPerm_inv]
 
-include hd hrot hκ hrot' hκ' in
-lemma speriod_srestrict (c : (stackSpec n H ρ κ).Chain (n + 1))
-    (hc : speriod n H ρ κ rot c = e + 1) :
-    speriod e H' ρ' κ' rot' (srestrict H ρ κ H' ρ' κ' c) = e + 1 := by
-  rw [← speriod_sextend hd H ρ κ rot hrot hκ H' ρ' κ' rot' hrot' hκ',
-    sextend_srestrict hd H ρ κ rot hrot hκ H' ρ' κ' c (isPeriodicPt_of_speriod n H ρ κ rot c hc), hc]
+include hd hrot hχ hrot' hχ' in
+lemma speriod_srestrict (c : (stackSpec n Γ ρ χ).Chain (n + 1))
+    (hc : speriod n Γ ρ χ rot c = e + 1) :
+    speriod e H' ρ' χ' rot' (srestrict Γ ρ χ H' ρ' χ' c) = e + 1 := by
+  rw [← speriod_sextend hd Γ ρ χ rot hrot hχ H' ρ' χ' rot' hrot' hχ',
+    sextend_srestrict hd Γ ρ χ rot hrot hχ H' ρ' χ' c (isPeriodicPt_of_speriod n Γ ρ χ rot c hc), hc]
 
 include hd in
 /-- **Stacks of length `n + 1` and minimal period `e + 1` are the primitive
 stacks of length `e + 1`.** -/
 def sfiberEquiv :
-    fiber (speriodX n H ρ κ rot) (speriodX_smul n H ρ κ rot hrot hκ) (e + 1) ≃
-      fiber (speriodX e H' ρ' κ' rot') (speriodX_smul e H' ρ' κ' rot' hrot' hκ') (e + 1) where
-  toFun c := ⟨⟨srestrict H ρ κ H' ρ' κ' c.1.1, fun _ => trivial⟩,
-    speriod_srestrict hd H ρ κ rot hrot hκ H' ρ' κ' rot' hrot' hκ' c.1.1 c.2⟩
-  invFun u := ⟨⟨sextend hd H ρ κ H' ρ' κ' u.1.1, fun _ => trivial⟩,
-    (speriod_sextend hd H ρ κ rot hrot hκ H' ρ' κ' rot' hrot' hκ' u.1.1).trans u.2⟩
-  left_inv c := Subtype.ext (Subtype.ext (sextend_srestrict hd H ρ κ rot hrot hκ H' ρ' κ' c.1.1
-    (isPeriodicPt_of_speriod n H ρ κ rot c.1.1 c.2)))
-  right_inv u := Subtype.ext (Subtype.ext (srestrict_sextend hd H ρ κ H' ρ' κ' u.1.1))
+    fiber (speriodX n Γ ρ χ rot) (speriodX_smul n Γ ρ χ rot hrot hχ) (e + 1) ≃
+      fiber (speriodX e H' ρ' χ' rot') (speriodX_smul e H' ρ' χ' rot' hrot' hχ') (e + 1) where
+  toFun c := ⟨⟨srestrict Γ ρ χ H' ρ' χ' c.1.1, fun _ => trivial⟩,
+    speriod_srestrict hd Γ ρ χ rot hrot hχ H' ρ' χ' rot' hrot' hχ' c.1.1 c.2⟩
+  invFun u := ⟨⟨sextend hd Γ ρ χ H' ρ' χ' u.1.1, fun _ => trivial⟩,
+    (speriod_sextend hd Γ ρ χ rot hrot hχ H' ρ' χ' rot' hrot' hχ' u.1.1).trans u.2⟩
+  left_inv c := Subtype.ext (Subtype.ext (sextend_srestrict hd Γ ρ χ rot hrot hχ H' ρ' χ' c.1.1
+    (isPeriodicPt_of_speriod n Γ ρ χ rot c.1.1 c.2)))
+  right_inv u := Subtype.ext (Subtype.ext (srestrict_sextend hd Γ ρ χ H' ρ' χ' u.1.1))
 
-include hρπ hκπ in
-lemma sfiberEquiv_smul (g : (stackSpec n H ρ κ).G)
-    (c : fiber (speriodX n H ρ κ rot) (speriodX_smul n H ρ κ rot hrot hκ) (e + 1)) :
-    sfiberEquiv hd H ρ κ rot hrot hκ H' ρ' κ' rot' hrot' hκ' (g • c) =
-      spiG H ρ κ H' ρ' κ' πH g • sfiberEquiv hd H ρ κ rot hrot hκ H' ρ' κ' rot' hrot' hκ' c := by
+include hρπ hχπ in
+lemma sfiberEquiv_smul (g : (stackSpec n Γ ρ χ).G)
+    (c : fiber (speriodX n Γ ρ χ rot) (speriodX_smul n Γ ρ χ rot hrot hχ) (e + 1)) :
+    sfiberEquiv hd Γ ρ χ rot hrot hχ H' ρ' χ' rot' hrot' hχ' (g • c) =
+      spiG Γ ρ χ H' ρ' χ' πH g • sfiberEquiv hd Γ ρ χ rot hrot hχ H' ρ' χ' rot' hrot' hχ' c := by
   apply Subtype.ext
   apply Subtype.ext
-  show srestrict H ρ κ H' ρ' κ' (g • c.1.1) =
-    spiG H ρ κ H' ρ' κ' πH g • srestrict H ρ κ H' ρ' κ' c.1.1
-  conv_lhs => rw [← sextend_srestrict hd H ρ κ rot hrot hκ H' ρ' κ' c.1.1
-    (isPeriodicPt_of_speriod n H ρ κ rot c.1.1 c.2), ← sextend_smul hd H ρ κ H' ρ' κ' πH hρπ hκπ]
-  exact srestrict_sextend hd H ρ κ H' ρ' κ' _
+  show srestrict Γ ρ χ H' ρ' χ' (g • c.1.1) =
+    spiG Γ ρ χ H' ρ' χ' πH g • srestrict Γ ρ χ H' ρ' χ' c.1.1
+  conv_lhs => rw [← sextend_srestrict hd Γ ρ χ rot hrot hχ H' ρ' χ' c.1.1
+    (isPeriodicPt_of_speriod n Γ ρ χ rot c.1.1 c.2), ← sextend_smul hd Γ ρ χ H' ρ' χ' πH hρπ hχπ]
+  exact srestrict_sextend hd Γ ρ χ H' ρ' χ' _
 
-include hρπ hκπ hπH in
+include hρπ hχπ hπH in
 /-- **The orbit counts agree** with the primitive stacks of length `e + 1`. -/
 theorem card_orbits_sfiber_eq :
-    Nat.card (Quotient (orbitRel ((stackSpec n H ρ κ).G)
-        (fiber (speriodX n H ρ κ rot) (speriodX_smul n H ρ κ rot hrot hκ) (e + 1)))) =
-      Nat.card (Quotient (orbitRel ((stackSpec e H' ρ' κ').G)
-        (fiber (speriodX e H' ρ' κ' rot') (speriodX_smul e H' ρ' κ' rot' hrot' hκ') (e + 1)))) :=
-  card_orbits_eq_of_surjective (spiG H ρ κ H' ρ' κ' πH) (spiG_surjective H ρ κ H' ρ' κ' πH hπH)
-    (sfiberEquiv hd H ρ κ rot hrot hκ H' ρ' κ' rot' hrot' hκ')
-    (sfiberEquiv_smul hd H ρ κ rot hrot hκ H' ρ' κ' rot' hrot' hκ' πH hρπ hκπ)
+    Nat.card (Quotient (orbitRel ((stackSpec n Γ ρ χ).G)
+        (fiber (speriodX n Γ ρ χ rot) (speriodX_smul n Γ ρ χ rot hrot hχ) (e + 1)))) =
+      Nat.card (Quotient (orbitRel ((stackSpec e H' ρ' χ').G)
+        (fiber (speriodX e H' ρ' χ' rot') (speriodX_smul e H' ρ' χ' rot' hrot' hχ') (e + 1)))) :=
+  card_orbits_eq_of_surjective (spiG Γ ρ χ H' ρ' χ' πH) (spiG_surjective Γ ρ χ H' ρ' χ' πH hπH)
+    (sfiberEquiv hd Γ ρ χ rot hrot hχ H' ρ' χ' rot' hrot' hχ')
+    (sfiberEquiv_smul hd Γ ρ χ rot hrot hχ H' ρ' χ' rot' hrot' hχ' πH hρπ hχπ)
 
 end STransport
 
@@ -334,94 +334,94 @@ lemma dihParity_dihRed {n e : ℕ} (hd : e + 1 ∣ n + 1) (h : DihedralGroup (n 
 
 section Types
 
--- An option for every period: `κ n` on `D_{n+1}`, rotations never swap, and
+-- An option for every period: `χ n` on `D_{n+1}`, rotations never swap, and
 -- compatible with reducing the period.
-variable (κf : ∀ n, DihedralGroup (n + 1) →* Multiplicative (ZMod 2))
-  (hκr : ∀ n, κf n (r 1) = 1)
-  (hκred : ∀ {n e : ℕ} (hd : e + 1 ∣ n + 1) (h : DihedralGroup (n + 1)),
-    κf e (dihRed hd h) = κf n h)
+variable (χf : ∀ n, DihedralGroup (n + 1) →* Multiplicative (ZMod 2))
+  (hχr : ∀ n, χf n (r 1) = 1)
+  (hχred : ∀ {n e : ℕ} (hd : e + 1 ∣ n + 1) (h : DihedralGroup (n + 1)),
+    χf e (dihRed hd h) = χf n h)
 
 /-- Stacks of length `n + 1` and minimal period `d`. -/
 noncomputable abbrev Fib (n d : ℕ) : SubMulAction
-    ((stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (κf n)).G)
-    ((stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) (κf n)).chains (n + 1)) :=
-  fiber (speriodX n _ (MonoidHom.id _) (κf n) (r 1)) (speriodX_smul n _ _ _ (r 1) rfl (hκr n)) d
+    ((stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (χf n)).G)
+    ((stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) (χf n)).chains (n + 1)) :=
+  fiber (speriodX n _ (MonoidHom.id _) (χf n) (r 1)) (speriodX_smul n _ _ _ (r 1) rfl (hχr n)) d
 
 /-- Primitive orbits of length `e + 1`. -/
 noncomputable abbrev primCount (e : ℕ) : ℕ :=
   Nat.card (Quotient (orbitRel
-    ((stackSpec e (DihedralGroup (e + 1)) (MonoidHom.id _) (κf e)).G) (Fib κf hκr e (e + 1))))
+    ((stackSpec e (DihedralGroup (e + 1)) (MonoidHom.id _) (χf e)).G) (Fib χf hχr e (e + 1))))
 
 /-- Achiral primitive orbits of length `e + 1`. -/
 noncomputable abbrev primAch (e : ℕ) : ℕ :=
-  numAchiral (X := Fib κf hκr e (e + 1)) (rotSub e (κf e))
-    (Subgroup.normal_of_index_eq_two (rotSub_index e (κf e)))
+  numAchiral (X := Fib χf hχr e (e + 1)) (rotSub e (χf e))
+    (Subgroup.normal_of_index_eq_two (rotSub_index e (χf e)))
 
 /-- Achiral orbits of length `n + 1`. -/
 noncomputable abbrev totalAch (n : ℕ) : ℕ :=
-  numAchiral (X := (stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) (κf n)).chains (n + 1))
-    (rotSub n (κf n)) (Subgroup.normal_of_index_eq_two (rotSub_index n (κf n)))
+  numAchiral (X := (stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) (χf n)).chains (n + 1))
+    (rotSub n (χf n)) (Subgroup.normal_of_index_eq_two (rotSub_index n (χf n)))
 
-include hκred in
+include hχred in
 /-- **Orbits of length `n + 1` and minimal period `e + 1` = primitive orbits of
 length `e + 1`.** -/
 theorem types_count {n e : ℕ} (hd : e + 1 ∣ n + 1) :
     Nat.card (Quotient (orbitRel
-      ((stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (κf n)).G) (Fib κf hκr n (e + 1)))) =
-      primCount κf hκr e :=
-  card_orbits_sfiber_eq hd _ (MonoidHom.id _) (κf n) (r 1) rfl (hκr n) _ (MonoidHom.id _) (κf e)
-    (r 1) rfl (hκr e) (dihRed hd) (dihRed_surjective hd) (fun _ => rfl) (hκred hd)
+      ((stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) (χf n)).G) (Fib χf hχr n (e + 1)))) =
+      primCount χf hχr e :=
+  card_orbits_sfiber_eq hd _ (MonoidHom.id _) (χf n) (r 1) rfl (hχr n) _ (MonoidHom.id _) (χf e)
+    (r 1) rfl (hχr e) (dihRed hd) (dihRed_surjective hd) (fun _ => rfl) (hχred hd)
 
-include hκred in
+include hχred in
 /-- **Achiral orbits of length `n + 1` and minimal period `e + 1` = achiral
 primitive orbits of length `e + 1`.** -/
 theorem types_achiral {n e : ℕ} (hd : e + 1 ∣ n + 1) :
-    numAchiral (X := Fib κf hκr n (e + 1)) (rotSub n (κf n))
-        (Subgroup.normal_of_index_eq_two (rotSub_index n (κf n))) = primAch κf hκr e :=
+    numAchiral (X := Fib χf hχr n (e + 1)) (rotSub n (χf n))
+        (Subgroup.normal_of_index_eq_two (rotSub_index n (χf n))) = primAch χf hχr e :=
   numAchiral_eq_of_map _ _ _ _
-    (spiG _ (MonoidHom.id _) (κf n) _ (MonoidHom.id _) (κf e) (dihRed hd))
+    (spiG _ (MonoidHom.id _) (χf n) _ (MonoidHom.id _) (χf e) (dihRed hd))
     (spiG_surjective _ _ _ _ _ _ _ (dihRed_surjective hd))
     (fun g => by
       show dihParity (n + 1) g = 1 ↔ dihParity (e + 1) (dihRed hd g) = 1
       erw [dihParity_dihRed hd g])
-    (sfiberEquiv hd _ (MonoidHom.id _) (κf n) (r 1) rfl (hκr n) _ (MonoidHom.id _) (κf e) (r 1) rfl
-      (hκr e))
-    (sfiberEquiv_smul hd _ (MonoidHom.id _) (κf n) (r 1) rfl (hκr n) _ (MonoidHom.id _) (κf e)
-      (r 1) rfl (hκr e) (dihRed hd) (fun _ => rfl) (hκred hd))
+    (sfiberEquiv hd _ (MonoidHom.id _) (χf n) (r 1) rfl (hχr n) _ (MonoidHom.id _) (χf e) (r 1) rfl
+      (hχr e))
+    (sfiberEquiv_smul hd _ (MonoidHom.id _) (χf n) (r 1) rfl (hχr n) _ (MonoidHom.id _) (χf e)
+      (r 1) rfl (hχr e) (dihRed hd) (fun _ => rfl) (hχred hd))
 
-include hκred in
+include hχred in
 /-- **All orbits: `T(k) = Σ_{p ∣ k} T_prim(p)`.** -/
 theorem total_eq_sum_prim (n : ℕ) :
-    optCount n (DihedralGroup (n + 1)) (MonoidHom.id _) (κf n) =
-      ∑ d ∈ (n + 1).divisors, primCount κf hκr (d - 1) := by
-  rw [optCount, card_orbits_eq_sum_speriod n _ (MonoidHom.id _) (κf n) (r 1) rfl (hκr n)]
+    optCount n (DihedralGroup (n + 1)) (MonoidHom.id _) (χf n) =
+      ∑ d ∈ (n + 1).divisors, primCount χf hχr (d - 1) := by
+  rw [optCount, card_orbits_eq_sum_speriod n _ (MonoidHom.id _) (χf n) (r 1) rfl (hχr n)]
   refine Finset.sum_congr rfl fun d hd => ?_
   obtain ⟨e, rfl⟩ : ∃ e, d = e + 1 := ⟨d - 1, by have := Nat.pos_of_mem_divisors hd; omega⟩
   rw [Nat.add_sub_cancel]
-  exact types_count κf hκr hκred (Nat.dvd_of_mem_divisors hd)
+  exact types_count χf hχr hχred (Nat.dvd_of_mem_divisors hd)
 
-include hκred in
+include hχred in
 /-- **Achiral orbits: `A(k) = Σ_{p ∣ k} a(p)`.** -/
 theorem totalAch_eq_sum_prim (n : ℕ) :
-    totalAch κf n = ∑ d ∈ (n + 1).divisors, primAch κf hκr (d - 1) := by
-  rw [totalAch, numAchiral_eq_sum_fibers _ _ (speriodX n _ (MonoidHom.id _) (κf n) (r 1))
-    (speriodX_smul n _ _ _ (r 1) rfl (hκr n)) _ fun c => speriod_mem_divisors n _ _ _ (r 1) rfl
-      (hκr n) c.1]
+    totalAch χf n = ∑ d ∈ (n + 1).divisors, primAch χf hχr (d - 1) := by
+  rw [totalAch, numAchiral_eq_sum_fibers _ _ (speriodX n _ (MonoidHom.id _) (χf n) (r 1))
+    (speriodX_smul n _ _ _ (r 1) rfl (hχr n)) _ fun c => speriod_mem_divisors n _ _ _ (r 1) rfl
+      (hχr n) c.1]
   refine Finset.sum_congr rfl fun d hd => ?_
   obtain ⟨e, rfl⟩ : ∃ e, d = e + 1 := ⟨d - 1, by have := Nat.pos_of_mem_divisors hd; omega⟩
   rw [Nat.add_sub_cancel]
-  exact types_achiral κf hκr hκred (Nat.dvd_of_mem_divisors hd)
+  exact types_achiral χf hχr hχred (Nat.dvd_of_mem_divisors hd)
 
-include hκred in
+include hχred in
 /-- **Chiral orbits of length `n + 1` and minimal period `e + 1`**: the primitive
 orbits of length `e + 1` minus the achiral ones. -/
 theorem types_chiral {n e : ℕ} (hd : e + 1 ∣ n + 1) :
-    numChiral (X := Fib κf hκr n (e + 1)) (rotSub n (κf n))
-        (Subgroup.normal_of_index_eq_two (rotSub_index n (κf n))) =
-      primCount κf hκr e - primAch κf hκr e := by
-  have h := numAchiral_add_numChiral (X := Fib κf hκr n (e + 1)) (rotSub n (κf n))
-    (rotSub_index n (κf n))
-  rw [types_count κf hκr hκred hd, types_achiral κf hκr hκred hd] at h
+    numChiral (X := Fib χf hχr n (e + 1)) (rotSub n (χf n))
+        (Subgroup.normal_of_index_eq_two (rotSub_index n (χf n))) =
+      primCount χf hχr e - primAch χf hχr e := by
+  have h := numAchiral_add_numChiral (X := Fib χf hχr n (e + 1)) (rotSub n (χf n))
+    (rotSub_index n (χf n))
+  rw [types_count χf hχr hχred hd, types_achiral χf hχr hχred hd] at h
   omega
 
 end Types
@@ -457,60 +457,60 @@ theorem haggs_types_chiral_odd {n e : ℕ} (hd : e + 1 ∣ n + 1) (ho : Odd (n +
 
 section Moebius
 
-variable (κf : ∀ n, DihedralGroup (n + 1) →* Multiplicative (ZMod 2))
-  (hκr : ∀ n, κf n (r 1) = 1)
-  (hκred : ∀ {n e : ℕ} (hd : e + 1 ∣ n + 1) (h : DihedralGroup (n + 1)),
-    κf e (dihRed hd h) = κf n h)
+variable (χf : ∀ n, DihedralGroup (n + 1) →* Multiplicative (ZMod 2))
+  (hχr : ∀ n, χf n (r 1) = 1)
+  (hχred : ∀ {n e : ℕ} (hd : e + 1 ∣ n + 1) (h : DihedralGroup (n + 1)),
+    χf e (dihRed hd h) = χf n h)
 
-include hκred in
+include hχred in
 /-- **Achiral primitive orbits by Möbius inversion**: `a(k) = Σ_{ab = k} μ(a) A(b)`. -/
 theorem primAch_moebius (k : ℕ) (hk : 0 < k) :
-    (primAch κf hκr (k - 1) : ℤ) =
+    (primAch χf hχr (k - 1) : ℤ) =
       ∑ x ∈ k.divisorsAntidiagonal, (ArithmeticFunction.moebius x.1 : ℤ) *
-        (totalAch κf (x.2 - 1) : ℤ) := by
+        (totalAch χf (x.2 - 1) : ℤ) := by
   refine ((ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq
-    (f := fun d => (primAch κf hκr (d - 1) : ℤ))
-    (g := fun k => (totalAch κf (k - 1) : ℤ))).1 (fun m hm => ?_) k hk).symm
+    (f := fun d => (primAch χf hχr (d - 1) : ℤ))
+    (g := fun k => (totalAch χf (k - 1) : ℤ))).1 (fun m hm => ?_) k hk).symm
   obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by omega⟩
-  rw [Nat.add_sub_cancel, totalAch_eq_sum_prim κf hκr hκred, Nat.cast_sum]
+  rw [Nat.add_sub_cancel, totalAch_eq_sum_prim χf hχr hχred, Nat.cast_sum]
 
-include hκred in
+include hχred in
 /-- **Primitive orbits by Möbius inversion**: `T_prim(k) = Σ_{ab = k} μ(a) T(b)`. -/
 theorem primCount_moebius (k : ℕ) (hk : 0 < k) :
-    (primCount κf hκr (k - 1) : ℤ) =
+    (primCount χf hχr (k - 1) : ℤ) =
       ∑ x ∈ k.divisorsAntidiagonal, (ArithmeticFunction.moebius x.1 : ℤ) *
-        (optCount (x.2 - 1) (DihedralGroup (x.2 - 1 + 1)) (MonoidHom.id _) (κf (x.2 - 1)) : ℤ) := by
+        (optCount (x.2 - 1) (DihedralGroup (x.2 - 1 + 1)) (MonoidHom.id _) (χf (x.2 - 1)) : ℤ) := by
   refine ((ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq
-    (f := fun d => (primCount κf hκr (d - 1) : ℤ))
-    (g := fun k => (optCount (k - 1) (DihedralGroup (k - 1 + 1)) (MonoidHom.id _) (κf (k - 1)) : ℤ))).1
+    (f := fun d => (primCount χf hχr (d - 1) : ℤ))
+    (g := fun k => (optCount (k - 1) (DihedralGroup (k - 1 + 1)) (MonoidHom.id _) (χf (k - 1)) : ℤ))).1
     (fun m hm => ?_) k hk).symm
   obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by omega⟩
-  rw [Nat.add_sub_cancel, total_eq_sum_prim κf hκr hκred, Nat.cast_sum]
+  rw [Nat.add_sub_cancel, total_eq_sum_prim χf hχr hχred, Nat.cast_sum]
 
 end Moebius
 
 /-- The non-polar option for every period. -/
-abbrev κF : ∀ n, DihedralGroup (n + 1) →* Multiplicative (ZMod 2) := fun _ => 1
+abbrev χF : ∀ n, DihedralGroup (n + 1) →* Multiplicative (ZMod 2) := fun _ => 1
 /-- The Hägg-type option for every period. -/
-abbrev κX : ∀ n, DihedralGroup (n + 1) →* Multiplicative (ZMod 2) := fun n => dihParity (n + 1)
+abbrev χX : ∀ n, DihedralGroup (n + 1) →* Multiplicative (ZMod 2) := fun n => dihParity (n + 1)
 
 /-- Primitive non-polar orbits of length `e + 1`. -/
-noncomputable abbrev primF (e : ℕ) : ℕ := primCount κF (fun _ => rfl) e
+noncomputable abbrev primF (e : ℕ) : ℕ := primCount χF (fun _ => rfl) e
 /-- Achiral primitive non-polar orbits of length `e + 1`. -/
-noncomputable abbrev primFA (e : ℕ) : ℕ := primAch κF (fun _ => rfl) e
+noncomputable abbrev primFA (e : ℕ) : ℕ := primAch χF (fun _ => rfl) e
 /-- Primitive Hägg-type orbits of length `e + 1`. -/
-noncomputable abbrev primX (e : ℕ) : ℕ := primCount κX (fun _ => rfl) e
+noncomputable abbrev primX (e : ℕ) : ℕ := primCount χX (fun _ => rfl) e
 /-- Achiral primitive Hägg-type orbits of length `e + 1`. -/
-noncomputable abbrev primXA (e : ℕ) : ℕ := primAch κX (fun _ => rfl) e
+noncomputable abbrev primXA (e : ℕ) : ℕ := primAch χX (fun _ => rfl) e
 
 lemma flips_eq_sum_primF (n : ℕ) : flips n = ∑ d ∈ (n + 1).divisors, primF (d - 1) :=
-  total_eq_sum_prim κF (fun _ => rfl) (fun _ _ => rfl) n
-lemma achF_eq_sum_primFA (n : ℕ) : totalAch κF n = ∑ d ∈ (n + 1).divisors, primFA (d - 1) :=
-  totalAch_eq_sum_prim κF (fun _ => rfl) (fun _ _ => rfl) n
+  total_eq_sum_prim χF (fun _ => rfl) (fun _ _ => rfl) n
+lemma achF_eq_sum_primFA (n : ℕ) : totalAch χF n = ∑ d ∈ (n + 1).divisors, primFA (d - 1) :=
+  totalAch_eq_sum_prim χF (fun _ => rfl) (fun _ _ => rfl) n
 lemma haggs_eq_sum_primX (n : ℕ) : haggs n = ∑ d ∈ (n + 1).divisors, primX (d - 1) :=
-  total_eq_sum_prim κX (fun _ => rfl) (fun hd h => dihParity_dihRed hd h) n
-lemma achX_eq_sum_primXA (n : ℕ) : totalAch κX n = ∑ d ∈ (n + 1).divisors, primXA (d - 1) :=
-  totalAch_eq_sum_prim κX (fun _ => rfl) (fun hd h => dihParity_dihRed hd h) n
+  total_eq_sum_prim χX (fun _ => rfl) (fun hd h => dihParity_dihRed hd h) n
+lemma achX_eq_sum_primXA (n : ℕ) : totalAch χX n = ∑ d ∈ (n + 1).divisors, primXA (d - 1) :=
+  totalAch_eq_sum_prim χX (fun _ => rfl) (fun hd h => dihParity_dihRed hd h) n
 
 /-! Values for `k = 1, …, 8`, checked against a direct enumeration of the
 orbits by period and chirality. The proofs are generated uniformly, so some
@@ -552,36 +552,36 @@ theorem tF_val_8 : flips 7 = 30 := by
   have h : flips 7 * (2 * (7 + 1)) = 480 := (flips_closed 7).trans (by decide)
   omega
 
-theorem aF_val_1 : totalAch κF 0 = 2 := by
-  have h : (0 + 1) * totalAch κF 0 = 2 := (flips_achiral 0).trans (by decide)
+theorem aF_val_1 : totalAch χF 0 = 2 := by
+  have h : (0 + 1) * totalAch χF 0 = 2 := (flips_achiral 0).trans (by decide)
   omega
 
-theorem aF_val_2 : totalAch κF 1 = 3 := by
-  have h : (1 + 1) * totalAch κF 1 = 6 := (flips_achiral 1).trans (by decide)
+theorem aF_val_2 : totalAch χF 1 = 3 := by
+  have h : (1 + 1) * totalAch χF 1 = 6 := (flips_achiral 1).trans (by decide)
   omega
 
-theorem aF_val_3 : totalAch κF 2 = 4 := by
-  have h : (2 + 1) * totalAch κF 2 = 12 := (flips_achiral 2).trans (by decide)
+theorem aF_val_3 : totalAch χF 2 = 4 := by
+  have h : (2 + 1) * totalAch χF 2 = 12 := (flips_achiral 2).trans (by decide)
   omega
 
-theorem aF_val_4 : totalAch κF 3 = 6 := by
-  have h : (3 + 1) * totalAch κF 3 = 24 := (flips_achiral 3).trans (by decide)
+theorem aF_val_4 : totalAch χF 3 = 6 := by
+  have h : (3 + 1) * totalAch χF 3 = 24 := (flips_achiral 3).trans (by decide)
   omega
 
-theorem aF_val_5 : totalAch κF 4 = 8 := by
-  have h : (4 + 1) * totalAch κF 4 = 40 := (flips_achiral 4).trans (by decide)
+theorem aF_val_5 : totalAch χF 4 = 8 := by
+  have h : (4 + 1) * totalAch χF 4 = 40 := (flips_achiral 4).trans (by decide)
   omega
 
-theorem aF_val_6 : totalAch κF 5 = 12 := by
-  have h : (5 + 1) * totalAch κF 5 = 72 := (flips_achiral 5).trans (by decide)
+theorem aF_val_6 : totalAch χF 5 = 12 := by
+  have h : (5 + 1) * totalAch χF 5 = 72 := (flips_achiral 5).trans (by decide)
   omega
 
-theorem aF_val_7 : totalAch κF 6 = 16 := by
-  have h : (6 + 1) * totalAch κF 6 = 112 := (flips_achiral 6).trans (by decide)
+theorem aF_val_7 : totalAch χF 6 = 16 := by
+  have h : (6 + 1) * totalAch χF 6 = 112 := (flips_achiral 6).trans (by decide)
   omega
 
-theorem aF_val_8 : totalAch κF 7 = 24 := by
-  have h : (7 + 1) * totalAch κF 7 = 192 := (flips_achiral 7).trans (by decide)
+theorem aF_val_8 : totalAch χF 7 = 24 := by
+  have h : (7 + 1) * totalAch χF 7 = 192 := (flips_achiral 7).trans (by decide)
   omega
 
 theorem tX_val_1 : haggs 0 = 1 := by
@@ -616,36 +616,36 @@ theorem tX_val_8 : haggs 7 = 22 := by
   have h : haggs 7 * (2 * (7 + 1)) = 352 := (haggs_closed 7).trans (by decide)
   omega
 
-theorem aX_val_1 : totalAch κX 0 = 0 := by
-  have h : (0 + 1) * totalAch κX 0 = 0 := (haggs_achiral 0).trans (by decide)
+theorem aX_val_1 : totalAch χX 0 = 0 := by
+  have h : (0 + 1) * totalAch χX 0 = 0 := (haggs_achiral 0).trans (by decide)
   omega
 
-theorem aX_val_2 : totalAch κX 1 = 1 := by
-  have h : (1 + 1) * totalAch κX 1 = 2 := (haggs_achiral 1).trans (by decide)
+theorem aX_val_2 : totalAch χX 1 = 1 := by
+  have h : (1 + 1) * totalAch χX 1 = 2 := (haggs_achiral 1).trans (by decide)
   omega
 
-theorem aX_val_3 : totalAch κX 2 = 0 := by
-  have h : (2 + 1) * totalAch κX 2 = 0 := (haggs_achiral 2).trans (by decide)
+theorem aX_val_3 : totalAch χX 2 = 0 := by
+  have h : (2 + 1) * totalAch χX 2 = 0 := (haggs_achiral 2).trans (by decide)
   omega
 
-theorem aX_val_4 : totalAch κX 3 = 2 := by
-  have h : (3 + 1) * totalAch κX 3 = 8 := (haggs_achiral 3).trans (by decide)
+theorem aX_val_4 : totalAch χX 3 = 2 := by
+  have h : (3 + 1) * totalAch χX 3 = 8 := (haggs_achiral 3).trans (by decide)
   omega
 
-theorem aX_val_5 : totalAch κX 4 = 0 := by
-  have h : (4 + 1) * totalAch κX 4 = 0 := (haggs_achiral 4).trans (by decide)
+theorem aX_val_5 : totalAch χX 4 = 0 := by
+  have h : (4 + 1) * totalAch χX 4 = 0 := (haggs_achiral 4).trans (by decide)
   omega
 
-theorem aX_val_6 : totalAch κX 5 = 4 := by
-  have h : (5 + 1) * totalAch κX 5 = 24 := (haggs_achiral 5).trans (by decide)
+theorem aX_val_6 : totalAch χX 5 = 4 := by
+  have h : (5 + 1) * totalAch χX 5 = 24 := (haggs_achiral 5).trans (by decide)
   omega
 
-theorem aX_val_7 : totalAch κX 6 = 0 := by
-  have h : (6 + 1) * totalAch κX 6 = 0 := (haggs_achiral 6).trans (by decide)
+theorem aX_val_7 : totalAch χX 6 = 0 := by
+  have h : (6 + 1) * totalAch χX 6 = 0 := (haggs_achiral 6).trans (by decide)
   omega
 
-theorem aX_val_8 : totalAch κX 7 = 8 := by
-  have h : (7 + 1) * totalAch κX 7 = 64 := (haggs_achiral 7).trans (by decide)
+theorem aX_val_8 : totalAch χX 7 = 8 := by
+  have h : (7 + 1) * totalAch χX 7 = 64 := (haggs_achiral 7).trans (by decide)
   omega
 
 theorem primF_val_1 : primF 0 = 2 := by

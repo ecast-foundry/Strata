@@ -65,17 +65,17 @@ namespace ColumnarSpec
 /-- `S` is a flip spec through `ε`: its layer action is the reversal of
 the stack, pulled back along `ε`. -/
 def IsFlip (S : ColumnarSpec) (ε : S.G →* Multiplicative (ZMod 2)) : Prop :=
-  ∀ k, S.layerAct k = (flipLayers k).comp ε
+  ∀ n, S.layerAct n = (flipLayers n).comp ε
 
 variable {S : ColumnarSpec} {ε : S.G →* Multiplicative (ZMod 2)}
 
-lemma IsFlip.layerAct_of_eq_one (hε : S.IsFlip ε) {k : ℕ} {g : S.G} (h : ε g = 1) :
-    S.layerAct k g = 1 := by
-  rw [hε k, MonoidHom.comp_apply, h, map_one]
+lemma IsFlip.layerAct_of_eq_one (hε : S.IsFlip ε) {n : ℕ} {g : S.G} (h : ε g = 1) :
+    S.layerAct n g = 1 := by
+  rw [hε n, MonoidHom.comp_apply, h, map_one]
 
-lemma IsFlip.layerAct_of_ne_one (hε : S.IsFlip ε) {k : ℕ} {g : S.G} (h : ε g ≠ 1) :
-    S.layerAct k g = Fin.revPerm := by
-  rw [hε k, MonoidHom.comp_apply, (Z2.eq_one_or_eq_v (ε g)).resolve_left h, flipLayers_v]
+lemma IsFlip.layerAct_of_ne_one (hε : S.IsFlip ε) {n : ℕ} {g : S.G} (h : ε g ≠ 1) :
+    S.layerAct n g = Fin.revPerm := by
+  rw [hε n, MonoidHom.comp_apply, (Z2.eq_one_or_eq_v (ε g)).resolve_left h, flipLayers_v]
 
 variable (ε) [Fintype S.A] [DecidableEq S.A] (R : RowSystem S) [DecidablePred (· ∈ R)]
 

@@ -10,7 +10,7 @@ This module defines the two operations on chains that underlie the
 Column Theorem (`jamEquiv_iff_cols`): the extraction of a single column, and
 the multiset of all columns.
 
-A column of `a : Chain A r k` is the `k`-tuple of tokens at a fixed
+A column of `a : Chain A r n` is the `n`-tuple of tokens at a fixed
 Wyckoff site `j : Fin r`. The **column multiset** `Chain.cols a` is the
 multiset of the `r` columns of `a`. The Column Theorem says that
 two chains are equivalent (under the symmetry group `G = S_r × K`) if and
@@ -20,9 +20,9 @@ the basis of the linear-time canonical filter (the Product Theorem).
 
 ## Main definitions
 
-- `Chain.column (a : Chain A r k) (j : Fin r) : Column A k`: the `j`-th
+- `Chain.column (a : Chain A r n) (j : Fin r) : Column A n`: the `j`-th
   column of `a`, defined as `fun i => a i j`.
-- `Chain.cols (a : Chain A r k) : Multiset (Column A k)`: the multiset
+- `Chain.cols (a : Chain A r n) : Multiset (Column A n)`: the multiset
   `{a.column 0, a.column 1, ..., a.column (r-1)}` of the `r` columns of `a`.
 
 ## Main results
@@ -34,8 +34,8 @@ the basis of the linear-time canonical filter (the Product Theorem).
 ## Implementation notes
 
 The column multiset is defined via `Finset.univ.val.map a.column`, which
-produces a `Multiset (Column A k)`. An alternative would be to use
-`Finset.image`, but that would require `DecidableEq (Column A k)`, which
+produces a `Multiset (Column A n)`. An alternative would be to use
+`Finset.image`, but that would require `DecidableEq (Column A n)`, which
 is not always available (and not needed for the multiset comparison).
 
 The multiset is ordered as `{a.column 0, a.column 1, ..., a.column (r-1)}`,
@@ -56,12 +56,12 @@ that the *order* of the columns is irrelevant, which is exactly what the
 
 namespace Strata.Core
 
-variable {A : Type} {r k : ℕ}
+variable {A : Type} {r n : ℕ}
 
-def Chain.column (a : Chain A r k) (j : Fin r) : Column A k :=
+def Chain.column (a : Chain A r n) (j : Fin r) : Column A n :=
   fun i => a i j
 
-def Chain.cols (a : Chain A r k) : Multiset (Column A k) :=
+def Chain.cols (a : Chain A r n) : Multiset (Column A n) :=
   Finset.univ.val.map a.column
 
 end Strata.Core

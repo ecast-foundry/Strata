@@ -32,7 +32,7 @@ namespace Strata.Instances.JAM
 
 open Strata Strata.Framework
 
-variable {Atom : Type} {o : OptionType} {k : ℕ} [LinearOrder (Token Atom)]
+variable {Atom : Type} {o : OptionType} {n : ℕ} [LinearOrder (Token Atom)]
 
 instance : LinearOrder (jamSpec Atom o).A := inferInstanceAs (LinearOrder (Token Atom))
 
@@ -41,17 +41,17 @@ abbrev Gs (Atom : Type) (o : OptionType) : Type := (jamSpec Atom o).P × (jamSpe
 
 /-- **JAM equivalence**: `b` is obtained from `a` by a
 symmetry of `G = S₃ × ℤ/2`. -/
-def JamEquiv (a b : (jamSpec Atom o).Chain k) : Prop := ∃ g : Gs Atom o, g • a = b
+def JamEquiv (a b : (jamSpec Atom o).Chain n) : Prop := ∃ g : Gs Atom o, g • a = b
 
 /-- **The Canonical Form Theorem for JAM**, from the framework: the canonical forms of two
 chains coincide iff the chains are `JamEquiv`. -/
-theorem κ_eq_iff_jamEquiv (a b : (jamSpec Atom o).Chain k) :
+theorem κ_eq_iff_jamEquiv (a b : (jamSpec Atom o).Chain n) :
     κ (Gs Atom o) a = κ (Gs Atom o) b ↔ JamEquiv a b :=
   ProductSpec.κ_eq_iff a b
 
 /-- **The Product Theorem for JAM**, from the framework: the canonical form is
 the smaller of the `S₃`-canonical forms of `a` and of `v • a`. -/
-theorem κ_eq_min_κP (a : (jamSpec Atom o).Chain k) :
+theorem κ_eq_min_κP (a : (jamSpec Atom o).Chain n) :
     κ (Gs Atom o) a =
       min (κP (jamSpec Atom o).P (jamSpec Atom o).K a)
         (κP (jamSpec Atom o).P (jamSpec Atom o).K (((1, Z2.v) : Gs Atom o) • a)) := by

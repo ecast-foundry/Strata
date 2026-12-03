@@ -61,11 +61,11 @@ theorem numOrbits_BBU (n : ℕ) (hn : 2 ≤ n) :
 
 /-- The values for `n = 2, …, 8` (BU has the closed form of BPL). -/
 theorem numOrbits_values :
-    (List.range 7).map (fun k => closedFormNumPL (k + 2) / 12) =
+    (List.range 7).map (fun n => closedFormNumPL (n + 2) / 12) =
         [2, 4, 10, 25, 70, 196, 574] ∧
-      (List.range 7).map (fun k => closedFormNumBPL (k + 2) / 12) =
+      (List.range 7).map (fun n => closedFormNumBPL (n + 2) / 12) =
         [5, 21, 120, 666, 3960, 23436, 140400] ∧
-      (List.range 7).map (fun k => closedFormNumBBU (k + 2) / 12) =
+      (List.range 7).map (fun n => closedFormNumBBU (n + 2) / 12) =
         [16, 144, 1776, 20736, 249408, 2985984, 35838720] := by
   decide +kernel
 

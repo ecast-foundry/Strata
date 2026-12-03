@@ -116,7 +116,7 @@ layers `[+0, *j, (+k−k)]` (MoS₂-type) and Janus 1H layers
 `[+0, *j, (+k−l)]` (MoSSe-type) on the buckled JAM spec over three
 species, counted by the number of Janus layers. The extremes are BPL
 (no Janus layer) and BBU (all Janus). Expected:
-`12 · P_n(X) = (12X+6)ⁿ + (12X²+6)^⌊n/2⌋ · (6^(n mod 2) + 3 · 0^(n mod 2))`
+`12 · N_n(X) = (12X+6)ⁿ + (12X²+6)^⌊n/2⌋ · (6^(n mod 2) + 3 · 0^(n mod 2))`
 (for `n = 2`: `5 + 12X + 16X²`).
 
 Implemented (2026-12-02). Besides the results above, `PolyaContent.lean`
@@ -133,7 +133,7 @@ two-kind profile (`profileTwoKinds`), checked by the kernel on the group.
 The instance file is general in the two kinds (`twoGen`,
 `twelve_mul_twoGen`: any two base rows of the buckled JAM spec over three
 species that no symmetry relates), with a second instance, MoS₂/WS₂
-(`tmdPoly`: `12 P_n = (6X+6)ⁿ + c_n (6X²+6)^⌊n/2⌋`, `c_n = 4` for even `n`
+(`tmdPoly`: `12 N_n = (6X+6)ⁿ + c_n (6X²+6)^⌊n/2⌋`, `c_n = 4` for even `n`
 and `6X + 6` for odd `n`; `P₂ = 5X² + 6X + 5`, `P₃ = 21X³ + 57X² + 57X + 21`,
 palindromic because exchanging the metals is a bijection).
 
@@ -144,10 +144,10 @@ PbO-type cell (group of order 64) the profile is computed from explicit
 lists of the orbits (`orbitFix_eq_list`, `reach_of_card`,
 `profileTwoKinds_eq_list`): `orbitFix` runs over the group, four times per element,
 which takes the kernel past 8 GB. `Strata/Instances/PbO/Heterostacks.lean`:
-FeSe/FeTe (`feTePoly`: `16 P_n = (4X+4)ⁿ + 2(2X+2)ⁿ + c_n (4X²+4)^⌊n/2⌋`,
+FeSe/FeTe (`feTePoly`: `16 N_n = (4X+4)ⁿ + 2(2X+2)ⁿ + c_n (4X²+4)^⌊n/2⌋`,
 `c_n = 6` even, `8X + 8` odd; `P₂ = 3X²+3X+3`, `P₃ = 7X³+17X²+17X+7`;
 `fete_no_te`: no FeTe layer gives `orbits_fese`) and FeSe/Janus FeSeTe
-(`seTePoly`: `16 P_n = (8X+4)ⁿ + 2(4X+2)ⁿ + c_n (8X²+4)^⌊n/2⌋`, `c_n = 6`,
+(`seTePoly`: `16 N_n = (8X+4)ⁿ + 2(4X+2)ⁿ + c_n (8X²+4)^⌊n/2⌋`, `c_n = 6`,
 `8`; `P₂ = 9X²+6X+3`, `P₃ = 40X³+64X²+30X+7`).
 
 ### Phase 3: Pólya's theorem with weights, several kinds
@@ -168,11 +168,11 @@ in a commutative semiring, kept by `G`; a colouring weighs `∏_d w (f d)`.
 `Strata/Framework/Kinds.lean`: stacks of several kinds of layers on any
 flip spec, base rows `b : ι → Row` that no symmetry relates (`Distinct`):
 `kGen`, `coeff_kGen`, **`card_mul_kGen`**
-(`|G| · P_n = Σ_g kterm n (profileKinds g)`), `card_mul_kGen_eq`.
+(`|G| · N_n = Σ_g kterm n (profileKinds g)`), `card_mul_kGen_eq`.
 
 Instance `Strata/Instances/JAM/TMD.lean`: MoS₂, WS₂, MoSe₂, WSe₂ over four
 species; every kind has the BPL profile and
-`12 P_n = (6 p₁)ⁿ + c_n (6 p₂)^⌊n/2⌋` (`p₁`, `p₂` the power sums, `c_n = 4`
+`12 N_n = (6 p₁)ⁿ + c_n (6 p₂)^⌊n/2⌋` (`p₁`, `p₂` the power sums, `c_n = 4`
 for even `n`, `6 p₁` for odd; `tmd4Poly`), `P₂ = 3 p₁² + 2 p₂`
 (`tmd4Poly_two`). Two kinds (`PolyaContent.lean`, `TwoKinds.lean`) stay as
 they are, in one variable.
@@ -182,7 +182,7 @@ they are, in one variable.
 `Strata/Framework/KindsSubstrate.lean`: a stack on a substrate is a pair
 (substrate position, stack), the substrate positions the orbit of a row
 `s`, only the stack weighed (`subGen`). Weighted Burnside on the pairs:
-**`card_mul_subGen`**, `|G| · P_n = Σ_g s(g) · kterm n (profileKinds g)`,
+**`card_mul_subGen`**, `|G| · N_n = Σ_g s(g) · kterm n (profileKinds g)`,
 `s(g) = orbitFix s g`. With the full group this is "registries
 distinguished" (`Instances/PbO/Substrate.lean`); restricted to the elements
 that keep `z` it is a substrate that cannot be turned over.
@@ -192,12 +192,12 @@ lists.
 Instance `Strata/Instances/PbO/SubstrateStacks.lean`, FeSe substrate:
 
 - turned over allowed (group of order 64), FeSe/FeTe:
-  `4 P_n = (4p₁)ⁿ + (2p₁)ⁿ + c_n (4p₂)^⌊n/2⌋`, `c_n = 2` (even), `6p₁` (odd)
-  (`subFeTePoly`); `P₁ = 3p₁`, `P₂ = 5p₁² + 2p₂`, with FeSe only the
+  `4 N_n = (4p₁)ⁿ + (2p₁)ⁿ + c_n (4p₂)^⌊n/2⌋`, `c_n = 2` (even), `6p₁` (odd)
+  (`subFeTePoly`); `N₁ = 3p₁`, `P₂ = 5p₁² + 2p₂`, with FeSe only the
   FeSe counts of `n + 1` layers;
 - bulk substrate (`polar = ker ε`, order 32), four kinds FeSe, FeTe,
   Janus Se-up, Janus Te-up (the polarity is seen):
-  `2 P_n = (4p₁)ⁿ + (2p₁)ⁿ` (`bulkPoly`), `P₁ = 3p₁`, `P₂ = 10p₁²`.
+  `2 N_n = (4p₁)ⁿ + (2p₁)ⁿ` (`bulkPoly`), `N₁ = 3p₁`, `P₂ = 10p₁²`.
 
 ## Consequences
 

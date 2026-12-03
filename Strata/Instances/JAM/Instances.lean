@@ -14,7 +14,7 @@ concrete case. It defines:
 - The alphabet `JAMAlphabet = Token Unit` (the binary token alphabet).
 - The symmetry group `G = S₃ × ℤ/2`, encoded as `JAMP × JAMK` with
   `JAMP = Equiv.Perm (Fin 3)` and `JAMK = Bool`.
-- The action of `G` on `Core.Chain (Token Unit) 3 k`, for any `k`.
+- The action of `G` on `Core.Chain (Token Unit) 3 n`, for any `n`.
 - The explicit enumeration `allElems` of the 12 elements of `G`, used for
   computable canonicalization.
 
@@ -25,7 +25,7 @@ concrete case. It defines:
 - `instance : Group Bool`: `Bool` with `xor` as the group operation.
 - `instance : LinearOrder (Token Unit)`: total order via `tokenUnitRank`.
 - `instance : MulAction JAMP (Fin 3)`: permutation action on columns.
-- `Z2.revFinSmul`: the `JAMK` action on `Fin k` (row flip).
+- `Z2.revFinSmul`: the `JAMK` action on `Fin n` (row flip).
 - `Z2.plSmul`: the `JAMK` action on `Token Unit` (trivial, planar).
 - `allPerms`, `allZ2`, `allElems`: explicit enumeration of `G` (12 elements).
 
@@ -110,18 +110,18 @@ instance : Fintype (JAMP × JAMK) := inferInstance
 instance : MulAction JAMP (Fin 3) :=
   Equiv.Perm.applyMulAction (Fin 3)
 
-abbrev Z2.revFinSmul (c : JAMK) (i : Fin k) : Fin k :=
+abbrev Z2.revFinSmul (c : JAMK) (i : Fin n) : Fin n :=
   if c = false then i else Fin.rev i
 
-lemma Z2.revFinSmul_one (i : Fin k) : Z2.revFinSmul false i = i := by
+lemma Z2.revFinSmul_one (i : Fin n) : Z2.revFinSmul false i = i := by
   show (if (false : Bool) = false then i else Fin.rev i) = i
   rw [ite_eq_left rfl]
 
-lemma Z2.revFinSmul_mul (c d : JAMK) (i : Fin k) :
+lemma Z2.revFinSmul_mul (c d : JAMK) (i : Fin n) :
     Z2.revFinSmul (c * d) i = Z2.revFinSmul c (Z2.revFinSmul d i) := by
   cases c <;> cases d <;> simp [Z2.revFinSmul, Fin.rev_rev]
 
-instance (k : ℕ) : MulAction JAMK (Fin k) where
+instance (n : ℕ) : MulAction JAMK (Fin n) where
   smul := Z2.revFinSmul
   one_smul := Z2.revFinSmul_one
   mul_smul := Z2.revFinSmul_mul
@@ -174,7 +174,7 @@ lemma mem_allElems (g : JAMP × JAMK) : g ∈ allElems := by
 /-- **`κComputable allElems` is the canonical representative**: on JAM
 chains, folding over the twelve elements of `allElems` computes `κ`, the
 minimum of the orbit under `G`. -/
-theorem κComputable_allElems_eq_κ {k : ℕ} (a : Core.Chain JAMAlphabet 3 k) :
+theorem κComputable_allElems_eq_κ {n : ℕ} (a : Core.Chain JAMAlphabet 3 n) :
     Core.κComputable allElems a = Framework.κ (JAMP × JAMK) a :=
   Core.κComputable_eq_κ allElems mem_allElems a
 

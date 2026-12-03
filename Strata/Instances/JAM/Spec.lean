@@ -88,12 +88,12 @@ def tokenAct (Atom : Type) : OptionType → Multiplicative (ZMod 2) →* Equiv.P
 
 Kept as a `def` (not `abbrev`) on purpose: instance search must see
 `(jamSpec Atom o).P` as a projection of a spec, so that the framework
-instances (`MulAction (S.P × S.K) (S.Chain k)`, …) apply. The `rfl`
+instances (`MulAction (S.P × S.K) (S.Chain n)`, …) apply. The `rfl`
 lemmas `jamSpec_*` unfold it when needed. -/
 def jamSpec (Atom : Type) (o : OptionType) : ProductSpec :=
   ProductSpec.symmetric (Token Atom) 3 (Multiplicative (ZMod 2)) (tokenAct Atom o) flipLayers
 
-variable {Atom : Type} {o : OptionType} {k : ℕ}
+variable {Atom : Type} {o : OptionType} {n : ℕ}
 
 instance [Fintype Atom] : Fintype (jamSpec Atom o).A := inferInstanceAs (Fintype (Token Atom))
 instance [DecidableEq Atom] : DecidableEq (jamSpec Atom o).A :=
@@ -108,7 +108,7 @@ lemma jamSpec_siteAct (π : (jamSpec Atom o).P) :
 
 lemma jamSpec_tokenAct : (jamSpec Atom o).tokenAct = tokenAct Atom o := rfl
 
-lemma jamSpec_layerAct : (jamSpec Atom o).layerAct k = flipLayers k := rfl
+lemma jamSpec_layerAct : (jamSpec Atom o).layerAct n = flipLayers n := rfl
 
 /-- JAM is fully symmetric: `P = S₃` realizes all permutations of the
 three Wyckoff sites. -/
@@ -125,13 +125,13 @@ attribute [simp] flipLayers_v
 
 /-- **The action of `v`** on a JAM chain: reverse the layers, and for
 buckled options sign-flip every token. -/
-lemma smul_v_apply (c : (jamSpec Atom o).Chain k) (i : Fin k) (j : Fin 3) :
+lemma smul_v_apply (c : (jamSpec Atom o).Chain n) (i : Fin n) (j : Fin 3) :
     (((1, Z2.v) : (jamSpec Atom o).P × (jamSpec Atom o).K) • c).rows i j =
       match o with
       | .planar => c.rows (Fin.rev i) j
       | .buckled => Token.sign (c.rows (Fin.rev i) j) := by
   change (jamSpec Atom o).tokenAct Z2.v
-      (c.rows (((jamSpec Atom o).layerAct k Z2.v)⁻¹ i) (((jamSpec Atom o).siteAct 1)⁻¹ j)) = _
+      (c.rows (((jamSpec Atom o).layerAct n Z2.v)⁻¹ i) (((jamSpec Atom o).siteAct 1)⁻¹ j)) = _
   rw [jamSpec_tokenAct, jamSpec_layerAct, map_one]
   cases o <;> simp [Equiv.Perm.inv_def] <;> rfl
 
@@ -140,10 +140,10 @@ lemma smul_v_apply (c : (jamSpec Atom o).Chain k) (i : Fin k) (j : Fin 3) :
 lemma tokenAct_one_apply (t : Token Atom) : tokenAct Atom o 1 t = t := by
   rw [map_one]; rfl
 
-lemma flipLayers_one_inv_apply (i : Fin k) : (flipLayers k 1)⁻¹ i = i := by
+lemma flipLayers_one_inv_apply (i : Fin n) : (flipLayers n 1)⁻¹ i = i := by
   rw [map_one]; rfl
 
-lemma flipLayers_v_inv_apply (i : Fin k) : (flipLayers k Z2.v)⁻¹ i = Fin.rev i := by
+lemma flipLayers_v_inv_apply (i : Fin n) : (flipLayers n Z2.v)⁻¹ i = Fin.rev i := by
   simp [Equiv.Perm.inv_def]
 
 lemma tokenAct_v_apply (t : Token Atom) :

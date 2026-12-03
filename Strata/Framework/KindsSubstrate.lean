@@ -9,7 +9,7 @@ A stack on a substrate is a pair (substrate position, stack): the
 substrate positions are the orbit of a row `s`, the group acts on both,
 and only the stack is weighed (`subGen`). By weighted Burnside,
 
-  `|G| · P_n = Σ_g s(g) · kterm n (profileKinds g)`        (`card_mul_subGen`),
+  `|G| · N_n = Σ_g s(g) · kterm n (profileKinds g)`        (`card_mul_subGen`),
 
 with `s(g) = orbitFix s g` the substrate positions fixed by `g`: a pair is
 fixed when both parts are. With the full group this is "registries
@@ -103,7 +103,7 @@ lemma card_fixed_sub (g : S.G) :
   rw [← fixRows_eq_orbitFix (rowsOf s) s (fun _ => mem_generated_singleton) g, ← natCard_fixRows,
     Nat.card_eq_fintype_card, Fintype.card_subtype]
 
-/-- **Stacks on a substrate**: `|G| · P_n = Σ_g s(g) · kterm n (profileKinds g)`. -/
+/-- **Stacks on a substrate**: `|G| · N_n = Σ_g s(g) · kterm n (profileKinds g)`. -/
 theorem card_mul_subGen (hb : Distinct b) (hε : S.IsFlip ε) :
     (Fintype.card S.G : MvPolynomial ι ℕ) * subGen s n hb =
       ∑ g : S.G, (orbitFix s g : MvPolynomial ι ℕ) * kterm n (profileKinds b ε g) := by

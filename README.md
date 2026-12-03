@@ -8,8 +8,8 @@ present it.
 
 ## What is a columnar G-set?
 
-Picture a stack of `k` layers, each layer a row of `r` sites, and each site
-holding a token from an alphabet `A`. A **chain** is such a `k × r` array.
+Picture a stack of `n` layers, each layer a row of `r` sites, and each site
+holding a token from an alphabet `A`. A **chain** is such an `n × r` array.
 Two chains describe the same object when a symmetry carries one to the
 other. The symmetries form one finite group `G` with three actions:
 
@@ -25,12 +25,12 @@ a layer group that do not interact) covers JAM and the square and
 rectangular cells; the general case is needed as soon as one operation
 moves sites and transforms atoms at once (PbO/FeSe-type layers). The
 questions are the classical ones, asked for this layered shape: how to pick
-one canonical chain per orbit, how many orbits there are for each `k`, when
+one canonical chain per orbit, how many orbits there are for each `n`, when
 two choices of rows give isomorphic `G`-sets, and why they have equal
 counts when they do not.
 
 Strata answers them in general (canonical forms, Burnside enumeration with
-closed forms for every `k`, tables of marks and isomorphism criteria) and
+closed forms for every `n`, tables of marks and isomorphism criteria) and
 works them out for the JAM case study (`G = S₃ × ℤ/2`, three sites, eight
 options), for square and rectangular cells, for the PbO/FeSe-type scaffold
 (order 64) and for periodic stacks (polytypes).
@@ -111,7 +111,7 @@ Strata/
     Twist.lean           isomorphic up to an automorphism of G: same counts for every n
     Polya.lean           power action on D -> C; de Bruijn and Polya counts; chains as power actions
     PolyaContent.lean    orbits by content: weighted Burnside and de Bruijn, generating polynomial
-    TwoKinds.lean        two kinds of layers on any flip spec: |G| P_n from a two-kind profile
+    TwoKinds.lean        two kinds of layers on any flip spec: |G| N_n from a two-kind profile
     PolyaWeight.lean     Pólya's theorem with weights; content in several kinds (MvPolynomial)
     Kinds.lean           several kinds of layers on any flip spec, by composition
     KindsSubstrate.lean  the same on a substrate: pairs (substrate position, stack)
@@ -288,7 +288,7 @@ flips layers **and** sign-flips tokens):
 
 ### 5.3. `chainLexLe` as a composition of `piLexLe`
 
-`chainLexLe` is defined by recursion on `k`, with `piLexLe` on each row. It
+`chainLexLe` is defined by recursion on `n`, with `piLexLe` on each row. It
 reuses the four properties of `piLexLe` (`refl`, `antisymm`, `total`,
 `trans`) to build `chainLexLe_*` and the instance `LinearOrder (Chain A r k)`.
 
@@ -339,7 +339,7 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Bridge `List.Perm → Equiv.Perm` | `Framework/ListPermEquiv.lean` | DONE |
 | Bridge to Pólya–de Bruijn: chains as power actions (cells and rows views), de Bruijn's fixed-point formula, Pólya's count | `Framework/Polya.lean` | DONE, general (ADR-0018 phase 1) |
 | Orbits by content (Pólya with weights): generating polynomial for every power action | `Framework/PolyaContent.lean` | DONE, general (ADR-0018 phase 2) |
-| Two kinds of layers on any flip spec: `|G| · P_n = Σ_g hterm n (profileTwoKinds g)` | `Framework/TwoKinds.lean` (`card_mul_twoGen`) | DONE, general |
+| Two kinds of layers on any flip spec: `|G| · N_n = Σ_g hterm n (profileTwoKinds g)` | `Framework/TwoKinds.lean` (`card_mul_twoGen`) | DONE, general |
 | Two-kind heterostacks by composition, every `n ≥ 1`: 1H/Janus 1H (`heteroPoly`) and MoS₂/WS₂ (`tmdPoly`) | `Instances/JAM/Heterostacks.lean` | DONE |
 | PbO-type heterostacks, every `n ≥ 1`: FeSe/FeTe (`feTePoly`) and FeSe/Janus FeSeTe (`seTePoly`) | `Instances/PbO/Heterostacks.lean` | DONE |
 | Pólya's theorem with weights; content in several kinds | `Framework/PolyaWeight.lean` (`polya_weight`, `kinds_poly`) | DONE, general (ADR-0018 phase 3) |
@@ -436,8 +436,8 @@ grep -rn "sorry" Strata/
   every period: `12k · N(k) = Σ_{d ∣ k} φ(d) T(d, k/d) + R(k)` (Barlow),
   `6k · N(k) = Σ_{d ∣ k} φ(d) T(d, k/d)` (ZnS). Phase 3: several kinds of
   layers under a geometric constraint; with `p_j = Σ_i X_i^j`, close-packed
-  heterostacks `4P = 2ⁿ p₁^(n+1) + 0ⁿ p₁^(n+1) + 2^(⌊n/2⌋+1) p₁^((n+1) mod 2) p₂^⌊(n+1)/2⌋`
-  and heteropolytypes `12k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d) + R(k)`.
+  heterostacks `4N = 2ⁿ p₁^(n+1) + 0ⁿ p₁^(n+1) + 2^(⌊n/2⌋+1) p₁^((n+1) mod 2) p₂^⌊(n+1)/2⌋`
+  and heteropolytypes `12k · N = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d) + R(k)`.
 - **Legacy removal** (2026-12-01, ADR-0012): the root-level legacy layer is
   retired; all results live in `Framework/`, `Instances/` and `Burnside/`.
 - **Kernel only** (2026-12-01): every `native_decide` replaced by kernel

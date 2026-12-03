@@ -92,9 +92,9 @@ def pullRows (R : RowSystem (vSqSpec Atom).toSpec) : RowSystem (vSpec Atom) wher
 
 /-- **The vertical PbO-type cell is the square cell**: for every row system
 and every number of layers, the same number of orbits. -/
-theorem card_orbits_vertical (R : RowSystem (vSqSpec Atom).toSpec) (k : ℕ) :
-    Nat.card (Quotient (MulAction.orbitRel (vSpec Atom).G ((pullRows R).chains k))) =
-      Nat.card (Quotient (MulAction.orbitRel (vSqSpec Atom).G (R.chains k))) :=
+theorem card_orbits_vertical (R : RowSystem (vSqSpec Atom).toSpec) (n : ℕ) :
+    Nat.card (Quotient (MulAction.orbitRel (vSpec Atom).G ((pullRows R).chains n))) =
+      Nat.card (Quotient (MulAction.orbitRel (vSqSpec Atom).G (R.chains n))) :=
   card_orbits_eq_of_surjective (toSq Atom) toSquare_surjective
     { toFun := fun x => ⟨x.1, x.2⟩
       invFun := fun y => ⟨y.1, y.2⟩

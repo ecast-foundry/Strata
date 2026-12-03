@@ -139,7 +139,7 @@ theorem chainsEquiv_iff_even_of_free [Fintype F.P] (hR : FreeRows F R) (hR' : Fr
 
 /-- In a flip spec, every `t ≠ 1` of `K = ℤ/2` reverses the layers. -/
 lemma flip_layerAct_rev (F : FlipSpec) :
-    ∀ (k : ℕ) (t : F.toSpec.K), t ≠ 1 → F.toSpec.layerAct k t = Fin.revPerm :=
+    ∀ (n : ℕ) (t : F.toSpec.K), t ≠ 1 → F.toSpec.layerAct n t = Fin.revPerm :=
   fun _ t ht => F.layerAct_of_eq_v ((Z2.eq_one_or_eq_v t).resolve_left ht)
 
 /-- **The mark of any subgroup on the chains of a flip spec, for every

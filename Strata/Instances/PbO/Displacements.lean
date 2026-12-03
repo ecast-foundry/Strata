@@ -170,11 +170,11 @@ def vertRows (R : RowSystem (vSpec Atom)) : RowSystem (lSpec Atom) :=
   RowSystem.map (S := vSpec Atom) (β := (lSpec Atom).tokenAct) R vert_smul
 
 /-- **Embedding the vertical slots keeps every count.** -/
-theorem card_orbits_vertRows (R : RowSystem (vSpec Atom)) (k : ℕ) :
-    Nat.card (Quotient (MulAction.orbitRel (vSpec Atom).G (R.chains k))) =
-      Nat.card (Quotient (MulAction.orbitRel (lSpec Atom).G ((vertRows R).chains k))) :=
+theorem card_orbits_vertRows (R : RowSystem (vSpec Atom)) (n : ℕ) :
+    Nat.card (Quotient (MulAction.orbitRel (vSpec Atom).G (R.chains n))) =
+      Nat.card (Quotient (MulAction.orbitRel (lSpec Atom).G ((vertRows R).chains n))) :=
   (RowSystem.card_orbits_map (S := vSpec Atom) (β := (lSpec Atom).tokenAct) R vert_smul
-    vert_injective k :)
+    vert_injective n :)
 
 /-! ## Atoms displaced in the plane -/
 

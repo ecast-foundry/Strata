@@ -54,28 +54,28 @@ namespace Strata.Framework
 
 namespace ColumnarSpec
 
-variable {S : ColumnarSpec} {k : ℕ}
+variable {S : ColumnarSpec} {n : ℕ}
 
 /-- The multiset of the `r` columns of a chain. -/
-def Chain.cols (c : S.Chain k) : Multiset (Fin k → S.A) :=
+def Chain.cols (c : S.Chain n) : Multiset (Fin n → S.A) :=
   Finset.univ.val.map c.column
 
 /-- A **site subgroup**: a subgroup of `G` that moves neither the layers
 nor the tokens, so that it only relabels the sites (for a product spec,
 `P × 1`). -/
 structure IsSiteSubgroup (N : Subgroup S.G) : Prop where
-  layer : ∀ (k : ℕ), ∀ n ∈ N, S.layerAct k n = 1
-  token : ∀ n ∈ N, S.tokenAct n = 1
+  layer : ∀ (n : ℕ), ∀ x ∈ N, S.layerAct n x = 1
+  token : ∀ x ∈ N, S.tokenAct x = 1
 
 variable {N : Subgroup S.G}
 
 /-- A site subgroup does not change the column multiset. -/
-lemma cols_smul_of_mem (hN : IsSiteSubgroup N) {n : S.G} (hn : n ∈ N) (c : S.Chain k) :
-    (n • c).cols = c.cols := by
+lemma cols_smul_of_mem (hN : IsSiteSubgroup N) {x : S.G} (hn : x ∈ N) (c : S.Chain n) :
+    (x • c).cols = c.cols := by
   unfold Chain.cols
-  have h : (n • c).column = c.column ∘ ⇑((S.siteAct n)⁻¹) := by
+  have h : (x • c).column = c.column ∘ ⇑((S.siteAct x)⁻¹) := by
     funext j i
-    rw [column_smul, hN.token n hn, hN.layer k n hn]
+    rw [column_smul, hN.token x hn, hN.layer n x hn]
     rfl
   rw [h, map_univ_comp_equiv]
 
@@ -84,12 +84,12 @@ variable [DecidableEq S.A]
 /-- If a site subgroup realizes every permutation of the sites, chains
 with equal column multisets differ by one of its elements. -/
 lemma exists_of_cols_eq (hN : IsSiteSubgroup N)
-    (hsurj : ∀ σ : Equiv.Perm (Fin S.r), ∃ n ∈ N, S.siteAct n = σ) {a b : S.Chain k}
-    (h : a.cols = b.cols) : ∃ n ∈ N, n • a = b := by
+    (hsurj : ∀ σ : Equiv.Perm (Fin S.r), ∃ x ∈ N, S.siteAct x = σ) {a b : S.Chain n}
+    (h : a.cols = b.cols) : ∃ x ∈ N, x • a = b := by
   obtain ⟨σ, hσ⟩ := exists_equiv_of_map_univ_eq h
-  obtain ⟨n, hn, hp⟩ := hsurj σ
-  refine ⟨n, hn, Chain.ext fun i j => ?_⟩
-  rw [smul_apply, hN.token n hn, hN.layer k n hn, inv_one, hp]
+  obtain ⟨x, hn, hp⟩ := hsurj σ
+  refine ⟨x, hn, Chain.ext fun i j => ?_⟩
+  rw [smul_apply, hN.token x hn, hN.layer n x hn, inv_one, hp]
   have := congrFun (hσ (σ⁻¹ j)) i
   simp only [Chain.column] at this
   rw [show σ (σ⁻¹ j) = j from Equiv.apply_symm_apply σ j] at this
@@ -101,30 +101,30 @@ realizes every permutation of the sites and `G = N · T`, two chains are
 equivalent iff, after some `t ∈ T`, they have the same multiset of
 columns. For a product spec, `N = P × 1` and `T = 1 × K`. -/
 theorem equiv_iff_cols (hN : IsSiteSubgroup N)
-    (hsurj : ∀ σ : Equiv.Perm (Fin S.r), ∃ n ∈ N, S.siteAct n = σ) (T : Set S.G)
-    (hT : ∀ g : S.G, ∃ n ∈ N, ∃ t ∈ T, g = n * t) (a b : S.Chain k) :
+    (hsurj : ∀ σ : Equiv.Perm (Fin S.r), ∃ x ∈ N, S.siteAct x = σ) (T : Set S.G)
+    (hT : ∀ g : S.G, ∃ x ∈ N, ∃ t ∈ T, g = x * t) (a b : S.Chain n) :
     (∃ g : S.G, g • a = b) ↔ ∃ t ∈ T, (t • a).cols = b.cols := by
   constructor
   · rintro ⟨g, rfl⟩
-    obtain ⟨n, hn, t, ht, rfl⟩ := hT g
+    obtain ⟨x, hn, t, ht, rfl⟩ := hT g
     exact ⟨t, ht, by rw [mul_smul, cols_smul_of_mem hN hn]⟩
   · rintro ⟨t, ht, h⟩
-    obtain ⟨n, -, hb⟩ := exists_of_cols_eq hN hsurj h
-    exact ⟨n * t, by rw [mul_smul, hb]⟩
+    obtain ⟨x, -, hb⟩ := exists_of_cols_eq hN hsurj h
+    exact ⟨x * t, by rw [mul_smul, hb]⟩
 
 end ColumnarSpec
 
 namespace ProductSpec
 
-variable {S : ProductSpec} {k : ℕ}
+variable {S : ProductSpec} {n : ℕ}
 
 /-- The multiset of the `r` columns of a chain. -/
-def Chain.cols (c : S.Chain k) : Multiset (Fin k → S.A) :=
+def Chain.cols (c : S.Chain n) : Multiset (Fin n → S.A) :=
   Finset.univ.val.map c.column
 
 /-- **The column group does not change the column multiset**, for any
 `P`: it only relabels the columns. -/
-lemma cols_smul_P (p : S.P) (c : S.Chain k) :
+lemma cols_smul_P (p : S.P) (c : S.Chain n) :
     (((p, 1) : S.P × S.K) • c).cols = c.cols := by
   unfold Chain.cols
   have h : (((p, 1) : S.P × S.K) • c).column = c.column ∘ ⇑((S.siteAct p)⁻¹) :=
@@ -133,7 +133,7 @@ lemma cols_smul_P (p : S.P) (c : S.Chain k) :
 
 /-- **Necessary condition, for any `P`**: equivalent chains have equal
 column multisets after some `t ∈ K`. -/
-lemma exists_cols_eq_of_equiv {a b : S.Chain k} (h : ∃ g : S.P × S.K, g • a = b) :
+lemma exists_cols_eq_of_equiv {a b : S.Chain n} (h : ∃ g : S.P × S.K, g • a = b) :
     ∃ t : S.K, (((1, t) : S.P × S.K) • a).cols = b.cols := by
   obtain ⟨⟨p, t⟩, rfl⟩ := h
   exact ⟨t, by rw [← smul_one_smul p t a, cols_smul_P]⟩
@@ -142,7 +142,7 @@ variable [DecidableEq S.A]
 
 /-- For a fully symmetric spec, chains with equal column multisets differ
 by an element of `P`. -/
-lemma exists_P_of_cols_eq (hS : S.FullySymmetric) {a b : S.Chain k}
+lemma exists_P_of_cols_eq (hS : S.FullySymmetric) {a b : S.Chain n}
     (h : a.cols = b.cols) : ∃ p : S.P, ((p, 1) : S.P × S.K) • a = b := by
   obtain ⟨σ, hσ⟩ := exists_equiv_of_map_univ_eq h
   obtain ⟨p, hp⟩ := hS σ
@@ -158,11 +158,11 @@ lemma exists_P_of_cols_eq (hS : S.FullySymmetric) {a b : S.Chain k}
 columnar `G`-set, two chains are equivalent iff, after some `t ∈ K`,
 they have the same multiset of columns. The case `N = P × 1`, `T = 1 × K`
 of `ColumnarSpec.equiv_iff_cols`. -/
-theorem equiv_iff_cols (hS : S.FullySymmetric) (a b : S.Chain k) :
+theorem equiv_iff_cols (hS : S.FullySymmetric) (a b : S.Chain n) :
     (∃ g : S.P × S.K, g • a = b) ↔
       ∃ t : S.K, (((1, t) : S.P × S.K) • a).cols = b.cols := by
   have hN : ColumnarSpec.IsSiteSubgroup (S := S.toSpec) (MonoidHom.inl S.P S.K).range :=
-    ⟨fun k _ ⟨_, hp⟩ => hp ▸ map_one (S.layerAct k), fun _ ⟨_, hp⟩ => hp ▸ map_one S.tokenAct⟩
+    ⟨fun n _ ⟨_, hp⟩ => hp ▸ map_one (S.layerAct n), fun _ ⟨_, hp⟩ => hp ▸ map_one S.tokenAct⟩
   refine (ColumnarSpec.equiv_iff_cols hN (fun σ => ?_)
     (Set.range fun t : S.K => ((1, t) : S.P × S.K)) (fun g => ?_) a b).trans
     ⟨fun ⟨_, ⟨t, ht⟩, h⟩ => ⟨t, by subst ht; exact h⟩, fun ⟨t, h⟩ => ⟨_, ⟨t, rfl⟩, h⟩⟩
@@ -176,9 +176,9 @@ If the alphabet has `r` distinct tokens (an injection `Fin r → A`), then
 spec is fully symmetric. One layer already detects the difference. -/
 theorem fullySymmetric_iff_cols_complete (e : Fin S.r → S.A) (he : Function.Injective e) :
     S.FullySymmetric ↔
-      ∀ (k : ℕ) (a b : S.Chain k), a.cols = b.cols →
+      ∀ (n : ℕ) (a b : S.Chain n), a.cols = b.cols →
         ∃ p : S.P, ((p, 1) : S.P × S.K) • a = b := by
-  refine ⟨fun hS k a b h => exists_P_of_cols_eq hS h, fun H σ => ?_⟩
+  refine ⟨fun hS n a b h => exists_P_of_cols_eq hS h, fun H σ => ?_⟩
   let a : S.Chain 1 := Chain.mk fun _ j => e j
   let b : S.Chain 1 := Chain.mk fun _ j => e (σ⁻¹ j)
   have hab : a.cols = b.cols := by

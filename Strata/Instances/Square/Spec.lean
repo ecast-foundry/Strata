@@ -106,7 +106,7 @@ of columns need not be related by a symmetry of the square. (Any alphabet
 with four distinct atoms; e.g. the JAM tokens.) -/
 theorem square_cols_not_complete {A : Type} [DecidableEq A] {σ hσ} (e : Fin 4 → A)
     (he : Function.Injective e) :
-    ¬ ∀ (k : ℕ) (a b : (sqSpec A σ hσ).toSpec.Chain k), a.cols = b.cols →
+    ¬ ∀ (n : ℕ) (a b : (sqSpec A σ hσ).toSpec.Chain n), a.cols = b.cols →
       ∃ p, ((p, 1) : (sqSpec A σ hσ).toSpec.P × (sqSpec A σ hσ).toSpec.K) • a = b :=
   fun h => square_not_fullySymmetric
     ((ProductSpec.fullySymmetric_iff_cols_complete (S := (sqSpec A σ hσ).toSpec) e he).2 h)

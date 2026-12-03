@@ -9,7 +9,7 @@ public import Strata.Instances.PbO.LayerGroup
 
 Stacks of PbO-type layers on an FeSe-type substrate, counted by
 composition (`Framework/KindsSubstrate.lean`, ADR-0018 phase 4): a pair
-(substrate position, stack) up to a group, `|H| · P_n = Σ_h s(h) · kterm`.
+(substrate position, stack) up to a group, `|H| · N_n = Σ_h s(h) · kterm`.
 Two models of the substrate:
 
 1. **A substrate that can be turned over** (a monolayer; equivalently,
@@ -18,9 +18,9 @@ Two models of the substrate:
    (FeTe), `p₁ = X₀ + X₁`, `p₂ = X₀² + X₁²`; for every `n`
    (`subFeTePoly`):
 
-   `4 · P_n = (4p₁)ⁿ + (2p₁)ⁿ + c_n (4p₂)^⌊n/2⌋`,  `c_n = 2` (even), `6p₁` (odd).
+   `4 · N_n = (4p₁)ⁿ + (2p₁)ⁿ + c_n (4p₂)^⌊n/2⌋`,  `c_n = 2` (even), `6p₁` (odd).
 
-   `P₁ = 3p₁`, `P₂ = 5p₁² + 2p₂` (`subFeTePoly_one`, `_two`); with no FeTe
+   `N₁ = 3p₁`, `P₂ = 5p₁² + 2p₂` (`subFeTePoly_one`, `_two`); with no FeTe
    layer, 3 and 7: the FeSe counts of 2 and 3 layers, the shift of
    `orbits_fese_layer_eq_succ`.
 2. **A bulk substrate**, which cannot be turned over: the elements that
@@ -28,10 +28,10 @@ Two models of the substrate:
    seen: FeSe, FeTe, Janus with Se up (`janusRow`) and with Te up
    (`janusDownRow`) are four kinds, and for every `n` (`bulkPoly`)
 
-   `2 · P_n = (4p₁)ⁿ + (2p₁)ⁿ`,  `p₁ = X₀ + X₁ + X₂ + X₃`:
+   `2 · N_n = (4p₁)ⁿ + (2p₁)ⁿ`,  `p₁ = X₀ + X₁ + X₂ + X₃`:
 
    no element turns the stack over, so every composition is counted by
-   the same factor: `P_n = 2^(n−1) (2ⁿ + 1) p₁ⁿ`, e.g. `P₁ = 3p₁`,
+   the same factor: `N_n = 2^(n−1) (2ⁿ + 1) p₁ⁿ`, e.g. `N₁ = 3p₁`,
    `P₂ = 10p₁²` (`bulkPoly_one`, `bulkPoly_two`).
 
 The profiles are computed on explicit lists of the orbits

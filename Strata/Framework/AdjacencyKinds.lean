@@ -18,7 +18,7 @@ the layers `D`, with the diagonal action (`HeteroChain`).
 Counted by composition (the monomial `∏ X_i^{s_i}` of a heterostack with
 `s_i` layers of kind `i`, `heteroGen`), Burnside with weights factorises:
 
-  `|G| · P = Σ_g |Fix_X(g)| · ∏_{cycles O of g on the layers} p_{|O|}`
+  `|G| · N = Σ_g |Fix_X(g)| · ∏_{cycles O of g on the layers} p_{|O|}`
 
 (`hetero_poly`), with `p_j = Σ_i X_i^j` the power sums of the kinds. The
 first factor is the count of constrained stacks fixed by `g`, already
@@ -172,7 +172,7 @@ variable {S : ColumnarSpec} {ε : S.G →* Multiplicative (ZMod 2)} (R : RowSyst
 noncomputable def openKind (n : ℕ) (keep : Bool) : MvPolynomial ι K :=
   if keep then pKind ι K 1 ^ n else pKind ι K 1 ^ (n % 2) * pKind ι K 2 ^ (n / 2)
 
-/-- **Open heterostacks**: `|G| · P_n = Σ_g |Fix(g)| · openKind n g`. -/
+/-- **Open heterostacks**: `|G| · N_n = Σ_g |Fix(g)| · openKind n g`. -/
 theorem hetero_adj_poly [Fintype S.G] [Fintype S.A] [DecidableEq S.A] (n : ℕ) :
     (Fintype.card S.G : MvPolynomial ι K) *
         heteroGen ι (S.layerAct n) (R.chainsAdj A hA hε n) K =
@@ -303,7 +303,7 @@ noncomputable def perKind : DihedralGroup k → MvPolynomial ι K
   | sr s => pKind ι K 1 ^ reflFix k s.val * pKind ι K 2 ^ ((k - reflFix k s.val) / 2)
 
 /-- **Periodic heterostacks (polytypes with several kinds of layers)**:
-`|G| · P = Σ_g |Fix(g)| · perKind (ρ g)`. -/
+`|G| · N = Σ_g |Fix(g)| · perKind (ρ g)`. -/
 theorem hetero_periodic_poly [Fintype G] [Finite Y] [NeZero k] :
     (Fintype.card G : MvPolynomial ι K) *
         heteroGen ι ((dihAct k).comp ρ) (chainsP ρ A hA) K =

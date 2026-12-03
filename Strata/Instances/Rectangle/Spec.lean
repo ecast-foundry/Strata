@@ -111,7 +111,7 @@ theorem rect_not_fullySymmetric {A σ hσ} : ¬ (rectSpec A σ hσ).toSpec.Fully
 multiset of columns need not be related by a symmetry of the rectangle. -/
 theorem rect_cols_not_complete {A : Type} [DecidableEq A] {σ hσ} (e : Fin 4 → A)
     (he : Function.Injective e) :
-    ¬ ∀ (k : ℕ) (a b : (rectSpec A σ hσ).toSpec.Chain k), a.cols = b.cols →
+    ¬ ∀ (n : ℕ) (a b : (rectSpec A σ hσ).toSpec.Chain n), a.cols = b.cols →
       ∃ p, ((p, 1) : (rectSpec A σ hσ).toSpec.P × (rectSpec A σ hσ).toSpec.K) • a = b :=
   fun h => rect_not_fullySymmetric
     ((ProductSpec.fullySymmetric_iff_cols_complete (S := (rectSpec A σ hσ).toSpec) e he).2 h)

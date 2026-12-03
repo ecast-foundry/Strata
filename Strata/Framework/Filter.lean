@@ -42,7 +42,7 @@ For `κ`:
 - **`length_filterCanonical`**: when every element of `X` is a candidate,
   the output has exactly `|X / G|` elements (the number given by Burnside).
 
-The running-time claim `O(m · |K| · k)` needs a cost model and is not
+The running-time claim `O(m · |K| · n)` needs a cost model and is not
 formalized; correctness is.
 
 ## References

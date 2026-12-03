@@ -16,7 +16,7 @@ PbO-type cell are both.
 By Pólya's theorem with content (`PowerSpec.content_poly`) on the rows view
 (`RowSystem.toPower`),
 
-  `|G| · P_n(X) = Σ_g hterm n (profileTwoKinds g)`
+  `|G| · N_n(X) = Σ_g hterm n (profileTwoKinds g)`
 
 for every `n` (`card_mul_twoGen`), where the **two-kind profile** of `g`
 (`profileTwoKinds`) is whether it keeps the layers, and the marked and unmarked
@@ -25,7 +25,7 @@ rows fixed by `g` and by `g²`, all computed on the group (`orbitFix`); and
   `hterm n (true,  a_T, a_N, _, _)    = (a_T X + a_N)ⁿ`,
   `hterm n (false, a_T, a_N, b_T, b_N) = (a_T X + a_N)^(n mod 2) (b_T X² + b_N)^⌊n/2⌋`.
 
-The coefficient of `X^m` in `P_n` is the number of inequivalent `n`-layer
+The coefficient of `X^m` in `N_n` is the number of inequivalent `n`-layer
 stacks with `m` marked layers (`coeff_twoGen`).
 
 ## Main definitions
@@ -244,7 +244,7 @@ variable (bN bT)
 noncomputable instance : Fintype (Quotient (orbitRel (twoP bN bT n).G (twoP bN bT n).Fun)) :=
   Fintype.ofFinite _
 
-/-- The generating polynomial `P_n`: the coefficient of `X^m` is the number
+/-- The generating polynomial `N_n`: the coefficient of `X^m` is the number
 of inequivalent `n`-layer stacks with `m` layers of the marked kind. -/
 noncomputable def twoGen : ℕ[X] :=
   ∑ Ω, (X : ℕ[X]) ^ PowerSpec.contentQ (markT_invariant bN bT n) Ω
@@ -257,7 +257,7 @@ lemma coeff_twoGen (m : ℕ) :
 
 variable {bN bT}
 
-/-- **The two-kind formula**: `|G| · P_n = Σ_g hterm n (profileTwoKinds g)`. -/
+/-- **The two-kind formula**: `|G| · N_n = Σ_g hterm n (profileTwoKinds g)`. -/
 theorem card_mul_twoGen (hε : S.IsFlip ε) (hne : ∀ x : S.G, x • bN ≠ bT) :
     (Fintype.card S.G : ℕ[X]) * twoGen bN bT n = ∑ g : S.G, hterm n (profileTwoKinds bN bT ε g) := by
   rw [show (Fintype.card S.G : ℕ[X]) = (Fintype.card (twoP bN bT n).G : ℕ[X]) from rfl,

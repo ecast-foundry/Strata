@@ -169,7 +169,7 @@ lemma toSquare_surjective : Function.Surjective toSquare :=
 group receives the point group through `lin'` (for vertical slots, only
 `m_z` acts; for in-plane displacements, all of `4/mmm`). -/
 def pboSpec (M : SlotModel) (Atom : Type) (lin' : PointGroup →* M.K) : ColumnarSpec :=
-  M.toColumnarSpec Atom 4 G siteAct (lin'.comp lin) (fun k => (flipLayers k).comp eps)
+  M.toColumnarSpec Atom 4 G siteAct (lin'.comp lin) (fun n => (flipLayers n).comp eps)
 
 section Instances
 

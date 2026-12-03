@@ -188,7 +188,7 @@ depends on the kinds waits for the choice of the physical rule.
 Heterostacks are the product of the constrained stacks and the kind words
 on the layers (`HeteroChain`), and Burnside with weights factorises
 (`Framework/AdjacencyKinds.lean`, **`hetero_poly`**):
-`|G| · P = Σ_g |Fix(g)| · ∏_{cycles O of g on the layers} p_{|O|}`,
+`|G| · N = Σ_g |Fix(g)| · ∏_{cycles O of g on the layers} p_{|O|}`,
 `p_j = Σ_i X_i^j`, the coefficient of `∏ X_i^{s_i}` counting the
 heterostacks of that composition (`coeff_heteroGen`). Open stacks
 (`hetero_adj_poly`): `p₁ⁿ` or `p₁^(n mod 2) p₂^⌊n/2⌋`; periodic
@@ -197,11 +197,11 @@ heterostacks of that composition (`coeff_heteroGen`). Open stacks
 (`card_refl_fixed`: `1` for odd `k`, `2` or `0` for even `k`).
 `Instances/ClosePacked/Hetero.lean`: close packing with any number of
 kinds, **`cpHetero_open`**
-(`4P = 2ⁿ p₁^(n+1) + 0ⁿ p₁^(n+1) + 2^(⌊n/2⌋+1) p₁^((n+1) mod 2) p₂^⌊(n+1)/2⌋`),
-**`cpPolyHetero_closed`** (`12k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d) + R(k)`,
+(`4N = 2ⁿ p₁^(n+1) + 0ⁿ p₁^(n+1) + 2^(⌊n/2⌋+1) p₁^((n+1) mod 2) p₂^⌊(n+1)/2⌋`),
+**`cpPolyHetero_closed`** (`12k · N = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d) + R(k)`,
 `R(k) = 2k (2^L − (−1)^L) p₁ p₂^L` for `k = 2L + 1`,
 `L ((4·2^L + 2(−1)^L) p₁² p₂^(L−1) + (2·2^L − 2(−1)^L) p₂^L)` for `k = 2L`)
-and **`polarPolyHetero_closed`** (`6k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d)`),
+and **`polarPolyHetero_closed`** (`6k · N = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d)`),
 checked against brute force with two kinds (open `n ≤ 7`, periodic
 `k ≤ 8`). Pending: weighted transfer matrices for a rule that depends on
 the kinds, with the JAM rule.

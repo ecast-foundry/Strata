@@ -17,7 +17,7 @@ number of inequivalent stacks with `s_i` layers of kind `i`
 On a flip spec (`IsFlip ε`), Pólya's theorem with weights
 (`PowerSpec.kinds_poly`) gives
 
-  `|G| · P_n = Σ_g kterm n (profileKinds g)`        (`card_mul_kGen`),
+  `|G| · N_n = Σ_g kterm n (profileKinds g)`        (`card_mul_kGen`),
 
 `kterm n (true, a, _)  = (Σ_i a_i X_i)ⁿ`,
 `kterm n (false, a, b) = (Σ_i a_i X_i)^(n mod 2) · (Σ_i b_i X_i²)^⌊n/2⌋`,
@@ -177,7 +177,7 @@ noncomputable instance : Fintype (Quotient (orbitRel (kP b n).G (kP b n).Fun)) :
 
 variable {b}
 
-/-- The generating polynomial `P_n` by composition. -/
+/-- The generating polynomial `N_n` by composition. -/
 noncomputable def kGen (hb : Distinct b) : MvPolynomial ι ℕ :=
   ∑ Ω, PowerSpec.weightQ (PowerSpec.kindW_invariant (kind_invariant n hb)) Ω
 
@@ -190,7 +190,7 @@ lemma coeff_kGen (hb : Distinct b) (s : ι →₀ ℕ) :
           MvPolynomial.monomial s 1} :=
   PowerSpec.coeff_kinds_poly (kind_invariant n hb) s
 
-/-- **The formula by kinds**: `|G| · P_n = Σ_g kterm n (profileKinds g)`. -/
+/-- **The formula by kinds**: `|G| · N_n = Σ_g kterm n (profileKinds g)`. -/
 theorem card_mul_kGen (hε : S.IsFlip ε) (hb : Distinct b) :
     (Fintype.card S.G : MvPolynomial ι ℕ) * kGen n hb =
       ∑ g : S.G, kterm n (profileKinds b ε g) := by

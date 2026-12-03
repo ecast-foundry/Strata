@@ -16,11 +16,11 @@ of `∏ X_i^{s_i}` is the number of inequivalent heterostacks with `s_i`
 layers of kind `i`), with `p_j = Σ_i X_i^j`:
 
 - **open stacks** of `n + 1` layers (`cpHetero_open`):
-  `4 P = 2ⁿ p₁^(n+1) + 0ⁿ p₁^(n+1) + 2^(⌊n/2⌋+1) p₁^((n+1) mod 2) p₂^⌊(n+1)/2⌋`;
+  `4N = 2ⁿ p₁^(n+1) + 0ⁿ p₁^(n+1) + 2^(⌊n/2⌋+1) p₁^((n+1) mod 2) p₂^⌊(n+1)/2⌋`;
 - **polytypes** of period `k`, Barlow (`cpPolyHetero_closed`) and polar ZnS
   type (`polarPolyHetero_closed`):
-  `12k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d) + R(k)`,
-  `6k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d)`,
+  `12k · N = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d) + R(k)`,
+  `6k · N = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d)`,
   `T` the rotation term of `Polytypes.lean` and `R(k)` the reflections:
   `2k (2^L − (−1)^L) p₁ p₂^L` for `k = 2L + 1`;
   `L ((4·2^L + 2(−1)^L) p₁² p₂^(L−1) + (2·2^L − 2(−1)^L) p₂^L)` for `k = 2L`.
@@ -104,16 +104,16 @@ theorem cpHetero_open (n : ℕ) :
 
 section Periodic
 
-variable {k : ℕ} {H : Type} [Group H] (ρ₀ : H →* DihedralGroup k)
+variable {k : ℕ} {Γ : Type} [Group Γ] (ρ₀ : Γ →* DihedralGroup k)
 
-/-- Close-packed heteropolytypes under `H × S₃`, by composition. -/
+/-- Close-packed heteropolytypes under `Γ × S₃`, by composition. -/
 noncomputable abbrev genPolyHetero [NeZero k] : MvPolynomial ι ℤ :=
   heteroGen ι ((dihAct k).comp (genρ ρ₀)) (genPeriodic ρ₀) ℤ
 
 /-- Burnside for heteropolytypes, summed over `S₃` first. -/
-theorem genPolyHetero_sum [Fintype H] [NeZero k] :
-    (Fintype.card (H × Equiv.Perm (Fin 3)) : MvPolynomial ι ℤ) * genPolyHetero ι ρ₀ =
-      ∑ h : H, ((∑ π : Equiv.Perm (Fin 3), cpTerm k (ρ₀ h) π : ℤ) : MvPolynomial ι ℤ) *
+theorem genPolyHetero_sum [Fintype Γ] [NeZero k] :
+    (Fintype.card (Γ × Equiv.Perm (Fin 3)) : MvPolynomial ι ℤ) * genPolyHetero ι ρ₀ =
+      ∑ h : Γ, ((∑ π : Equiv.Perm (Fin 3), cpTerm k (ρ₀ h) π : ℤ) : MvPolynomial ι ℤ) *
         perKind ι ℤ (ρ₀ h) := by
   rw [hetero_periodic_poly (genρ ρ₀) _ (ne_adj ρ₀) ι ℤ, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun h _ => ?_
@@ -254,7 +254,7 @@ lemma card_polyG' (k : ℕ) [NeZero k] :
   ring
 
 /-- **Close-packed heteropolytypes (Barlow), every period `k`**:
-`12k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d) + R(k)`. -/
+`12k · N = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d) + R(k)`. -/
 theorem cpPolyHetero_closed (k : ℕ) [NeZero k] :
     (12 * k : MvPolynomial ι ℤ) * genPolyHetero ι (MonoidHom.id (DihedralGroup k)) =
       heteroRot ι k + heteroRefl ι k := by
@@ -263,7 +263,7 @@ theorem cpPolyHetero_closed (k : ℕ) [NeZero k] :
   rfl
 
 /-- **Polar close-packed heteropolytypes (ZnS type), every period `k`**:
-`6k · P = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d)`. -/
+`6k · N = Σ_{d ∣ k} φ(d) T(d, k/d) p_d^(k/d)`. -/
 theorem polarPolyHetero_closed (k : ℕ) [NeZero k] :
     (6 * k : MvPolynomial ι ℤ) * genPolyHetero ι (dihRot k) = heteroRot ι k := by
   rw [← card_polarG' ι k, genPolyHetero_sum, ← sum_rot_hetero ι k]

@@ -446,7 +446,7 @@ odd divisors. -/
 theorem mix_eq_sum_odd :
     Nat.card (Quotient (orbitRel (GF m) (mixSub m))) =
       ∑ d ∈ (2 * m + 1 + 1).divisors.filter Odd,
-        numAchiral (X := Fib κF (fun _ => rfl) (2 * m + 1) d) (rotSub (2 * m + 1) 1)
+        numAchiral (X := Fib χF (fun _ => rfl) (2 * m + 1) d) (rotSub (2 * m + 1) 1)
           (Subgroup.normal_of_index_eq_two (rotSub_index _ _)) := by
   rw [card_orbits_eq_sum_fibers (fun y : mixSub m => perF m y.1)
     (fun g y => speriod_smul (2 * m + 1) _ (MonoidHom.id _) 1 (r 1) rfl rfl g y.1.1)
@@ -491,12 +491,12 @@ theorem mix_count {a q : ℕ} (hq : Odd q) (hk : 2 * m + 1 + 1 = 2 ^ a * q) :
   have hqd : ∀ d ∈ q.divisors, d ∣ 2 * m + 1 + 1 := fun d hd =>
     hk ▸ dvd_mul_of_dvd_right (Nat.dvd_of_mem_divisors hd) _
   have heach : ∀ d ∈ q.divisors,
-      numAchiral (X := Fib κF (fun _ => rfl) (2 * m + 1) d) (rotSub (2 * m + 1) 1)
+      numAchiral (X := Fib χF (fun _ => rfl) (2 * m + 1) d) (rotSub (2 * m + 1) 1)
         (Subgroup.normal_of_index_eq_two (rotSub_index _ _)) = primFA (d - 1) := by
     intro d hd
     obtain ⟨e, rfl⟩ : ∃ e, d = e + 1 := ⟨d - 1, by have := Nat.pos_of_mem_divisors hd; omega⟩
     rw [Nat.add_sub_cancel]
-    exact types_achiral κF (fun _ => rfl) (fun _ _ => rfl) (hqd _ hd)
+    exact types_achiral χF (fun _ => rfl) (fun _ _ => rfl) (hqd _ hd)
   rw [Finset.sum_congr rfl heach]
   obtain ⟨t, rfl⟩ := hq
   have h := achF_eq_sum_primFA (2 * t)

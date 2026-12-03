@@ -80,26 +80,26 @@ lemma twistRow_bijective : Function.Bijective (twistRow α hR hR') := by
     rw [twistRow_eq α hR hR' hstab _ (α.symm h) rfl, MulEquiv.apply_symm_apply, hh]
 
 /-- **The twisted bijection on valid chains**, row by row. -/
-noncomputable def twistChain {k : ℕ} (c : R.chains k) : R'.chains k :=
+noncomputable def twistChain {n : ℕ} (c : R.chains n) : R'.chains n :=
   ⟨Chain.mk (S := S') fun i => (twistRow α hR hR' ⟨c.1.row i, c.2 i⟩).1,
     fun i => (twistRow α hR hR' ⟨c.1.row i, c.2 i⟩).2⟩
 
-variable (hlayer : ∀ k (g : S.G), S'.layerAct k (α g) = S.layerAct k g)
+variable (hlayer : ∀ n (g : S.G), S'.layerAct n (α g) = S.layerAct n g)
 include hstab hlayer
 
-lemma twistChain_smul {k : ℕ} (x : S.G) (c : R.chains k) :
+lemma twistChain_smul {n : ℕ} (x : S.G) (c : R.chains n) :
     twistChain α hR hR' (x • c) = α x • twistChain α hR hR' c := by
   refine Subtype.ext (Chain.ext fun i j => congrFun ?_ j)
-  show (twistRow α hR hR' ⟨x • c.1.row ((S.layerAct k x)⁻¹ i), _⟩).1 =
-    α x • (twistChain α hR hR' c).1.row ((S'.layerAct k (α x))⁻¹ i)
+  show (twistRow α hR hR' ⟨x • c.1.row ((S.layerAct n x)⁻¹ i), _⟩).1 =
+    α x • (twistChain α hR hR' c).1.row ((S'.layerAct n (α x))⁻¹ i)
   rw [hlayer, twistRow_smul α hR hR' hstab x ⟨c.1.row _, c.2 _⟩]
   rfl
 
 omit hlayer in
-lemma twistChain_bijective (k : ℕ) : Function.Bijective (twistChain α hR hR' (k := k)) := by
+lemma twistChain_bijective (n : ℕ) : Function.Bijective (twistChain α hR hR' (n := n)) := by
   have hb := twistRow_bijective α hR hR' hstab
   refine ⟨fun c d h => Subtype.ext (Chain.ext fun i j => ?_), fun c' => ?_⟩
-  · have h1 := congrArg (fun x => (x.1 : S'.Chain k).row i) h
+  · have h1 := congrArg (fun x => (x.1 : S'.Chain n).row i) h
     have h2 := hb.1 (Subtype.ext h1 : twistRow α hR hR' ⟨c.1.row i, c.2 i⟩ =
       twistRow α hR hR' ⟨d.1.row i, d.2 i⟩)
     exact congrFun (congrArg Subtype.val h2) j
@@ -111,11 +111,11 @@ include hR hR' in
 /-- **Isomorphic up to an automorphism, hence the same counts**: for every
 number of layers, `R` and `R'` have the same number of orbits of valid
 chains. -/
-theorem card_orbits_twist (k : ℕ) :
-    Nat.card (Quotient (MulAction.orbitRel S.G (R.chains k))) =
-      Nat.card (Quotient (MulAction.orbitRel S'.G (R'.chains k))) :=
+theorem card_orbits_twist (n : ℕ) :
+    Nat.card (Quotient (MulAction.orbitRel S.G (R.chains n))) =
+      Nat.card (Quotient (MulAction.orbitRel S'.G (R'.chains n))) :=
   card_orbits_eq_of_surjective α.toMonoidHom α.surjective
-    (Equiv.ofBijective _ (twistChain_bijective α hR hR' hstab k))
+    (Equiv.ofBijective _ (twistChain_bijective α hR hR' hstab n))
     (fun g c => twistChain_smul α hR hR' hstab hlayer g c)
 
 end ColumnarSpec

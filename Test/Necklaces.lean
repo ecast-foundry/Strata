@@ -28,11 +28,11 @@ the divisors of `k`.
 ## Main definitions
 
 - `dihAct k`: `D_k` acting on `ℤ/k` (rotations and reflections).
-- `periodicSpec n H ρ`: one site, alphabet `Bool`, group `G = H × ℤ/2`,
-  with `H` acting on the `n + 1` positions through `ρ : H →* D_{n+1}` and
+- `periodicSpec n Γ ρ`: one site, alphabet `Bool`, group `G = Γ × ℤ/2`,
+  with `Γ` acting on the `n + 1` positions through `ρ : Γ →* D_{n+1}` and
   `ℤ/2` swapping the colours.
-- `braceletSpec n` (`H = D_{n+1}`, turning over allowed) and
-  `necklaceSpec n` (`H = ℤ/(n+1)`, rotations only).
+- `braceletSpec n` (`Γ = D_{n+1}`, turning over allowed) and
+  `necklaceSpec n` (`Γ = ℤ/(n+1)`, rotations only).
 
 ## Main results
 
@@ -87,56 +87,56 @@ def rotHom (k : ℕ) : Multiplicative (ZMod k) →* DihedralGroup k where
 
 section Periodic
 
-variable (n : ℕ) (H : Type) [Group H] (ρ : H →* DihedralGroup (n + 1))
+variable (n : ℕ) (Γ : Type) [Group Γ] (ρ : Γ →* DihedralGroup (n + 1))
 
 /-- **Periodic binary stacks of period `n + 1`**: one site, alphabet `Bool`,
-group `H × ℤ/2`. `H` acts on the positions through `ρ`; the `ℤ/2`
+group `Γ × ℤ/2`. `Γ` acts on the positions through `ρ`; the `ℤ/2`
 factor swaps the two colours. -/
 def periodicSpec : ColumnarSpec where
   A := Bool
   r := 1
-  G := H × Multiplicative (ZMod 2)
+  G := Γ × Multiplicative (ZMod 2)
   siteAct := 1
   tokenAct := (involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true)).comp
     (MonoidHom.snd _ _)
   layerAct k' := ((layerDih n k').comp ρ).comp (MonoidHom.fst _ _)
 
-instance : Fintype (periodicSpec n H ρ).A := inferInstanceAs (Fintype Bool)
-instance : DecidableEq (periodicSpec n H ρ).A := inferInstanceAs (DecidableEq Bool)
-instance [Fintype H] : Fintype (periodicSpec n H ρ).G :=
-  inferInstanceAs (Fintype (H × Multiplicative (ZMod 2)))
-instance [DecidableEq H] : DecidableEq (periodicSpec n H ρ).G :=
-  inferInstanceAs (DecidableEq (H × Multiplicative (ZMod 2)))
-instance (k : ℕ) : DecidableEq ((periodicSpec n H ρ).Chain k) := fun c d =>
+instance : Fintype (periodicSpec n Γ ρ).A := inferInstanceAs (Fintype Bool)
+instance : DecidableEq (periodicSpec n Γ ρ).A := inferInstanceAs (DecidableEq Bool)
+instance [Fintype Γ] : Fintype (periodicSpec n Γ ρ).G :=
+  inferInstanceAs (Fintype (Γ × Multiplicative (ZMod 2)))
+instance [DecidableEq Γ] : DecidableEq (periodicSpec n Γ ρ).G :=
+  inferInstanceAs (DecidableEq (Γ × Multiplicative (ZMod 2)))
+instance (k : ℕ) : DecidableEq ((periodicSpec n Γ ρ).Chain k) := fun c d =>
   decidable_of_iff (∀ i j, c.rows i j = d.rows i j)
     ⟨ColumnarSpec.Chain.ext, fun h _ _ => h ▸ rfl⟩
 
 /-- Every row is valid: both stacking choices are allowed at every layer. -/
-abbrev allRows : RowSystem (periodicSpec n H ρ) := ⊤
+abbrev allRows : RowSystem (periodicSpec n Γ ρ) := ⊤
 
 /-- **Burnside for periodic stacks**, as a sum the kernel can evaluate:
 `|X/G| · |G| = Σ_g #{chains fixed by g}`. -/
-theorem burnside_periodic [Fintype H] [DecidableEq H] (k : ℕ) :
-    Nat.card (Quotient (MulAction.orbitRel (periodicSpec n H ρ).G
-        ((allRows n H ρ).chains k))) *
-        Nat.card (periodicSpec n H ρ).G =
-      ∑ g : (periodicSpec n H ρ).G,
-        (Finset.univ.filter fun c : (periodicSpec n H ρ).Chain k => g • c = c).card := by
-  rw [RowSystem.burnside_fixed (allRows n H ρ)]
+theorem burnside_periodic [Fintype Γ] [DecidableEq Γ] (k : ℕ) :
+    Nat.card (Quotient (MulAction.orbitRel (periodicSpec n Γ ρ).G
+        ((allRows n Γ ρ).chains k))) *
+        Nat.card (periodicSpec n Γ ρ).G =
+      ∑ g : (periodicSpec n Γ ρ).G,
+        (Finset.univ.filter fun c : (periodicSpec n Γ ρ).Chain k => g • c = c).card := by
+  rw [RowSystem.burnside_fixed (allRows n Γ ρ)]
   refine Finset.sum_congr rfl fun g _ => ?_
   rw [Nat.card_congr (Equiv.subtypeEquivRight fun c =>
       (⟨fun h => h.2, fun h => ⟨fun _ => trivial, h⟩⟩ :
-        c ∈ (allRows n H ρ).chains k ∧ g • c = c ↔ g • c = c)),
+        c ∈ (allRows n Γ ρ).chains k ∧ g • c = c ↔ g • c = c)),
     Nat.card_eq_fintype_card, Fintype.card_subtype]
 
 /-- The orbit count from the kernel-evaluated Burnside sum. -/
-theorem card_orbits_of_sum [Fintype H] [DecidableEq H] (k v m : ℕ)
-    (hG : Nat.card (periodicSpec n H ρ).G = m) (hm : 0 < m)
-    (hs : (∑ g : (periodicSpec n H ρ).G,
-        (Finset.univ.filter fun c : (periodicSpec n H ρ).Chain k => g • c = c).card) = v * m) :
-    Nat.card (Quotient (MulAction.orbitRel (periodicSpec n H ρ).G
-        ((allRows n H ρ).chains k))) = v := by
-  have h := burnside_periodic n H ρ k
+theorem card_orbits_of_sum [Fintype Γ] [DecidableEq Γ] (k v m : ℕ)
+    (hG : Nat.card (periodicSpec n Γ ρ).G = m) (hm : 0 < m)
+    (hs : (∑ g : (periodicSpec n Γ ρ).G,
+        (Finset.univ.filter fun c : (periodicSpec n Γ ρ).Chain k => g • c = c).card) = v * m) :
+    Nat.card (Quotient (MulAction.orbitRel (periodicSpec n Γ ρ).G
+        ((allRows n Γ ρ).chains k))) = v := by
+  have h := burnside_periodic n Γ ρ k
   rw [hG, hs] at h
   exact Nat.eq_of_mul_eq_mul_right hm h
 

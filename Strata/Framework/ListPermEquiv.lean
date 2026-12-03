@@ -54,7 +54,7 @@ has multiplicity 1 in `[a 0, a 1, a 2]`, so the other two positions of
 `a` must carry the duplicated value.
 
 **The lemma is general** over `α : Type` with `[DecidableEq α]`, so it
-is reusable outside JAM. In the JAM context, `α = Column (Token Atom) k`.
+is reusable outside JAM. In the JAM context, `α = Column (Token Atom) n`.
 
 ## References
 

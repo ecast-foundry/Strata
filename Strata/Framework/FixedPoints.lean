@@ -11,7 +11,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 For a columnar spec `S`, a row system `R` and `g ∈ G`, a valid
 chain `c` is fixed by `g` iff `c (τ i) = g • c i` for every layer `i`,
-where `τ = layerAct k g` permutes the layers. By `Framework/Cycles.lean`:
+where `τ = layerAct n g` permutes the layers. By `Framework/Cycles.lean`:
 
   `|Fix(g)| = ∏ over the cycles O of τ of #{w ∈ R | g^|O| • w = w}`,
 
@@ -19,17 +19,17 @@ and with Burnside's lemma:
 
   `|X/G| · |G| = Σ_g ∏_O #{w ∈ R | g^|O| • w = w}`.
 
-The number of orbits of `k`-layer chains is thus reduced, **for every
+The number of orbits of `n`-layer chains is thus reduced, **for every
 instance**, to two finite data: the cycle type of each `g ∈ G` on the
 layers, and the number of valid rows fixed by each `g^L`. For JAM (`G = P × K`), `g = (p, v)`
-reverses the layers (`⌊k/2⌋` cycles of length 2, plus one fixed layer
-when `k` is odd), which yields the exponents `⌈k/2⌉`, `⌊k/2⌋` of the
-Fixed-Point Table; this is the route to the Closed-Form Theorem for all `k`
+reverses the layers (`⌊n/2⌋` cycles of length 2, plus one fixed layer
+when `n` is odd), which yields the exponents `⌈n/2⌉`, `⌊n/2⌋` of the
+Fixed-Point Table; this is the route to the Closed-Form Theorem for all `n`
 (ROADMAP §A).
 
 ## Main definitions
 
-- `fixedChainsEquiv`: valid chains fixed by `g` ≃ maps `Fin k → R`
+- `fixedChainsEquiv`: valid chains fixed by `g` ≃ maps `Fin n → R`
   intertwining `τ` with `g • ·`.
 
 ## Main results
@@ -59,19 +59,19 @@ open Function
 
 namespace RowSystem
 
-variable {S : ColumnarSpec} {k : ℕ} (R : RowSystem S) (g : S.G)
+variable {S : ColumnarSpec} {n : ℕ} (R : RowSystem S) (g : S.G)
 
 /-- The valid chains fixed by `g` are the maps from the layers to
-the valid rows that intertwine the layer permutation `layerAct k g` with
+the valid rows that intertwine the layer permutation `layerAct n g` with
 the action of `g` on rows. -/
 def fixedChainsEquiv :
-    {c : S.Chain k // c ∈ R.chains k ∧ g • c = c} ≃
-      {d : Fin k → R // Semiconj d (S.layerAct k g) (fun w => g • w)} where
+    {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} ≃
+      {d : Fin n → R // Semiconj d (S.layerAct n g) (fun w => g • w)} where
   toFun c := ⟨fun i => ⟨c.1.row i, c.2.1 i⟩, by
     intro i
     apply Subtype.ext
     rw [SubMulAction.val_smul]
-    show c.1.row ((S.layerAct k g) i) = g • c.1.row i
+    show c.1.row ((S.layerAct n g) i) = g • c.1.row i
     conv_lhs => rw [← c.2.2]
     rw [ColumnarSpec.row_smul]
     exact congrArg (fun i' => g • c.1.row i') (Equiv.symm_apply_apply _ i)⟩
@@ -79,10 +79,10 @@ def fixedChainsEquiv :
     fun i => (d.1 i).2, by
       apply ColumnarSpec.Chain.ext
       intro i j
-      have h := congrArg Subtype.val (d.2 ((S.layerAct k g)⁻¹ i))
-      rw [SubMulAction.val_smul, show (S.layerAct k g) ((S.layerAct k g)⁻¹ i) = i from
+      have h := congrArg Subtype.val (d.2 ((S.layerAct n g)⁻¹ i))
+      rw [SubMulAction.val_smul, show (S.layerAct n g) ((S.layerAct n g)⁻¹ i) = i from
         Equiv.apply_symm_apply _ i] at h
-      show (g • ((d.1 ((S.layerAct k g)⁻¹ i) : S.Row))) j = (d.1 i : S.Row) j
+      show (g • ((d.1 ((S.layerAct n g)⁻¹ i) : S.Row))) j = (d.1 i : S.Row) j
       rw [h]⟩
   left_inv c := by
     apply Subtype.ext
@@ -94,31 +94,31 @@ def fixedChainsEquiv :
     funext i
     rfl
 
-/-- **Fixed chains by cycles**: the number of valid `k`-layer chains fixed
+/-- **Fixed chains by cycles**: the number of valid `n`-layer chains fixed
 by `g` is the product, over the cycles `O` of `g` on the layers,
 of the number of valid rows fixed by `g ^ |O|`. -/
 theorem card_fixed_chains :
-    Nat.card {c : S.Chain k // c ∈ R.chains k ∧ g • c = c} =
-      ∏ O : Cycles (S.layerAct k g),
-        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct k g)
-          (cycleRep (S.layerAct k g) O)) • w = w} := by
+    Nat.card {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} =
+      ∏ O : Cycles (S.layerAct n g),
+        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct n g)
+          (cycleRep (S.layerAct n g) O)) • w = w} := by
   rw [Nat.card_congr (fixedChainsEquiv R g), card_semiconj]
   congr 1
   funext O
   rw [smul_iterate]
 
 /-- The number of valid chains fixed by `g` is the number of maps from the
-layers to the valid rows intertwining `layerAct k g.2` with `g • ·`. -/
+layers to the valid rows intertwining `layerAct n g.2` with `g • ·`. -/
 lemma card_fixed_chains_eq_semiconj :
-    Nat.card {c : S.Chain k // c ∈ R.chains k ∧ g • c = c} =
-      Nat.card {d : Fin k → R // Semiconj d (S.layerAct k g) (fun w => g • w)} :=
+    Nat.card {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} =
+      Nat.card {d : Fin n → R // Semiconj d (S.layerAct n g) (fun w => g • w)} :=
   Nat.card_congr (fixedChainsEquiv R g)
 
 /-- Fixed points of `g` in the valid chains, seen inside the `SubMulAction`
 or as chains satisfying two conditions. -/
 lemma natCard_fixed_subtype :
-    Nat.card {x : R.chains k // g • x = x} =
-      Nat.card {c : S.Chain k // c ∈ R.chains k ∧ g • c = c} :=
+    Nat.card {x : R.chains n // g • x = x} =
+      Nat.card {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} :=
   Nat.card_congr
     { toFun := fun x => ⟨x.1.1, x.1.2, congrArg Subtype.val x.2⟩
       invFun := fun c => ⟨⟨c.1, c.2.1⟩, Subtype.ext c.2.2⟩
@@ -128,12 +128,12 @@ lemma natCard_fixed_subtype :
 /-- **Burnside's lemma for the valid chains of any columnar `G`-set**:
 `|X_k / G| · |G| = Σ_g |Fix(g)|`. -/
 theorem burnside_fixed [Finite S.A] [Fintype S.G] :
-    Nat.card (Quotient (MulAction.orbitRel (S.G) (R.chains k))) * Nat.card (S.G) =
-      ∑ g : S.G, Nat.card {c : S.Chain k // c ∈ R.chains k ∧ g • c = c} := by
+    Nat.card (Quotient (MulAction.orbitRel (S.G) (R.chains n))) * Nat.card (S.G) =
+      ∑ g : S.G, Nat.card {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} := by
   classical
   let _ : Fintype S.A := Fintype.ofFinite _
-  let _ : Fintype (R.chains k) := Fintype.ofFinite _
-  let _ : Fintype (Quotient (MulAction.orbitRel (S.G) (R.chains k))) := Fintype.ofFinite _
+  let _ : Fintype (R.chains n) := Fintype.ofFinite _
+  let _ : Fintype (Quotient (MulAction.orbitRel (S.G) (R.chains n))) := Fintype.ofFinite _
   rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card,
     ← MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group]
   refine Finset.sum_congr rfl fun g _ => ?_
@@ -143,10 +143,10 @@ theorem burnside_fixed [Finite S.A] [Fintype S.G] :
 /-- **Burnside's lemma for any columnar `G`-set**, with the cycle formula:
 `|X_k / G| · |G| = Σ_g ∏_O #{w ∈ R | g^|O| • w = w}`. -/
 theorem burnside_cycles [Finite S.A] [Fintype S.G] :
-    Nat.card (Quotient (MulAction.orbitRel (S.G) (R.chains k))) * Nat.card (S.G) =
-      ∑ g : S.G, ∏ O : Cycles (S.layerAct k g),
-        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct k g)
-          (cycleRep (S.layerAct k g) O)) • w = w} := by
+    Nat.card (Quotient (MulAction.orbitRel (S.G) (R.chains n))) * Nat.card (S.G) =
+      ∑ g : S.G, ∏ O : Cycles (S.layerAct n g),
+        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct n g)
+          (cycleRep (S.layerAct n g) O)) • w = w} := by
   rw [burnside_fixed]
   exact Finset.sum_congr rfl fun g _ => card_fixed_chains R g
 
@@ -238,35 +238,35 @@ the general result for `S.toSpec`. -/
 
 namespace ProductSpec
 
-variable {S : ProductSpec} {k : ℕ} (R : RowSystem S) (g : S.P × S.K)
+variable {S : ProductSpec} {n : ℕ} (R : RowSystem S) (g : S.P × S.K)
 
 lemma card_fixed_chains_eq_semiconj :
-    Nat.card {c : S.Chain k // c ∈ R.chains k ∧ g • c = c} =
-      Nat.card {d : Fin k → R // Semiconj d (S.layerAct k g.2) (fun w => g • w)} :=
+    Nat.card {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} =
+      Nat.card {d : Fin n → R // Semiconj d (S.layerAct n g.2) (fun w => g • w)} :=
   RowSystem.card_fixed_chains_eq_semiconj R g
 
 theorem card_fixed_chains :
-    Nat.card {c : S.Chain k // c ∈ R.chains k ∧ g • c = c} =
-      ∏ O : Cycles (S.layerAct k g.2),
-        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct k g.2)
-          (cycleRep (S.layerAct k g.2) O)) • w = w} :=
+    Nat.card {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} =
+      ∏ O : Cycles (S.layerAct n g.2),
+        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct n g.2)
+          (cycleRep (S.layerAct n g.2) O)) • w = w} :=
   RowSystem.card_fixed_chains R g
 
 lemma natCard_fixed_subtype :
-    Nat.card {x : R.chains k // g • x = x} =
-      Nat.card {c : S.Chain k // c ∈ R.chains k ∧ g • c = c} :=
+    Nat.card {x : R.chains n // g • x = x} =
+      Nat.card {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} :=
   RowSystem.natCard_fixed_subtype R g
 
 theorem burnside_fixed [Finite S.A] [Fintype S.P] [Fintype S.K] :
-    Nat.card (Quotient (MulAction.orbitRel (S.P × S.K) (R.chains k))) * Nat.card (S.P × S.K) =
-      ∑ g : S.P × S.K, Nat.card {c : S.Chain k // c ∈ R.chains k ∧ g • c = c} :=
+    Nat.card (Quotient (MulAction.orbitRel (S.P × S.K) (R.chains n))) * Nat.card (S.P × S.K) =
+      ∑ g : S.P × S.K, Nat.card {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} :=
   RowSystem.burnside_fixed R
 
 theorem burnside_cycles [Finite S.A] [Fintype S.P] [Fintype S.K] :
-    Nat.card (Quotient (MulAction.orbitRel (S.P × S.K) (R.chains k))) * Nat.card (S.P × S.K) =
-      ∑ g : S.P × S.K, ∏ O : Cycles (S.layerAct k g.2),
-        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct k g.2)
-          (cycleRep (S.layerAct k g.2) O)) • w = w} :=
+    Nat.card (Quotient (MulAction.orbitRel (S.P × S.K) (R.chains n))) * Nat.card (S.P × S.K) =
+      ∑ g : S.P × S.K, ∏ O : Cycles (S.layerAct n g.2),
+        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct n g.2)
+          (cycleRep (S.layerAct n g.2) O)) • w = w} :=
   RowSystem.burnside_cycles R
 
 end ProductSpec

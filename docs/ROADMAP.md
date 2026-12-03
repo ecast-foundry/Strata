@@ -112,14 +112,14 @@ proved for every `n`.
 
 ### B. BPL/BU Dichotomy
 
-> For k ≥ 2, `X_k^BPL` and `X_k^BU` are isomorphic as G-sets iff k is
+> For n ≥ 2, `X_n^BPL` and `X_n^BU` are isomorphic as G-sets iff n is
 > even.
 
 - [x] Odd case ("only if"): `Instances/JAM/Dichotomy.lean`,
       `not_chainsEquiv_BPL_BU_odd` (`|Fix(v)|` = `6^(k/2)·6` vs `0`). Also
       `not_rowsEquiv_BPL_BU`, `card_orbits_BPL_eq_BU`,
       `fixed_BPL_eq_BU_even` (equal fixed-point counts of every `g` for
-      even `k`).
+      even `n`).
 - [x] Even case ("if"): `Alphabets/SubgroupMarks.lean` (marks of subgroups
       on chains) + Marks Lemma; `bpl_bu_dichotomy` (the full dichotomy).
 - [x] The marks argument (Marks Lemma) is available: `Alphabets/Marks.lean`.
@@ -226,7 +226,7 @@ equivalence; BPL/BU; table of marks).
 - [ ] Annotated enumeration of all row orbits for new geometries (likely
       in Laminar).
 - [x] D, first part: `Alphabets/Equivalence.lean` (row-level ⇒ chain-level
-      for every `k`; equivariant bijections preserve fixed-point counts)
+      for every `n`; equivariant bijections preserve fixed-point counts)
       and the BPL/BU separation above.
 - [x] D, second part: Marks Lemma (`Alphabets/Marks.lean`).
 - [x] Marks of subgroups on chains (`Alphabets/SubgroupMarks.lean`);
@@ -322,7 +322,7 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       outer automorphism of `D₂ × ℤ/2` exchanging two involutions of `D₂`.
       Guarded.
 - [x] Phase 5: periodic stacks on `ColumnarSpec`, without the trivial
-      site group: `stackSpec n H ρ κ` has `G := H`, `siteAct := 1`
+      site group: `stackSpec n Γ ρ χ` has `G := Γ`, `siteAct := 1`
       (`Test/Stack*.lean`); all statements unchanged except that group
       elements are `h` instead of `(1, h)`. Likewise the necklaces and
       bracelets (`periodicSpec`, `Test/Necklace*.lean`: `G := H × ℤ/2`).
@@ -350,13 +350,13 @@ Left out of phase 4, each its own instance or direction:
       polynomial (`content_poly`, `coeff_content_poly`), products over the
       cycles of an involution and of the layer reversal.
       `Instances/JAM/Heterostacks.lean`: stacks of 1H and Janus 1H layers by
-      number of Janus layers, `12 P_n = (12X+6)ⁿ + c_n (12X²+6)^⌊n/2⌋` for
+      number of Janus layers, `12 N_n = (12X+6)ⁿ + c_n (12X²+6)^⌊n/2⌋` for
       every `n ≥ 1` (`heteroPoly`); `P₂`, `P₃` explicit; no Janus layer =
       BPL count (`hetero_no_janus`). Guarded.
 - [x] Two kinds of JAM layers in general (2026-12-02): `twoGen`,
       `twelve_mul_twoGen` (any two base rows that no symmetry relates);
       MoS₂/WS₂ (`[+0, *0, (+2−2)]`, `[+0, *1, (+2−2)]`):
-      `12 P_n = (6X+6)ⁿ + c_n (6X²+6)^⌊n/2⌋` (`c_n` = 4 even, `6X+6` odd,
+      `12 N_n = (6X+6)ⁿ + c_n (6X²+6)^⌊n/2⌋` (`c_n` = 4 even, `6X+6` odd,
       `tmdPoly`); `P₂ = 5X²+6X+5`, `P₃ = 21X³+57X²+57X+21`; no WS₂ = BPL
       (`tmd_no_w`). Guarded.
 - [x] Two kinds on any flip spec (2026-12-02): `Framework/TwoKinds.lean`
@@ -366,24 +366,24 @@ Left out of phase 4, each its own instance or direction:
       `orbitFix` four times per element).
 - [x] PbO-type heterostacks (2026-12-02), scaffold group:
       `Instances/PbO/Heterostacks.lean`. FeSe/FeTe:
-      `16 P_n = (4X+4)ⁿ + 2(2X+2)ⁿ + c_n (4X²+4)^⌊n/2⌋` (`c_n` = 6 even,
+      `16 N_n = (4X+4)ⁿ + 2(2X+2)ⁿ + c_n (4X²+4)^⌊n/2⌋` (`c_n` = 6 even,
       `8X+8` odd, `feTePoly`); `P₂ = 3X²+3X+3`, `P₃ = 7X³+17X²+17X+7`; no FeTe
       = FeSe-type count (`fete_no_te`). FeSe/Janus FeSeTe:
-      `16 P_n = (8X+4)ⁿ + 2(4X+2)ⁿ + c_n (8X²+4)^⌊n/2⌋` (`c_n` = 6, 8,
+      `16 N_n = (8X+4)ⁿ + 2(4X+2)ⁿ + c_n (8X²+4)^⌊n/2⌋` (`c_n` = 6, 8,
       `seTePoly`); `P₂ = 9X²+6X+3`, `P₃ = 40X³+64X²+30X+7`. Guarded.
 - [x] Stacks on a substrate (2026-12-02, ADR-0018 phase 4):
       `Framework/KindsSubstrate.lean` (`card_mul_subGen`: pairs (substrate,
-      stack), `|G| P_n = Σ_g s(g) · kterm`). `Instances/PbO/SubstrateStacks.lean`:
+      stack), `|G| N_n = Σ_g s(g) · kterm`). `Instances/PbO/SubstrateStacks.lean`:
       FeSe/FeTe on a substrate that can be turned over (`subFeTePoly`,
-      `4 P_n = (4p₁)ⁿ + (2p₁)ⁿ + c_n (4p₂)^⌊n/2⌋`) and four kinds on a bulk
+      `4 N_n = (4p₁)ⁿ + (2p₁)ⁿ + c_n (4p₂)^⌊n/2⌋`) and four kinds on a bulk
       substrate, polarity of Janus included (`bulkPoly`,
-      `2 P_n = (4p₁)ⁿ + (2p₁)ⁿ`). Guarded.
+      `2 N_n = (4p₁)ⁿ + (2p₁)ⁿ`). Guarded.
 - [x] Several kinds (2026-12-02, ADR-0018 phase 3): Pólya's theorem with
       weights (`Framework/PolyaWeight.lean`, `polya_weight`; several kinds in
       `MvPolynomial`, `kinds_poly`), stacks of several kinds on any flip spec
       (`Framework/Kinds.lean`, `card_mul_kGen`); the TMD family MoS₂, WS₂,
       MoSe₂, WSe₂ (`Instances/JAM/TMD.lean`):
-      `12 P_n = (6p₁)ⁿ + c_n (6p₂)^⌊n/2⌋` (`tmd4Poly`), `P₂ = 3p₁² + 2p₂`.
+      `12 N_n = (6p₁)ⁿ + c_n (6p₂)^⌊n/2⌋` (`tmd4Poly`), `N₂ = 3p₁² + 2p₂`.
       Guarded.
 
 ### J. Other geometries (started 2026-11-30)
@@ -496,8 +496,8 @@ Left out of phase 4, each its own instance or direction:
       Möbius inversion; Salzmann et al.'s Table 1 reproduced for
       `k = 1, …, 15`.
 - [x] Periodic stacks, level 4, first part (2026-12-01):
-      `Test/StackOptions.lean`. One spec `stackSpec n H ρ κ` (positions
-      through `ρ : H →* D_k`, the two choices through `κ : H →* ℤ/2`) for
+      `Test/StackOptions.lean`. One spec `stackSpec n Γ ρ χ` (positions
+      through `ρ : Γ →* D_k`, the two choices through `χ : Γ →* ℤ/2`) for
       the options `R` (A000031), `R + F` (A000029) and `R + FC`, the
       Hägg type of close packings (turning over swaps `+` and `−`, the
       periodic analogue of the buckled options). Closed forms for every
@@ -506,14 +506,14 @@ Left out of phase 4, each its own instance or direction:
       `card_semiconj_rot`, `card_semiconj_refl`.
 - [x] Periodic stacks, level 4, isomorphisms (2026-12-01):
       `Test/StackIsomorphisms.lean`. With group `D_k` an option is a
-      homomorphism `κ : D_k →* ℤ/2` (four for even `k`: `F`, `X` and the
+      homomorphism `χ : D_k →* ℤ/2` (four for even `k`: `F`, `X` and the
       alternating `Y`, `Z`, where one rotation step swaps the choices).
       For even `k` swapping the choice at the odd positions is an
       equivariant bijection (`gauge_smul`): `Y ≅ F`, `Z ≅ X`
       (`card_orbits_alt_eq_base`, `alt_zero_eq_flips`, `alt_one_eq_haggs`).
       `F` and `X` are never isomorphic (`haggs_lt_flips`,
       `flips_not_equiv_haggs`). For every even `k`, two options are
-      isomorphic iff they agree on `κ(s)` (`optIso_iff`): exactly two
+      isomorphic iff they agree on `χ(s)` (`optIso_iff`): exactly two
       `G`-sets.
 - [x] Periodic stacks, chiral/achiral split (2026-12-01):
       `Test/StackChirality.lean`, the framework's sign-twisted Burnside for

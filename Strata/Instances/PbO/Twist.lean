@@ -97,6 +97,6 @@ theorem orbits_antipolar_eq' (n : ℕ) :
       Nat.card (Quotient (MulAction.orbitRel (lSpec (Fin 3)).G (antipolarRows.chains n))) :=
   ColumnarSpec.card_orbits_twist (S := lSpec (Fin 3)) swapMzInv
     (fun _ => ColumnarSpec.mem_generated_singleton) (fun _ => ColumnarSpec.mem_generated_singleton)
-    stab_swapMzInv (fun k g => congrArg (flipLayers k) (eps_swapFun g)) n
+    stab_swapMzInv (fun n g => congrArg (flipLayers n) (eps_swapFun g)) n
 
 end Strata.Instances.PbO

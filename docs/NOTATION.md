@@ -174,7 +174,13 @@ names follow their base (`card_feseLayer → card_feseLayerGroup`,
 | `k` = number of layers | `n` | `Framework/` and `Core/` signatures and docstrings |
 | `H` = group of a periodic option | `Γ` | `Test/Stack*.lean`, `Instances/ClosePacked/Polytypes.lean` (`ρ₀ : H →* D_k`) |
 | `κ` = swap of choices | `χ` | `Test/StackOptions.lean` and friends |
-| `P` = counting polynomial | `N` | README, ADRs, docstrings of `AdjacencyKinds`, `Hetero` |
+| `P` = counting polynomial | `N` | README, ADRs, docstrings of `AdjacencyKinds`, `Hetero`, `Kinds`, `TwoKinds` |
+
+Exception: the periodic files of `Test/` (`Necklaces`, `NecklaceForms`,
+`NecklacePrimitive`, `Stack*`) write the period as `n + 1`, so that
+`ZMod (n + 1)` is `Fin (n + 1)` by definition. There `n` is the period
+minus one, not a number of layers. In `Framework/` and `Instances/` the
+period is `k`.
 
 ### 10.4 Name families
 

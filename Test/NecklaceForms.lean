@@ -75,40 +75,40 @@ lemma necklace_layerAct (n : ℕ) (t : (necklaceSpec n).G) :
 
 section Rows
 
-variable (n : ℕ) (H : Type) [Group H] (ρ : H →* DihedralGroup (n + 1))
+variable (n : ℕ) (Γ : Type) [Group Γ] (ρ : Γ →* DihedralGroup (n + 1))
 
 /-- The only site of a periodic spec. -/
-def site0 : Fin (periodicSpec n H ρ).r := ⟨0, show 0 < 1 from Nat.one_pos⟩
+def site0 : Fin (periodicSpec n Γ ρ).r := ⟨0, show 0 < 1 from Nat.one_pos⟩
 
-lemma eq_site0 (j : Fin (periodicSpec n H ρ).r) : j = site0 n H ρ :=
+lemma eq_site0 (j : Fin (periodicSpec n Γ ρ).r) : j = site0 n Γ ρ :=
   Fin.ext (by have := j.isLt; change j.val < 1 at this; change j.val = 0; omega)
 
 /-- **Fixed rows**: a row is fixed by `g` iff the colour swap of `g` is
 trivial; then both rows are fixed, otherwise none. -/
-lemma card_fixedRows (g : (periodicSpec n H ρ).G) :
-    Nat.card {w : allRows n H ρ // g • w = w} = if g.2 = 1 then 2 else 0 := by
-  have h2 : ∀ x : (periodicSpec n H ρ).Row, (g • x) (site0 n H ρ) =
+lemma card_fixedRows (g : (periodicSpec n Γ ρ).G) :
+    Nat.card {w : allRows n Γ ρ // g • w = w} = if g.2 = 1 then 2 else 0 := by
+  have h2 : ∀ x : (periodicSpec n Γ ρ).Row, (g • x) (site0 n Γ ρ) =
       involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) g.2
-        (x (site0 n H ρ)) := fun x => by
+        (x (site0 n Γ ρ)) := fun x => by
     rw [ColumnarSpec.row_smul_apply,
-      eq_site0 n H ρ (((periodicSpec n H ρ).siteAct g)⁻¹ (site0 n H ρ))]
+      eq_site0 n Γ ρ (((periodicSpec n Γ ρ).siteAct g)⁻¹ (site0 n Γ ρ))]
     rfl
-  have e : {w : allRows n H ρ // g • w = w} ≃
+  have e : {w : allRows n Γ ρ // g • w = w} ≃
       {b : Bool // involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) g.2 b
         = b} :=
-    { toFun := fun w => ⟨w.1.1 (site0 n H ρ), by
-        have := congrArg (fun x : allRows n H ρ => x.1 (site0 n H ρ)) w.2
+    { toFun := fun w => ⟨w.1.1 (site0 n Γ ρ), by
+        have := congrArg (fun x : allRows n Γ ρ => x.1 (site0 n Γ ρ)) w.2
         exact (h2 w.1).symm.trans this⟩
       invFun := fun b => ⟨⟨fun _ => b.1, trivial⟩, by
         apply Subtype.ext
         funext j
-        rw [eq_site0 n H ρ j]
+        rw [eq_site0 n Γ ρ j]
         exact (h2 _).trans b.2⟩
       left_inv := fun w => by
         apply Subtype.ext
         apply Subtype.ext
         funext j
-        rw [eq_site0 n H ρ j]
+        rw [eq_site0 n Γ ρ j]
       right_inv := fun _ => rfl }
   rw [Nat.card_congr e]
   rcases Z2.eq_one_or_eq_v g.2 with h | h
@@ -184,7 +184,7 @@ theorem necklaces_closed (n : ℕ) :
     necklaces n * (2 * (n + 1)) =
       ∑ d ∈ (n + 1).divisors,
         Nat.totient d * (2 ^ ((n + 1) / d) + if Even d then 2 ^ ((n + 1) / d) else 0) := by
-  have h := RowSystem.burnside_cycles (allRows n _ (rotHom (n + 1))) (k := n + 1)
+  have h := RowSystem.burnside_cycles (allRows n _ (rotHom (n + 1))) (n := n + 1)
   have hG : Nat.card ((necklaceSpec n).G) = 2 * (n + 1) := by
     rw [Nat.card_eq_fintype_card]
     change Fintype.card (Multiplicative (ZMod (n + 1)) × Multiplicative (ZMod 2)) = _
@@ -418,7 +418,7 @@ theorem bracelets_closed (n : ℕ) :
         Nat.totient d * (2 ^ ((n + 1) / d) + if Even d then 2 ^ ((n + 1) / d) else 0)) +
       (n + 1) * 2 ^ ((n + 1) / 2 + 1) := by
   have h := RowSystem.burnside_fixed (allRows n (DihedralGroup (n + 1)) (MonoidHom.id _))
-    (k := n + 1)
+    (n := n + 1)
   have hG : Nat.card ((braceletSpec n).G) = 4 * (n + 1) := by
     rw [Nat.card_eq_fintype_card]
     change Fintype.card (DihedralGroup (n + 1) × Multiplicative (ZMod 2)) = _

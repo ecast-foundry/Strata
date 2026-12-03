@@ -51,9 +51,9 @@ def restrict (H : Subgroup S.G) : ColumnarSpec where
   G := H
   siteAct := S.siteAct.comp H.subtype
   tokenAct := S.tokenAct.comp H.subtype
-  layerAct k := (S.layerAct k).comp H.subtype
+  layerAct n := (S.layerAct n).comp H.subtype
 
-variable {S} {H : Subgroup S.G} {k : ℕ}
+variable {S} {H : Subgroup S.G} {n : ℕ}
 
 /-- The inclusion of the group of the restriction into `G`. -/
 def restrictIncl (H : Subgroup S.G) : (S.restrict H).G →* S.G := H.subtype
@@ -62,9 +62,9 @@ instance [Fintype S.A] : Fintype (S.restrict H).A := inferInstanceAs (Fintype S.
 instance [DecidableEq S.A] : DecidableEq (S.restrict H).A := inferInstanceAs (DecidableEq S.A)
 
 /-- `H` acts on the chains through the inclusion `H ↪ G`. -/
-lemma restrict_smul (h : (S.restrict H).G) (c : (S.restrict H).Chain k) :
-    h • c = (show (S.restrict H).Chain k from
-      (restrictIncl H h • (show S.Chain k from c))) :=
+lemma restrict_smul (h : (S.restrict H).G) (c : (S.restrict H).Chain n) :
+    h • c = (show (S.restrict H).Chain n from
+      (restrictIncl H h • (show S.Chain n from c))) :=
   rfl
 
 /-- `H` acts on the rows through the inclusion `H ↪ G`. -/
@@ -91,20 +91,20 @@ lemma mem_restrict {w : (S.restrict H).Row} :
     w ∈ R.restrict H ↔ (show S.Row from w) ∈ R := Iff.rfl
 
 /-- The valid chains of the restriction are the valid chains of `S`. -/
-lemma mem_restrict_chains {k : ℕ} (c : (S.restrict H).Chain k) :
-    c ∈ (R.restrict H).chains k ↔ (show S.Chain k from c) ∈ R.chains k := Iff.rfl
+lemma mem_restrict_chains {n : ℕ} (c : (S.restrict H).Chain n) :
+    c ∈ (R.restrict H).chains n ↔ (show S.Chain n from c) ∈ R.chains n := Iff.rfl
 
 variable (R H)
 
 /-- **A subgroup sees at least as many orbits**: every `G`-orbit of valid
 chains is a union of `H`-orbits. -/
-theorem card_orbits_le_restrict [Fintype S.A] (k : ℕ) :
-    Nat.card (Quotient (MulAction.orbitRel S.G (R.chains k))) ≤
-      Nat.card (Quotient (MulAction.orbitRel (S.restrict H).G ((R.restrict H).chains k))) := by
+theorem card_orbits_le_restrict [Fintype S.A] (n : ℕ) :
+    Nat.card (Quotient (MulAction.orbitRel S.G (R.chains n))) ≤
+      Nat.card (Quotient (MulAction.orbitRel (S.restrict H).G ((R.restrict H).chains n))) := by
   classical
-  let f : Quotient (MulAction.orbitRel (S.restrict H).G ((R.restrict H).chains k)) →
-      Quotient (MulAction.orbitRel S.G (R.chains k)) :=
-    Quotient.map' (fun x => (⟨x.1, x.2⟩ : R.chains k)) (by
+  let f : Quotient (MulAction.orbitRel (S.restrict H).G ((R.restrict H).chains n)) →
+      Quotient (MulAction.orbitRel S.G (R.chains n)) :=
+    Quotient.map' (fun x => (⟨x.1, x.2⟩ : R.chains n)) (by
       rintro a b ⟨h, hh⟩
       exact ⟨restrictIncl H h, Subtype.ext (congrArg Subtype.val hh)⟩)
   refine Nat.card_le_card_of_surjective f ?_
@@ -119,9 +119,9 @@ variable {S : ColumnarSpec} {ε : S.G →* Multiplicative (ZMod 2)}
 
 /-- **A flip spec restricts to a flip spec**, through `ε` restricted to `H`. -/
 lemma IsFlip.restrict (hε : S.IsFlip ε) (H : Subgroup S.G) :
-    (S.restrict H).IsFlip (ε.comp H.subtype) := fun k => by
-  show (S.layerAct k).comp H.subtype = _
-  rw [hε k, MonoidHom.comp_assoc]
+    (S.restrict H).IsFlip (ε.comp H.subtype) := fun n => by
+  show (S.layerAct n).comp H.subtype = _
+  rw [hε n, MonoidHom.comp_assoc]
   rfl
 
 variable [Fintype S.A] [DecidableEq S.A] {H : Subgroup S.G} (R : RowSystem S)

@@ -88,9 +88,9 @@ lemma fixRows_nGlide_sq : ColumnarSpec.fixRows feseRows (nGlide * nGlide) = 4 :=
   decide +kernel
 
 /-- Fixed valid chains, as a subtype of the valid chains. -/
-lemma natCard_fixed_chains (g : (vSpec (Fin 3)).G) (k : ℕ) :
-    Nat.card {c : feseRows.chains k // g • c = c} = ColumnarSpec.fixCount eps feseRows k g := by
-  rw [← ColumnarSpec.card_fixed_flip eps feseRows (pboSpec_isFlip _ _ _) k g]
+lemma natCard_fixed_chains (g : (vSpec (Fin 3)).G) (n : ℕ) :
+    Nat.card {c : feseRows.chains n // g • c = c} = ColumnarSpec.fixCount eps feseRows n g := by
+  rw [← ColumnarSpec.card_fixed_flip eps feseRows (pboSpec_isFlip _ _ _) n g]
   exact Nat.card_congr
     { toFun := fun c => ⟨c.1.1, c.1.2, congrArg Subtype.val c.2⟩
       invFun := fun c => ⟨⟨c.1, c.2.1⟩, Subtype.ext c.2.2⟩

@@ -9,10 +9,10 @@ public import Strata.Framework.OrbitCount
 
 For a period `k`, the options with layer group `D_k` are determined by how
 the symmetries act on the two stacking choices, a homomorphism
-`κ : D_k →* ℤ/2`. It is fixed by `κ(r)` and `κ(s)`, and `κ(r)` can swap
-only when `k` is even (`κ(r)^k = 1`):
+`χ : D_k →* ℤ/2`. It is fixed by `χ(r)` and `χ(s)`, and `χ(r)` can swap
+only when `k` is even (`χ(r)^k = 1`):
 
-| option | `κ(r)` | `κ(s)` |
+| option | `χ(r)` | `χ(s)` |
 |---|---|---|
 | `F` (non-polar) | `1` | `1` |
 | `X` (Hägg type) | `1` | `v` |
@@ -27,9 +27,9 @@ modulo an even `k`) turns `Y` into `F` and `Z` into `X`, compatibly with
 
 ## Main definitions
 
-- `altKappa m t`: `κ(r a) = a mod 2`, `κ(sr i) = i mod 2 + t` on `D_{2m+2}`;
+- `altChi m t`: `χ(r a) = a mod 2`, `χ(sr i) = i mod 2 + t` on `D_{2m+2}`;
   `t = 0` is `Y`, `t = 1` is `Z`.
-- `baseKappa m t`: `κ(r a) = 0`, `κ(sr i) = t`; `t = 0` is `F`, `t = 1` is `X`.
+- `baseChi m t`: `χ(r a) = 0`, `χ(sr i) = t`; `t = 0` is `F`, `t = 1` is `X`.
 - `gauge`: swap the choice at the odd positions.
 
 ## Main results
@@ -40,7 +40,7 @@ modulo an even `k`) turns `Y` into `F` and `Z` into `X`, compatibly with
   `Z` and `X`).
 - **`haggs_lt_flips`**: `X(k) < F(k)` for every `k`, so `F ≇ X`.
 - **`optIso_iff`**: for every even period, two of the four options are
-  isomorphic iff they agree on `κ(s)`: the four options are exactly two
+  isomorphic iff they agree on `χ(s)`: the four options are exactly two
   `G`-sets.
 -/
 
@@ -61,8 +61,8 @@ abbrev par : ZMod (2 * m + 1 + 1) →+* ZMod 2 :=
 lemma par_neg (x : ZMod (2 * m + 1 + 1)) : par m (-x) = par m x := by
   rw [map_neg, ZMod.neg_eq_self_mod_two]
 
-/-- `κ` with `κ(r a) = a mod 2` and `κ(sr i) = i mod 2 + t`. -/
-def altKappa (t : ZMod 2) : DihedralGroup (2 * m + 1 + 1) →* Multiplicative (ZMod 2) where
+/-- `χ` with `χ(r a) = a mod 2` and `χ(sr i) = i mod 2 + t`. -/
+def altChi (t : ZMod 2) : DihedralGroup (2 * m + 1 + 1) →* Multiplicative (ZMod 2) where
   toFun
     | r a => Multiplicative.ofAdd (par m a)
     | sr i => Multiplicative.ofAdd (par m i + t)
@@ -95,8 +95,8 @@ def altKappa (t : ZMod 2) : DihedralGroup (2 * m + 1 + 1) →* Multiplicative (Z
       revert a b t
       decide
 
-/-- `κ` with `κ(r a) = 1` and `κ(sr i) = t`. -/
-def baseKappa (t : ZMod 2) : DihedralGroup (2 * m + 1 + 1) →* Multiplicative (ZMod 2) where
+/-- `χ` with `χ(r a) = 1` and `χ(sr i) = t`. -/
+def baseChi (t : ZMod 2) : DihedralGroup (2 * m + 1 + 1) →* Multiplicative (ZMod 2) where
   toFun
     | r _ => 1
     | sr _ => Multiplicative.ofAdd t
@@ -119,24 +119,24 @@ end Gauge
 
 section Words
 
-variable (n : ℕ) (H : Type) [Group H] (ρ : H →* DihedralGroup (n + 1))
-  (κ : H →* Multiplicative (ZMod 2))
+variable (n : ℕ) (Γ : Type) [Group Γ] (ρ : Γ →* DihedralGroup (n + 1))
+  (χ : Γ →* Multiplicative (ZMod 2))
 
 /-- The swap of the two choices, raised to `a ∈ ℤ/2`. -/
 abbrev swapPow (a : Multiplicative (ZMod 2)) : Equiv.Perm Bool :=
   involutionHom (Equiv.swap false true) (Equiv.swap_mul_self false true) a
 
 /-- The action on a stack, at a position: permute the positions, then swap the
-choice according to `κ`. -/
-lemma stack_smul_rows (g : (stackSpec n H ρ κ).G)
-    (c : (stackSpec n H ρ κ).Chain (n + 1)) (x : Fin (n + 1)) (j : Fin (stackSpec n H ρ κ).r) :
-    (g • c).rows x j = swapPow (κ g) (c.rows ((dihPerm (n + 1) (ρ g))⁻¹ x) j) := by
-  show (stackSpec n H ρ κ).tokenAct g (c.rows (((stackSpec n H ρ κ).layerAct (n + 1) g)⁻¹ x)
-    (((stackSpec n H ρ κ).siteAct g)⁻¹ j)) = _
-  have hl : ((stackSpec n H ρ κ).layerAct (n + 1) g)⁻¹ x = (dihPerm (n + 1) (ρ g))⁻¹ x := by
+choice according to `χ`. -/
+lemma stack_smul_rows (g : (stackSpec n Γ ρ χ).G)
+    (c : (stackSpec n Γ ρ χ).Chain (n + 1)) (x : Fin (n + 1)) (j : Fin (stackSpec n Γ ρ χ).r) :
+    (g • c).rows x j = swapPow (χ g) (c.rows ((dihPerm (n + 1) (ρ g))⁻¹ x) j) := by
+  show (stackSpec n Γ ρ χ).tokenAct g (c.rows (((stackSpec n Γ ρ χ).layerAct (n + 1) g)⁻¹ x)
+    (((stackSpec n Γ ρ χ).siteAct g)⁻¹ j)) = _
+  have hl : ((stackSpec n Γ ρ χ).layerAct (n + 1) g)⁻¹ x = (dihPerm (n + 1) (ρ g))⁻¹ x := by
     rw [← stack_layerAct]
     rfl
-  rw [hl, eq_site1 n H ρ κ (((stackSpec n H ρ κ).siteAct g)⁻¹ j), eq_site1 n H ρ κ j]
+  rw [hl, eq_site1 n Γ ρ χ (((stackSpec n Γ ρ χ).siteAct g)⁻¹ j), eq_site1 n Γ ρ χ j]
   rfl
 
 end Words
@@ -149,11 +149,11 @@ variable (m : ℕ) (t : ZMod 2)
 
 /-- The alternating option (`Y` for `t = 0`, `Z` for `t = 1`). -/
 abbrev altSpec : ColumnarSpec :=
-  stackSpec (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altKappa m t)
+  stackSpec (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altChi m t)
 
 /-- The base option (`F` for `t = 0`, `X` for `t = 1`). -/
 abbrev baseSpec : ColumnarSpec :=
-  stackSpec (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (baseKappa m t)
+  stackSpec (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (baseChi m t)
 
 lemma swapPow_swapPow (a b : Multiplicative (ZMod 2)) (x : Bool) :
     swapPow a (swapPow b x) = swapPow (a * b) x := by
@@ -174,10 +174,10 @@ lemma swapPow_self (a : ZMod 2) (x : Bool) :
 
 /-- The relabelling on the valid stacks (all stacks). -/
 def gaugeEquiv :
-    (stackRows (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altKappa m t)).chains
+    (stackRows (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altChi m t)).chains
         (2 * m + 1 + 1) ≃
       (stackRows (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _)
-        (baseKappa m t)).chains (2 * m + 1 + 1) where
+        (baseChi m t)).chains (2 * m + 1 + 1) where
   toFun c := ⟨gaugeA m t c.1, fun _ => trivial⟩
   invFun c := ⟨gaugeB m t c.1, fun _ => trivial⟩
   left_inv _ := Subtype.ext (ColumnarSpec.Chain.ext fun _ _ => swapPow_self _ _)
@@ -191,7 +191,7 @@ theorem gauge_smul (g : (altSpec m t).G)
   refine ColumnarSpec.Chain.ext fun x j => ?_
   show swapPow _ ((g • c).rows x j) =
     ((@id (baseSpec m t).G g) • gaugeA m t c).rows x j
-  rw [stack_smul_rows (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altKappa m t)
+  rw [stack_smul_rows (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altChi m t)
     g c x j, stack_smul_rows]
   erw [swapPow_swapPow, swapPow_swapPow]
   congr 1
@@ -219,8 +219,8 @@ theorem gauge_smul (g : (altSpec m t).G)
 /-- **The alternating options have as many orbits as the base ones**:
 `Y(k) = F(k)` and `Z(k) = X(k)` for even `k`. -/
 theorem card_orbits_alt_eq_base :
-    optCount (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altKappa m t) =
-      optCount (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (baseKappa m t) :=
+    optCount (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altChi m t) =
+      optCount (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (baseChi m t) :=
   card_orbits_eq_of_surjective
     (MonoidHom.id (DihedralGroup (2 * m + 1 + 1)) : (altSpec m t).G →* (baseSpec m t).G)
     (fun g => ⟨g, rfl⟩) (gaugeEquiv m t) fun g c => Subtype.ext (gauge_smul m t g c.1)
@@ -229,27 +229,27 @@ end GaugeMap
 
 /-! ## The two classes -/
 
-lemma baseKappa_zero (m : ℕ) : baseKappa m 0 = 1 := by
+lemma baseChi_zero (m : ℕ) : baseChi m 0 = 1 := by
   ext h
   rcases h with a | i <;> rfl
 
-lemma baseKappa_one (m : ℕ) : baseKappa m 1 = dihParity (2 * m + 1 + 1) := by
+lemma baseChi_one (m : ℕ) : baseChi m 1 = dihParity (2 * m + 1 + 1) := by
   ext h
   rcases h with a | i <;> rfl
 
 /-- **Alternating stacks are non-polar stacks in disguise**: `Y(k) = F(k)` for
 even `k`. -/
 theorem alt_zero_eq_flips (m : ℕ) :
-    optCount (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altKappa m 0) =
+    optCount (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altChi m 0) =
       flips (2 * m + 1) := by
-  rw [card_orbits_alt_eq_base, baseKappa_zero]
+  rw [card_orbits_alt_eq_base, baseChi_zero]
 
 /-- **Alternating Hägg stacks are Hägg stacks in disguise**: `Z(k) = X(k)` for
 even `k`. -/
 theorem alt_one_eq_haggs (m : ℕ) :
-    optCount (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altKappa m 1) =
+    optCount (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (altChi m 1) =
       haggs (2 * m + 1) := by
-  rw [card_orbits_alt_eq_base, baseKappa_one]
+  rw [card_orbits_alt_eq_base, baseChi_one]
 
 /-- **Fewer Hägg-type stacks than non-polar ones**, for every period: only the
 reflections that fix no position fix Hägg-type stacks, and they fix fewer. -/
@@ -301,21 +301,21 @@ lemma z2_cases (t : ZMod 2) : t = 0 ∨ t = 1 := by
   have : ∀ t : ZMod 2, t = 0 ∨ t = 1 := by decide
   exact this t
 
-/-- The four options of period `2m + 2`: alternating or not, and `t = κ(s)`. -/
-def kap (b : Bool) (t : ZMod 2) : DihedralGroup (2 * m + 1 + 1) →* Multiplicative (ZMod 2) :=
-  if b then altKappa m t else baseKappa m t
+/-- The four options of period `2m + 2`: alternating or not, and `t = χ(s)`. -/
+def chi (b : Bool) (t : ZMod 2) : DihedralGroup (2 * m + 1 + 1) →* Multiplicative (ZMod 2) :=
+  if b then altChi m t else baseChi m t
 
 /-- The group of period `2m + 2`, for every option. -/
 abbrev Gk : Type := DihedralGroup (2 * m + 1 + 1)
 
 /-- The stacks of an option. -/
 abbrev Stacks (b : Bool) (t : ZMod 2) : Type :=
-  (stackRows (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (kap m b t)).chains
+  (stackRows (2 * m + 1) (DihedralGroup (2 * m + 1 + 1)) (MonoidHom.id _) (chi m b t)).chains
     (2 * m + 1 + 1)
 
 /-- The action of the common group on the stacks of an option. -/
 abbrev act (b : Bool) (t : ZMod 2) (g : Gk m) (c : Stacks m b t) : Stacks m b t :=
-  (@id (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b t)).G g) • c
+  (@id (stackSpec (2 * m + 1) _ (MonoidHom.id _) (chi m b t)).G g) • c
 
 /-- Two options are **isomorphic** if an equivariant bijection relates them. -/
 def OptIso (b : Bool) (t : ZMod 2) (b' : Bool) (t' : ZMod 2) : Prop :=
@@ -340,28 +340,28 @@ lemma optIso_alt_base (t : ZMod 2) : OptIso m true t false t :=
 
 /-- **Isomorphic options have the same number of orbits.** -/
 lemma card_orbits_eq_of_optIso {b t b' t'} (h : OptIso m b t b' t') :
-    optCount (2 * m + 1) _ (MonoidHom.id _) (kap m b t) =
-      optCount (2 * m + 1) _ (MonoidHom.id _) (kap m b' t') := by
+    optCount (2 * m + 1) _ (MonoidHom.id _) (chi m b t) =
+      optCount (2 * m + 1) _ (MonoidHom.id _) (chi m b' t') := by
   obtain ⟨E, hE⟩ := h
   exact card_orbits_eq_of_surjective
-    (G := (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b t)).G)
-    (H := (stackSpec (2 * m + 1) _ (MonoidHom.id _) (kap m b' t')).G)
+    (G := (stackSpec (2 * m + 1) _ (MonoidHom.id _) (chi m b t)).G)
+    (H := (stackSpec (2 * m + 1) _ (MonoidHom.id _) (chi m b' t')).G)
     (MonoidHom.id _) (fun g => ⟨g, rfl⟩) E hE
 
 /-- The number of orbits of each option: `F(k)` for `t = 0`, `X(k)` for `t = 1`. -/
 lemma optCount_kap (b : Bool) (t : ZMod 2) :
-    optCount (2 * m + 1) _ (MonoidHom.id _) (kap m b t) =
+    optCount (2 * m + 1) _ (MonoidHom.id _) (chi m b t) =
       if t = 0 then flips (2 * m + 1) else haggs (2 * m + 1) := by
-  have hb : optCount (2 * m + 1) _ (MonoidHom.id _) (kap m b t) =
-      optCount (2 * m + 1) _ (MonoidHom.id _) (baseKappa m t) := by
+  have hb : optCount (2 * m + 1) _ (MonoidHom.id _) (chi m b t) =
+      optCount (2 * m + 1) _ (MonoidHom.id _) (baseChi m t) := by
     cases b
     · rfl
     · exact card_orbits_alt_eq_base m t
   rw [hb]
   rcases z2_cases t with rfl | rfl
-  · rw [baseKappa_zero]
+  · rw [baseChi_zero]
     rfl
-  · rw [baseKappa_one]
+  · rw [baseChi_one]
     rfl
 
 /-- **The classification of the four options of an even period**: two options

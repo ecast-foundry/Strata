@@ -6,10 +6,10 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 /-!
 # Action: the `P × K` action on chains
 
-This module defines the action of `P × K` on `Chain A r k`, where:
+This module defines the action of `P × K` on `Chain A r n`, where:
 
 - `P` acts on the columns (`Fin r`), by permuting Wyckoff sites.
-- `K` acts on the rows (`Fin k`) and on the tokens `A`, by flipping the
+- `K` acts on the rows (`Fin n`) and on the tokens `A`, by flipping the
   layer order and (optionally) the token signs.
 
 The two actions commute because they modify disjoint coordinates of the
@@ -19,7 +19,7 @@ and not a more complex semidirect product.
 
 ## Main definitions
 
-- `MulAction (P × K) (Chain A r k)`: the combined action, defined as
+- `MulAction (P × K) (Chain A r n)`: the combined action, defined as
   `g • c = ⟨fun i j => g.2 • c.rows (g.2⁻¹ • i) (g.1⁻¹ • j)⟩`.
 
 ## Main results
@@ -38,9 +38,9 @@ This is the standard convention for group actions on function spaces
 (permuting the domain contravariantly, transforming the codomain
 covariantly).
 
-The `[MulAction P (Fin r)]`, `[MulAction K (Fin k)]`, and `[MulAction K A]`
+The `[MulAction P (Fin r)]`, `[MulAction K (Fin n)]`, and `[MulAction K A]`
 instances are required as parameters, so that the action is defined for
-any choice of `P`, `K`, `A`, `r`, `k`. The JAM instance (`P = S₃`,
+any choice of `P`, `K`, `A`, `r`, `n`. The JAM instance (`P = S₃`,
 `K = Bool`, `A = Token Unit`, `r = 3`) is in `Instances/JAM/`.
 
 ## References
@@ -57,27 +57,27 @@ any choice of `P`, `K`, `A`, `r`, `k`. The JAM instance (`P = S₃`,
 
 namespace Strata.Core
 
-variable {A : Type} {r k : ℕ}
+variable {A : Type} {r n : ℕ}
 variable {P : Type} [Group P] {K : Type} [Group K]
-variable [MulAction P (Fin r)] [MulAction K (Fin k)] [MulAction K A]
+variable [MulAction P (Fin r)] [MulAction K (Fin n)] [MulAction K A]
 
-/-- The combined action of `P × K` on `Chain A r k`.
+/-- The combined action of `P × K` on `Chain A r n`.
 
   The two factors act on disjoint coordinates:
 
   - `P` acts on the columns (`Fin r`), by permuting Wyckoff sites
     (contravariantly, via `g.1⁻¹ • j`).
-  - `K` acts on the rows (`Fin k`, via `g.2⁻¹ • i`) and on the tokens
+  - `K` acts on the rows (`Fin n`, via `g.2⁻¹ • i`) and on the tokens
     `A` (covariantly, via `g.2 • _`).
 
   Because the two factors modify disjoint coordinates, the actions
-  commute, and `P × K` acts on `Chain A r k` as a direct product.
+  commute, and `P × K` acts on `Chain A r n` as a direct product.
 
   This is the general form of the JAM action: for JAM, `P = S₃` acts
   on the 3 Wyckoff positions, and `K = Bool` flips the layer order and
   (for buckled options) sign-flips the tokens. See
   `Instances/JAM/Instances.lean` for the concrete instance. -/
-instance : MulAction (P × K) (Chain A r k) where
+instance : MulAction (P × K) (Chain A r n) where
   smul g c := ⟨fun i j => g.2 • (c.rows (g.2⁻¹ • i) (g.1⁻¹ • j))⟩
   one_smul c := by
     apply Chain.ext

@@ -80,10 +80,10 @@ lemma involutionHom_one (σ : G) (hσ : σ * σ = 1) :
     involutionHom σ hσ 1 = 1 :=
   map_one _
 
-/-- `v` reverses the stacking order of `k` layers. -/
-def flipLayers (k : ℕ) : Multiplicative (ZMod 2) →* Equiv.Perm (Fin k) :=
+/-- `v` reverses the stacking order of `n` layers. -/
+def flipLayers (n : ℕ) : Multiplicative (ZMod 2) →* Equiv.Perm (Fin n) :=
   involutionHom Fin.revPerm (by ext i; simp)
 
-lemma flipLayers_v {k : ℕ} : flipLayers k Z2.v = Fin.revPerm := by simp [flipLayers]
+lemma flipLayers_v {n : ℕ} : flipLayers n Z2.v = Fin.revPerm := by simp [flipLayers]
 
 end Strata.Framework

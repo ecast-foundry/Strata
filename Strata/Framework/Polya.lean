@@ -18,10 +18,10 @@ colour fixed by `g^|O|` (`card_semiconj`).
 
 The chains of a columnar spec are colourings in two ways (ADR-0018):
 
-- **cells view**: the domain is `Fin k × Fin r` (layers × sites), the
-  colours are the tokens; `G` acts on the domain by `layerAct k × siteAct`
+- **cells view**: the domain is `Fin n × Fin r` (layers × sites), the
+  colours are the tokens; `G` acts on the domain by `layerAct n × siteAct`
   and on the colours by `tokenAct` (`ColumnarSpec.toPower`);
-- **rows view**: the domain is `Fin k` (layers), the colours are the valid
+- **rows view**: the domain is `Fin n` (layers), the colours are the valid
   rows of a row system (`RowSystem.toPower`).
 
 Both are equivariant bijections, so every orbit count of Strata is a count
@@ -163,44 +163,44 @@ end PowerSpec
 
 namespace ColumnarSpec
 
-variable (S : ColumnarSpec) (k : ℕ)
+variable (S : ColumnarSpec) (n : ℕ)
 
-/-- The action of `G` on the cells `(layer, site)`: `layerAct k × siteAct`. -/
-def cellAct : S.G →* Perm (Fin k × Fin S.r) where
-  toFun g := Equiv.prodCongr (S.layerAct k g) (S.siteAct g)
+/-- The action of `G` on the cells `(layer, site)`: `layerAct n × siteAct`. -/
+def cellAct : S.G →* Perm (Fin n × Fin S.r) where
+  toFun g := Equiv.prodCongr (S.layerAct n g) (S.siteAct g)
   map_one' := by ext ⟨i, j⟩ <;> simp
   map_mul' g h := by ext ⟨i, j⟩ <;> simp [Perm.mul_apply]
 
 /-- The chains of `S` as a power action: cells coloured by tokens. -/
 def toPower : PowerSpec where
   G := S.G
-  D := Fin k × Fin S.r
+  D := Fin n × Fin S.r
   C := S.A
-  dom := S.cellAct k
+  dom := S.cellAct n
   col := S.tokenAct
 
-/-- `S.G` acts on the colourings of the cells (it is `(S.toPower k).G`). -/
-instance : MulAction S.G (S.toPower k).Fun :=
-  inferInstanceAs (MulAction (S.toPower k).G (S.toPower k).Fun)
+/-- `S.G` acts on the colourings of the cells (it is `(S.toPower n).G`). -/
+instance : MulAction S.G (S.toPower n).Fun :=
+  inferInstanceAs (MulAction (S.toPower n).G (S.toPower n).Fun)
 
-variable {S k}
+variable {S n}
 
 /-- A chain is the colouring of its cells. -/
-def powerEquiv : S.Chain k ≃ (S.toPower k).Fun where
+def powerEquiv : S.Chain n ≃ (S.toPower n).Fun where
   toFun c := fun p => c.rows p.1 p.2
-  invFun f := Chain.mk fun i j => (f : Fin k × Fin S.r → S.A) (i, j)
+  invFun f := Chain.mk fun i j => (f : Fin n × Fin S.r → S.A) (i, j)
   left_inv _ := Chain.ext fun _ _ => rfl
   right_inv _ := funext fun ⟨_, _⟩ => rfl
 
-lemma powerEquiv_smul (g : S.G) (c : S.Chain k) :
+lemma powerEquiv_smul (g : S.G) (c : S.Chain n) :
     powerEquiv (g • c) = g • powerEquiv c :=
   funext fun ⟨_, _⟩ => rfl
 
 /-- **The chains of a spec and the colourings of its cells have the same
 orbits.** -/
 theorem card_orbits_toPower :
-    Nat.card (Quotient (orbitRel S.G (S.Chain k))) =
-      Nat.card (Quotient (orbitRel S.G (S.toPower k).Fun)) :=
+    Nat.card (Quotient (orbitRel S.G (S.Chain n))) =
+      Nat.card (Quotient (orbitRel S.G (S.toPower n).Fun)) :=
   card_orbits_eq_of_surjective (MonoidHom.id S.G) Function.surjective_id powerEquiv
     powerEquiv_smul
 
@@ -210,55 +210,55 @@ end ColumnarSpec
 
 namespace RowSystem
 
-variable {S : ColumnarSpec} (R : RowSystem S) (k : ℕ)
+variable {S : ColumnarSpec} (R : RowSystem S) (n : ℕ)
 
 /-- The valid chains as a power action: layers coloured by valid rows. -/
 def toPower : PowerSpec where
   G := S.G
-  D := Fin k
+  D := Fin n
   C := R
-  dom := S.layerAct k
+  dom := S.layerAct n
   col := toPermHom S.G R
 
-/-- `S.G` acts on the colourings of the layers (it is `(R.toPower k).G`). -/
-instance : MulAction S.G (R.toPower k).Fun :=
-  inferInstanceAs (MulAction (R.toPower k).G (R.toPower k).Fun)
+/-- `S.G` acts on the colourings of the layers (it is `(R.toPower n).G`). -/
+instance : MulAction S.G (R.toPower n).Fun :=
+  inferInstanceAs (MulAction (R.toPower n).G (R.toPower n).Fun)
 
-variable {R k}
+variable {R n}
 
 /-- A valid chain is the colouring of its layers by its rows. -/
-def powerEquiv : R.chains k ≃ (R.toPower k).Fun where
+def powerEquiv : R.chains n ≃ (R.toPower n).Fun where
   toFun c := fun i => (⟨c.1.row i, c.2 i⟩ : R)
-  invFun f := ⟨ColumnarSpec.Chain.mk fun i => ((show Fin k → R from f) i).1,
-    fun i => ((show Fin k → R from f) i).2⟩
+  invFun f := ⟨ColumnarSpec.Chain.mk fun i => ((show Fin n → R from f) i).1,
+    fun i => ((show Fin n → R from f) i).2⟩
   left_inv _ := Subtype.ext (ColumnarSpec.Chain.ext fun _ _ => rfl)
   right_inv _ := funext fun _ => rfl
 
-lemma powerEquiv_smul (g : S.G) (c : R.chains k) :
+lemma powerEquiv_smul (g : S.G) (c : R.chains n) :
     powerEquiv (g • c) = g • powerEquiv c :=
   funext fun _ => rfl
 
 /-- **The valid chains and the colourings of the layers by valid rows have
 the same orbits.** -/
 theorem card_orbits_toPower :
-    Nat.card (Quotient (orbitRel S.G (R.chains k))) =
-      Nat.card (Quotient (orbitRel S.G (R.toPower k).Fun)) :=
+    Nat.card (Quotient (orbitRel S.G (R.chains n))) =
+      Nat.card (Quotient (orbitRel S.G (R.toPower n).Fun)) :=
   card_orbits_eq_of_surjective (MonoidHom.id S.G) Function.surjective_id powerEquiv
     powerEquiv_smul
 
 /-- **`burnside_cycles` is de Bruijn's formula on the rows view.** -/
 theorem burnside_cycles_via_power [Finite S.A] [Fintype S.G] :
-    Nat.card (Quotient (orbitRel S.G (R.chains k))) * Nat.card S.G =
-      ∑ g : S.G, ∏ O : Cycles (S.layerAct k g),
-        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct k g)
-          (cycleRep (S.layerAct k g) O)) • w = w} := by
+    Nat.card (Quotient (orbitRel S.G (R.chains n))) * Nat.card S.G =
+      ∑ g : S.G, ∏ O : Cycles (S.layerAct n g),
+        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct n g)
+          (cycleRep (S.layerAct n g) O)) • w = w} := by
   classical
   have : Fintype S.A := Fintype.ofFinite _
-  have : Finite (R.toPower k).C := inferInstanceAs (Finite R)
-  let : Fintype (R.toPower k).G := inferInstanceAs (Fintype S.G)
-  have : Finite (R.toPower k).D := inferInstanceAs (Finite (Fin k))
+  have : Finite (R.toPower n).C := inferInstanceAs (Finite R)
+  let : Fintype (R.toPower n).G := inferInstanceAs (Fintype S.G)
+  have : Finite (R.toPower n).D := inferInstanceAs (Finite (Fin n))
   rw [card_orbits_toPower]
-  exact PowerSpec.burnside (P := R.toPower k)
+  exact PowerSpec.burnside (P := R.toPower n)
 
 end RowSystem
 

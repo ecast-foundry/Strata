@@ -21,18 +21,18 @@ Two instances:
 
 - **1H / Janus 1H** (`[+0, *0, (+1−1)]`, MoS₂-type; `[+0, *0, (+1−2)]`,
   MoSSe-type), marked: Janus.
-  `12 · P_n = (12X + 6)ⁿ + c_n (12X² + 6)^⌊n/2⌋`, `c_n = 4` (even), `6` (odd).
-  `P₂ = 16X² + 12X + 5`, `P₃ = 144X³ + 222X² + 108X + 21`; the extremes are
+  `12 · N_n = (12X + 6)ⁿ + c_n (12X² + 6)^⌊n/2⌋`, `c_n = 4` (even), `6` (odd).
+  `N₂ = 16X² + 12X + 5`, `P₃ = 144X³ + 222X² + 108X + 21`; the extremes are
   the BPL counts (no Janus layer) and the BBU counts (all Janus).
 - **MoS₂ / WS₂** (`[+0, *0, (+2−2)]`, `[+0, *1, (+2−2)]`: two metals, one
   chalcogen), marked: WS₂.
-  `12 · P_n = (6X + 6)ⁿ + c_n (6X² + 6)^⌊n/2⌋`, `c_n = 4` (even), `6X + 6` (odd).
+  `12 · N_n = (6X + 6)ⁿ + c_n (6X² + 6)^⌊n/2⌋`, `c_n = 4` (even), `6X + 6` (odd).
   `P₂ = 5X² + 6X + 5`, `P₃ = 21X³ + 57X² + 57X + 21`; palindromic (exchanging
   the metals), with the BPL counts at both ends.
 
 ## Main results
 
-- `jam_isFlip`, `twelve_mul_twoGen_eq`: JAM as a flip spec, `12 · P_n` from a profile.
+- `jam_isFlip`, `twelve_mul_twoGen_eq`: JAM as a flip spec, `12 · N_n` from a profile.
 - **`heteroPoly`**, `heteroPoly_two`, `heteroPoly_three`, **`hetero_no_janus`**.
 - **`tmdPoly`**, `tmdPoly_two`, `tmdPoly_three`, **`tmd_no_w`**.
 
@@ -54,19 +54,19 @@ abbrev Row3 : Type := (jamSpec (Fin 3) .buckled).Row
 def epsJ {Atom : Type} : Gs Atom .buckled →* Multiplicative (ZMod 2) := MonoidHom.snd _ _
 
 /-- The buckled JAM spec is a flip spec through `epsJ`, for any species. -/
-lemma jam_isFlip (Atom : Type) : (jamSpec Atom .buckled).toSpec.IsFlip epsJ := fun k =>
+lemma jam_isFlip (Atom : Type) : (jamSpec Atom .buckled).toSpec.IsFlip epsJ := fun n =>
   MonoidHom.ext fun g => by
     rcases Z2.eq_one_or_eq_v g.2 with h | h
-    · exact (layerAct_of_eq_one (n := k) h).trans
+    · exact (layerAct_of_eq_one (n := n) h).trans
         (by rw [MonoidHom.comp_apply, show epsJ g = 1 from h, map_one])
-    · exact (layerAct_of_eq_v (n := k) h).trans
+    · exact (layerAct_of_eq_v (n := n) h).trans
         (by rw [MonoidHom.comp_apply, show epsJ g = Z2.v from h, flipLayers_v])
 
 lemma card_G3 : (Fintype.card (Gs (Fin 3) .buckled) : ℕ[X]) = 12 := by
   rw [← Nat.card_eq_fintype_card]
   exact_mod_cast card_Gs (Atom := Fin 3) (o := .buckled)
 
-/-- `12 · P_n` through a multiset of profiles. -/
+/-- `12 · N_n` through a multiset of profiles. -/
 lemma twelve_mul_twoGen_eq {bN bT : Row3} (n : ℕ) (hne : ∀ x : Gs (Fin 3) .buckled, x • bN ≠ bT)
     {p : Multiset (Bool × ℕ × ℕ × ℕ × ℕ)}
     (hp : (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (profileTwoKinds bN bT epsJ) = p) :

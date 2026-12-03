@@ -12,10 +12,10 @@ reduce to marks on single rows in the two situations that occur when the
 layer group acts by "keep" or "reverse":
 
 - **(A)** if no element of `H` moves the layers, a chain is fixed by `H` iff
-  each of its rows is: `mark H X_k = (mark H R)^k`;
+  each of its rows is: `mark H X_k = (mark H R)^n`;
 - **(B)** if some `h₀ ∈ H` reverses the layers and every element of `H`
   either keeps or reverses them, then for an even number of layers
-  `mark H X_k = (mark H₁ R)^(k/2)`, where `H₁ = H ∩ ker` is the part of `H`
+  `mark H X_k = (mark H₁ R)^(n/2)`, where `H₁ = H ∩ ker` is the part of `H`
   that keeps the layers: the layers pair up as `{i, rev i}`, the row in
   layer `i` is any row fixed by `H₁`, and the row in layer `rev i` is its
   image by `h₀`.
@@ -26,7 +26,7 @@ from the layers to the `H₁`-fixed rows intertwining the reversal with
 
 ## Main definitions
 
-- `layerKer k`: the elements of `G` acting trivially on `k` layers.
+- `layerKer n`: the elements of `G` acting trivially on `n` layers.
 - `fixedByEquiv`: chains fixed by `H` ≃ maps `d` from layers to valid rows
   with `d (τ_h i) = h • d i` for all `h ∈ H`.
 
@@ -51,26 +51,26 @@ namespace Strata.Alphabets
 
 open Strata.Framework Function
 
-variable {S : ColumnarSpec} (R : RowSystem S) (k : ℕ) (H : Subgroup S.G)
+variable {S : ColumnarSpec} (R : RowSystem S) (n : ℕ) (H : Subgroup S.G)
 
-/-- The elements of `G` acting trivially on `k` layers. -/
-def layerKer : Subgroup S.G := (S.layerAct k).ker
+/-- The elements of `G` acting trivially on `n` layers. -/
+def layerKer : Subgroup S.G := (S.layerAct n).ker
 
-lemma mem_layerKer {g : S.G} : g ∈ layerKer (S := S) k ↔ S.layerAct k g = 1 :=
+lemma mem_layerKer {g : S.G} : g ∈ layerKer (S := S) n ↔ S.layerAct n g = 1 :=
   MonoidHom.mem_ker
 
 /-- The chains fixed by `H` are the maps from the layers to the valid rows
 with `d (τ_h i) = h • d i` for every `h ∈ H`. -/
 def fixedByEquiv :
-    {x : R.chains k // ∀ h ∈ H, h • x = x} ≃
-      {d : Fin k → R // ∀ h ∈ H, ∀ i, d (S.layerAct k h i) = h • d i} where
+    {x : R.chains n // ∀ h ∈ H, h • x = x} ≃
+      {d : Fin n → R // ∀ h ∈ H, ∀ i, d (S.layerAct n h i) = h • d i} where
   toFun x := ⟨fun i => ⟨x.1.1.row i, x.1.2 i⟩, fun h hh i => by
     have hx : h • x.1.1 = x.1.1 := by
       have := congrArg Subtype.val (x.2 h hh)
       rwa [SubMulAction.val_smul] at this
     apply Subtype.ext
     rw [SubMulAction.val_smul]
-    show x.1.1.row ((S.layerAct k h) i) = h • x.1.1.row i
+    show x.1.1.row ((S.layerAct n h) i) = h • x.1.1.row i
     conv_lhs => rw [← hx]
     rw [ColumnarSpec.row_smul]
     exact congrArg (fun i' => h • x.1.1.row i') (Equiv.symm_apply_apply _ i)⟩
@@ -80,23 +80,23 @@ def fixedByEquiv :
     rw [SubMulAction.val_smul]
     apply ColumnarSpec.Chain.ext
     intro i j
-    have e := congrArg Subtype.val (d.2 h hh ((S.layerAct k h)⁻¹ i))
-    rw [SubMulAction.val_smul, show (S.layerAct k h) ((S.layerAct k h)⁻¹ i) = i from
+    have e := congrArg Subtype.val (d.2 h hh ((S.layerAct n h)⁻¹ i))
+    rw [SubMulAction.val_smul, show (S.layerAct n h) ((S.layerAct n h)⁻¹ i) = i from
       Equiv.apply_symm_apply _ i] at e
-    show (h • ((d.1 ((S.layerAct k h)⁻¹ i) : S.Row))) j = (d.1 i : S.Row) j
+    show (h • ((d.1 ((S.layerAct n h)⁻¹ i) : S.Row))) j = (d.1 i : S.Row) j
     rw [e]⟩
   left_inv x := Subtype.ext (Subtype.ext (ColumnarSpec.Chain.ext fun _ _ => rfl))
   right_inv d := Subtype.ext (funext fun _ => rfl)
 
 /-- **(A)** If no element of `H` moves the layers, the mark of `H` on the
-chains is the `k`-th power of its mark on the rows. -/
-theorem mark_chains_of_trivial (hH : ∀ h ∈ H, S.layerAct k h = 1) :
-    mark H (R.chains k) = mark H R ^ k := by
+chains is the `n`-th power of its mark on the rows. -/
+theorem mark_chains_of_trivial (hH : ∀ h ∈ H, S.layerAct n h = 1) :
+    mark H (R.chains n) = mark H R ^ n := by
   unfold mark
-  rw [Nat.card_congr (fixedByEquiv R k H)]
-  have : Nat.card {w : R // ∀ h ∈ H, h • w = w} ^ k =
-      Nat.card (Fin k → {w : R // ∀ h ∈ H, h • w = w}) := by
-    rw [Nat.card_fun, Nat.card_eq_fintype_card (α := Fin k), Fintype.card_fin]
+  rw [Nat.card_congr (fixedByEquiv R n H)]
+  have : Nat.card {w : R // ∀ h ∈ H, h • w = w} ^ n =
+      Nat.card (Fin n → {w : R // ∀ h ∈ H, h • w = w}) := by
+    rw [Nat.card_fun, Nat.card_eq_fintype_card (α := Fin n), Fintype.card_fin]
   rw [this]
   exact Nat.card_congr
     { toFun := fun d i => ⟨d.1 i, fun h hh => by simpa [hH h hh] using (d.2 h hh i).symm⟩
@@ -106,28 +106,28 @@ theorem mark_chains_of_trivial (hH : ∀ h ∈ H, S.layerAct k h = 1) :
 
 section Rev
 
-variable {k H}
-variable {h₀ : S.G} (h₀H : h₀ ∈ H) (hrev : S.layerAct k h₀ = Fin.revPerm)
-  (hdich : ∀ h ∈ H, S.layerAct k h = 1 ∨ S.layerAct k h = Fin.revPerm)
+variable {n H}
+variable {h₀ : S.G} (h₀H : h₀ ∈ H) (hrev : S.layerAct n h₀ = Fin.revPerm)
+  (hdich : ∀ h ∈ H, S.layerAct n h = 1 ∨ S.layerAct n h = Fin.revPerm)
 include h₀H hrev
 
 /-- The part of `H` that keeps the layers. -/
-abbrev keepPart (k : ℕ) (H : Subgroup (S.G)) : Subgroup (S.G) := H ⊓ layerKer k
+abbrev keepPart (n : ℕ) (H : Subgroup (S.G)) : Subgroup (S.G) := H ⊓ layerKer n
 
 omit h₀H hrev in
-lemma revPerm_mul_self : (Fin.revPerm : Equiv.Perm (Fin k)) * Fin.revPerm = 1 := by
+lemma revPerm_mul_self : (Fin.revPerm : Equiv.Perm (Fin n)) * Fin.revPerm = 1 := by
   ext i; simp
 
 /-- The rows fixed by the part of `H` that keeps the layers. -/
-abbrev KeepFixed : Type _ := {w : R // ∀ h ∈ keepPart k H, h • w = w}
+abbrev KeepFixed : Type _ := {w : R // ∀ h ∈ keepPart n H, h • w = w}
 
 /-- `h₀` maps rows fixed by `H₁` to rows fixed by `H₁` (`H₁` is normal in `H`). -/
-lemma smul_mem_keepFixed (w : KeepFixed R (k := k) (H := H)) :
-    ∀ h ∈ keepPart k H, h • (h₀ • w.1) = h₀ • w.1 := by
+lemma smul_mem_keepFixed (w : KeepFixed R (n := n) (H := H)) :
+    ∀ h ∈ keepPart n H, h • (h₀ • w.1) = h₀ • w.1 := by
   intro h hh
-  have hconj : h₀⁻¹ * h * h₀ ∈ keepPart k H := by
-    have h2 : S.layerAct k h = 1 := (mem_layerKer k).1 hh.2
-    refine ⟨H.mul_mem (H.mul_mem (H.inv_mem h₀H) hh.1) h₀H, (mem_layerKer k).2 ?_⟩
+  have hconj : h₀⁻¹ * h * h₀ ∈ keepPart n H := by
+    have h2 : S.layerAct n h = 1 := (mem_layerKer n).1 hh.2
+    refine ⟨H.mul_mem (H.mul_mem (H.inv_mem h₀H) hh.1) h₀H, (mem_layerKer n).2 ?_⟩
     rw [map_mul, map_mul, map_inv, h2, hrev, mul_one,
       inv_mul_cancel]
   have := w.2 _ hconj
@@ -136,18 +136,18 @@ lemma smul_mem_keepFixed (w : KeepFixed R (k := k) (H := H)) :
     _ = h₀ • w.1 := by rw [this]
 
 /-- `h₀` acting on the rows fixed by `H₁`. -/
-def h₀Map : KeepFixed R (k := k) (H := H) → KeepFixed R (k := k) (H := H) :=
+def h₀Map : KeepFixed R (n := n) (H := H) → KeepFixed R (n := n) (H := H) :=
   fun w => ⟨h₀ • w.1, smul_mem_keepFixed R h₀H hrev w⟩
 
 include hdich in
 /-- The maps fixed by `H` are the maps into the `H₁`-fixed rows that
 intertwine the reversal with `h₀`. -/
 def fixedRevEquiv :
-    {d : Fin k → R // ∀ h ∈ H, ∀ i, d (S.layerAct k h i) = h • d i} ≃
-      {e : Fin k → KeepFixed R (k := k) (H := H) // Semiconj e Fin.revPerm (h₀Map R h₀H hrev)} where
+    {d : Fin n → R // ∀ h ∈ H, ∀ i, d (S.layerAct n h i) = h • d i} ≃
+      {e : Fin n → KeepFixed R (n := n) (H := H) // Semiconj e Fin.revPerm (h₀Map R h₀H hrev)} where
   toFun d := ⟨fun i => ⟨d.1 i, fun h hh => by
       have := d.2 h hh.1 i
-      rw [(mem_layerKer k).1 hh.2] at this
+      rw [(mem_layerKer n).1 hh.2] at this
       exact this.symm⟩,
     fun i => Subtype.ext (by
       have := d.2 h₀ h₀H i
@@ -156,9 +156,9 @@ def fixedRevEquiv :
   invFun e := ⟨fun i => (e.1 i).1, fun h hh i => by
     rcases hdich h hh with h1 | hr
     · rw [h1]
-      exact ((e.1 i).2 h ⟨hh, (mem_layerKer k).2 h1⟩).symm
-    · have hk : h₀⁻¹ * h ∈ keepPart k H := by
-        refine ⟨H.mul_mem (H.inv_mem h₀H) hh, (mem_layerKer k).2 ?_⟩
+      exact ((e.1 i).2 h ⟨hh, (mem_layerKer n).2 h1⟩).symm
+    · have hk : h₀⁻¹ * h ∈ keepPart n H := by
+        refine ⟨H.mul_mem (H.inv_mem h₀H) hh, (mem_layerKer n).2 ?_⟩
         rw [map_mul, map_inv, hrev, hr, inv_mul_cancel]
       have hfix := (e.1 i).2 _ hk
       have hsc := congrArg Subtype.val (e.2 i)
@@ -173,14 +173,14 @@ include hdich in
 /-- The rows fixed by `H₁` that are also fixed by `h₀` are the rows fixed
 by all of `H`. -/
 def keepFixedEquiv :
-    {y : KeepFixed R (k := k) (H := H) // h₀Map R h₀H hrev y = y} ≃
+    {y : KeepFixed R (n := n) (H := H) // h₀Map R h₀H hrev y = y} ≃
       {w : R // ∀ h ∈ H, h • w = w} where
   toFun y := ⟨y.1.1, fun h hh => by
     have hy : h₀ • y.1.1 = y.1.1 := congrArg Subtype.val y.2
     rcases hdich h hh with h1 | hr
-    · exact y.1.2 h ⟨hh, (mem_layerKer k).2 h1⟩
-    · have hk : h₀⁻¹ * h ∈ keepPart k H := by
-        refine ⟨H.mul_mem (H.inv_mem h₀H) hh, (mem_layerKer k).2 ?_⟩
+    · exact y.1.2 h ⟨hh, (mem_layerKer n).2 h1⟩
+    · have hk : h₀⁻¹ * h ∈ keepPart n H := by
+        refine ⟨H.mul_mem (H.inv_mem h₀H) hh, (mem_layerKer n).2 ?_⟩
         rw [map_mul, map_inv, hrev, hr, inv_mul_cancel]
       calc h • y.1.1 = h₀ • ((h₀⁻¹ * h) • y.1.1) := by rw [← mul_smul, mul_inv_cancel_left]
         _ = h₀ • y.1.1 := by rw [y.1.2 _ hk]
@@ -192,16 +192,16 @@ def keepFixedEquiv :
 include hdich in
 /-- **(B), any number of layers**: if `h₀ ∈ H` reverses the layers and every
 element of `H` keeps or reverses them, the mark of `H` on the chains is
-`(mark of H₁ on rows)^(k/2) · (mark of H on rows)^(k%2)`: the layers pair
-up, and when `k` is odd the middle layer must be fixed by all of `H`. -/
+`(mark of H₁ on rows)^(n/2) · (mark of H on rows)^(n%2)`: the layers pair
+up, and when `n` is odd the middle layer must be fixed by all of `H`. -/
 theorem mark_chains_of_rev_all :
-    mark H (R.chains k) = mark (keepPart k H) R ^ (k / 2) * mark H R ^ (k % 2) := by
+    mark H (R.chains n) = mark (keepPart n H) R ^ (n / 2) * mark H R ^ (n % 2) := by
   unfold mark
-  rw [Nat.card_congr ((fixedByEquiv R k H).trans (fixedRevEquiv R h₀H hrev hdich)),
+  rw [Nat.card_congr ((fixedByEquiv R n H).trans (fixedRevEquiv R h₀H hrev hdich)),
     card_semiconj_rev, Nat.card_congr (keepFixedEquiv R h₀H hrev hdich)]
   congr 2
-  have hsq : h₀ * h₀ ∈ keepPart k H := by
-    refine ⟨H.mul_mem h₀H h₀H, (mem_layerKer k).2 ?_⟩
+  have hsq : h₀ * h₀ ∈ keepPart n H := by
+    refine ⟨H.mul_mem h₀H h₀H, (mem_layerKer n).2 ?_⟩
     rw [map_mul, hrev, revPerm_mul_self]
   refine Nat.card_congr ((Equiv.subtypeUnivEquiv fun y => ?_))
   apply Subtype.ext
@@ -213,8 +213,8 @@ theorem mark_chains_of_rev_all :
 
 include hdich in
 /-- **(B)** for an even number of layers. -/
-theorem mark_chains_of_rev (hk : k % 2 = 0) :
-    mark H (R.chains k) = mark (keepPart k H) R ^ (k / 2) := by
+theorem mark_chains_of_rev (hk : n % 2 = 0) :
+    mark H (R.chains n) = mark (keepPart n H) R ^ (n / 2) := by
   rw [mark_chains_of_rev_all R h₀H hrev hdich, hk, pow_zero, mul_one]
 
 end Rev
@@ -284,7 +284,7 @@ lemma mark_eq_rowMarkOf (H : Subgroup (S.P × S.K)) (U : Finset (S.P × S.K))
 triple of its elements, for a spec whose layer group reverses the stack:
 every `t ≠ 1` of `K` acts on the layers by `Fin.revPerm`. -/
 theorem mark_chains_eq_chainMarkOf
-    (hrev : ∀ (k : ℕ) (t : S.K), t ≠ 1 → S.layerAct k t = Fin.revPerm)
+    (hrev : ∀ (n : ℕ) (t : S.K), t ≠ 1 → S.layerAct n t = Fin.revPerm)
     (H : Subgroup (S.P × S.K)) (U : Finset (S.P × S.K)) (hU : ∀ g, g ∈ H ↔ g ∈ U) (n : ℕ) :
     mark H (R.chains n) = chainMarkOf (rowTripleOf R U) n := by
   have hdich : ∀ h ∈ H, S.layerAct n h.2 = 1 ∨ S.layerAct n h.2 = Fin.revPerm := by
@@ -377,13 +377,13 @@ lemma generatedOrbitEquiv_equivariant (b : S.Row) :
 /-- **Rows generated by base rows with the same stabilizer give isomorphic
 chain sets, for every number of layers.** -/
 theorem chainsEquiv_of_stabilizer_eq (b b' : S.Row)
-    (h : stabilizer (S.G) b = stabilizer (S.G) b') (k : ℕ) :
-    ∃ E : (RowSystem.generated ((({b} : Finset S.Row)) : Set S.Row)).chains k ≃
-        (RowSystem.generated ((({b'} : Finset S.Row)) : Set S.Row)).chains k,
+    (h : stabilizer (S.G) b = stabilizer (S.G) b') (n : ℕ) :
+    ∃ E : (RowSystem.generated ((({b} : Finset S.Row)) : Set S.Row)).chains n ≃
+        (RowSystem.generated ((({b'} : Finset S.Row)) : Set S.Row)).chains n,
       IsEquivariant (G := S.G) E :=
   chainsEquiv_of_rowsEquiv
     (isEquivariant_trans (generatedOrbitEquiv_equivariant b)
       (isEquivariant_trans (orbitEquiv_equivariant h)
-        (isEquivariant_symm (generatedOrbitEquiv_equivariant b')))) k
+        (isEquivariant_symm (generatedOrbitEquiv_equivariant b')))) n
 
 end Strata.Alphabets

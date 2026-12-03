@@ -74,7 +74,7 @@ attribute [instance] SlotModel.instGroupK
 (e.g. the point group acting on a set of displacement vectors closed under
 it), with an invariant compatibility relation. -/
 def SlotModel.ofMulAction (K D : Type) [Group K] [MulAction K D] (compatible : D → D → Prop)
-    (h : ∀ (k : K) (s t : D), compatible (k • s) (k • t) ↔ compatible s t) : SlotModel where
+    (h : ∀ (x : K) (s t : D), compatible (x • s) (x • t) ↔ compatible s t) : SlotModel where
   Slot := D
   K := K
   compatible := compatible
@@ -136,7 +136,7 @@ are the local configurations of the slot model, and `K` acts on them
 through the slots. The site data (`r`, `P`, `siteAct`) and the action on
 the layers are supplied separately. -/
 def toSpec (r : ℕ) (P : Type) [Group P] (siteAct : P →* Equiv.Perm (Fin r))
-    (layerAct : (k : ℕ) → M.K →* Equiv.Perm (Fin k)) : Framework.ProductSpec where
+    (layerAct : (n : ℕ) → M.K →* Equiv.Perm (Fin n)) : Framework.ProductSpec where
   A := M.Config Atom
   r := r
   P := P
@@ -152,7 +152,7 @@ slots, the linear part of each operation, which turns in-plane
 displacements). The action on the sites and on the layers is supplied
 separately; nothing forces `G` to split as a product. -/
 def toColumnarSpec (r : ℕ) (G : Type) [Group G] (siteAct : G →* Equiv.Perm (Fin r))
-    (lin : G →* M.K) (layerAct : (k : ℕ) → G →* Equiv.Perm (Fin k)) :
+    (lin : G →* M.K) (layerAct : (n : ℕ) → G →* Equiv.Perm (Fin n)) :
     Framework.ColumnarSpec where
   A := M.Config Atom
   r := r
@@ -164,10 +164,10 @@ def toColumnarSpec (r : ℕ) (G : Type) [Group G] (siteAct : G →* Equiv.Perm (
 /-- The product spec of a slot model is its one-group spec with
 `G = P × K`, the slots moved by the second factor. -/
 lemma toSpec_toSpec (r : ℕ) (P : Type) [Group P] (siteAct : P →* Equiv.Perm (Fin r))
-    (layerAct : (k : ℕ) → M.K →* Equiv.Perm (Fin k)) :
+    (layerAct : (n : ℕ) → M.K →* Equiv.Perm (Fin n)) :
     (M.toSpec Atom r P siteAct layerAct).toSpec =
       M.toColumnarSpec Atom r (P × M.K) (siteAct.comp (MonoidHom.fst _ _)) (MonoidHom.snd _ _)
-        (fun k => (layerAct k).comp (MonoidHom.snd _ _)) :=
+        (fun n => (layerAct n).comp (MonoidHom.snd _ _)) :=
   rfl
 
 end SlotModel

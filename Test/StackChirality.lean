@@ -37,17 +37,17 @@ open Strata Strata.Framework Strata.Alphabets Function DihedralGroup MulAction
 
 section Chirality
 
-variable (n : ℕ) (κ : DihedralGroup (n + 1) →* Multiplicative (ZMod 2))
+variable (n : ℕ) (χ : DihedralGroup (n + 1) →* Multiplicative (ZMod 2))
 
 /-- The parity of a symmetry: `1` on rotations, `v` on reflections. -/
-def parG : (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).G →* Multiplicative (ZMod 2) :=
+def parG : (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) χ).G →* Multiplicative (ZMod 2) :=
   dihParity (n + 1)
 
 /-- The rotations of the period, a subgroup of index 2. -/
-def rotSub : Subgroup (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).G :=
-  (parG n κ).ker
+def rotSub : Subgroup (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) χ).G :=
+  (parG n χ).ker
 
-lemma rotSub_index : (rotSub n κ).index = 2 := by
+lemma rotSub_index : (rotSub n χ).index = 2 := by
   refine (Subgroup.index_ker _).trans ?_
   rw [MonoidHom.range_eq_top.2, Subgroup.card_top, Nat.card_eq_fintype_card]
   · rfl
@@ -57,24 +57,24 @@ lemma rotSub_index : (rotSub n κ).index = 2 := by
     · exact ⟨(sr 0 : DihedralGroup (n + 1)), rfl⟩
 
 lemma mem_rotSub_r (a : ZMod (n + 1)) :
-    (show (stackSpec n _ (MonoidHom.id _) κ).G from r a) ∈ rotSub n κ := rfl
+    (show (stackSpec n _ (MonoidHom.id _) χ).G from r a) ∈ rotSub n χ := rfl
 
 lemma not_mem_rotSub_sr (i : ZMod (n + 1)) :
-    (show (stackSpec n _ (MonoidHom.id _) κ).G from sr i) ∉ rotSub n κ := by
+    (show (stackSpec n _ (MonoidHom.id _) χ).G from sr i) ∉ rotSub n χ := by
   show ¬ (Z2.v = 1)
   decide
 
 open Classical in
 /-- **Achiral stacks from the reflections**: `2k · a = 2 Σ_i |Fix(sr i)|`. -/
 theorem card_mul_numAchiral_stack :
-    2 * (n + 1) * numAchiral (X := (stackRows n _ (MonoidHom.id _) κ).chains (n + 1))
-        (rotSub n κ) (Subgroup.normal_of_index_eq_two (rotSub_index n κ)) =
-      2 * ∑ i : ZMod (n + 1), Nat.card {c : (stackSpec n _ (MonoidHom.id _) κ).Chain (n + 1) //
-        c ∈ (stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) κ).chains (n + 1) ∧
-          (show (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) κ).G from sr i) • c = c} := by
-  have h := card_mul_numAchiral (X := (stackRows n _ (MonoidHom.id _) κ).chains (n + 1))
-    (rotSub n κ) (rotSub_index n κ)
-  have hG : Nat.card (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) κ).G = 2 * (n + 1) :=
+    2 * (n + 1) * numAchiral (X := (stackRows n _ (MonoidHom.id _) χ).chains (n + 1))
+        (rotSub n χ) (Subgroup.normal_of_index_eq_two (rotSub_index n χ)) =
+      2 * ∑ i : ZMod (n + 1), Nat.card {c : (stackSpec n _ (MonoidHom.id _) χ).Chain (n + 1) //
+        c ∈ (stackRows n (DihedralGroup (n + 1)) (MonoidHom.id _) χ).chains (n + 1) ∧
+          (show (stackSpec n (DihedralGroup (n + 1)) (MonoidHom.id _) χ).G from sr i) • c = c} := by
+  have h := card_mul_numAchiral (X := (stackRows n _ (MonoidHom.id _) χ).chains (n + 1))
+    (rotSub n χ) (rotSub_index n χ)
+  have hG : Nat.card (stackSpec n _ (MonoidHom.id (DihedralGroup (n + 1))) χ).G = 2 * (n + 1) :=
     DihedralGroup.nat_card
   rw [hG] at h
   rw [h, Finset.sum_filter]

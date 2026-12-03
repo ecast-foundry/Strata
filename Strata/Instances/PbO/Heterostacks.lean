@@ -15,13 +15,13 @@ Species `0 = Fe`, `1 = Se`, `2 = Te` (`Vertical.lean`).
 
 - **FeSe / FeTe** (`[Fe, Se↑, Fe, Se↓]`, `[Fe, Te↑, Fe, Te↓]`), marked: FeTe.
   For every `n ≥ 1`,
-  `16 · P_n = (4X + 4)ⁿ + 2 (2X + 2)ⁿ + c_n (4X² + 4)^⌊n/2⌋`,
+  `16 · N_n = (4X + 4)ⁿ + 2 (2X + 2)ⁿ + c_n (4X² + 4)^⌊n/2⌋`,
   `c_n = 6` (even `n`), `8X + 8` (odd `n`).
   `P₂ = 3X² + 3X + 3`, `P₃ = 7X³ + 17X² + 17X + 7`: palindromic (exchanging
   Se and Te), with the FeSe-type count (`orbits_fese`) at both ends.
 - **FeSe / Janus FeSeTe** (`[Fe, Se↑, Fe, Se↓]`, `[Fe, Se↑, Fe, Te↓]`),
   marked: Janus. For every `n ≥ 1`,
-  `16 · P_n = (8X + 4)ⁿ + 2 (4X + 2)ⁿ + c_n (8X² + 4)^⌊n/2⌋`,
+  `16 · N_n = (8X + 4)ⁿ + 2 (4X + 2)ⁿ + c_n (8X² + 4)^⌊n/2⌋`,
   `c_n = 6` (even), `8` (odd).
   `P₂ = 9X² + 6X + 3`, `P₃ = 40X³ + 64X² + 30X + 7`: the extremes are the
   FeSe-type count (no Janus layer) and the Janus count (`orbits_janus`).

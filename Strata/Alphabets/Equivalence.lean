@@ -11,12 +11,12 @@ two levels:
 
 - **row level**: a `G`-equivariant bijection between the valid rows;
 - **chain level**: a `G`-equivariant bijection between the valid chains
-  of a given number of layers `k`.
+  of a given number of layers `n`.
 
-Row level implies chain level for every `k` (`RowChain.map_equivariant`,
+Row level implies chain level for every `n` (`RowChain.map_equivariant`,
 `chainsEquiv_of_rowsEquiv`). The converse fails: BPL and BU are not
 row-level equivalent, yet the BPL/BU Dichotomy makes them
-chain-level equivalent for even `k` (`Instances/JAM/Dichotomy.lean`).
+chain-level equivalent for even `n` (`Instances/JAM/Dichotomy.lean`).
 
 Any equivariant bijection preserves the number of fixed points of every
 group element (`natCard_fixed_eq`): these are the marks of the cyclic
@@ -119,26 +119,26 @@ end RowChain
 
 namespace RowSystem
 
-variable {S : ColumnarSpec} (R : RowSystem S) (k : ℕ)
+variable {S : ColumnarSpec} (R : RowSystem S) (n : ℕ)
 
-/-- The layer action of `G` on `k` layers. -/
-abbrev layerHom : S.G →* Equiv.Perm (Fin k) := S.layerAct k
+/-- The layer action of `G` on `n` layers. -/
+abbrev layerHom : S.G →* Equiv.Perm (Fin n) := S.layerAct n
 
 /-- The valid chains of a spec are the maps from the layers to its valid
 rows. -/
-def chainsEquivRowChain : R.chains k ≃ RowChain (S.G) (layerHom k) R where
+def chainsEquivRowChain : R.chains n ≃ RowChain (S.G) (layerHom n) R where
   toFun c := fun i => ⟨c.1.row i, c.2 i⟩
-  invFun d := ⟨ColumnarSpec.Chain.mk fun i => (((show Fin k → R from d) i : S.Row) : Fin S.r → S.A),
-    fun i => ((show Fin k → R from d) i).2⟩
+  invFun d := ⟨ColumnarSpec.Chain.mk fun i => (((show Fin n → R from d) i : S.Row) : Fin S.r → S.A),
+    fun i => ((show Fin n → R from d) i).2⟩
   left_inv _ := Subtype.ext (ColumnarSpec.Chain.ext fun _ _ => rfl)
   right_inv _ := funext fun _ => rfl
 
 theorem chainsEquivRowChain_equivariant :
-    IsEquivariant (G := S.G) (chainsEquivRowChain R k) := by
+    IsEquivariant (G := S.G) (chainsEquivRowChain R n) := by
   intro g c
   funext i
   apply Subtype.ext
-  show (g • c.1).row i = g • c.1.row ((S.layerAct k g)⁻¹ i)
+  show (g • c.1).row i = g • c.1.row ((S.layerAct n g)⁻¹ i)
   exact ColumnarSpec.row_smul S g c.1 i
 
 end RowSystem
@@ -147,14 +147,14 @@ end RowSystem
 that are equivariantly equivalent have equivariantly equivalent chain
 sets, for every number of layers. -/
 theorem chainsEquiv_of_rowsEquiv {S : ColumnarSpec} {R R' : RowSystem S} {e : R ≃ R'}
-    (he : IsEquivariant (G := S.G) e) (k : ℕ) :
-    ∃ E : R.chains k ≃ R'.chains k, IsEquivariant (G := S.G) E := by
-  refine ⟨(RowSystem.chainsEquivRowChain R k).trans
-    ((RowChain.map e).trans (RowSystem.chainsEquivRowChain R' k).symm), ?_⟩
+    (he : IsEquivariant (G := S.G) e) (n : ℕ) :
+    ∃ E : R.chains n ≃ R'.chains n, IsEquivariant (G := S.G) E := by
+  refine ⟨(RowSystem.chainsEquivRowChain R n).trans
+    ((RowChain.map e).trans (RowSystem.chainsEquivRowChain R' n).symm), ?_⟩
   intro g c
   simp only [Equiv.trans_apply]
   rw [RowSystem.chainsEquivRowChain_equivariant, RowChain.map_equivariant he]
-  apply (RowSystem.chainsEquivRowChain R' k).injective
+  apply (RowSystem.chainsEquivRowChain R' n).injective
   rw [Equiv.apply_symm_apply, RowSystem.chainsEquivRowChain_equivariant, Equiv.apply_symm_apply]
 
 end Strata.Alphabets
