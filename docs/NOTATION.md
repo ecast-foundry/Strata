@@ -40,10 +40,9 @@ Rules:
    **tokens**, and the group acts on them through `tokenAct`.
 3. **"Cell" means the lateral cell** (hexagonal, square, rectangular,
    PbO-type). The repeat unit of a periodic chain is its **period**.
-   Laminar's `Cell` is something else: the four combinatorial cells of
-   *Stacking as Words* (S₃-palindromic or not × periodic or not), a
-   classification of words. It keeps the name of its source until the
-   maintainer chooses another one (§4).
+   The four combinatorial cells of *Stacking as Words* (S₃-palindromic or
+   not × periodic or not) are a classification of words, not a cell: they
+   are **word classes** (`WordClass`, §4).
 
 ## 2. One letter per meaning
 
@@ -93,7 +92,22 @@ Rules:
 | chains with adjacency rule | `X_n^A` | cadenas con regla de adyacencia | constrained chains | `R.chainsAdj`, `chainsNe` | — | — → `chains_adj` |
 | periodic chain | `ℤ/k → R` | cadena periódica | periodic chain | `PeriodicChain` | — | — → `PeriodicChain<S>` |
 | minimal period of a word | | periodo mínimo | period | `minimalPeriod`, `period` (Test) | — | `period_word`, `period` |
-| combinatorial cell of a word (*Stacking as Words*: S₃-palindromic × periodic) | | celda combinatoria | combinatorial cell | — | — | `Cell` (`PP`, `Pp`, `pP`, `Ap`) → name to choose, so that "cell" stays the lateral cell |
+| word class (the combinatorial cells of *Stacking as Words*: S₃-palindromic × periodic) | | clase de palabra | word class | — | — | `Cell` → `WordClass` (`PP`, `Pp`, `pP`, `Ap`) |
+
+### Writing a chain as text
+
+A chain has two text forms. Both separate their blocks with `/`, so a
+reader must be told which one it gets (Laminar: `--syntax rows|columns`).
+
+| syntax | blocks | inside a block | MoS₂ 1H bilayer | where |
+|---|---|---|---|---|
+| **rows** | one per layer, layer `0` first | the tokens of the row, site `0` first | `+0*j(+k-k)/*j+0(+k-k)` | Laminar (default) |
+| **columns** | one per site, site `0` first | the tokens of the column, layer `0` first | `+0*j/*j+0/(+k-k)(+k-k)` | canonJAM (`array_to_chain`, `chain_to_array`), JAM |
+
+Layer `0` is the first index of `Chain.row` and `Chain.column`; Strata
+has no geometry, and Laminar places layer `0` at the bottom of the
+exported structure. Tokens are written as in JAM: `+0`, `+x`, `-x`, `*x`,
+`(+x-y)`.
 
 ## 5. The group and its actions
 
@@ -116,6 +130,17 @@ Rules:
 | stabilizer | `Stab(c)` | estabilizador | stabilizer | `stabilizer` | `exact_stabilizer` | `Stabilizer` (by size) → `stabilizer` |
 | orbit type (conjugacy class of the stabilizer) | `U_1…U_10` | tipo de órbita | orbit type | `Instances/JAM/OrbitTypes.lean` | `stabilizer_conjclass` | → `OrbitType` |
 | achiral / chiral pair | | aquiral / par quiral | achiral / chiral pair | `achiral_*`, `numChiral` | — | → `achiral`, `chiral_pairs` |
+| proper symmetries | `G⁺ = ker ε` | simetrías propias | proper symmetries | `properSub` (JAM) | — | — |
+
+**Chirality is of the stacking.** An element is **improper** when it flips
+the stack (`ε g ≠ 1`); the proper symmetries are `G⁺ = ker ε`, of index 2
+(in JAM, `S₃ × {e}`). A material is achiral when its stabilizer contains
+an improper element; a chiral material is one `G`-orbit that splits into
+two `G⁺`-orbits, an enantiomeric pair. A vertical mirror (its plane
+contains the stacking axis, as for a transposition of `S₃`) keeps the
+layer order and is **proper** here, unlike in crystallography, where
+every mirror is improper. The counts
+`achiral`, `chiral_pairs` of `strata-jam.json` follow this convention.
 
 ## 7. Counting
 
