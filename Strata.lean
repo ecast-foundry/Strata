@@ -17,6 +17,7 @@ public import Strata.Instances.JAM.Spec
 public import Strata.Instances.JAM.Canonical
 public import Strata.Instances.JAM.Columns
 public import Strata.Instances.JAM.Enumeration
+public import Strata.Alphabets.Tokens
 public import Strata.Alphabets.Slots
 public import Strata.Instances.JAM.Slots
 public import Strata.Alphabets.RowOrbits
@@ -83,13 +84,7 @@ public import Strata.Instances.PbO.Heterostacks
 public import Strata.Instances.PbO.SubstrateStacks
 public import Strata.Audit.Axioms
 public import Strata.Instances.JAM.Dichotomy
-public import Strata.Core.Action
 public import Strata.Core.Order
-public import Strata.Orbits.Columns
-public import Strata.Orbits.Equivalence
-public import Strata.Canonical.Computable
-public import Strata.Instances.JAM.Tokens
-public import Strata.Instances.JAM.Instances
 public import Strata.Instances.JAM.NoTwist
 public import Strata.Instances.JAM.Heterostacks
 public import Strata.Instances.JAM.TMD
@@ -99,7 +94,7 @@ public import Strata.Instances.ClosePacked.Hetero
 public import Strata.Instances.JAM.ClosedForms
 public import Strata.Instances.JAM.ValidRows
 public import Strata.Burnside.ElementClasses
-public import Strata.Burnside.Marks
+public import Strata.Instances.JAM.Marks
 public import Strata.Burnside.Enumeration
 public import Strata.Burnside.SubgroupClasses
 public import Strata.Burnside.CayleyGZ2

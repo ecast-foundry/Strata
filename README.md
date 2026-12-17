@@ -128,6 +128,7 @@ Strata/
     AdjacencyPeriodic.lean  periodic stacks (polytypes) with adjacency constraints; ≠ in closed form
     AdjacencyKinds.lean  heterostacks: a geometric constraint and free kinds; Burnside factorises by cycles
   Alphabets/
+    Tokens.lean          Token, OptionType, Token.sign, signPerm (the JAM alphabet, shared by the cells)
     Slots.lean           slot model: alphabet = local configurations (Theorem A)
     RowOrbits.lean       valid rows = sets of row orbits; S_r: K-classes of multisets (Theorem B)
     Equivalence.lean     row-level equivalence => chain-level; cyclic marks are invariants (Theorem D)
@@ -143,16 +144,9 @@ Strata/
     Axioms.lean          axiom guards for every main result (the build fails if one changes)
   Core/
     Chain.lean           Chain A r n (A, r, n free)
-    Action.lean          MulAction (P × K) (Chain A r n) (P, K free)
     Order.lean           piLexLe + chainLexLe + LinearOrder (Chain A r n)
-  Orbits/
-    Columns.lean         Chain.column, Chain.cols (over Fin r)
-    Equivalence.lean     OrbitEquiv (P, K free)
-  Canonical/
-    Computable.lean      kappaComputable by foldr; equal to kappa (kappaComputable_eq_kappa)
   Instances/
     JAM/
-      Tokens.lean        Token, OptionType, Token.sign (the JAM alphabet)
       Spec.lean          JAM as a ProductSpec (generated rows)
       Canonical.lean     Canonical Form and Product Theorems for JAM, as corollaries
       Columns.lean       Column Theorem for JAM, as a corollary
@@ -169,7 +163,7 @@ Strata/
       Isomorphisms.lean  option 5 ~ BPL, 6 ~ BU, 7 ~ 8 for every n
       SubgroupClassification.lean  every subgroup ~ exactly one U_i; BBU ~ option 7
       OrbitTypes.lean    orbit-type multiplicities (USCI-CF exponents) for every n, 8 options
-      Instances.lean     JAMK = Bool, LinearOrder (Token Unit), allElems
+      Marks.lean         Fixed-Point Table for every n (4 options), corollary of card_fixed_jam
       ValidRows.lean     alphabets PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean   number of configurations for every n; values for n = 2..8
       Heterostacks.lean  two kinds of layers by composition: 1H/Janus 1H and MoS2/WS2, every n
@@ -209,7 +203,6 @@ Strata/
     ElementClasses.lean  6 conjugacy classes of elements of G = S3 x Z/2
     SubgroupClasses.lean 10 conjugacy classes of subgroups of G (Burnside ring)
     CayleyGZ2.lean       Cayley model of G; subgroup classification by generation
-    Marks.lean           Fixed-Point Table for every n (4 options), corollary of card_fixed_jam
     MarksTable.lean      10x10 table of marks
     Enumeration.lean     closed forms = Burnside sums, for every n
 Strata.lean              root module
@@ -282,19 +275,18 @@ depends only on Mathlib.
 
 ## 5. Design decisions
 
-### 5.1. `JAMK = Bool` (instead of `Multiplicative (ZMod 2)`)
+### 5.1. `ℤ/2` is `Multiplicative (ZMod 2)` everywhere
 
-`ZMod 2` carries the `Field` instance, which is `noncomputable` and blocks
-`decide`. `Bool` with `Bool.xor` is decidable and needs no `Classical`. The
-group structure is isomorphic to `ZMod 2`.
+The early layer used `Bool` with `Bool.xor`, for `native_decide`. That layer
+was removed on 2026-12-16 (ADR-0021).
 
 ### 5.2. Planar vs buckled action
 
 **PL/BPL** are planar (`K` only flips layers); **BU/BBU** are buckled (`K`
 flips layers **and** sign-flips tokens):
 
-- **PL/BPL**: `applyG' (fun _ t => t)`: trivial sign.
-- **BU/BBU**: `applyG' signFn2`: inline sign flip.
+- **PL/BPL**: `tokenAct Atom .planar`: trivial.
+- **BU/BBU**: `tokenAct Atom .buckled`: the sign flip `signPerm`.
 
 ### 5.3. `chainLexLe` as a composition of `piLexLe`
 
@@ -302,13 +294,12 @@ flips layers **and** sign-flips tokens):
 reuses the four properties of `piLexLe` (`refl`, `antisymm`, `total`,
 `trans`) to build `chainLexLe_*` and the instance `LinearOrder (Chain A r n)`.
 
-### 5.4. `kappaComputable` by `foldr`
+### 5.4. `κList` by `foldr`
 
 The computable version of `κ` folds over an explicit list of group elements
-(`allElems`, the 12 elements of `JAMP × JAMK`) instead of using
-`Finset.min'`, which is `noncomputable`. It is the general `κList` by
-definition, so it equals `κ` whenever the list contains the whole group
-(`κComputable_eq_κ`; for JAM, `κComputable_allElems_eq_κ`).
+instead of using `Finset.min'`, which is `noncomputable`. It equals `κ`
+whenever the list contains the whole group (`κList_eq_κ`, for any finite
+group action).
 
 ### 5.5. No `native_decide` (since 2026-12-01)
 
@@ -324,14 +315,14 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Result | File | Status |
 |---|---|---|
 | `G ≅ S₃ × ℤ/2`, `\|G\| = 12` | `Instances/JAM/Canonical.lean` (`Gs`), `Instances/JAM/Enumeration.lean` (`card_Gs`) | DONE |
-| `~` is an equivalence relation | `Orbits/Equivalence.lean` (`orbitEquiv_equivalence`); `JamEquiv` in `Instances/JAM/Canonical.lean` | DONE |
+| `~` is an equivalence relation | `JamEquiv` in `Instances/JAM/Canonical.lean` | DONE |
 | Canonical Form Theorem | `Framework/Canonical.lean` (general), `Instances/JAM/Canonical.lean` | DONE, general |
 | Column Theorem (`jamEquiv_iff_cols`) | `Framework/Columns.lean` (any `r`), `Instances/JAM/Columns.lean` | DONE, general |
 | Product Theorem (structural part) | `Framework/Product.lean` (any `P`), `Instances/JAM/Canonical.lean` | DONE, general |
 | Burnside's lemma for any spec | `Framework/FixedPoints.lean` (`burnside_cycles`), `Framework/Flip.lean` | DONE, general |
 | Closed-Form Theorem | `Instances/JAM/Enumeration.lean`, `Instances/JAM/Extended.lean` | DONE, every `n ≥ 2`, 8 options |
 | Semantic model of PL | `Instances/JAM/Spec.lean` (`plRows`, `card_plRows`) | DONE |
-| Fixed-Point Table | `Burnside/Marks.lean` | DONE, 4 options |
+| Fixed-Point Table | `Instances/JAM/Marks.lean` | DONE, 4 options |
 | 6 conjugacy classes of elements of `G` | `Burnside/ElementClasses.lean` | DONE |
 | 10 conjugacy classes of subgroups of `G` | `Burnside/SubgroupClasses.lean` | DONE |
 | 10×10 table of marks | `Burnside/MarksTable.lean` | DONE (kernel, Cayley model) |
@@ -409,9 +400,9 @@ grep -rn "sorry" Strata/
 ## 8. History
 
 - **Module system**: migration to the Lean module system; overall layout.
-- **Core**: `Core/Action.lean`, `Orbits/Equivalence.lean`, `Core/Order.lean`
-  (`chainLexLe_antisymm/total/trans`, `LinearOrder (Chain A r n)`),
-  `Canonical/Computable.lean`.
+- **Core**: `Core/Order.lean` (`chainLexLe_antisymm/total/trans`,
+  `LinearOrder (Chain A r n)`); the instance-based action, orbits and
+  computable `κ` (removed 2026-12-16, ADR-0021).
 - **JAM**: `Instances/JAM` (PL checked for `n = 2, 3, 4`), `ValidRows.lean`
   with the 4 binary alphabets, `ListPermEquiv.lean` and `jamEquiv_iff_cols`.
 - **Burnside**: the 6 element classes of `G = S₃ × ℤ/2`, the Fixed-Point

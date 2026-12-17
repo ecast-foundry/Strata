@@ -43,8 +43,8 @@ explicit `funext` and eliminating `Chain.ext`.
 - [ADR-0002](../../docs/adr/0002-planar-buckled-distinction.md): the
   planar/buckled distinction is handled in `Instances/JAM/`, not here;
   `Chain A r n` is `OptionType`-free.
-- Related: `Core/Action.lean` (the group action on `Chain`),
-  `Orbits/Columns.lean` (columns and multisets).
+- Related: `Framework/Spec.lean` (the group action on chains),
+  `Framework/Columns.lean` (columns and multisets).
 -/
 
 @[expose] public section

@@ -1,7 +1,8 @@
 module
 
 public import Strata.Instances.Rectangle.Spec
-public import Strata.Instances.JAM.SubgroupClassification
+public import Strata.Alphabets.SubgroupMarks
+public import Strata.Framework.SubgroupLattice
 public import Strata.Alphabets.OrbitTypes
 public import Mathlib.Algebra.Group.Action.Pointwise.Finset
 
@@ -49,7 +50,7 @@ instances; see the ROADMAP gotchas. The whole module checks in seconds.
 
 namespace Strata.Instances.Rectangle
 
-open Strata Strata.Framework Strata.Alphabets Strata.Instances.JAM
+open Strata Strata.Framework Strata.Alphabets
   Strata.Framework.SubgroupLattice CayleyModel
   MulAction
 open Pointwise

@@ -79,3 +79,4 @@ sub-namespace (except for the legacy files, which use namespaces like
 
 - 2026-11-30: added the `Framework/` layer (`Strata.Framework`),
   introduced by ADR-0015.
+- 2026-12-16: `Orbits/` and `Canonical/` no longer exist (ADR-0021).

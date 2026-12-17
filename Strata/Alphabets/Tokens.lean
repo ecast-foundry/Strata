@@ -5,21 +5,23 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Logic.Equiv.Basic
 
 /-!
-# Tokens: the JAM alphabet
+# Tokens: the token alphabet
 
-The token alphabet of JAM (binary and extended tokens) and the
-planar/buckled distinction. These are the only definitions kept from the
-original `Basic.lean`; the legacy chain type and its action were removed in
-favour of `Framework/Spec.lean` (ADR-0012).
+The token alphabet of JAM (binary and extended tokens), its vertical
+reflection and the planar/buckled distinction. The square and rectangular
+cells use the same tokens, so the alphabet lives here and not in
+`Instances/JAM/` (ADR-0021).
 
 ## Main definitions
 
 - `Token Atom`: `zero` (`+0`), `pos a` (`+a`), `neg a` (`−a`), `fixed a`
   (`*a`), `pair a b` (`(+a−b)`).
 - `OptionType`: `planar` vs `buckled`.
-- `Token.sign`: the vertical reflection of tokens (`+ ↔ −`).
+- `Token.sign`: the vertical reflection of tokens (`+ ↔ −`);
+  `signPerm`: the same, as a permutation of the alphabet.
 
 ## Main results
 
@@ -27,10 +29,8 @@ favour of `Framework/Spec.lean` (ADR-0012).
 
 ## Implementation notes
 
-The names stay in the root namespace `Strata` (not
-`Strata.Instances.JAM`), as before the migration: `Token` is used
-throughout the framework instances, and renaming it would touch every file
-for no gain.
+The names are in the root namespace `Strata`: `Token` is used by several
+instances, and renaming it would touch every file for no gain.
 
 ## References
 
@@ -87,5 +87,9 @@ def Token.sign : Token Atom → Token Atom
 @[simp] theorem Token.sign_sign (t : Token Atom) :
     t.sign.sign = t := by
   cases t <;> rfl
+
+/-- `Token.sign` as a permutation of the token alphabet. -/
+def signPerm (Atom : Type) : Equiv.Perm (Token Atom) :=
+  Function.Involutive.toPerm Token.sign Token.sign_sign
 
 end Strata

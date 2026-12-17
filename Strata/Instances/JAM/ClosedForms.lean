@@ -19,7 +19,7 @@ model). The values for `n = 2, …, 8` are `numOrbits_values`:
 ## History
 
 Until 2026-12-01 this module counted the PL values for `n = 2, …, 8` with
-`native_decide`, running the canonical filter `κComputable` over the `3ⁿ`
+`native_decide`, running a computable canonical filter over the `3ⁿ`
 chains of a separate enumeration (`allFuns`, `chainToNatList`; ADR-0004,
 ADR-0008). They are now corollaries of the Closed-Form Theorem.
 

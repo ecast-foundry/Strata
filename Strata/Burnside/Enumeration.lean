@@ -16,7 +16,7 @@ the number of configurations is `numOrbits_*` in
 - `burnsideSumPL, burnsideSumBPL, burnsideSumBU, burnsideSumBBU`: the
   Burnside sums `Σ_g |Fix(g)|` for each option, grouped by conjugacy class
   (using the class sizes 1, 1, 3, 3, 2, 2 and the values of the Fixed-Point Table,
-  `Burnside/Marks.lean`).
+  `Instances/JAM/Marks.lean`).
 - `closedFormNumPL, closedFormNumBPL, closedFormNumBU, closedFormNumBBU`:
   the numerators `12 · S_n^option` of the closed forms of the
   Closed-Form Theorem.
@@ -69,12 +69,11 @@ profiles have the same order-keeping part and the same twisted sums.
 
 ## References
 
-- [ADR-0001](../../../docs/adr/0001-use-bool-for-jamk.md): `JAMK = Bool`.
 - [ADR-0010](../../../docs/adr/0010-marks-tab-fixed.md): the Fixed-Point Table,
   which feeds into the Burnside sums.
 - [ADR-0011](../../../docs/adr/0011-burnside-numerical-vs-algebraic.md):
   numerical vs algebraic Burnside.
-- Related: `Burnside/Marks.lean`, `Burnside/ElementClasses.lean`,
+- Related: `Instances/JAM/Marks.lean`, `Burnside/ElementClasses.lean`,
   `Instances/JAM/ClosedForms.lean`.
 -/
 

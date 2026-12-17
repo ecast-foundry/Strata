@@ -45,7 +45,7 @@ The cell is built as a flip spec whose site group is the subgroup `D₂` of
 
 namespace Strata.Instances.Rectangle
 
-open Strata Strata.Framework Strata.Instances.JAM
+open Strata Strata.Framework
   Strata.Instances.Square Strata.Alphabets DihedralGroup
 
 /-! ## `D₂ ≤ D₄` -/

@@ -2,6 +2,7 @@ module
 
 public import Strata.Framework.TwoKinds
 public import Strata.Instances.PbO.Stacks
+public import Mathlib.Algebra.Polynomial.Eval.Coeff
 
 /-!
 # Heterostacks on the PbO-type cell, counted by composition

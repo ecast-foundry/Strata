@@ -214,3 +214,7 @@ standalone computations.
   [ADR-0006](0006-local-abbrev-for-native-decide.md),
   [ADR-0007](0007-list-perm-equiv-contribution.md),
   [ADR-0012](0012-legacy-migration-pending.md).
+
+## Changelog
+
+- 2026-12-16: `Core/Action.lean` and `Canonical/Computable.lean` were removed; `Burnside/Marks.lean` is now `Instances/JAM/Marks.lean` (ADR-0021).

@@ -6,7 +6,7 @@ public import Strata.Instances.JAM.Dichotomy
 public import Strata.Instances.JAM.ChainMarks
 public import Strata.Instances.JAM.Isomorphisms
 public import Strata.Instances.JAM.ClosedForms
-public import Strata.Burnside.Marks
+public import Strata.Instances.JAM.Marks
 public import Strata.Alphabets.VerticalSlots
 public import Strata.Instances.JAM.Chirality
 public import Strata.Instances.JAM.Slots
@@ -16,7 +16,6 @@ public import Strata.Instances.Square.Subgroups
 public import Strata.Instances.Rectangle.OrbitTypes
 public import Strata.Instances.Square.NonIso
 public import Strata.Instances.Rectangle.NonIso
-public import Strata.Instances.JAM.Instances
 public import Strata.Framework.Restrict
 public import Strata.Instances.PbO.Stacks
 public import Strata.Instances.PbO.Chirality
@@ -67,13 +66,9 @@ namespace Strata.Audit
 
 open Strata.Instances.JAM
 
-/-- info: 'Strata.Core.κComputable_eq_κ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Strata.Framework.κList_eq_κ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Strata.Core.κComputable_eq_κ
-
-/-- info: 'Strata.Instances.JAM.κComputable_allElems_eq_κ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms κComputable_allElems_eq_κ
+#print axioms Strata.Framework.κList_eq_κ
 
 /-- info: 'Strata.Instances.JAM.card_orbits_BPL_eq_BU_twist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -503,21 +498,21 @@ open Strata.Instances.JAM
 #guard_msgs (whitespace := lax) in
 #print axioms Strata.Alphabets.card_height_two
 
-/-- info: 'Strata.Burnside.card_fixed_PL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Strata.Instances.JAM.card_fixed_PL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms Strata.Burnside.card_fixed_PL
+#print axioms Strata.Instances.JAM.card_fixed_PL
 
-/-- info: 'Strata.Burnside.card_fixed_BPL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Strata.Instances.JAM.card_fixed_BPL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms Strata.Burnside.card_fixed_BPL
+#print axioms Strata.Instances.JAM.card_fixed_BPL
 
-/-- info: 'Strata.Burnside.card_fixed_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Strata.Instances.JAM.card_fixed_BU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms Strata.Burnside.card_fixed_BU
+#print axioms Strata.Instances.JAM.card_fixed_BU
 
-/-- info: 'Strata.Burnside.card_fixed_BBU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Strata.Instances.JAM.card_fixed_BBU' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms Strata.Burnside.card_fixed_BBU
+#print axioms Strata.Instances.JAM.card_fixed_BBU
 
 /-- info: 'Strata.Burnside.burnsideSumPL_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

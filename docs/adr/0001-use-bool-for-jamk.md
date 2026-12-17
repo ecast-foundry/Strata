@@ -1,7 +1,7 @@
 # ADR 0001: Use `Bool` instead of `Multiplicative (ZMod 2)` for JAMK
 
 ## Status
-Accepted
+Superseded by [ADR-0021](0021-retire-instance-layer-shared-tokens.md) (2026-12-16)
 
 ## Context
 

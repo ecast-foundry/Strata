@@ -47,9 +47,9 @@ values are now corollaries of the general count on the formal model.
 
 @[expose] public section
 
-namespace Strata.Burnside
+namespace Strata.Instances.JAM
 
-open Strata Strata.Framework Strata.Instances.JAM
+open Strata Strata.Framework
 
 /-- The six conjugacy class representatives `e, v, τ, τv, ω, ωv` of
 `S₃ × ℤ/2`, with `τ = (0 1)` and `ω = (0 1)(0 2)`. -/
@@ -154,4 +154,4 @@ theorem tabFixed_values_BBU :
       (List.finRange 6).map (fun i => tabFixed (fixedProfileBBU i) 3) = [1728, 0, 0, 0, 0, 0] := by
   decide +kernel
 
-end Strata.Burnside
+end Strata.Instances.JAM

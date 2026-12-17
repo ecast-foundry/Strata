@@ -21,10 +21,10 @@ decision, following the format proposed by Michael Nygard (2011).
 
 | ID | Title | Status |
 |---|---|---|
-| [0001](0001-use-bool-for-jamk.md) | Use `Bool` instead of `Multiplicative (ZMod 2)` for JAMK | Accepted |
+| [0001](0001-use-bool-for-jamk.md) | Use `Bool` instead of `Multiplicative (ZMod 2)` for JAMK | Superseded by ADR-0021 |
 | [0002](0002-planar-buckled-distinction.md) | Planar/Buckled distinction via `OptionType` | Accepted |
 | [0003](0003-chain-lexicographic-order.md) | Chain lexicographic order via `piLexLe` composition | Accepted |
-| [0004](0004-kappa-computable.md) | Computable `kappa` with `foldr` over explicit list | Accepted |
+| [0004](0004-kappa-computable.md) | Computable `kappa` with `foldr` over explicit list | Superseded by ADR-0021 |
 | [0005](0005-support-interpreter.md) | `lean_exe` with `supportInterpreter := true` | Superseded (2026-12-01) |
 | [0006](0006-local-abbrev-for-native-decide.md) | Local `abbrev` for `native_decide` cross-module access | Accepted |
 | [0007](0007-list-perm-equiv-contribution.md) | `ListPermEquiv` (original contribution) | Accepted |
@@ -41,6 +41,7 @@ decision, following the format proposed by Michael Nygard (2011).
 | [0018](0018-polya-de-bruijn-bridge.md) | The bridge to Pólya–de Bruijn: a columnar `G`-set is a power action | Accepted (phases 1–4 implemented 2026-12-02) |
 | [0019](0019-adjacency-constraints-transfer-matrices.md) | Constraints between adjacent layers: transfer matrices | Accepted (phases 1–2 and geometric phase 3 implemented 2026-12-02) |
 | [0020](0020-unified-terminology-laminar-blueprint.md) | One vocabulary for the article, Strata, canonJAM and Laminar; the Laminar blueprint | Accepted (2026-12-03) |
+| [0021](0021-retire-instance-layer-shared-tokens.md) | Retire the instance-based layer; one shared token alphabet | Accepted (2026-12-16) |
 
 ## Template
 

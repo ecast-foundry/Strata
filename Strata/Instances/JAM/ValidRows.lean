@@ -1,7 +1,6 @@
 module
 
-public import Strata.Instances.JAM.Instances
-public import Strata.Core.Chain
+public import Strata.Alphabets.Tokens
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Tactic
 
@@ -56,8 +55,8 @@ The valid chains of each option are `RowSystem.chains` of its row system
 
 - [ADR-0002](../../../docs/adr/0002-planar-buckled-distinction.md): the
   planar/buckled distinction.
-- Related: `Instances/JAM/Instances.lean` (the action on tokens),
-  `Burnside/Marks.lean` (the fixed-point computations, which depend on
+- Related: `Alphabets/Tokens.lean` (the tokens and their reflection),
+  `Instances/JAM/Marks.lean` (the fixed-point computations, which depend on
   the valid rows).
 -/
 

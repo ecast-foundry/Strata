@@ -3,6 +3,7 @@ module
 public import Strata.Framework.KindsSubstrate
 public import Strata.Instances.PbO.Heterostacks
 public import Strata.Instances.PbO.LayerGroup
+public import Mathlib.RingTheory.MvPolynomial.Basic
 
 /-!
 # Heterostacks on an FeSe substrate, by composition

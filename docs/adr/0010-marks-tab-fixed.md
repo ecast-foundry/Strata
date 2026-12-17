@@ -83,3 +83,4 @@ The algebraic version (for arbitrary `n`) is documented as pending
 ## Changelog
 
 - 2026-12-01: the Fixed-Point Table is now proved for every `n` on the formal model (`card_fixed_*`, `Burnside/Marks.lean`, from `card_fixed_jam` and the fixed-row profiles of the six classes, checked by the kernel). The separate enumeration (`applyG'`, `GBool`, `fixCount*`) and its 48 `native_decide` checks were removed.
+- 2026-12-16: `Burnside/Marks.lean` is now `Instances/JAM/Marks.lean` (ADR-0021).

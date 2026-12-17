@@ -2,6 +2,7 @@ module
 
 public import Strata.Instances.PbO.Vertical
 public import Strata.Framework.AlphabetMap
+public import Mathlib.Tactic.DeriveFintype
 
 /-!
 # The PbO-type cell with in-plane displacements

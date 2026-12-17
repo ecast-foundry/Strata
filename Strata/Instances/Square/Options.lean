@@ -41,7 +41,7 @@ input): two atoms on **adjacent** or on **diagonal** corners, planar
 
 namespace Strata.Instances.Square
 
-open Strata Strata.Framework Strata.Instances.JAM Strata.Alphabets
+open Strata Strata.Framework Strata.Alphabets
 
 /-! ## The options -/
 

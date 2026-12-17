@@ -2,6 +2,8 @@ module
 
 public import Strata.Instances.Rectangle.Subgroups
 public import Strata.Instances.Rectangle.NonIso
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Orbit types of the rectangular options: which symmetries occur, and how often

@@ -1,7 +1,8 @@
 module
 
 public import Strata.Instances.Square.Options
-public import Strata.Instances.JAM.SubgroupClassification
+public import Strata.Alphabets.SubgroupMarks
+public import Strata.Framework.SubgroupLattice
 public import Strata.Alphabets.OrbitTypes
 public import Mathlib.Algebra.Group.Action.Pointwise.Finset
 
@@ -34,7 +35,7 @@ orbit-type decomposition apply to the square cell as they do to JAM.
 
 namespace Strata.Instances.Square
 
-open Strata Strata.Framework Strata.Alphabets Strata.Instances.JAM
+open Strata Strata.Framework Strata.Alphabets
   MulAction Strata.Framework.SubgroupLattice CayleyModel
 open Pointwise
 

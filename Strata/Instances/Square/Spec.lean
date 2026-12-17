@@ -2,8 +2,10 @@ module
 
 public import Strata.Framework.Flip
 public import Strata.Framework.Columns
-public import Strata.Instances.JAM.Spec
+public import Strata.Alphabets.Tokens
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
+public import Mathlib.Data.Finite.Perm
+public import Mathlib.Data.Fin.VecNotation
 
 /-!
 # The square cell: `P = D₄` acting on four sites
@@ -43,7 +45,7 @@ buckling", ROADMAP §I).
 
 namespace Strata.Instances.Square
 
-open Strata Strata.Framework Strata.Instances.JAM DihedralGroup
+open Strata Strata.Framework DihedralGroup
 
 /-! ## `D₄` acting on the corners -/
 

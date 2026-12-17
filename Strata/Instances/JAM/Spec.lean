@@ -71,10 +71,6 @@ open Strata Strata.Framework
 
 /-! ## The actions of `K = ℤ/2` -/
 
-/-- `Token.sign` as a permutation of the token alphabet. -/
-def signPerm (Atom : Type) : Equiv.Perm (Token Atom) :=
-  Function.Involutive.toPerm Token.sign Token.sign_sign
-
 /-- The action of `K = ℤ/2` on tokens: trivial for planar options, the
 sign flip for buckled options. -/
 def tokenAct (Atom : Type) : OptionType → Multiplicative (ZMod 2) →* Equiv.Perm (Token Atom)

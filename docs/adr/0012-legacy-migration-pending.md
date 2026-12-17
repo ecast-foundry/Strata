@@ -108,3 +108,7 @@ and the backup branches):
   `Instances/JAM/Columns.lean`, `Instances/JAM/ValidRows.lean` (legacy
   `ValidChain*`/`X*` removed), `Burnside/ElementClasses.lean`,
   `Burnside/Marks.lean` (no legacy import).
+
+## Changelog
+
+- 2026-12-16: the instance-based layer (`Core/Action`, `Orbits/`, `Canonical/`, `JAM/Instances`) was retired too, and `Tokens.lean` moved to `Alphabets/` (ADR-0021).

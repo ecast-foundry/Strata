@@ -53,8 +53,8 @@ constructing the `LinearOrder` manually, we keep it computable.
 - [ADR-0003](../../docs/adr/0003-chain-lexicographic-order.md): rationale
   for the two-layer definition and the `LinearOrder` construction.
 - [ADR-0004](../../docs/adr/0004-kappa-computable.md): why the order must
-  be computable (to support `κComputable` and evaluation).
-- Related: `Canonical/Computable.lean`, `Framework/Canonical.lean`.
+  be computable (to support evaluation; the fold is now `κList`).
+- Related: `Framework/Canonical.lean` (`κ`, `κList`).
 -/
 
 @[expose] public section

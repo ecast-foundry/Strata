@@ -134,7 +134,7 @@ reflection fixes such a token, and the in-plane part of a symmetry turns
 | concept | article | español | English | Strata (Lean) | canonJAM | Laminar now → target |
 |---|---|---|---|---|---|---|
 | material = orbit | `G·c`, `X_n/G` | material, órbita | material, orbit | `orbitRel` | `orbit_representatives` | `augment_to` (one per orbit) |
-| canonical form | `κ(c)` | forma canónica | canonical form | `κ`, `κP`, `κComputable` | `canonical_key`, `kappa_fast` | `kappa_literal`, `kappa_fast` → `kappa` |
+| canonical form | `κ(c)` | forma canónica | canonical form | `κ`, `κP`, `κList` | `canonical_key`, `kappa_fast` | `kappa_literal`, `kappa_fast` → `kappa` |
 | stabilizer | `Stab(c)` | estabilizador | stabilizer | `stabilizer` | `exact_stabilizer` | `Stabilizer` (by size) → `stabilizer` |
 | orbit type (conjugacy class of the stabilizer) | `U_1…U_10` | tipo de órbita | orbit type | `Instances/JAM/OrbitTypes.lean` | `stabilizer_conjclass` | → `OrbitType` |
 | achiral / chiral pair | | aquiral / par quiral | achiral / chiral pair | `achiral_*`, `numChiral` | — | → `achiral`, `chiral_pairs` |

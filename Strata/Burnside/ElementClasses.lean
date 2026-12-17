@@ -1,6 +1,8 @@
 module
 
-public import Strata.Instances.JAM.Instances
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Tactic
 
@@ -14,8 +16,7 @@ sizes 1, 1, 3, 3, 2, 2 (summing to 12).
 ## Main definitions
 
 - `GZ2 := Equiv.Perm (Fin 3) × Multiplicative (ZMod 2)`: the abstract
-  group `G` (using `ZMod 2`, not `Bool`, for its cleaner notation
-  and the `Multiplicative` machinery).
+  group `G` (with `ℤ/2` written `Multiplicative (ZMod 2)`).
 - `pId, pSwap01, pSwap02, pSwap12, pCyc, pCycInv`: the 6 permutations of
   `Fin 3` used as representatives.
 - `repE, repV, repTau, repTauV, repOmega, repOmegaV`: the 6 conjugacy
@@ -46,13 +47,9 @@ computability: `Finset.univ.image` is `noncomputable`, which would block
 kernel** (`decide`); until 2026-12-01 some used `native_decide`, which
 needed an executable target with interpreter support (ADR-0005).
 
-**The distinction between `GZ2` and `JAMP × JAMK`**: `GZ2` uses
-`Multiplicative (ZMod 2)` because the notation is cleaner with
-`ℤ/2`, and because the `MulAction` of `ZMod 2` on `Fin 3` is not needed
-here (we only need the group structure, not the action). The computational
-side (`Burnside/Marks.lean`, `Burnside/Enumeration.lean`) uses
-`JAMP × JAMK` with `JAMK = Bool`, because that is what `native_decide` can
-handle (see ADR-0001).
+**`GZ2` is the group of the JAM specs** (`Gs` in
+`Instances/JAM/Canonical.lean`), written out so that this module does not
+depend on JAM.
 
 **The classes are:**
 - `classE = {e}` (the identity).
@@ -64,11 +61,9 @@ handle (see ADR-0001).
 
 ## References
 
-- [ADR-0001](../../../docs/adr/0001-use-bool-for-jamk.md): the
-  `JAMK = Bool` decision, which is *not* used in this file.
 - [ADR-0009](../../../docs/adr/0009-subgroup-classes-explicit.md): the
   explicit `Finset` literal approach.
-- Related: `Burnside/Marks.lean` (uses the classes to compute fixed
+- Related: `Instances/JAM/Marks.lean` (uses the classes to compute fixed
   points), `Burnside/Enumeration.lean` (uses the class sizes for
   Burnside's lemma).
 -/

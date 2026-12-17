@@ -70,8 +70,8 @@ and `G = P × K` acts on it by
 
 ## Implementation notes
 
-**Homomorphisms instead of typeclass instances.** `Core/Action.lean`
-takes `[MulAction P (Fin r)] [MulAction K (Fin n)] [MulAction K A]`.
+**Homomorphisms instead of typeclass instances.** An earlier layer
+(removed, ADR-0021) took `[MulAction P (Fin r)] [MulAction K (Fin n)] [MulAction K A]`.
 With instances, PL and BU (same alphabet, different `K`-action on tokens)
 cannot coexist. Here the actions are *data* in a structure, so the
 material variants are *values* of type `ProductSpec`. See ADR-0015.
@@ -97,8 +97,7 @@ on the valid chains.
 
 - [ADR-0016](../../docs/adr/0016-one-group-three-homomorphisms.md),
   [ADR-0015](../../docs/adr/0015-columnar-spec-general-site-group.md).
-- Related: `Core/Chain.lean` (the underlying matrix type),
-  `Core/Action.lean` (the instance-based action this layer replaces).
+- Related: `Core/Chain.lean` (the underlying matrix type).
 -/
 
 @[expose] public section

@@ -1,7 +1,7 @@
 # ADR 0004: Computable `kappa` with `foldr` over explicit list
 
 ## Status
-Accepted
+Superseded by [ADR-0021](0021-retire-instance-layer-shared-tokens.md) (2026-12-16)
 
 ## Context
 

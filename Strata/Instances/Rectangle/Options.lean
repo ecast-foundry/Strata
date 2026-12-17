@@ -42,7 +42,7 @@ Whether options with equal counts are isomorphic `G`-sets is settled in
 
 namespace Strata.Instances.Rectangle
 
-open Strata Strata.Framework Strata.Instances.JAM Strata.Alphabets
+open Strata Strata.Framework Strata.Alphabets
 
 /-! ## The options -/
 
