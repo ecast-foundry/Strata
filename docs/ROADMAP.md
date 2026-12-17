@@ -343,6 +343,13 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
 
 Left out of phase 4, each its own instance or direction:
 
+- [x] SnSe by its interfaces (2026-12-16, `Test/InterfaceWords.lean`): with
+      `D` registries that read the same from both sides, `m + 1` layers give
+      `(D^m + D^⌈m/2⌉) / 2` stacks. For `D = 4`: 4, 10, 40, 136, 544, the
+      count of the buckled options of the rectangular cell
+      (`snse_eq_rectB`).
+- [ ] SnSe by its layers: tokens for the in-plane polarization and a row
+      system whose neighbours realize the four registries.
 - [ ] Layers made of several sublayers (BiOCl-type: several slots per
       column), allowed by the slot model but not instantiated.
 - [ ] Supercells (√2×√2 stripe orders, √5×√5 vacancy order of K₂Fe₄Se₅):

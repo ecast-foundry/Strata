@@ -209,6 +209,7 @@ Strata/
 Strata.lean              root module
 Test/
   BinaryWords.lean       framework test: binary words up to reverse-complement, a known count
+  InterfaceWords.lean    stacks written by their interfaces (SnSe, 4 registries): count for every number of layers
   Necklaces.lean         periodic stacks: binary necklaces and bracelets (OEIS A000011, A000013), k <= 8
   NecklaceForms.lean     closed forms of the necklace and bracelet counts for every k
   NecklacePrimitive.lean primitive stacks: N(k) = sum over d | k of primitive counts, Moebius,
