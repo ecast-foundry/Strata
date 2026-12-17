@@ -56,6 +56,7 @@ buckled family and even `n` there is moreover a genuine isomorphism of
 namespace Strata.Instances.Rectangle
 
 open Strata Strata.Framework Strata.Alphabets
+open Strata.Framework.ColumnarSpec
 
 /-! ## The automorphisms -/
 
@@ -134,8 +135,8 @@ theorem orbits_longP_eq_shortP (n : ℕ) :
       Nat.card (Quotient (MulAction.orbitRel (rectPlanar Unit).G (shortP.chains n))) :=
   ColumnarSpec.card_orbits_twist (S := (rectPlanar Unit).toSpec.toSpec)
     (S' := (rectPlanar Unit).toSpec.toSpec) (rectTwistP eSR3 eSR1 rectTwistFun_mul.1)
-    (fun w => (rectPlanar Unit).mem_generated_single base_longP w)
-    (fun w => (rectPlanar Unit).mem_generated_single base_shortP w)
+    (fun _ => mem_generated_singleton)
+    (fun _ => mem_generated_singleton)
     stab_longP_shortP (fun _ _ => rfl) n
 
 /-- **Long edge and diagonal, planar**: the same counts for every `n`. -/
@@ -144,8 +145,8 @@ theorem orbits_longP_eq_diagP (n : ℕ) :
       Nat.card (Quotient (MulAction.orbitRel (rectPlanar Unit).G (diagP.chains n))) :=
   ColumnarSpec.card_orbits_twist (S := (rectPlanar Unit).toSpec.toSpec)
     (S' := (rectPlanar Unit).toSpec.toSpec) (rectTwistP eSR3 eR2 rectTwistFun_mul.2.1)
-    (fun w => (rectPlanar Unit).mem_generated_single base_longP w)
-    (fun w => (rectPlanar Unit).mem_generated_single base_diagP w)
+    (fun _ => mem_generated_singleton)
+    (fun _ => mem_generated_singleton)
     stab_longP_diagP (fun _ _ => rfl) n
 
 /-- **Short edge and diagonal, planar**: the same counts for every `n`. -/
@@ -154,8 +155,8 @@ theorem orbits_shortP_eq_diagP (n : ℕ) :
       Nat.card (Quotient (MulAction.orbitRel (rectPlanar Unit).G (diagP.chains n))) :=
   ColumnarSpec.card_orbits_twist (S := (rectPlanar Unit).toSpec.toSpec)
     (S' := (rectPlanar Unit).toSpec.toSpec) (rectTwistP eSR1 eR2 rectTwistFun_mul.2.2)
-    (fun w => (rectPlanar Unit).mem_generated_single base_shortP w)
-    (fun w => (rectPlanar Unit).mem_generated_single base_diagP w)
+    (fun _ => mem_generated_singleton)
+    (fun _ => mem_generated_singleton)
     stab_shortP_diagP (fun _ _ => rfl) n
 
 /-- **Long edge and short edge, buckled**: the same counts for every `n`
@@ -165,8 +166,8 @@ theorem orbits_longB_eq_shortB (n : ℕ) :
       Nat.card (Quotient (MulAction.orbitRel (rectBuckled Unit).G (shortB.chains n))) :=
   ColumnarSpec.card_orbits_twist (S := (rectBuckled Unit).toSpec.toSpec)
     (S' := (rectBuckled Unit).toSpec.toSpec) (rectTwistB eSR3 eSR1 rectTwistFun_mul.1)
-    (fun w => (rectBuckled Unit).mem_generated_single base_longB w)
-    (fun w => (rectBuckled Unit).mem_generated_single base_shortB w)
+    (fun _ => mem_generated_singleton)
+    (fun _ => mem_generated_singleton)
     stab_longB_shortB (fun _ _ => rfl) n
 
 /-- **Long edge and diagonal, buckled**: the same counts for every `n`. -/
@@ -175,8 +176,8 @@ theorem orbits_longB_eq_diagB (n : ℕ) :
       Nat.card (Quotient (MulAction.orbitRel (rectBuckled Unit).G (diagB.chains n))) :=
   ColumnarSpec.card_orbits_twist (S := (rectBuckled Unit).toSpec.toSpec)
     (S' := (rectBuckled Unit).toSpec.toSpec) (rectTwistB eSR3 eR2 rectTwistFun_mul.2.1)
-    (fun w => (rectBuckled Unit).mem_generated_single base_longB w)
-    (fun w => (rectBuckled Unit).mem_generated_single base_diagB w)
+    (fun _ => mem_generated_singleton)
+    (fun _ => mem_generated_singleton)
     stab_longB_diagB (fun _ _ => rfl) n
 
 /-- **Short edge and diagonal, buckled**: the same counts for every `n`. -/
@@ -185,8 +186,8 @@ theorem orbits_shortB_eq_diagB (n : ℕ) :
       Nat.card (Quotient (MulAction.orbitRel (rectBuckled Unit).G (diagB.chains n))) :=
   ColumnarSpec.card_orbits_twist (S := (rectBuckled Unit).toSpec.toSpec)
     (S' := (rectBuckled Unit).toSpec.toSpec) (rectTwistB eSR1 eR2 rectTwistFun_mul.2.2)
-    (fun w => (rectBuckled Unit).mem_generated_single base_shortB w)
-    (fun w => (rectBuckled Unit).mem_generated_single base_diagB w)
+    (fun _ => mem_generated_singleton)
+    (fun _ => mem_generated_singleton)
     stab_shortB_diagB (fun _ _ => rfl) n
 
 end Strata.Instances.Rectangle

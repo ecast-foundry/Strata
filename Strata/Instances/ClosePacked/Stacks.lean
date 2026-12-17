@@ -40,6 +40,7 @@ square).
 namespace Strata.Instances.ClosePacked
 
 open Strata Strata.Framework
+open Strata.Framework.ColumnarSpec
 
 /-- **Close packing**: three sites (the positions `A`, `B`, `C`), a row is
 the occupied one; `S₃` permutes them, turning over keeps a layer's
@@ -79,11 +80,11 @@ lemma card_P : Nat.card cpSpec.P = 6 := by
 /-- **The profiles**: the identity fixes three positions, a transposition
 one, a three-cycle none; squares fix three, three, none. -/
 theorem cp_profile :
-    (Finset.univ : Finset cpSpec.G).val.map (cpSpec.profile positions) =
+    (Finset.univ : Finset cpSpec.G).val.map (profile cpSpec.eps positions) =
       {(true, 3, 3), (true, 1, 3), (true, 1, 3), (true, 1, 3), (true, 0, 0), (true, 0, 0),
        (false, 3, 3), (false, 1, 3), (false, 1, 3), (false, 1, 3), (false, 0, 0),
        (false, 0, 0)} := by
-  rw [cpSpec.profile_eq_orbit positions posA (cpSpec.mem_generated_single posA)]
+  rw [profile_eq_orbit _ positions posA (fun _ => mem_generated_singleton)]
   decide +kernel
 
 /-- **Close-packed stacks, every length**:

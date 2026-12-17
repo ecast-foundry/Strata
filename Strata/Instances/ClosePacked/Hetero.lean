@@ -40,6 +40,7 @@ layers.
 namespace Strata.Instances.ClosePacked
 
 open Strata Strata.Framework DihedralGroup
+open Strata.Framework.ColumnarSpec
 
 variable (ι : Type) [Fintype ι] [DecidableEq ι]
 
@@ -69,13 +70,14 @@ theorem cpHetero_open (n : ℕ) :
   have h2 : (∑ g : cpSpec.G, ((RowSystem.neTerm n (decide (g.2 = 1))
         (Nat.card {w : positions // g • w = w}) (Nat.card {w : positions // (g * g) • w = w}) :
           ℕ) : MvPolynomial ι ℤ) * openKind ι ℤ (n + 1) (decide (g.2 = 1))) =
-      (((Finset.univ : Finset cpSpec.G).val.map (cpSpec.profile positions)).map
+      (((Finset.univ : Finset cpSpec.G).val.map (profile cpSpec.eps positions)).map
         fun x => ((RowSystem.neTerm n x.1 x.2.1 x.2.2 : ℕ) : MvPolynomial ι ℤ) *
           openKind ι ℤ (n + 1) x.1).sum := by
     rw [Finset.sum_eq_multiset_sum, Multiset.map_map]
     congr 1
     refine Multiset.map_congr rfl fun g _ => ?_
-    simp only [Function.comp_apply, FlipSpec.profile, FlipSpec.natCard_fixRows]
+    simp only [Function.comp_apply, profile, natCard_fixRows]
+    rfl
   rw [hG] at h
   replace h := h.trans h2
   rw [cp_profile] at h

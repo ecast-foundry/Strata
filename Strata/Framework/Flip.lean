@@ -14,9 +14,10 @@ by a *vertical reflection* (trivial for planar layers, `+ ↔ −` for buckled
 ones). Only the site group `P`, the number of sites `r` and the alphabet
 change from one material to another.
 
-A `FlipSpec` packages exactly that data, and every counting result proved
-for JAM holds for it: fixed chains, Burnside, profiles. JAM (`P = S₃`,
-`r = 3`) and the square cell (`P = D₄`, `r = 4`) are two instances. New
+A `FlipSpec` packages exactly that data. The counting results (fixed
+chains, Burnside, profiles) are stated once, for a `ColumnarSpec` that is a
+flip spec through some `ε : G →* ℤ/2`; `FlipSpec`, JAM and the PbO-type cell
+use them with their own `eps` (ADR-0022). New
 vertical bucklings are new alphabets with their reflection (for instance
 from a slot model with several heights).
 
@@ -26,7 +27,8 @@ from a slot model with several heights).
   (the vertical reflection).
 - `FlipSpec.toSpec`: the columnar spec, with `K = ℤ/2`, `v ↦ σ` on tokens and
   `v ↦ reversal` on the layers.
-- `fixRows`, `fixCount`, `profile`, `fixOfProfile`.
+- `FlipSpec.eps`: `ε = snd`.
+- `ColumnarSpec.fixRows`, `orbitFix`, `fixCount`, `profile`, `fixOfProfile`.
 
 ## Main results
 
@@ -44,6 +46,7 @@ from a slot model with several heights).
 
 ## References
 
+- [ADR-0022](../../docs/adr/0022-one-counting-api.md).
 - `Instances/JAM/Enumeration.lean` (the JAM case, proved first).
 -/
 
@@ -90,6 +93,19 @@ lemma natCard_fixRows (g : S.G) : Nat.card {w : R // g • w = w} = fixRows R g 
       invFun := fun w => ⟨⟨w.1, w.2.1⟩, Subtype.ext w.2.2⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
+
+/-- The number of valid rows is the number fixed by `1`. -/
+lemma natCard_eq_fixRows_one : Nat.card R = fixRows R 1 := by
+  rw [← natCard_fixRows]
+  exact (Nat.card_congr (Equiv.subtypeUnivEquiv fun w => one_smul _ w)).symm
+
+/-- The number of valid rows, as a filter, is the number fixed by `1`. -/
+lemma card_filter_mem_eq_fixRows_one :
+    (Finset.univ.filter fun w : S.Row => w ∈ R).card = fixRows R 1 := by
+  rw [fixRows]
+  congr 1
+  ext w
+  simp
 
 /-- `|Fix(g)|` on valid `n`-layer chains: `aⁿ` if `g` keeps the layers,
 `b^(n/2) · a^(n%2)` if it reverses them (`a`, `b` = rows fixed by `g`,
@@ -146,10 +162,8 @@ omit [DecidablePred (· ∈ R)] in
 lemma card_generated_singleton [Fintype S.G] (b : S.Row) :
     (Finset.univ.filter (· ∈ RowSystem.generated (({b} : Finset S.Row) : Set S.Row))).card =
       orbitFix b 1 := by
-  rw [← fixRows_eq_orbitFix _ b (fun _ => mem_generated_singleton) 1, fixRows]
-  congr 1
-  ext w
-  simp
+  rw [← fixRows_eq_orbitFix _ b (fun _ => mem_generated_singleton) 1,
+    card_filter_mem_eq_fixRows_one]
 
 /-- The profile of `g`: whether it keeps the layers, and the numbers of
 valid rows fixed by `g` and by `g²`. -/
@@ -169,14 +183,19 @@ lemma profile_eq_orbit [Fintype S.G] (b : S.Row) (hR : ∀ w, w ∈ R ↔ ∃ x 
 def fixOfProfile (n : ℕ) (x : Bool × ℕ × ℕ) : ℕ :=
   if x.1 then x.2.1 ^ n else x.2.2 ^ (n / 2) * x.2.1 ^ (n % 2)
 
+/-- The fixed chains of `g` depend only on its profile. -/
+lemma fixCount_eq_fixOfProfile (n : ℕ) (g : S.G) :
+    fixCount ε R n g = fixOfProfile n (profile ε R g) := by
+  by_cases h : ε g = 1 <;> simp [fixCount, fixOfProfile, profile, h]
+
 /-- **Burnside through the profile**: the orbit count of every `n` is
 determined by the `|G|` triples of the profile. -/
 theorem burnside_profile [Fintype S.G] (hε : S.IsFlip ε) (n : ℕ) :
     Nat.card (Quotient (MulAction.orbitRel S.G (R.chains n))) * Nat.card S.G =
       (((Finset.univ : Finset S.G).val.map (profile ε R)).map (fixOfProfile n)).sum := by
   rw [burnside_flip ε R hε, Multiset.map_map]
-  refine (Finset.sum_eq_multiset_sum _ _).trans (congrArg _ (Multiset.map_congr rfl fun g _ => ?_))
-  by_cases h : ε g = 1 <;> simp [fixCount, fixOfProfile, profile, h]
+  exact (Finset.sum_eq_multiset_sum _ _).trans
+    (congrArg _ (Multiset.map_congr rfl fun g _ => fixCount_eq_fixOfProfile ε R n g))
 
 end ColumnarSpec
 
@@ -216,8 +235,15 @@ def toSpec : ProductSpec where
 /-- The symmetry group `G = P × ℤ/2`. -/
 abbrev G : Type := F.toSpec.P × F.toSpec.K
 
-/-- A flip spec is a flip spec of one group through `ε = snd`. -/
-lemma isFlip : F.toSpec.toSpec.IsFlip (MonoidHom.snd _ _) := fun _ => rfl
+/-- `ε = snd : P × ℤ/2 →* ℤ/2`: whether `g` reverses the layers. -/
+abbrev eps : F.G →* Multiplicative (ZMod 2) := MonoidHom.snd F.toSpec.P F.toSpec.K
+
+lemma eps_surjective : Function.Surjective F.eps := Prod.snd_surjective
+
+/-- A flip spec is a flip spec of one group through `ε = snd`: every
+counting result of `ColumnarSpec` above applies to it with `F.eps` and
+`F.isFlip`. -/
+lemma isFlip : F.toSpec.toSpec.IsFlip F.eps := fun _ => rfl
 
 instance [Fintype F.A] : Fintype F.toSpec.A := inferInstanceAs (Fintype F.A)
 instance [DecidableEq F.A] : DecidableEq F.toSpec.A := inferInstanceAs (DecidableEq F.A)
@@ -239,98 +265,6 @@ lemma card_G [Fintype F.P] : Nat.card F.G = 2 * Nat.card F.P := by
   change Nat.card (Multiplicative (ZMod 2)) = 2
   rw [Nat.card_eq_fintype_card]
   rfl
-
-/-! ## Counting -/
-
-variable [Fintype F.A] [DecidableEq F.A] (R : RowSystem F.toSpec) [DecidablePred (· ∈ R)]
-
-/-- The number of valid rows fixed by `g`. -/
-def fixRows (g : F.G) : ℕ :=
-  (Finset.univ.filter fun w : F.toSpec.Row => w ∈ R ∧ g • w = w).card
-
-lemma natCard_fixRows (g : F.G) : Nat.card {w : R // g • w = w} = F.fixRows R g := by
-  rw [fixRows, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
-  exact Nat.card_congr
-    { toFun := fun w => ⟨w.1.1, w.1.2, congrArg Subtype.val w.2⟩
-      invFun := fun w => ⟨⟨w.1, w.2.1⟩, Subtype.ext w.2.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl }
-
-/-- `|Fix(g)|` on valid `n`-layer chains. -/
-def fixCount (n : ℕ) (g : F.G) : ℕ :=
-  if g.2 = 1 then F.fixRows R g ^ n else F.fixRows R (g * g) ^ (n / 2) * F.fixRows R g ^ (n % 2)
-
-/-- **Fixed chains**: `aⁿ` or `b^(n/2) · a^(n%2)`. -/
-theorem card_fixed_flip (n : ℕ) (g : F.G) :
-    Nat.card {c : F.toSpec.Chain n // c ∈ R.chains n ∧ g • c = c} = F.fixCount R n g :=
-  ColumnarSpec.card_fixed_flip _ R F.isFlip n g
-
-/-- Fixed chains, as a cardinal on the subtype of valid chains. -/
-lemma natCard_fixed_chains (n : ℕ) (g : F.G) :
-    Nat.card {x : R.chains n // g • x = x} = F.fixCount R n g :=
-  (ProductSpec.natCard_fixed_subtype R g).trans (F.card_fixed_flip R n g)
-
-/-- The number of valid rows is the number fixed by `1`. -/
-lemma card_filter_mem_eq_fixRows_one :
-    (Finset.univ.filter fun w : F.toSpec.Row => w ∈ R).card = F.fixRows R 1 := by
-  rw [fixRows]
-  congr 1
-  ext w
-  simp
-
-/-- The fixed rows of one orbit, counted on the group: for base row `b`,
-`#{x : (x⁻¹ g x) • b = b} / |Stab(b)|` (`fixRows_eq_orbitFix`). Cheap enough
-for the kernel (`decide +kernel`): one row and `|G|` group elements. -/
-def orbitFix [Fintype F.P] (b : F.toSpec.Row) (g : F.G) : ℕ :=
-  (Finset.univ.filter fun x : F.G => (x⁻¹ * g * x) • b = b).card /
-    (Finset.univ.filter fun x : F.G => x • b = b).card
-
-/-- **Fixed rows of an orbit**, from the group alone. -/
-lemma fixRows_eq_orbitFix [Fintype F.P] (b : F.toSpec.Row)
-    (hR : ∀ w, w ∈ R ↔ ∃ x : F.G, x • b = w) (g : F.G) :
-    F.fixRows R g = F.orbitFix b g :=
-  ColumnarSpec.fixRows_eq_orbitFix R b hR g
-
-omit [Fintype F.A] [DecidableEq F.A] [DecidablePred (· ∈ R)] in
-/-- Rows generated by one base row are its orbit. -/
-lemma mem_generated_single (b w : F.toSpec.Row) :
-    w ∈ RowSystem.generated ((({b} : Finset F.toSpec.Row)) : Set _) ↔ ∃ x : F.G, x • b = w := by
-  simp [RowSystem.mem_generated]
-
-/-- **Burnside for any flip spec**: `|X_n / G| · |G| = Σ_g fixCount n g`. -/
-theorem burnside_flip [Fintype F.P] (n : ℕ) :
-    Nat.card (Quotient (MulAction.orbitRel F.G (R.chains n))) * (2 * Nat.card F.P) =
-      ∑ g : F.G, F.fixCount R n g := by
-  rw [← card_G, ProductSpec.burnside_fixed]
-  exact Finset.sum_congr rfl fun g _ => F.card_fixed_flip R n g
-
-/-- The profile of `g`: whether it keeps the layer order, and the numbers of
-valid rows fixed by `g` and by `g²`. -/
-def profile (g : F.G) : Bool × ℕ × ℕ :=
-  (decide (g.2 = 1), F.fixRows R g, F.fixRows R (g * g))
-
-/-- The profile of a row system generated by one base row, computed on the
-group (`orbitFix`). -/
-lemma profile_eq_orbit [Fintype F.P] (b : F.toSpec.Row)
-    (hR : ∀ w, w ∈ R ↔ ∃ x : F.G, x • b = w) :
-    (Finset.univ : Finset F.G).val.map (F.profile R) =
-      (Finset.univ : Finset F.G).val.map
-        fun g => (decide (g.2 = 1), F.orbitFix b g, F.orbitFix b (g * g)) :=
-  Multiset.map_congr rfl fun g _ => by
-    simp only [profile, F.fixRows_eq_orbitFix R b hR]
-
-/-- `|Fix|` as a function of the profile. -/
-def fixOfProfile (n : ℕ) (x : Bool × ℕ × ℕ) : ℕ :=
-  if x.1 then x.2.1 ^ n else x.2.2 ^ (n / 2) * x.2.1 ^ (n % 2)
-
-/-- **Burnside through the profile**: the orbit count of every `n` is
-determined by the `|G|` triples of the profile. -/
-theorem burnside_profile [Fintype F.P] (n : ℕ) :
-    Nat.card (Quotient (MulAction.orbitRel F.G (R.chains n))) * (2 * Nat.card F.P) =
-      (((Finset.univ : Finset F.G).val.map (F.profile R)).map (fixOfProfile n)).sum := by
-  rw [burnside_flip, Multiset.map_map]
-  refine (Finset.sum_eq_multiset_sum _ _).trans (congrArg _ (Multiset.map_congr rfl fun g _ => ?_))
-  by_cases h : g.2 = 1 <;> simp [fixCount, fixOfProfile, profile, h]
 
 end FlipSpec
 

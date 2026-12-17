@@ -42,6 +42,7 @@ quarter turns already identify the long and short edges.
 namespace Strata.Instances.Rectangle
 
 open Strata Strata.Framework Strata.Alphabets
+open Strata.Framework.ColumnarSpec
 
 /-! ## The witnesses -/
 
@@ -54,26 +55,26 @@ abbrev vSR1 : (rectBuckled Unit).G := (eSR1, Z2.v)
 
 /-- Planar: who fixes which rows. -/
 theorem fixRows_planar :
-    (rectPlanar Unit).fixRows longP kSR3 = 2 ∧ (rectPlanar Unit).fixRows shortP kSR3 = 0 ∧
-    (rectPlanar Unit).fixRows diagP kSR3 = 0 ∧
-    (rectPlanar Unit).fixRows shortP kSR1 = 2 ∧ (rectPlanar Unit).fixRows diagP kSR1 = 0 := by
+    fixRows longP kSR3 = 2 ∧ fixRows shortP kSR3 = 0 ∧
+    fixRows diagP kSR3 = 0 ∧
+    fixRows shortP kSR1 = 2 ∧ fixRows diagP kSR1 = 0 := by
   simp only [fixRows_longP_eq, fixRows_shortP_eq, fixRows_diagP_eq]
   decide +kernel
 
 /-- Buckled: who fixes which rows (`g² = 1` fixes all four). -/
 theorem fixRows_buckled :
-    (rectBuckled Unit).fixRows longB vSR3 = 4 ∧ (rectBuckled Unit).fixRows longB (vSR3 * vSR3) = 4 ∧
-    (rectBuckled Unit).fixRows shortB vSR3 = 0 ∧ (rectBuckled Unit).fixRows diagB vSR3 = 0 ∧
-    (rectBuckled Unit).fixRows shortB vSR1 = 4 ∧ (rectBuckled Unit).fixRows shortB (vSR1 * vSR1) = 4 ∧
-    (rectBuckled Unit).fixRows diagB vSR1 = 0 := by
+    fixRows longB vSR3 = 4 ∧ fixRows longB (vSR3 * vSR3) = 4 ∧
+    fixRows shortB vSR3 = 0 ∧ fixRows diagB vSR3 = 0 ∧
+    fixRows shortB vSR1 = 4 ∧ fixRows shortB (vSR1 * vSR1) = 4 ∧
+    fixRows diagB vSR1 = 0 := by
   simp only [fixRows_longB_eq, fixRows_shortB_eq, fixRows_diagB_eq]
   decide +kernel
 
 /-- Buckled rows are free: a symmetry that keeps the layers and fixes a row
 is the identity. -/
 theorem free_buckled : ∀ g : (rectBuckled Unit).G, g.2 = 1 → g ≠ 1 →
-    (rectBuckled Unit).fixRows longB g = 0 ∧ (rectBuckled Unit).fixRows shortB g = 0 ∧
-      (rectBuckled Unit).fixRows diagB g = 0 := by
+    fixRows longB g = 0 ∧ fixRows shortB g = 0 ∧
+      fixRows diagB g = 0 := by
   simp only [fixRows_longB_eq, fixRows_shortB_eq, fixRows_diagB_eq]
   decide +kernel
 

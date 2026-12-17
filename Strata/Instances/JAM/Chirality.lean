@@ -1,6 +1,6 @@
 module
 
-public import Strata.Alphabets.Chirality
+public import Strata.Alphabets.FlipChirality
 public import Strata.Instances.JAM.Dichotomy
 public import Strata.Burnside.SubgroupClasses
 
@@ -20,9 +20,8 @@ achiral orbits is read off the improper part of the profile:
 
 ## Main results
 
-- `card_achiral_jam`, `card_chiral_jam`: the split, for any JAM option, in
-  terms of fixed-chain counts; `achiral_of_profile`, `chiral_of_profile`:
-  in terms of the profile.
+- `achiral_jam`, `chiral_jam`: the split, for any JAM option, in terms of
+  the profile (`Alphabets/FlipChirality.lean` with `|G| = 12`).
 - `achiral_PL`, `achiral_BPL`, `achiral_BU`, `achiral_BBU`: explicit
   formulas.
 - **`achiral_BPL_eq_BU`**, **`chiral_BPL_eq_BU`**: BPL and BU have the same
@@ -48,82 +47,27 @@ The full USCI-CF monomial also needs the number of orbits of each type
 namespace Strata.Instances.JAM
 
 open Strata Strata.Framework Strata.Alphabets
+open Strata.Framework.ColumnarSpec
 
-variable {Atom : Type} {o : OptionType}
+/-! ## The split in terms of profiles -/
 
-/-- The proper symmetries `G⁺ = S₃ × {e}`: those keeping the stacking order. -/
-def properSub (Atom : Type) (o : OptionType) : Subgroup (Gs Atom o) :=
-  (MonoidHom.snd (jamSpec Atom o).P (jamSpec Atom o).K).ker
+variable {Atom : Type} {o : OptionType} [Fintype Atom] [DecidableEq Atom]
+  (R : RowSystem (jamSpec Atom o)) [DecidablePred (· ∈ R)] (n : ℕ)
 
-lemma mem_properSub {g : Gs Atom o} : g ∈ properSub Atom o ↔ g.2 = 1 := MonoidHom.mem_ker
+/-- **Achiral orbits from the profile**, with `|G| = 12`. -/
+theorem achiral_jam :
+    12 * numAch eps R n =
+      2 * (((Finset.univ : Finset (Gs Atom o)).val.map (profile eps R)).map (fixImproper n)).sum := by
+  rw [← card_Gs (Atom := Atom) (o := o)]
+  exact achiral_of_profile (S := (jamSpec Atom o).toSpec) R n jamSpec_isFlip eps_surjective
 
-instance : DecidablePred (· ∈ properSub Atom o) := fun g =>
-  decidable_of_iff (g.2 = 1) mem_properSub.symm
-
-/-- `G⁺` has index 2. -/
-lemma index_properSub : (properSub Atom o).index = 2 := by
-  rw [properSub, Subgroup.index_ker, MonoidHom.range_eq_top.2 Prod.snd_surjective,
-    Subgroup.card_top]
-  change Nat.card (Multiplicative (ZMod 2)) = 2
-  rw [Nat.card_eq_fintype_card]
-  rfl
-
-/-! ## The split in terms of fixed chains and profiles -/
-
-variable [Fintype Atom] [DecidableEq Atom] (R : RowSystem (jamSpec Atom o))
-  [DecidablePred (· ∈ R)] (n : ℕ)
-
-/-- The improper part of a profile entry: `0` if `t = 1`. -/
-def fixImproper (n : ℕ) (x : Bool × ℕ × ℕ) : ℕ := if x.1 then 0 else fixOfProfile n x
-
-/-- The proper part of a profile entry: `0` if `t = v`. -/
-def fixProper (n : ℕ) (x : Bool × ℕ × ℕ) : ℕ := if x.1 then fixOfProfile n x else 0
-
-lemma sum_improper :
-    ∑ g ∈ Finset.univ.filter (· ∉ properSub Atom o), Nat.card {x : R.chains n // g • x = x} =
-      (((Finset.univ : Finset (Gs Atom o)).val.map (profile R)).map (fixImproper n)).sum := by
-  rw [Multiset.map_map, Finset.sum_filter]
-  refine (Finset.sum_eq_multiset_sum _ _).trans (congrArg _ (Multiset.map_congr rfl fun g _ => ?_))
-  rw [natCard_fixed_chains]
-  by_cases h : g.2 = 1 <;> simp [fixImproper, fixCount, fixOfProfile, profile, mem_properSub, h]
-
-lemma sum_proper :
-    ∑ g ∈ Finset.univ.filter (· ∈ properSub Atom o), Nat.card {x : R.chains n // g • x = x} =
-      (((Finset.univ : Finset (Gs Atom o)).val.map (profile R)).map (fixProper n)).sum := by
-  rw [Multiset.map_map, Finset.sum_filter]
-  refine (Finset.sum_eq_multiset_sum _ _).trans (congrArg _ (Multiset.map_congr rfl fun g _ => ?_))
-  rw [natCard_fixed_chains]
-  by_cases h : g.2 = 1 <;> simp [fixProper, fixCount, fixOfProfile, profile, mem_properSub, h]
-
-/-- The number of achiral orbits of the valid `n`-layer chains. -/
-noncomputable abbrev numAch : ℕ :=
-  numAchiral (X := R.chains n) (properSub Atom o) (Subgroup.normal_of_index_eq_two index_properSub)
-
-/-- The number of chiral orbits (enantiomeric pairs). -/
-noncomputable abbrev numCh : ℕ :=
-  numChiral (X := R.chains n) (properSub Atom o) (Subgroup.normal_of_index_eq_two index_properSub)
-
-/-- **Achiral orbits from the profile**. -/
-theorem achiral_of_profile :
-    12 * numAch R n =
-      2 * (((Finset.univ : Finset (Gs Atom o)).val.map (profile R)).map (fixImproper n)).sum := by
-  rw [← sum_improper, ← card_Gs (Atom := Atom) (o := o)]
-  exact card_mul_numAchiral _ index_properSub
-
-/-- **Chiral orbits from the profile**. -/
-theorem chiral_of_profile :
-    12 * numCh R n +
-        (((Finset.univ : Finset (Gs Atom o)).val.map (profile R)).map (fixImproper n)).sum =
-      (((Finset.univ : Finset (Gs Atom o)).val.map (profile R)).map (fixProper n)).sum := by
-  rw [← sum_improper, ← sum_proper, ← card_Gs (Atom := Atom) (o := o)]
-  exact card_mul_numChiral _ index_properSub
-
-omit [DecidableEq Atom] [DecidablePred (· ∈ R)] in
-/-- Every orbit is achiral or chiral. -/
-theorem achiral_add_chiral :
-    numAch R n + numCh R n =
-      Nat.card (Quotient (MulAction.orbitRel (Gs Atom o) (R.chains n))) :=
-  numAchiral_add_numChiral _ index_properSub
+/-- **Chiral orbits from the profile**, with `|G| = 12`. -/
+theorem chiral_jam :
+    12 * numCh eps R n +
+        (((Finset.univ : Finset (Gs Atom o)).val.map (profile eps R)).map (fixImproper n)).sum =
+      (((Finset.univ : Finset (Gs Atom o)).val.map (profile eps R)).map (fixProper n)).sum := by
+  rw [← card_Gs (Atom := Atom) (o := o)]
+  exact chiral_of_profile (S := (jamSpec Atom o).toSpec) R n jamSpec_isFlip eps_surjective
 
 end Strata.Instances.JAM
 
@@ -132,58 +76,59 @@ end Strata.Instances.JAM
 namespace Strata.Instances.JAM
 
 open Strata Strata.Framework Strata.Alphabets
+open Strata.Framework.ColumnarSpec
 
 variable (n : ℕ)
 
 theorem achiral_PL (hn : 2 ≤ n) :
-    12 * numAch plRows n = 2 * (3 ^ (n / 2) * 3 ^ (n % 2) + 3 * 3 ^ (n / 2)) := by
-  rw [achiral_of_profile, profile_PL]
+    12 * numAch eps plRows n = 2 * (3 ^ (n / 2) * 3 ^ (n % 2) + 3 * 3 ^ (n / 2)) := by
+  rw [achiral_jam, profile_PL]
   have h0 : (0 : ℕ) ^ (n / 2) = 0 := zero_pow (by omega)
-  simp [fixImproper, fixOfProfile, h0]
+  simp [fixImproper, h0]
   ring
 
 theorem achiral_BPL (hn : 2 ≤ n) :
-    12 * numAch bplRows n = 2 * (6 ^ (n / 2) * 6 ^ (n % 2) + 3 * (6 ^ (n / 2) * 0 ^ (n % 2))) := by
-  rw [achiral_of_profile, profile_BPL]
+    12 * numAch eps bplRows n = 2 * (6 ^ (n / 2) * 6 ^ (n % 2) + 3 * (6 ^ (n / 2) * 0 ^ (n % 2))) := by
+  rw [achiral_jam, profile_BPL]
   have h0 : (0 : ℕ) ^ (n / 2) = 0 := zero_pow (by omega)
-  simp [fixImproper, fixOfProfile, h0]
+  simp [fixImproper, h0]
   ring
 
 theorem achiral_BU (hn : 2 ≤ n) :
-    12 * numAch buRows n = 2 * (6 ^ (n / 2) * 0 ^ (n % 2) + 3 * (6 ^ (n / 2) * 2 ^ (n % 2))) := by
-  rw [achiral_of_profile, profile_BU]
+    12 * numAch eps buRows n = 2 * (6 ^ (n / 2) * 0 ^ (n % 2) + 3 * (6 ^ (n / 2) * 2 ^ (n % 2))) := by
+  rw [achiral_jam, profile_BU]
   have h0 : (0 : ℕ) ^ (n / 2) = 0 := zero_pow (by omega)
-  simp [fixImproper, fixOfProfile, h0]
+  simp [fixImproper, h0]
   ring
 
 theorem achiral_BBU (hn : 2 ≤ n) :
-    12 * numAch bbuRows n = 2 * (4 * (12 ^ (n / 2) * 0 ^ (n % 2))) := by
-  rw [achiral_of_profile, profile_BBU]
+    12 * numAch eps bbuRows n = 2 * (4 * (12 ^ (n / 2) * 0 ^ (n % 2))) := by
+  rw [achiral_jam, profile_BBU]
   have h0 : (0 : ℕ) ^ (n / 2) = 0 := zero_pow (by omega)
-  simp [fixImproper, fixOfProfile, h0]
+  simp [fixImproper, h0]
   ring
 
 /-- **BPL and BU have the same number of achiral orbits** for every `n ≥ 2`. -/
-theorem achiral_BPL_eq_BU (hn : 2 ≤ n) : numAch bplRows n = numAch buRows n := by
+theorem achiral_BPL_eq_BU (hn : 2 ≤ n) : numAch eps bplRows n = numAch eps buRows n := by
   have h1 := achiral_BPL n hn
   have h2 := achiral_BU n hn
   rcases Nat.mod_two_eq_zero_or_one n with h | h <;> rw [h] at h1 h2 <;> simp at h1 h2 <;> omega
 
 /-- **BPL and BU have the same chiral/achiral split** for every `n ≥ 2`: the sign-twisted count does not see that the
 two are non-isomorphic `G`-sets for odd `n` (the BPL/BU Dichotomy). -/
-theorem chiral_BPL_eq_BU (hn : 2 ≤ n) : numCh bplRows n = numCh buRows n := by
-  have h1 : numAch bplRows n + numCh bplRows n =
+theorem chiral_BPL_eq_BU (hn : 2 ≤ n) : numCh eps bplRows n = numCh eps buRows n := by
+  have h1 : numAch eps bplRows n + numCh eps bplRows n =
       Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .planar) (bplRows.chains n))) :=
-    achiral_add_chiral bplRows n
-  have h2 : numAch buRows n + numCh buRows n =
+    achiral_add_chiral bplRows n eps_surjective
+  have h2 : numAch eps buRows n + numCh eps buRows n =
       Nat.card (Quotient (MulAction.orbitRel (Gs (Fin 2) .buckled) (buRows.chains n))) :=
-    achiral_add_chiral buRows n
+    achiral_add_chiral buRows n eps_surjective
   have h3 := card_orbits_BPL_eq_BU n hn
   have h4 := achiral_BPL_eq_BU n hn
   omega
 
 /-- **Every BBU stacking with an odd number of layers is chiral.** -/
-theorem achiral_BBU_odd (hn : 2 ≤ n) (hodd : n % 2 = 1) : numAch bbuRows n = 0 := by
+theorem achiral_BBU_odd (hn : 2 ≤ n) (hodd : n % 2 = 1) : numAch eps bbuRows n = 0 := by
   have h := achiral_BBU n hn
   rw [hodd] at h
   simpa using h

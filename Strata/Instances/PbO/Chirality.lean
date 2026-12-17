@@ -110,7 +110,7 @@ theorem achiral_antipolar :
 
 /-- **FeSe-type stacks split as the adjacent-planar square option.** -/
 theorem achiral_fese_eq_adjP :
-    ColumnarSpec.numAch eps feseRows n = (Square.sqPlanar Unit).numAch Square.adjP n :=
+    ColumnarSpec.numAch eps feseRows n = ColumnarSpec.numAch (Square.sqPlanar Unit).eps Square.adjP n :=
   Nat.eq_of_mul_eq_mul_left (by norm_num) ((achiral_fese n hn).trans (Square.achiral_adjP n hn).symm)
 
 /-- **Every Janus stack with an odd number of layers is chiral.** -/

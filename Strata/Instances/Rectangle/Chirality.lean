@@ -24,29 +24,30 @@ three buckled ones, so each family has one chiral/achiral split.
 namespace Strata.Instances.Rectangle
 
 open Strata Strata.Framework
+open Strata.Framework.ColumnarSpec
 
 variable (n : ℕ)
 
 /-- **Planar options** (long edge, short edge, diagonal). -/
 theorem achiral_rectP (R : RowSystem (rectPlanar Unit).toSpec) [DecidablePred (· ∈ R)]
-    (hR : (Finset.univ : Finset (rectPlanar Unit).G).val.map ((rectPlanar Unit).profile R) =
+    (hR : (Finset.univ : Finset (rectPlanar Unit).G).val.map (profile (rectPlanar Unit).eps R) =
       profileRP) :
-    8 * (rectPlanar Unit).numAch R n =
+    8 * numAch (rectPlanar Unit).eps R n =
       2 * (2 * (2 ^ (n / 2) * 2 ^ (n % 2)) + 2 * (2 ^ (n / 2) * 0 ^ (n % 2))) := by
-  have h := (rectPlanar Unit).achiral_of_profile R n
-  rw [card_P_rect, hR] at h
+  have h := achiral_of_profile R n (rectPlanar Unit).isFlip (rectPlanar Unit).eps_surjective
+  rw [FlipSpec.card_G, card_P_rect, hR] at h
   rw [show 8 = 2 * 4 from rfl, h]
   simp [fixImproper]
   ring
 
 /-- **Buckled options** (long edge, short edge, diagonal). -/
 theorem achiral_rectB (R : RowSystem (rectBuckled Unit).toSpec) [DecidablePred (· ∈ R)]
-    (hR : (Finset.univ : Finset (rectBuckled Unit).G).val.map ((rectBuckled Unit).profile R) =
+    (hR : (Finset.univ : Finset (rectBuckled Unit).G).val.map (profile (rectBuckled Unit).eps R) =
       profileRB) :
-    8 * (rectBuckled Unit).numAch R n =
+    8 * numAch (rectBuckled Unit).eps R n =
       2 * (4 ^ (n / 2) * 4 ^ (n % 2) + 3 * (4 ^ (n / 2) * 0 ^ (n % 2))) := by
-  have h := (rectBuckled Unit).achiral_of_profile R n
-  rw [card_P_rect, hR] at h
+  have h := achiral_of_profile R n (rectBuckled Unit).isFlip (rectBuckled Unit).eps_surjective
+  rw [FlipSpec.card_G, card_P_rect, hR] at h
   rw [show 8 = 2 * 4 from rfl, h]
   simp [fixImproper]
   ring

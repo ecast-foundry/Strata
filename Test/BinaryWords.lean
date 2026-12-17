@@ -35,6 +35,7 @@ with the profile computed on the group by the kernel.
 namespace Strata.Test.BinaryWords
 
 open Strata Strata.Framework
+open Strata.Framework.ColumnarSpec
 
 /-- **Binary words**: one site, alphabet `Bool`, reflection `not`. -/
 abbrev binarySpec : FlipSpec where
@@ -63,19 +64,19 @@ abbrev base : binarySpec.toSpec.Row := fun _ => true
 abbrev allRows : RowSystem binarySpec.toSpec :=
   RowSystem.generated ((({base} : Finset binarySpec.toSpec.Row)) : Set _)
 
-lemma fixRows_eq (g : binarySpec.G) : binarySpec.fixRows allRows g = binarySpec.orbitFix base g :=
-  binarySpec.fixRows_eq_orbitFix allRows base (binarySpec.mem_generated_single base) g
+lemma fixRows_eq (g : binarySpec.G) : fixRows allRows g = orbitFix base g :=
+  fixRows_eq_orbitFix allRows base (fun _ => mem_generated_singleton) g
 
 /-- Both one-letter rows are valid. -/
 theorem card_allRows : (Finset.univ.filter (· ∈ allRows)).card = 2 :=
-  (binarySpec.card_filter_mem_eq_fixRows_one allRows).trans ((fixRows_eq 1).trans (by decide +kernel))
+  (card_filter_mem_eq_fixRows_one allRows).trans ((fixRows_eq 1).trans (by decide +kernel))
 
 /-- The profile: the identity fixes both rows; `v` fixes none (it
 complements the letter), and `v² = 1` fixes both. -/
 theorem profile_allRows :
-    (Finset.univ : Finset binarySpec.G).val.map (binarySpec.profile allRows) =
+    (Finset.univ : Finset binarySpec.G).val.map (profile binarySpec.eps allRows) =
       {(true, 2, 2), (false, 0, 2)} :=
-  (binarySpec.profile_eq_orbit allRows base (binarySpec.mem_generated_single base)).trans
+  (profile_eq_orbit _ allRows base (fun _ => mem_generated_singleton)).trans
     (by decide +kernel)
 
 /-- **Binary words up to reverse-complement**, from the framework:
@@ -83,10 +84,10 @@ theorem profile_allRows :
 theorem orbits_binaryWords (n : ℕ) :
     Nat.card (Quotient (MulAction.orbitRel binarySpec.G (allRows.chains n))) * 2 =
       2 ^ n + 2 ^ (n / 2) * 0 ^ (n % 2) := by
-  have h := binarySpec.burnside_profile allRows n
-  rw [card_P, profile_allRows] at h
+  have h := burnside_profile binarySpec.eps allRows binarySpec.isFlip n
+  rw [FlipSpec.card_G, card_P, profile_allRows] at h
   rw [h]
-  simp [FlipSpec.fixOfProfile]
+  simp [fixOfProfile]
 
 /-- Even length: `(2ⁿ + 2^(n/2)) / 2` classes. -/
 theorem orbits_binaryWords_even (n : ℕ) (hn : n % 2 = 0) :

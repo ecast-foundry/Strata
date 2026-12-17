@@ -37,8 +37,6 @@ Fixed-Point Table; this is the route to the Closed-Form Theorem for all `n`
 - **`card_fixed_chains`**: the product formula for `|Fix(g)|`.
 - **`burnside_cycles`**: Burnside's lemma with the product formula
   plugged in.
-- `ProductSpec.burnside_cycles`, …: the same results for a product spec,
-  phrased with `g : P × K`.
 - **`card_fixed_orbit_mul`**: for rows forming one orbit (one base row `b`),
   `#{valid rows fixed by g} · |Stab(b)| = #{x ∈ G : (x⁻¹ g x) • b = b}`.
   The row counts behind the profiles become a computation on the group and
@@ -229,46 +227,5 @@ theorem card_fixedSet_orbit_mul [DecidableEq S.G] (U : Finset (S.G))
 end Orbit
 
 end RowSystem
-
-/-! ## Product specs
-
-The results above for a product spec, stated with `g : S.P × S.K` and the
-layer action of `g.2`, so that they rewrite goals phrased that way. Each is
-the general result for `S.toSpec`. -/
-
-namespace ProductSpec
-
-variable {S : ProductSpec} {n : ℕ} (R : RowSystem S) (g : S.P × S.K)
-
-lemma card_fixed_chains_eq_semiconj :
-    Nat.card {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} =
-      Nat.card {d : Fin n → R // Semiconj d (S.layerAct n g.2) (fun w => g • w)} :=
-  RowSystem.card_fixed_chains_eq_semiconj R g
-
-theorem card_fixed_chains :
-    Nat.card {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} =
-      ∏ O : Cycles (S.layerAct n g.2),
-        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct n g.2)
-          (cycleRep (S.layerAct n g.2) O)) • w = w} :=
-  RowSystem.card_fixed_chains R g
-
-lemma natCard_fixed_subtype :
-    Nat.card {x : R.chains n // g • x = x} =
-      Nat.card {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} :=
-  RowSystem.natCard_fixed_subtype R g
-
-theorem burnside_fixed [Finite S.A] [Fintype S.P] [Fintype S.K] :
-    Nat.card (Quotient (MulAction.orbitRel (S.P × S.K) (R.chains n))) * Nat.card (S.P × S.K) =
-      ∑ g : S.P × S.K, Nat.card {c : S.Chain n // c ∈ R.chains n ∧ g • c = c} :=
-  RowSystem.burnside_fixed R
-
-theorem burnside_cycles [Finite S.A] [Fintype S.P] [Fintype S.K] :
-    Nat.card (Quotient (MulAction.orbitRel (S.P × S.K) (R.chains n))) * Nat.card (S.P × S.K) =
-      ∑ g : S.P × S.K, ∏ O : Cycles (S.layerAct n g.2),
-        Nat.card {w : R // (g ^ minimalPeriod (S.layerAct n g.2)
-          (cycleRep (S.layerAct n g.2) O)) • w = w} :=
-  RowSystem.burnside_cycles R
-
-end ProductSpec
 
 end Strata.Framework

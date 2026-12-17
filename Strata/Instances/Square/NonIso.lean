@@ -43,6 +43,7 @@ isomorphic for even `n`: here equal counts never give an isomorphism.
 namespace Strata.Instances.Square
 
 open Strata Strata.Framework Strata.Alphabets
+open Strata.Framework.ColumnarSpec
 
 /-! ## The common group -/
 
@@ -62,11 +63,11 @@ abbrev dB : (sqBuckled Unit).G := (DihedralGroup.sr 0, 1)
 /-! ## Fixed rows and chains -/
 
 /-- `d` fixes no adjacent-planar row. -/
-theorem fixRows_adjP_d : (sqPlanar Unit).fixRows adjP dP = 0 :=
+theorem fixRows_adjP_d : fixRows adjP dP = 0 :=
   (fixRows_adjP_eq dP).trans (by decide +kernel)
 
 /-- `d` fixes two diagonal-buckled rows. -/
-theorem fixRows_diagB_d : (sqBuckled Unit).fixRows diagB dB = 2 :=
+theorem fixRows_diagB_d : fixRows diagB dB = 2 :=
   (fixRows_diagB_eq dB).trans (by decide +kernel)
 
 /-! ## Not isomorphic -/
@@ -77,9 +78,9 @@ theorem not_rowsEquiv_adjP_diagB : ¬ ∃ e : adjP ≃ diagB, IsEquivariant (G :
   rintro ⟨e, he⟩
   have h := natCard_fixed_eq he dS
   have h1 : Nat.card {w : adjP // dS • w = w} = 0 :=
-    ((sqPlanar Unit).natCard_fixRows adjP dP).trans fixRows_adjP_d
+    (natCard_fixRows adjP dP).trans fixRows_adjP_d
   have h2 : Nat.card {w : diagB // dS • w = w} = 2 :=
-    ((sqBuckled Unit).natCard_fixRows diagB dB).trans fixRows_diagB_d
+    (natCard_fixRows diagB dB).trans fixRows_diagB_d
   omega
 
 /-- **Adjacent-planar and diagonal-buckled are never isomorphic**: for every
@@ -91,14 +92,15 @@ theorem not_chainsEquiv_adjP_diagB (n : ℕ) (hn : 1 ≤ n) :
     ¬ ∃ e : adjP.chains n ≃ diagB.chains n, IsEquivariant (G := GS) e := by
   rintro ⟨e, he⟩
   have h := natCard_fixed_eq he dS
-  have hP : (sqPlanar Unit).fixCount adjP n dP = 0 := by
-    simp [FlipSpec.fixCount, fixRows_adjP_d, zero_pow (Nat.one_le_iff_ne_zero.1 hn)]
-  have hB : (sqBuckled Unit).fixCount diagB n dB = 2 ^ n := by
-    simp [FlipSpec.fixCount, fixRows_diagB_d]
+  have hP : fixCount (sqPlanar Unit).eps adjP n dP = 0 := by
+    rw [fixCount, ite_eq_left (show (sqPlanar Unit).eps dP = 1 from rfl), fixRows_adjP_d,
+      zero_pow (Nat.one_le_iff_ne_zero.1 hn)]
+  have hB : fixCount (sqBuckled Unit).eps diagB n dB = 2 ^ n := by
+    rw [fixCount, ite_eq_left (show (sqBuckled Unit).eps dB = 1 from rfl), fixRows_diagB_d]
   have h1 : Nat.card {x : adjP.chains n // dS • x = x} = 0 :=
-    ((sqPlanar Unit).natCard_fixed_chains adjP n dP).trans hP
+    (natCard_fixed_chains (sqPlanar Unit).eps adjP (sqPlanar Unit).isFlip n dP).trans hP
   have h2 : Nat.card {x : diagB.chains n // dS • x = x} = 2 ^ n :=
-    ((sqBuckled Unit).natCard_fixed_chains diagB n dB).trans hB
+    (natCard_fixed_chains (sqBuckled Unit).eps diagB (sqBuckled Unit).isFlip n dB).trans hB
   have : 0 < 2 ^ n := by positivity
   omega
 

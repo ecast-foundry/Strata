@@ -42,6 +42,7 @@ decision, following the format proposed by Michael Nygard (2011).
 | [0019](0019-adjacency-constraints-transfer-matrices.md) | Constraints between adjacent layers: transfer matrices | Accepted (phases 1–2 and geometric phase 3 implemented 2026-12-02) |
 | [0020](0020-unified-terminology-laminar-blueprint.md) | One vocabulary for the article, Strata, canonJAM and Laminar; the Laminar blueprint | Accepted (2026-12-03) |
 | [0021](0021-retire-instance-layer-shared-tokens.md) | Retire the instance-based layer; one shared token alphabet | Accepted (2026-12-16) |
+| [0022](0022-one-counting-api.md) | One counting API, for any flip spec | Accepted (2026-12-16) |
 
 ## Template
 

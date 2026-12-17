@@ -92,7 +92,7 @@ theorem profile_feseLayerGroup :
       profileFeSeLayerGroup := by
   refine Eq.trans (ColumnarSpec.profile_restrict (ε := eps) (H := feseLayerGroup) feseRows) ?_
   simp only [ColumnarSpec.profile,
-    ColumnarSpec.fixRows_eq_orbitFix feseRows feseRow (fun _ => mem_generated_single)]
+    ColumnarSpec.fixRows_eq_orbitFix feseRows feseRow (fun _ => ColumnarSpec.mem_generated_singleton)]
   decide +kernel
 
 theorem profile_janusLayerGroup :
@@ -102,7 +102,7 @@ theorem profile_janusLayerGroup :
       profileJanusLayerGroup := by
   refine Eq.trans (ColumnarSpec.profile_restrict (ε := eps) (H := janusLayerGroup) janusRows) ?_
   simp only [ColumnarSpec.profile,
-    ColumnarSpec.fixRows_eq_orbitFix janusRows janusRow (fun _ => mem_generated_single)]
+    ColumnarSpec.fixRows_eq_orbitFix janusRows janusRow (fun _ => ColumnarSpec.mem_generated_singleton)]
   decide +kernel
 
 /-- **Stacks of FeSe-type layers, registries distinguished**, for every `n`. -/

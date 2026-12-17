@@ -150,7 +150,7 @@ the repository): `strata-jam.json` today, extended stage by stage.
      - `q`;
      - the number of materials for `n ≤ 5`, against `card_orbits_PL`… and
        `card_orbits_opt5`…;
-     - `fixed_count` by element class (`card_fixed_jam`);
+     - `fixed_count` by element class (`card_fixed_PL`…, `card_fixed_flip`);
      - orbit types (`marks_system`);
      - achiral counts (`achiral_PL`…).
 3. **Counting by profiles.** `profile` and `burnside_sum` for every `n` in

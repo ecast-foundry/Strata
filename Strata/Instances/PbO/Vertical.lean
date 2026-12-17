@@ -139,31 +139,16 @@ abbrev feseRows : RowSystem (vSpec (Fin 3)) :=
 abbrev janusRows : RowSystem (vSpec (Fin 3)) :=
   RowSystem.generated (({janusRow} : Finset _) : Set _)
 
-lemma mem_generated_single {b w : (vSpec (Fin 3)).Row} :
-    w ∈ RowSystem.generated ((({b} : Finset (vSpec (Fin 3)).Row)) : Set (vSpec (Fin 3)).Row) ↔
-      ∃ x : (vSpec (Fin 3)).G, x • b = w := by
-  simp [RowSystem.mem_generated]
-
-lemma card_filter_mem (b : (vSpec (Fin 3)).Row) :
-    (Finset.univ.filter (· ∈ RowSystem.generated
-      ((({b} : Finset (vSpec (Fin 3)).Row)) : Set (vSpec (Fin 3)).Row))).card =
-      ColumnarSpec.orbitFix b 1 := by
-  rw [← ColumnarSpec.fixRows_eq_orbitFix _ b (fun _ => mem_generated_single) 1,
-    ColumnarSpec.fixRows]
-  congr 1
-  ext w
-  simp
-
 /-- **`q = 4`**: an FeSe-type layer has four positions in the cell (which
 diagonal carries Fe, and which Se is above). -/
 theorem card_feseRows : (Finset.univ.filter (· ∈ feseRows)).card = 4 := by
-  rw [card_filter_mem]
+  rw [ColumnarSpec.card_generated_singleton]
   decide +kernel
 
 /-- **`q = 8`**: a Janus layer has twice as many, since turning it over
 exchanges Se and Te. -/
 theorem card_janusRows : (Finset.univ.filter (· ∈ janusRows)).card = 8 := by
-  rw [card_filter_mem]
+  rw [ColumnarSpec.card_generated_singleton]
   decide +kernel
 
 end Strata.Instances.PbO

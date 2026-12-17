@@ -53,7 +53,7 @@ namespace Strata.Instances.PbO
 open Strata.Framework DihedralGroup
 
 /-- The FeSe-type row, as a valid row. -/
-def feseBase : feseRows := ⟨feseRow, mem_generated_single.2 ⟨1, one_smul _ _⟩⟩
+def feseBase : feseRows := ⟨feseRow, ColumnarSpec.mem_generated_singleton.2 ⟨1, one_smul _ _⟩⟩
 
 /-- **Registries distinguished = a stack on a substrate**: `n` FeSe-type
 layers up to their layer group are the pairs (substrate layer, stack of
@@ -63,7 +63,7 @@ theorem orbits_fese_layer_eq_substrate (n : ℕ) :
         ((feseRows.restrict feseLayerGroup).chains n))) =
       Nat.card (Quotient (MulAction.orbitRel (vSpec (Fin 3)).G (feseRows × feseRows.chains n))) := by
   rw [card_orbits_prod_eq_stabilizer feseBase
-    (fun x => (mem_generated_single.1 x.2).imp fun g hg => Subtype.ext hg) feseLayerGroup
+    (fun x => (ColumnarSpec.mem_generated_singleton.1 x.2).imp fun g hg => Subtype.ext hg) feseLayerGroup
     (fun g => MulAction.mem_stabilizer_iff.trans ⟨fun h => Subtype.ext h, congrArg Subtype.val⟩)]
   exact card_orbits_eq_of_surjective (MonoidHom.id _) Function.surjective_id
     { toFun := fun x => ⟨x.1, x.2⟩
@@ -80,22 +80,12 @@ lemma eps_nGlide : eps nGlide ≠ 1 := by decide
 
 /-- The `n`-glide fixes each of the 4 positions of an FeSe-type layer. -/
 lemma fixRows_nGlide : ColumnarSpec.fixRows feseRows nGlide = 4 := by
-  rw [ColumnarSpec.fixRows_eq_orbitFix feseRows feseRow (fun _ => mem_generated_single)]
+  rw [ColumnarSpec.fixRows_eq_orbitFix feseRows feseRow (fun _ => ColumnarSpec.mem_generated_singleton)]
   decide +kernel
 
 lemma fixRows_nGlide_sq : ColumnarSpec.fixRows feseRows (nGlide * nGlide) = 4 := by
-  rw [ColumnarSpec.fixRows_eq_orbitFix feseRows feseRow (fun _ => mem_generated_single)]
+  rw [ColumnarSpec.fixRows_eq_orbitFix feseRows feseRow (fun _ => ColumnarSpec.mem_generated_singleton)]
   decide +kernel
-
-/-- Fixed valid chains, as a subtype of the valid chains. -/
-lemma natCard_fixed_chains (g : (vSpec (Fin 3)).G) (n : ℕ) :
-    Nat.card {c : feseRows.chains n // g • c = c} = ColumnarSpec.fixCount eps feseRows n g := by
-  rw [← ColumnarSpec.card_fixed_flip eps feseRows (pboSpec_isFlip _ _ _) n g]
-  exact Nat.card_congr
-    { toFun := fun c => ⟨c.1.1, c.1.2, congrArg Subtype.val c.2⟩
-      invFun := fun c => ⟨⟨c.1, c.2.1⟩, Subtype.ext c.2.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl }
 
 /-- **A substrate is not one more layer**: no bijection between the pairs
 (substrate, one layer) and the stacks of two layers commutes with the
@@ -116,7 +106,9 @@ theorem not_equiv_substrate :
         invFun := fun q => ⟨(q.1.1, q.2.1), Prod.ext q.1.2 q.2.2⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl }
-  rw [hprod, ColumnarSpec.natCard_fixRows, natCard_fixed_chains, natCard_fixed_chains] at hfix
+  rw [hprod, ColumnarSpec.natCard_fixRows,
+    ColumnarSpec.natCard_fixed_chains eps feseRows (pboSpec_isFlip _ _ _),
+    ColumnarSpec.natCard_fixed_chains eps feseRows (pboSpec_isFlip _ _ _)] at hfix
   simp only [ColumnarSpec.fixCount, fixRows_nGlide, fixRows_nGlide_sq] at hfix
   norm_num at hfix
   exact eps_nGlide hfix

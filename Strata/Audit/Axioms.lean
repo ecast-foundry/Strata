@@ -51,8 +51,8 @@ cells (orbit counts for every `n`, failure of the Column Theorem, the
 `Lean.ofReduceBool` trusts the compiler).
 
 The finite data they need are checked by the kernel (`decide +kernel`):
-row counts and row marks on the group (`orbitFix`, `orbitMark`,
-`FlipSpec.orbitFix`), subgroup classifications and tables of marks on
+row counts and row marks on the group (`orbitFix`, `orbitMark`),
+subgroup classifications and tables of marks on
 Cayley models with bit masks (`Framework/SubgroupLattice.lean`).
 
 Each check below fails the build if the axioms of its theorem change.
@@ -595,10 +595,6 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Framework.ColumnarSpec.achiral_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Framework.ColumnarSpec.achiral_of_profile
-
-/-- info: 'Strata.Framework.FlipSpec.achiral_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms Strata.Framework.FlipSpec.achiral_of_profile
 
 /-- info: 'Strata.Instances.Square.achiral_adjP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

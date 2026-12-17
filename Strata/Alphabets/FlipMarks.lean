@@ -42,6 +42,7 @@ statements about chains for every number of layers:
 namespace Strata.Alphabets
 
 open Strata.Framework
+open Strata.Framework.ColumnarSpec
 
 variable {F : FlipSpec} [Fintype F.A] [DecidableEq F.A]
   {R R' : RowSystem F.toSpec} [DecidablePred (· ∈ R)] [DecidablePred (· ∈ R')]
@@ -50,24 +51,28 @@ variable {F : FlipSpec} [Fintype F.A] [DecidableEq F.A]
 
 /-- **Not isomorphic for `n ≥ 1`**: `g` keeps the layers, fixes some row of
 `R` and no row of `R'`. -/
-theorem not_chainsEquiv_of_keep (g : F.G) (hg : g.2 = 1) (h1 : F.fixRows R g ≠ 0)
-    (h2 : F.fixRows R' g = 0) (n : ℕ) (hn : 1 ≤ n) :
+theorem not_chainsEquiv_of_keep (g : F.G) (hg : g.2 = 1) (h1 : fixRows R g ≠ 0)
+    (h2 : fixRows R' g = 0) (n : ℕ) (hn : 1 ≤ n) :
     ¬ ∃ e : R.chains n ≃ R'.chains n, IsEquivariant (G := F.G) e := by
   rintro ⟨e, he⟩
   have h := natCard_fixed_eq he g
-  rw [F.natCard_fixed_chains R n g, F.natCard_fixed_chains R' n g] at h
-  simp only [FlipSpec.fixCount, hg, ite_true, h2, zero_pow (by omega : n ≠ 0)] at h
+  rw [natCard_fixed_chains (S := F.toSpec.toSpec) F.eps R F.isFlip n g,
+    natCard_fixed_chains (S := F.toSpec.toSpec) F.eps R' F.isFlip n g] at h
+  have hε : F.eps g = 1 := hg
+  rw [fixCount, fixCount, ite_eq_left hε, ite_eq_left hε, h2, zero_pow (by omega : n ≠ 0)] at h
   exact pow_ne_zero n h1 h
 
 /-- **Not isomorphic for odd `n`**: `g` reverses the layers, `g` and `g²`
 fix some row of `R`, and `g` fixes no row of `R'`. -/
-theorem not_chainsEquiv_of_rev (g : F.G) (hg : g.2 ≠ 1) (h1 : F.fixRows R g ≠ 0)
-    (h1' : F.fixRows R (g * g) ≠ 0) (h2 : F.fixRows R' g = 0) (n : ℕ) (hn : n % 2 = 1) :
+theorem not_chainsEquiv_of_rev (g : F.G) (hg : g.2 ≠ 1) (h1 : fixRows R g ≠ 0)
+    (h1' : fixRows R (g * g) ≠ 0) (h2 : fixRows R' g = 0) (n : ℕ) (hn : n % 2 = 1) :
     ¬ ∃ e : R.chains n ≃ R'.chains n, IsEquivariant (G := F.G) e := by
   rintro ⟨e, he⟩
   have h := natCard_fixed_eq he g
-  rw [F.natCard_fixed_chains R n g, F.natCard_fixed_chains R' n g] at h
-  simp only [FlipSpec.fixCount, hg, ite_false, hn, pow_one, h2, mul_zero] at h
+  rw [natCard_fixed_chains (S := F.toSpec.toSpec) F.eps R F.isFlip n g,
+    natCard_fixed_chains (S := F.toSpec.toSpec) F.eps R' F.isFlip n g] at h
+  have hε : F.eps g ≠ 1 := hg
+  rw [fixCount, fixCount, ite_eq_right hε, ite_eq_right hε, hn, pow_one, pow_one, h2, mul_zero] at h
   exact mul_ne_zero (pow_ne_zero _ h1') h1 h
 
 /-! ## Equal marks for even `n` -/
@@ -76,7 +81,7 @@ theorem not_chainsEquiv_of_rev (g : F.G) (hg : g.2 ≠ 1) (h1 : F.fixRows R g �
 valid row. -/
 def FreeRows (F : FlipSpec) [Fintype F.A] [DecidableEq F.A] (R : RowSystem F.toSpec)
     [DecidablePred (· ∈ R)] : Prop :=
-  ∀ g : F.G, g.2 = 1 → g ≠ 1 → F.fixRows R g = 0
+  ∀ g : F.G, g.2 = 1 → g ≠ 1 → fixRows R g = 0
 
 /-- Two free row systems of the same size have the same marks on every
 subgroup that keeps the layers. -/
@@ -85,8 +90,8 @@ theorem rowMark_eq_of_free (hR : FreeRows F R) (hR' : FreeRows F R')
     mark L R = mark L R' := by
   by_cases hex : ∃ g ∈ L, g ≠ 1
   · obtain ⟨g, hg, hne⟩ := hex
-    rw [mark_eq_zero_of_mem hg ((F.natCard_fixRows R g).trans (hR g (hL g hg) hne)),
-      mark_eq_zero_of_mem hg ((F.natCard_fixRows R' g).trans (hR' g (hL g hg) hne))]
+    rw [mark_eq_zero_of_mem hg ((natCard_fixRows R g).trans (hR g (hL g hg) hne)),
+      mark_eq_zero_of_mem hg ((natCard_fixRows R' g).trans (hR' g (hL g hg) hne))]
   · push Not at hex
     rw [mark_of_forall_eq_one hex, mark_of_forall_eq_one hex, hc]
 
@@ -124,8 +129,8 @@ same size, and some `g` reversing the layers fixes rows of `R` (with `g²`)
 but none of `R'`, then for `n ≥ 2` the chain sets are isomorphic `G`-sets
 **iff `n` is even**. -/
 theorem chainsEquiv_iff_even_of_free [Fintype F.P] (hR : FreeRows F R) (hR' : FreeRows F R')
-    (hc : Nat.card R = Nat.card R') (g : F.G) (hg : g.2 ≠ 1) (h1 : F.fixRows R g ≠ 0)
-    (h1' : F.fixRows R (g * g) ≠ 0) (h2 : F.fixRows R' g = 0) (n : ℕ) (hn : 2 ≤ n) :
+    (hc : Nat.card R = Nat.card R') (g : F.G) (hg : g.2 ≠ 1) (h1 : fixRows R g ≠ 0)
+    (h1' : fixRows R (g * g) ≠ 0) (h2 : fixRows R' g = 0) (n : ℕ) (hn : 2 ≤ n) :
     (∃ e : R.chains n ≃ R'.chains n, IsEquivariant (G := F.G) e) ↔ n % 2 = 0 := by
   constructor
   · intro he

@@ -97,7 +97,7 @@ Results are referred to by name throughout the sources:
 ```
 Strata/
   Framework/
-    Flip.lean            layer-flip specs (K = Z/2): Burnside and generic profiles
+    Flip.lean            flip specs (eps : G ->* Z/2): the counting API (fixed rows, profiles, Burnside)
     Spec.lean            ColumnarSpec: one group G, three actions, valid rows (ADR-0016)
     ProductSpec.lean     ProductSpec: G = P × K, general P (S_r as a case) (ADR-0015)
     Involution.lean      homomorphism Z/2 ->* G from an involution
@@ -163,7 +163,7 @@ Strata/
       Isomorphisms.lean  option 5 ~ BPL, 6 ~ BU, 7 ~ 8 for every n
       SubgroupClassification.lean  every subgroup ~ exactly one U_i; BBU ~ option 7
       OrbitTypes.lean    orbit-type multiplicities (USCI-CF exponents) for every n, 8 options
-      Marks.lean         Fixed-Point Table for every n (4 options), corollary of card_fixed_jam
+      Marks.lean         Fixed-Point Table for every n (4 options), corollary of card_fixed_flip
       ValidRows.lean     alphabets PL/BPL/BU/BBU + XPL/XBPL/XBU/XBBU
       ClosedForms.lean   number of configurations for every n; values for n = 2..8
       Heterostacks.lean  two kinds of layers by composition: 1H/Janus 1H and MoS2/WS2, every n

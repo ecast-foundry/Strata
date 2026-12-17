@@ -297,13 +297,12 @@ sum of `neTerm n` over the profiles `([g keeps the layers], |Fix(g)|,
 |Fix(g²)|)` of the group elements. -/
 theorem burnside_ne [Fintype F.P] (n : ℕ) :
     Nat.card (Quotient (MulAction.orbitRel F.G (F.chainsNe R (n + 1)))) * (2 * Nat.card F.P) =
-      (((Finset.univ : Finset F.G).val.map (F.profile R)).map
+      (((Finset.univ : Finset F.G).val.map (ColumnarSpec.profile F.eps R)).map
         fun x => RowSystem.neTerm n x.1 x.2.1 x.2.2).sum := by
   rw [← card_G, RowSystem.burnside_ne R _ F.isFlip (fun _ _ => Iff.rfl), Multiset.map_map,
     Finset.sum_eq_multiset_sum]
   refine congrArg Multiset.sum (Multiset.map_congr rfl fun g _ => ?_)
-  simp only [Function.comp_apply, profile, natCard_fixRows]
-  rfl
+  simp only [Function.comp_apply, ColumnarSpec.profile, ColumnarSpec.natCard_fixRows]
 
 end FlipSpec
 

@@ -47,6 +47,7 @@ options of `canonJAM` are covered.
 namespace Strata.Instances.JAM
 
 open Strata Strata.Framework Strata.Alphabets
+open Strata.Framework.ColumnarSpec
 
 /-! ## The four extended options -/
 
@@ -137,24 +138,24 @@ theorem opt5Rows_sign : ∀ w : Fin 3 → Token (Fin 2),
 /-! ## Profiles and the Closed-Form Theorem for options 5–8 -/
 
 theorem profile_opt5 :
-    (Finset.univ : Finset (Gs (Fin 2) .planar)).val.map (profile opt5Rows) = profileBPL :=
-  (profile_eq_orbit opt5Rows (mkRow .zero (.fixed 0) (.pair 1 1) : (jamSpec (Fin 2) .planar).Row)
-    (mem_generated_single _)).trans (by decide +kernel)
+    (Finset.univ : Finset (Gs (Fin 2) .planar)).val.map (profile eps opt5Rows) = profileBPL :=
+  (profile_eq_orbit eps opt5Rows (mkRow .zero (.fixed 0) (.pair 1 1) : (jamSpec (Fin 2) .planar).Row)
+    (fun _ => mem_generated_singleton)).trans (by decide +kernel)
 
 theorem profile_opt6 :
-    (Finset.univ : Finset (Gs (Fin 2) .buckled)).val.map (profile opt6Rows) = profileBU :=
-  (profile_eq_orbit opt6Rows (mkRow (.fixed 0) (.pos 1) (.neg 1) : (jamSpec (Fin 2) .buckled).Row)
-    (mem_generated_single _)).trans (by decide +kernel)
+    (Finset.univ : Finset (Gs (Fin 2) .buckled)).val.map (profile eps opt6Rows) = profileBU :=
+  (profile_eq_orbit eps opt6Rows (mkRow (.fixed 0) (.pos 1) (.neg 1) : (jamSpec (Fin 2) .buckled).Row)
+    (fun _ => mem_generated_singleton)).trans (by decide +kernel)
 
 theorem profile_opt7 :
-    (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (profile opt7Rows) = profileBBU :=
-  (profile_eq_orbit opt7Rows (mkRow .zero (.fixed 0) (.pair 1 2) : (jamSpec (Fin 3) .buckled).Row)
-    (mem_generated_single _)).trans (by decide +kernel)
+    (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (profile eps opt7Rows) = profileBBU :=
+  (profile_eq_orbit eps opt7Rows (mkRow .zero (.fixed 0) (.pair 1 2) : (jamSpec (Fin 3) .buckled).Row)
+    (fun _ => mem_generated_singleton)).trans (by decide +kernel)
 
 theorem profile_opt8 :
-    (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (profile opt8Rows) = profileBBU :=
-  (profile_eq_orbit opt8Rows (mkRow (.fixed 0) (.pos 1) (.neg 2) : (jamSpec (Fin 3) .buckled).Row)
-    (mem_generated_single _)).trans (by decide +kernel)
+    (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (profile eps opt8Rows) = profileBBU :=
+  (profile_eq_orbit eps opt8Rows (mkRow (.fixed 0) (.pos 1) (.neg 2) : (jamSpec (Fin 3) .buckled).Row)
+    (fun _ => mem_generated_singleton)).trans (by decide +kernel)
 
 /-- **The Closed-Form Theorem, option 5 (1H), for all `n ≥ 2`**: the BPL closed form. -/
 theorem card_orbits_opt5 (n : ℕ) (hn : 2 ≤ n) :
