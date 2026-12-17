@@ -326,6 +326,13 @@ FeSe/PbO-type layers (P4/nmm): the operation that turns a layer over (the
       (three planar, three buckled) are twists by `swapD2 a b × id`, an
       outer automorphism of `D₂ × ℤ/2` exchanging two involutions of `D₂`.
       Guarded.
+      Symmetry types (2026-12-16, `OrbitTypes.lean`): with vertical slots the
+      scaffold acts through `D₄ × ⟨m_z⟩`, so the types are preimages of the
+      27 classes of the square cell (`card_type_comap`). Eight occur, for
+      FeSe-type and Janus layers; `types_fese`, `types_janus` count them for
+      every `n ≥ 1`. Checked against spglib outside Lean (473 stacks).
+      Guarded. With in-plane displacements `C₂z` moves the atoms, and the
+      subgroups of the group of order 64 would be needed: open.
 - [x] Phase 5: periodic stacks on `ColumnarSpec`, without the trivial
       site group: `stackSpec n Γ ρ χ` has `G := Γ`, `siteAct := 1`
       (`Test/Stack*.lean`); all statements unchanged except that group

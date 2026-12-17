@@ -75,6 +75,7 @@ public import Strata.Instances.PbO.Group
 public import Strata.Instances.PbO.Vertical
 public import Strata.Instances.PbO.Stacks
 public import Strata.Instances.PbO.Chirality
+public import Strata.Instances.PbO.OrbitTypes
 public import Strata.Instances.PbO.Displacements
 public import Strata.Instances.PbO.Lateral
 public import Strata.Instances.PbO.LayerGroup

@@ -188,6 +188,7 @@ Strata/
       Vertical.lean      vertical slots: same counts as the square cell; FeSe-type and Janus rows
       Stacks.lean        stacks of FeSe-type and Janus layers: closed forms for every n
       Chirality.lean     achiral counts: FeSe-type splits as the square; odd Janus stacks are chiral; polar = antipolar
+      OrbitTypes.lean    symmetry types of FeSe-type and Janus stacks: eight types, how many of each, every n
       Displacements.lean in-plane displacement slots under 4/mmm; C2z moves atoms; the vertical model embeds
       Lateral.lean       polar and antipolar Fe displacements: different orbits, same counts for every n
       LayerGroup.lean    group of one layer (stabilizer): counts with registries distinguished; shift by one layer
@@ -335,6 +336,7 @@ a `lean_exe` with `supportInterpreter := true`, module-local `abbrev`s,
 | Square cell (`P = D₄`, vertical buckling): the Column Theorem fails; illustrative options with counts for every `n`; 27 subgroup classes of `D₄ × ℤ/2`, table of marks and Marks Lemma; adjacent-planar ≇ diagonal-buckled for every `n ≥ 1` despite equal counts | `Instances/Square/` | DONE (first instance with `P < S_r`) |
 | Rectangular cell (`P = D₂ ≤ D₄`, `\|G\| = 8`): long and short edges separate; within each family the three options have equal counts; planar: never isomorphic; buckled: isomorphic iff `n` even; all six pairs isomorphic up to an outer automorphism of `D₂ × ℤ/2`; 16 subgroups of `D₂ × ℤ/2` (abelian), 16 × 16 table of marks in closed form and Marks Lemma; symmetry types of the 6 options for every `n` | `Instances/Rectangle/`, `Alphabets/FlipMarks.lean` | DONE |
 | Chiral Split Theorem | `Alphabets/Chirality.lean`, `Instances/JAM/Chirality.lean` | DONE, general; sphericity of the 10 classes |
+| Symmetry types of FeSe-type and Janus stacks (eight, three with a glide that turns the stack over) and their number, every `n ≥ 1` | `Instances/PbO/OrbitTypes.lean` (`types_fese`, `types_janus`), `Alphabets/OrbitTypes.lean` (`card_type_comap`) | DONE |
 | Chiral split from the profile on any flip spec (`G⁺ = ker ε`); achiral counts of the square, rectangular and PbO-type options, every `n` | `Alphabets/FlipChirality.lean`, `Instances/{Square,Rectangle,PbO}/Chirality.lean` | DONE |
 | Options 5–8 (extended: 1H, 1T, Janus 1H, Janus 1T) | `Instances/JAM/Extended.lean` | DONE: rows, q, Closed-Form Theorem for every `n ≥ 2` |
 | Canonical filter | `Framework/Filter.lean`, `Instances/JAM/Filter.lean` | DONE, general correctness (complete, irredundant, same output with the computable and fast `κ`; count = `\|X/G\|`) |

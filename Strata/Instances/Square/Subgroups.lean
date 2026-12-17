@@ -26,6 +26,7 @@ orbit-type decomposition apply to the square cell as they do to JAM.
 - `exists_equiv_of_tables_sq`: the Marks Lemma with the 27 representatives.
 - `sqModelMark_eq`: the table of marks; `sqMarkTable_triangular`.
 - `stabilizer_sqModel`, `mark_sqModel`: the link with marks of `G`-sets.
+- `sq_marks_system`: the Burnside-ring identity for any finite `G`-set.
 
 ## References
 
@@ -354,5 +355,16 @@ lemma mark_sqModel (i j : Fin 27) :
         fun h hh => Subtype.ext ((Finset.mem_filter.1 C.2).2 h hh)⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
+
+/-! ## The Burnside-ring identity -/
+
+/-- The number of orbits of `X` of type `Vᵢ`. -/
+noncomputable abbrev sqMult (X : Type) [MulAction GS X] (i : Fin 27) : ℕ :=
+  classMult X SqU sq_subgroup_classification i
+
+/-- **The Burnside-ring identity**: `β_X(Vⱼ) = Σᵢ aᵢ(X) · M(G/Vᵢ, Vⱼ)`. -/
+theorem sq_marks_system (X : Type) [MulAction GS X] [Finite X] (j : Fin 27) :
+    mark (SqU j) X = ∑ i, sqMult X i * sqMarkTable i j :=
+  marks_system_of_table X sqRep stabilizer_sqModel sqMarkTable mark_sqModel j
 
 end Strata.Instances.Square

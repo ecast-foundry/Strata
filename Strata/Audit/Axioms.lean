@@ -19,6 +19,7 @@ public import Strata.Instances.Rectangle.NonIso
 public import Strata.Framework.Restrict
 public import Strata.Instances.PbO.Stacks
 public import Strata.Instances.PbO.Chirality
+public import Strata.Instances.PbO.OrbitTypes
 public import Strata.Instances.Rectangle.Chirality
 public import Strata.Instances.PbO.Lateral
 public import Strata.Instances.PbO.LayerGroup
@@ -995,5 +996,25 @@ open Strata.Instances.JAM
 /-- info: 'Strata.Instances.ClosePacked.polarPolyHetero_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Strata.Instances.ClosePacked.polarPolyHetero_closed
+
+/-- info: 'Strata.Alphabets.card_type_comap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Alphabets.card_type_comap
+
+/-- info: 'Strata.Instances.PbO.types_fese' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.types_fese
+
+/-- info: 'Strata.Instances.PbO.types_janus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.types_janus
+
+/-- info: 'Strata.Instances.PbO.types_janus_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.types_janus_odd
+
+/-- info: 'Strata.Instances.PbO.vMult_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Strata.Instances.PbO.vMult_eq
 
 end Strata.Audit

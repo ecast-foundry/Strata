@@ -1,5 +1,6 @@
 module
 
+public import Strata.Framework.OrbitCount
 public import Strata.Alphabets.Marks
 public import Mathlib.GroupTheory.GroupAction.Quotient
 
@@ -26,6 +27,8 @@ marks: the input of the USCI-CF monomial.
 - `orbitSub_smul`: the orbit of `g • x` is the orbit of `x`.
 - `mark_orbitSub_of_stabilizer_eq`: orbits of points with equal stabilizers
   (in possibly different `G`-sets) have equal marks.
+- **`card_type_comap`**: types when the group acts through a surjective
+  homomorphism, as the scaffold of the PbO-type cell does.
 - `orbitClass`, `classMult`: the type of an orbit and the number of orbits
   of each type, for any classification of the subgroups by representatives.
 - **`marks_system_of_table`**: the Burnside-ring identity
@@ -127,5 +130,87 @@ theorem marks_system_of_table [Fintype ι] [DecidableEq ι] [Finite X] (j : ι) 
     smul_eq_mul, classMult, Nat.card_eq_fintype_card, Fintype.card_subtype]
 
 end Classes
+
+/-! ## Types along a surjective homomorphism
+
+If `G` acts on `X` as a group `H` acts on `Y`, through a surjective
+`π : G →* H`, the orbits of `X` whose stabilizer is conjugate to `π⁻¹(Uᵢ)`
+are the orbits of `Y` of type `Uᵢ`. -/
+
+section Transport
+
+variable {H Y : Type*} [Group H] [MulAction H Y]
+
+lemma mem_map_conj_iff {K : Subgroup H} {g k : H} :
+    k ∈ K.map (MulAut.conj g).toMonoidHom ↔ g⁻¹ * k * g ∈ K := by
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    simpa [mul_assoc] using hx
+  · intro h
+    exact ⟨_, h, by simp [mul_assoc]⟩
+
+variable {ι : Type*} {U : ι → Subgroup H}
+  {hc : ∀ K : Subgroup H, ∃ i g, K = (U i).map (MulAut.conj g).toMonoidHom}
+
+/-- The type of an orbit, read off any of its points. -/
+lemma orbitClass_mk_eq_iff (hu : ∀ i j g, (U i).map (MulAut.conj g).toMonoidHom = U j → i = j)
+    (y : Y) (i : ι) :
+    orbitClass Y U hc (Quotient.mk _ y) = i ↔
+      ∃ h : H, stabilizer H y = (U i).map (MulAut.conj h).toMonoidHom := by
+  obtain ⟨a, ha⟩ := orbitClass_spec Y U hc (Quotient.mk _ y)
+  obtain ⟨b, hb⟩ : ∃ b : H, b • y = (Quotient.mk (orbitRel H Y) y).out :=
+    mem_orbit_iff.1 (Quotient.mk_out (s := orbitRel H Y) y)
+  have hy : ∀ k, k ∈ stabilizer H y ↔
+      a⁻¹ * (b * k * b⁻¹) * a ∈ U (orbitClass Y U hc (Quotient.mk _ y)) := fun k => by
+    rw [← mem_map_conj_iff, ← ha, ← hb, mem_stabilizer_iff, mem_stabilizer_iff,
+      smul_smul, inv_mul_cancel_right, mul_smul, smul_left_cancel_iff]
+  constructor
+  · rintro rfl
+    refine ⟨b⁻¹ * a, Subgroup.ext fun k => ?_⟩
+    rw [hy, mem_map_conj_iff]
+    simp [mul_assoc]
+  · rintro ⟨h, hh⟩
+    refine (hu i _ (a⁻¹ * b * h) (Subgroup.ext fun k => ?_)).symm
+    have h1 := hy (b⁻¹ * a * k * a⁻¹ * b)
+    rw [hh, mem_map_conj_iff] at h1
+    rw [mem_map_conj_iff]
+    simpa [mul_assoc] using h1
+
+variable {G X : Type*} [Group G] [MulAction G X] (π : G →* H) (hπ : Function.Surjective π)
+  (φ : X ≃ Y) (hφ : ∀ (g : G) x, φ (g • x) = π g • φ x)
+
+include hφ in
+/-- The stabilizer of `x` is the preimage of the stabilizer of `φ x`. -/
+lemma stabilizer_eq_comap (x : X) : stabilizer G x = (stabilizer H (φ x)).comap π := by
+  ext g
+  rw [Subgroup.mem_comap, mem_stabilizer_iff, mem_stabilizer_iff, ← hφ, φ.injective.eq_iff]
+
+include hπ hφ in
+/-- **Orbit types along a surjective homomorphism**: the orbits of `X` with
+stabilizer conjugate to `π⁻¹(Uᵢ)` are as many as the orbits of `Y` of type
+`Uᵢ`. -/
+theorem card_type_comap (hu : ∀ i j g, (U i).map (MulAut.conj g).toMonoidHom = U j → i = j)
+    (i : ι) :
+    Nat.card {O : Quotient (orbitRel G X) //
+        ∃ g : G, stabilizer G O.out = ((U i).comap π).map (MulAut.conj g).toMonoidHom} =
+      classMult Y U hc i := by
+  refine Nat.card_congr (Equiv.subtypeEquiv (Framework.orbitsEquivOfSurjective π hπ φ hφ) fun O => ?_)
+  have hO : Framework.orbitsEquivOfSurjective π hπ φ hφ O = Quotient.mk _ (φ O.out) := by
+    conv_lhs => rw [← Quotient.out_eq O]
+    rfl
+  rw [hO, orbitClass_mk_eq_iff hu, stabilizer_eq_comap π φ hφ]
+  have key : ∀ g : G, ((U i).comap π).map (MulAut.conj g).toMonoidHom =
+      ((U i).map (MulAut.conj (π g)).toMonoidHom).comap π := fun g => by
+    ext k
+    rw [mem_map_conj_iff, Subgroup.mem_comap, Subgroup.mem_comap, mem_map_conj_iff]
+    simp
+  constructor
+  · rintro ⟨g, hg⟩
+    exact ⟨π g, Subgroup.comap_injective hπ (hg.trans (key g))⟩
+  · rintro ⟨h, hh⟩
+    obtain ⟨g, rfl⟩ := hπ h
+    exact ⟨g, by rw [hh, key]⟩
+
+end Transport
 
 end Strata.Alphabets
