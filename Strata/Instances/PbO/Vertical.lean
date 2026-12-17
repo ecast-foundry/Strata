@@ -133,22 +133,22 @@ def janusRow : (vSpec (Fin 3)).Row := ![fe, seUp, fe, teDown]
 
 /-- FeSe-type rows: the orbit of `feseRow`. -/
 abbrev feseRows : RowSystem (vSpec (Fin 3)) :=
-  RowSystem.generated (({feseRow} : Finset _) : Set _)
+  ColumnarSpec.rowsOf feseRow
 
 /-- Janus rows: the orbit of `janusRow`. -/
 abbrev janusRows : RowSystem (vSpec (Fin 3)) :=
-  RowSystem.generated (({janusRow} : Finset _) : Set _)
+  ColumnarSpec.rowsOf janusRow
 
 /-- **`q = 4`**: an FeSe-type layer has four positions in the cell (which
 diagonal carries Fe, and which Se is above). -/
 theorem card_feseRows : (Finset.univ.filter (· ∈ feseRows)).card = 4 := by
-  rw [ColumnarSpec.card_generated_singleton]
+  rw [ColumnarSpec.card_rowsOf]
   decide +kernel
 
 /-- **`q = 8`**: a Janus layer has twice as many, since turning it over
 exchanges Se and Te. -/
 theorem card_janusRows : (Finset.univ.filter (· ∈ janusRows)).card = 8 := by
-  rw [ColumnarSpec.card_generated_singleton]
+  rw [ColumnarSpec.card_rowsOf]
   decide +kernel
 
 end Strata.Instances.PbO

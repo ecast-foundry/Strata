@@ -92,7 +92,7 @@ Four distinct tables occur among the eight options. Each entry is
 `(Uᵢ ≤ G⁺, β_R(Uᵢ), β_R(Uᵢ ∩ G⁺))`, and `β_{X_n}(Uᵢ) = chainMarkOf (table i) n`.
 Each option's rows are the orbit of one base row (as in
 `Enumeration.lean`, `Extended.lean`), so the entries are computed on the
-group (`rowTripleOf_eq_orbit`) and checked by the kernel. -/
+group (`rowTripleOf_rowsOf`) and checked by the kernel. -/
 
 /-- PL. -/
 def tablePL : Fin 10 → Bool × ℕ × ℕ :=
@@ -115,29 +115,21 @@ def tableBBU : Fin 10 → Bool × ℕ × ℕ :=
     (false, 0, 0), (true, 0, 0), (false, 0, 0), (false, 0, 0), (false, 0, 0)]
 
 theorem rowTriple_PL : ∀ i, rowTripleOf plRows (subgroupOf i : Finset (Gs _ _)) = tablePL i := fun i =>
-  (rowTripleOf_eq_orbit plRows (mkRow .zero (.pos ()) (.pos ()) : (jamSpec Unit .planar).Row)
-    (fun _ => mem_generated_singleton) _).trans (by revert i; decide +kernel)
+  (rowTripleOf_rowsOf basePL _).trans (by revert i; decide +kernel)
 theorem rowTriple_BPL : ∀ i, rowTripleOf bplRows (subgroupOf i : Finset (Gs _ _)) = tableBPL i := fun i =>
-  (rowTripleOf_eq_orbit bplRows (mkRow .zero (.pos 0) (.pos 1) : (jamSpec (Fin 2) .planar).Row)
-    (fun _ => mem_generated_singleton) _).trans (by revert i; decide +kernel)
+  (rowTripleOf_rowsOf baseBPL _).trans (by revert i; decide +kernel)
 theorem rowTriple_BU : ∀ i, rowTripleOf buRows (subgroupOf i : Finset (Gs _ _)) = tableBU i := fun i =>
-  (rowTripleOf_eq_orbit buRows (mkRow .zero (.pos 0) (.neg 0) : (jamSpec (Fin 2) .buckled).Row)
-    (fun _ => mem_generated_singleton) _).trans (by revert i; decide +kernel)
+  (rowTripleOf_rowsOf baseBU _).trans (by revert i; decide +kernel)
 theorem rowTriple_BBU : ∀ i, rowTripleOf bbuRows (subgroupOf i : Finset (Gs _ _)) = tableBBU i := fun i =>
-  (rowTripleOf_eq_orbit bbuRows (mkRow .zero (.pos 0) (.neg 1) : (jamSpec (Fin 2) .buckled).Row)
-    (fun _ => mem_generated_singleton) _).trans (by revert i; decide +kernel)
+  (rowTripleOf_rowsOf baseBBU _).trans (by revert i; decide +kernel)
 theorem rowTriple_opt5 : ∀ i, rowTripleOf opt5Rows (subgroupOf i : Finset (Gs _ _)) = tableBPL i := fun i =>
-  (rowTripleOf_eq_orbit opt5Rows (mkRow .zero (.fixed 0) (.pair 1 1) : (jamSpec (Fin 2) .planar).Row)
-    (fun _ => mem_generated_singleton) _).trans (by revert i; decide +kernel)
+  (rowTripleOf_rowsOf baseOpt5 _).trans (by revert i; decide +kernel)
 theorem rowTriple_opt6 : ∀ i, rowTripleOf opt6Rows (subgroupOf i : Finset (Gs _ _)) = tableBU i := fun i =>
-  (rowTripleOf_eq_orbit opt6Rows (mkRow (.fixed 0) (.pos 1) (.neg 1) : (jamSpec (Fin 2) .buckled).Row)
-    (fun _ => mem_generated_singleton) _).trans (by revert i; decide +kernel)
+  (rowTripleOf_rowsOf baseOpt6 _).trans (by revert i; decide +kernel)
 theorem rowTriple_opt7 : ∀ i, rowTripleOf opt7Rows (subgroupOf i : Finset (Gs _ _)) = tableBBU i := fun i =>
-  (rowTripleOf_eq_orbit opt7Rows (mkRow .zero (.fixed 0) (.pair 1 2) : (jamSpec (Fin 3) .buckled).Row)
-    (fun _ => mem_generated_singleton) _).trans (by revert i; decide +kernel)
+  (rowTripleOf_rowsOf baseOpt7 _).trans (by revert i; decide +kernel)
 theorem rowTriple_opt8 : ∀ i, rowTripleOf opt8Rows (subgroupOf i : Finset (Gs _ _)) = tableBBU i := fun i =>
-  (rowTripleOf_eq_orbit opt8Rows (mkRow (.fixed 0) (.pos 1) (.neg 2) : (jamSpec (Fin 3) .buckled).Row)
-    (fun _ => mem_generated_singleton) _).trans (by revert i; decide +kernel)
+  (rowTripleOf_rowsOf baseOpt8 _).trans (by revert i; decide +kernel)
 
 /-! ## The table of marks of `X_n`, for every `n` -/
 

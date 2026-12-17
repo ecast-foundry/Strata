@@ -44,51 +44,34 @@ namespace Strata.Instances.Square
 open Strata Strata.Framework Strata.Alphabets
 open Strata.Framework.ColumnarSpec
 
-/-! ## The options -/
+/-! ## The options
+
+Each option is the orbit of its base row (`rowsOf`). -/
 
 /-- Adjacent, planar: `[+j, +j, 0, 0]`. -/
-abbrev adjP : RowSystem (sqPlanar Unit).toSpec :=
-  RowSystem.generated ((({![.pos (), .pos (), .zero, .zero]} : Finset (sqPlanar Unit).toSpec.Row)) : Set _)
-/-- Diagonal, planar: `[+j, 0, +j, 0]`. -/
-abbrev diagP : RowSystem (sqPlanar Unit).toSpec :=
-  RowSystem.generated ((({![.pos (), .zero, .pos (), .zero]} : Finset (sqPlanar Unit).toSpec.Row)) : Set _)
-/-- Adjacent, buckled: `[+j, −j, 0, 0]`. -/
-abbrev adjB : RowSystem (sqBuckled Unit).toSpec :=
-  RowSystem.generated ((({![.pos (), .neg (), .zero, .zero]} : Finset (sqBuckled Unit).toSpec.Row)) : Set _)
-/-- Diagonal, buckled: `[+j, 0, −j, 0]`. -/
-abbrev diagB : RowSystem (sqBuckled Unit).toSpec :=
-  RowSystem.generated ((({![.pos (), .zero, .neg (), .zero]} : Finset (sqBuckled Unit).toSpec.Row)) : Set _)
-
-/-! ## Base rows: fixed rows counted on the group (kernel-checkable) -/
-
-/-- The base row of `adjP`. -/
 abbrev base_adjP : (sqPlanar Unit).toSpec.Row := ![.pos (), .pos (), .zero, .zero]
-lemma fixRows_adjP_eq (g : (sqPlanar Unit).G) : fixRows adjP g = orbitFix base_adjP g :=
-  fixRows_eq_orbitFix adjP base_adjP (fun _ => mem_generated_singleton) g
-
-/-- The base row of `diagP`. -/
+/-- Diagonal, planar: `[+j, 0, +j, 0]`. -/
 abbrev base_diagP : (sqPlanar Unit).toSpec.Row := ![.pos (), .zero, .pos (), .zero]
-lemma fixRows_diagP_eq (g : (sqPlanar Unit).G) : fixRows diagP g = orbitFix base_diagP g :=
-  fixRows_eq_orbitFix diagP base_diagP (fun _ => mem_generated_singleton) g
-
-/-- The base row of `adjB`. -/
+/-- Adjacent, buckled: `[+j, −j, 0, 0]`. -/
 abbrev base_adjB : (sqBuckled Unit).toSpec.Row := ![.pos (), .neg (), .zero, .zero]
-lemma fixRows_adjB_eq (g : (sqBuckled Unit).G) : fixRows adjB g = orbitFix base_adjB g :=
-  fixRows_eq_orbitFix adjB base_adjB (fun _ => mem_generated_singleton) g
-
-/-- The base row of `diagB`. -/
+/-- Diagonal, buckled: `[+j, 0, −j, 0]`. -/
 abbrev base_diagB : (sqBuckled Unit).toSpec.Row := ![.pos (), .zero, .neg (), .zero]
-lemma fixRows_diagB_eq (g : (sqBuckled Unit).G) : fixRows diagB g = orbitFix base_diagB g :=
-  fixRows_eq_orbitFix diagB base_diagB (fun _ => mem_generated_singleton) g
+
+@[inherit_doc base_adjP] abbrev adjP : RowSystem (sqPlanar Unit).toSpec := rowsOf base_adjP
+@[inherit_doc base_diagP] abbrev diagP : RowSystem (sqPlanar Unit).toSpec := rowsOf base_diagP
+@[inherit_doc base_adjB] abbrev adjB : RowSystem (sqBuckled Unit).toSpec := rowsOf base_adjB
+@[inherit_doc base_diagB] abbrev diagB : RowSystem (sqBuckled Unit).toSpec := rowsOf base_diagB
+
+/-! ## The number of valid rows `q`, counted on the group by the kernel -/
 
 theorem card_adjP : (Finset.univ.filter (· ∈ adjP)).card = 4 :=
-  (card_filter_mem_eq_fixRows_one adjP).trans ((fixRows_adjP_eq 1).trans (by decide +kernel))
+  (card_rowsOf base_adjP).trans (by decide +kernel)
 theorem card_diagP : (Finset.univ.filter (· ∈ diagP)).card = 2 :=
-  (card_filter_mem_eq_fixRows_one diagP).trans ((fixRows_diagP_eq 1).trans (by decide +kernel))
+  (card_rowsOf base_diagP).trans (by decide +kernel)
 theorem card_adjB : (Finset.univ.filter (· ∈ adjB)).card = 8 :=
-  (card_filter_mem_eq_fixRows_one adjB).trans ((fixRows_adjB_eq 1).trans (by decide +kernel))
+  (card_rowsOf base_adjB).trans (by decide +kernel)
 theorem card_diagB : (Finset.univ.filter (· ∈ diagB)).card = 4 :=
-  (card_filter_mem_eq_fixRows_one diagB).trans ((fixRows_diagB_eq 1).trans (by decide +kernel))
+  (card_rowsOf base_diagB).trans (by decide +kernel)
 
 /-- A plain row as a row of the planar square spec. -/
 def sqRow (w : Fin 4 → Token Unit) : (sqPlanar Unit).toSpec.Row := w
@@ -114,14 +97,12 @@ abbrev profileAdj : Multiset (Bool × ℕ × ℕ) :=
 theorem profile_adjP :
     (Finset.univ : Finset (sqPlanar Unit).G).val.map (profile (sqPlanar Unit).eps adjP) =
       profileAdj :=
-  (profile_eq_orbit _ adjP base_adjP (fun _ => mem_generated_singleton)).trans
-    (by decide +kernel)
+  (profile_rowsOf _ base_adjP).trans (by decide +kernel)
 
 theorem profile_diagB :
     (Finset.univ : Finset (sqBuckled Unit).G).val.map (profile (sqBuckled Unit).eps diagB) =
       profileAdj :=
-  (profile_eq_orbit _ diagB base_diagB (fun _ => mem_generated_singleton)).trans
-    (by decide +kernel)
+  (profile_rowsOf _ base_diagB).trans (by decide +kernel)
 
 theorem profile_diagP :
     (Finset.univ : Finset (sqPlanar Unit).G).val.map (profile (sqPlanar Unit).eps diagP) =
@@ -129,8 +110,7 @@ theorem profile_diagP :
        (true, 2, 2), (true, 0, 2),
        (false, 2, 2), (false, 0, 2), (false, 2, 2), (false, 0, 2), (false, 2, 2), (false, 0, 2),
        (false, 2, 2), (false, 0, 2)} :=
-  (profile_eq_orbit _ diagP base_diagP (fun _ => mem_generated_singleton)).trans
-    (by decide +kernel)
+  (profile_rowsOf _ base_diagP).trans (by decide +kernel)
 
 theorem profile_adjB :
     (Finset.univ : Finset (sqBuckled Unit).G).val.map (profile (sqBuckled Unit).eps adjB) =
@@ -138,8 +118,7 @@ theorem profile_adjB :
        (true, 0, 8), (true, 0, 8),
        (false, 0, 8), (false, 0, 0), (false, 0, 8), (false, 0, 0), (false, 4, 8), (false, 0, 8),
        (false, 4, 8), (false, 0, 8)} :=
-  (profile_eq_orbit _ adjB base_adjB (fun _ => mem_generated_singleton)).trans
-    (by decide +kernel)
+  (profile_rowsOf _ base_adjB).trans (by decide +kernel)
 
 /-- Adjacent-planar and diagonal-buckled: **same profile**, hence the same
 number of orbits for every `n`. -/
@@ -154,27 +133,33 @@ include hn
 lemma zp : (0 : ℕ) ^ n = 0 := zero_pow (by omega)
 lemma zph : (0 : ℕ) ^ (n / 2) = 0 := zero_pow (by omega)
 
-/-- **Adjacent, planar** (and diagonal, buckled). -/
-theorem orbits_adjP :
-    Nat.card (Quotient (MulAction.orbitRel (sqPlanar Unit).G (adjP.chains n))) * 16 =
+/-- **Any option with the profile of adjacent, planar.** -/
+theorem orbits_of_profileAdj {σ hσ} (R : RowSystem (sqSpec (Token Unit) σ hσ).toSpec)
+    [DecidablePred (· ∈ R)]
+    (hR : (Finset.univ : Finset (sqSpec (Token Unit) σ hσ).G).val.map
+      (profile (sqSpec (Token Unit) σ hσ).eps R) = profileAdj) :
+    Nat.card (Quotient (MulAction.orbitRel (sqSpec (Token Unit) σ hσ).G (R.chains n))) * 16 =
       4 ^ n + 2 * 2 ^ n + 4 ^ (n / 2) * 4 ^ (n % 2) + 3 * (4 ^ (n / 2) * 0 ^ (n % 2)) +
         2 * (4 ^ (n / 2) * 2 ^ (n % 2)) := by
-  have h := burnside_profile (sqPlanar Unit).eps adjP (sqPlanar Unit).isFlip n
-  rw [FlipSpec.card_G, card_P, profile_adjP] at h
+  have h := burnside_profile (sqSpec (Token Unit) σ hσ).eps R (sqSpec (Token Unit) σ hσ).isFlip n
+  rw [FlipSpec.card_G, card_P, hR] at h
   rw [show 16 = 2 * 8 from rfl, h]
   simp [fixOfProfile, zp n hn, zph n hn]
   ring
+
+/-- **Adjacent, planar.** -/
+theorem orbits_adjP :
+    Nat.card (Quotient (MulAction.orbitRel (sqPlanar Unit).G (adjP.chains n))) * 16 =
+      4 ^ n + 2 * 2 ^ n + 4 ^ (n / 2) * 4 ^ (n % 2) + 3 * (4 ^ (n / 2) * 0 ^ (n % 2)) +
+        2 * (4 ^ (n / 2) * 2 ^ (n % 2)) :=
+  orbits_of_profileAdj n hn adjP profile_adjP
 
 /-- **Diagonal, buckled**: the same count as adjacent, planar. -/
 theorem orbits_diagB :
     Nat.card (Quotient (MulAction.orbitRel (sqBuckled Unit).G (diagB.chains n))) * 16 =
       4 ^ n + 2 * 2 ^ n + 4 ^ (n / 2) * 4 ^ (n % 2) + 3 * (4 ^ (n / 2) * 0 ^ (n % 2)) +
-        2 * (4 ^ (n / 2) * 2 ^ (n % 2)) := by
-  have h := burnside_profile (sqBuckled Unit).eps diagB (sqBuckled Unit).isFlip n
-  rw [FlipSpec.card_G, card_P, profile_diagB] at h
-  rw [show 16 = 2 * 8 from rfl, h]
-  simp [fixOfProfile, zp n hn, zph n hn]
-  ring
+        2 * (4 ^ (n / 2) * 2 ^ (n % 2)) :=
+  orbits_of_profileAdj n hn diagB profile_diagB
 
 /-- **Diagonal, planar.** -/
 theorem orbits_diagP :

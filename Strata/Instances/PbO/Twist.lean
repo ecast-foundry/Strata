@@ -79,8 +79,8 @@ rows commutes with the group of the scaffold. -/
 theorem not_equiv_polar_antipolar :
     ¬ ∃ φ : polarRows ≃ antipolarRows, ∀ (g : (lSpec (Fin 3)).G) w, φ (g • w) = g • φ w := by
   rintro ⟨φ, hφ⟩
-  let a : antipolarRows := ⟨antipolarRow, ColumnarSpec.mem_generated_singleton.2 ⟨1, one_smul _ _⟩⟩
-  obtain ⟨x, hx⟩ := ColumnarSpec.mem_generated_singleton.1 (φ.symm a).2
+  let a : antipolarRows := ⟨antipolarRow, ColumnarSpec.mem_rowsOf.2 ⟨1, one_smul _ _⟩⟩
+  obtain ⟨x, hx⟩ := ColumnarSpec.mem_rowsOf.1 (φ.symm a).2
   obtain ⟨g, hg⟩ := stab_ne x
   apply hg
   rw [hx]
@@ -96,7 +96,7 @@ theorem orbits_antipolar_eq' (n : ℕ) :
     Nat.card (Quotient (MulAction.orbitRel (lSpec (Fin 3)).G (polarRows.chains n))) =
       Nat.card (Quotient (MulAction.orbitRel (lSpec (Fin 3)).G (antipolarRows.chains n))) :=
   ColumnarSpec.card_orbits_twist (S := lSpec (Fin 3)) swapMzInv
-    (fun _ => ColumnarSpec.mem_generated_singleton) (fun _ => ColumnarSpec.mem_generated_singleton)
+    (fun _ => ColumnarSpec.mem_rowsOf) (fun _ => ColumnarSpec.mem_rowsOf)
     stab_swapMzInv (fun n g => congrArg (flipLayers n) (eps_swapFun g)) n
 
 end Strata.Instances.PbO

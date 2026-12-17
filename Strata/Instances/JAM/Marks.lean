@@ -13,7 +13,7 @@ By `card_fixed_flip` (fixed chains by cycles of the layers), a class `g`
 that keeps the layer order fixes `aⁿ` chains, and one that reverses it
 fixes `b^(n/2) · a^(n%2)`, where `a`, `b` are the numbers of valid rows
 fixed by `g` and `g²` (`fixOfProfile`). These numbers are counted on the
-group (`fixRows_eq_orbitFix`) and checked by the kernel; the table is
+group (`fixRows_rowsOf`) and checked by the kernel; the table is
 `fixedProfile*`:
 
 | class | `e` | `v` | `τ` | `τv` | `ω` | `ωv` |
@@ -85,48 +85,36 @@ theorem card_fixed_PL (n : ℕ) (i : Fin 6) :
     Nat.card {c : (jamSpec Unit .planar).Chain n // c ∈ plRows.chains n ∧ (classRep i : Gs Unit .planar) • c = c} =
       fixOfProfile n (fixedProfilePL i) := by
   have h : ∀ i : Fin 6, (decide ((classRep i : Gs Unit .planar).2 = 1),
-      orbitFix (S := (jamSpec Unit .planar).toSpec) (mkRow .zero (.pos ()) (.pos ())) (classRep i),
-      orbitFix (S := (jamSpec Unit .planar).toSpec) (mkRow .zero (.pos ()) (.pos ()))
-        (classRep i * classRep i)) = fixedProfilePL i := by
+      orbitFix basePL (classRep i), orbitFix basePL (classRep i * classRep i)) = fixedProfilePL i := by
     decide +kernel
-  rw [card_fixed_eq_fixOfProfile, fixRows_eq_orbitFix plRows (mkRow .zero (.pos ()) (.pos ()) : (jamSpec Unit .planar).Row) (fun _ => mem_generated_singleton),
-    fixRows_eq_orbitFix plRows (mkRow .zero (.pos ()) (.pos ()) : (jamSpec Unit .planar).Row) (fun _ => mem_generated_singleton), h]
+  rw [card_fixed_eq_fixOfProfile, fixRows_rowsOf basePL, fixRows_rowsOf basePL, h]
 
 /-- **Fixed-Point Table, BPL, for every `n`.** -/
 theorem card_fixed_BPL (n : ℕ) (i : Fin 6) :
     Nat.card {c : (jamSpec (Fin 2) .planar).Chain n // c ∈ bplRows.chains n ∧ (classRep i : Gs (Fin 2) .planar) • c = c} =
       fixOfProfile n (fixedProfileBPL i) := by
   have h : ∀ i : Fin 6, (decide ((classRep i : Gs (Fin 2) .planar).2 = 1),
-      orbitFix (S := (jamSpec (Fin 2) .planar).toSpec) (mkRow .zero (.pos 0) (.pos 1)) (classRep i),
-      orbitFix (S := (jamSpec (Fin 2) .planar).toSpec) (mkRow .zero (.pos 0) (.pos 1))
-        (classRep i * classRep i)) = fixedProfileBPL i := by
+      orbitFix baseBPL (classRep i), orbitFix baseBPL (classRep i * classRep i)) = fixedProfileBPL i := by
     decide +kernel
-  rw [card_fixed_eq_fixOfProfile, fixRows_eq_orbitFix bplRows (mkRow .zero (.pos 0) (.pos 1) : (jamSpec (Fin 2) .planar).Row) (fun _ => mem_generated_singleton),
-    fixRows_eq_orbitFix bplRows (mkRow .zero (.pos 0) (.pos 1) : (jamSpec (Fin 2) .planar).Row) (fun _ => mem_generated_singleton), h]
+  rw [card_fixed_eq_fixOfProfile, fixRows_rowsOf baseBPL, fixRows_rowsOf baseBPL, h]
 
 /-- **Fixed-Point Table, BU, for every `n`.** -/
 theorem card_fixed_BU (n : ℕ) (i : Fin 6) :
     Nat.card {c : (jamSpec (Fin 2) .buckled).Chain n // c ∈ buRows.chains n ∧ (classRep i : Gs (Fin 2) .buckled) • c = c} =
       fixOfProfile n (fixedProfileBU i) := by
   have h : ∀ i : Fin 6, (decide ((classRep i : Gs (Fin 2) .buckled).2 = 1),
-      orbitFix (S := (jamSpec (Fin 2) .buckled).toSpec) (mkRow .zero (.pos 0) (.neg 0)) (classRep i),
-      orbitFix (S := (jamSpec (Fin 2) .buckled).toSpec) (mkRow .zero (.pos 0) (.neg 0))
-        (classRep i * classRep i)) = fixedProfileBU i := by
+      orbitFix baseBU (classRep i), orbitFix baseBU (classRep i * classRep i)) = fixedProfileBU i := by
     decide +kernel
-  rw [card_fixed_eq_fixOfProfile, fixRows_eq_orbitFix buRows (mkRow .zero (.pos 0) (.neg 0) : (jamSpec (Fin 2) .buckled).Row) (fun _ => mem_generated_singleton),
-    fixRows_eq_orbitFix buRows (mkRow .zero (.pos 0) (.neg 0) : (jamSpec (Fin 2) .buckled).Row) (fun _ => mem_generated_singleton), h]
+  rw [card_fixed_eq_fixOfProfile, fixRows_rowsOf baseBU, fixRows_rowsOf baseBU, h]
 
 /-- **Fixed-Point Table, BBU, for every `n`.** -/
 theorem card_fixed_BBU (n : ℕ) (i : Fin 6) :
     Nat.card {c : (jamSpec (Fin 2) .buckled).Chain n // c ∈ bbuRows.chains n ∧ (classRep i : Gs (Fin 2) .buckled) • c = c} =
       fixOfProfile n (fixedProfileBBU i) := by
   have h : ∀ i : Fin 6, (decide ((classRep i : Gs (Fin 2) .buckled).2 = 1),
-      orbitFix (S := (jamSpec (Fin 2) .buckled).toSpec) (mkRow .zero (.pos 0) (.neg 1)) (classRep i),
-      orbitFix (S := (jamSpec (Fin 2) .buckled).toSpec) (mkRow .zero (.pos 0) (.neg 1))
-        (classRep i * classRep i)) = fixedProfileBBU i := by
+      orbitFix baseBBU (classRep i), orbitFix baseBBU (classRep i * classRep i)) = fixedProfileBBU i := by
     decide +kernel
-  rw [card_fixed_eq_fixOfProfile, fixRows_eq_orbitFix bbuRows (mkRow .zero (.pos 0) (.neg 1) : (jamSpec (Fin 2) .buckled).Row) (fun _ => mem_generated_singleton),
-    fixRows_eq_orbitFix bbuRows (mkRow .zero (.pos 0) (.neg 1) : (jamSpec (Fin 2) .buckled).Row) (fun _ => mem_generated_singleton), h]
+  rw [card_fixed_eq_fixOfProfile, fixRows_rowsOf baseBBU, fixRows_rowsOf baseBBU, h]
 
 /-! ## The table for `n = 2, 3`
 

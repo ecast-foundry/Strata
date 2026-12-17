@@ -34,27 +34,34 @@ open Strata.Framework.ColumnarSpec
 variable (n : ℕ) (hn : 2 ≤ n)
 include hn
 
+/-- **Any option with the profile of adjacent, planar.** -/
+theorem achiral_of_profileAdj {σ hσ} (R : RowSystem (sqSpec (Token Unit) σ hσ).toSpec)
+    [DecidablePred (· ∈ R)]
+    (hR : (Finset.univ : Finset (sqSpec (Token Unit) σ hσ).G).val.map
+      (profile (sqSpec (Token Unit) σ hσ).eps R) = profileAdj) :
+    16 * numAch (sqSpec (Token Unit) σ hσ).eps R n =
+      2 * (4 ^ (n / 2) * 4 ^ (n % 2) + 3 * (4 ^ (n / 2) * 0 ^ (n % 2)) +
+        2 * (4 ^ (n / 2) * 2 ^ (n % 2))) := by
+  have h := achiral_of_profile R n (sqSpec (Token Unit) σ hσ).isFlip
+    (sqSpec (Token Unit) σ hσ).eps_surjective
+  rw [FlipSpec.card_G, card_P, hR] at h
+  rw [show 16 = 2 * 8 from rfl, h]
+  simp [fixImproper, zph n hn]
+  ring
+
 /-- **Adjacent, planar.** -/
 theorem achiral_adjP :
     16 * numAch (sqPlanar Unit).eps adjP n =
       2 * (4 ^ (n / 2) * 4 ^ (n % 2) + 3 * (4 ^ (n / 2) * 0 ^ (n % 2)) +
-        2 * (4 ^ (n / 2) * 2 ^ (n % 2))) := by
-  have h := achiral_of_profile adjP n (sqPlanar Unit).isFlip (sqPlanar Unit).eps_surjective
-  rw [FlipSpec.card_G, card_P, profile_adjP] at h
-  rw [show 16 = 2 * 8 from rfl, h]
-  simp [fixImproper, zph n hn]
-  ring
+        2 * (4 ^ (n / 2) * 2 ^ (n % 2))) :=
+  achiral_of_profileAdj n hn adjP profile_adjP
 
 /-- **Diagonal, buckled**: the profile of adjacent, planar. -/
 theorem achiral_diagB :
     16 * numAch (sqBuckled Unit).eps diagB n =
       2 * (4 ^ (n / 2) * 4 ^ (n % 2) + 3 * (4 ^ (n / 2) * 0 ^ (n % 2)) +
-        2 * (4 ^ (n / 2) * 2 ^ (n % 2))) := by
-  have h := achiral_of_profile diagB n (sqBuckled Unit).isFlip (sqBuckled Unit).eps_surjective
-  rw [FlipSpec.card_G, card_P, profile_diagB] at h
-  rw [show 16 = 2 * 8 from rfl, h]
-  simp [fixImproper, zph n hn]
-  ring
+        2 * (4 ^ (n / 2) * 2 ^ (n % 2))) :=
+  achiral_of_profileAdj n hn diagB profile_diagB
 
 omit hn in
 /-- **Diagonal, planar**, for every `n`. -/

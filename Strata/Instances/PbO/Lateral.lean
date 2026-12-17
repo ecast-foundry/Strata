@@ -59,19 +59,19 @@ def polarRow : (lSpec (Fin 3)).Row := ![feLat 0, seUpD, feLat 0, seDownD]
 def antipolarRow : (lSpec (Fin 3)).Row := ![feLat 0, seUpD, feLat 2, seDownD]
 
 abbrev polarRows : RowSystem (lSpec (Fin 3)) :=
-  RowSystem.generated (({polarRow} : Finset (lSpec (Fin 3)).Row) : Set (lSpec (Fin 3)).Row)
+  ColumnarSpec.rowsOf polarRow
 
 abbrev antipolarRows : RowSystem (lSpec (Fin 3)) :=
-  RowSystem.generated (({antipolarRow} : Finset (lSpec (Fin 3)).Row) : Set (lSpec (Fin 3)).Row)
+  ColumnarSpec.rowsOf antipolarRow
 
 /-- **`q = 16`** for the polar layers. -/
 theorem card_polarRows : (Finset.univ.filter (· ∈ polarRows)).card = 16 := by
-  rw [ColumnarSpec.card_generated_singleton]
+  rw [ColumnarSpec.card_rowsOf]
   decide +kernel
 
 /-- **`q = 16`** for the antipolar layers. -/
 theorem card_antipolarRows : (Finset.univ.filter (· ∈ antipolarRows)).card = 16 := by
-  rw [ColumnarSpec.card_generated_singleton]
+  rw [ColumnarSpec.card_rowsOf]
   decide +kernel
 
 /-- **Polar and antipolar layers are not related by any symmetry of the
@@ -89,14 +89,12 @@ def profilePolar : Multiset (Bool × ℕ × ℕ) :=
 theorem profile_polar :
     (Finset.univ : Finset (lSpec (Fin 3)).G).val.map ((lSpec (Fin 3)).profile eps polarRows) =
       profilePolar :=
-  (ColumnarSpec.profile_eq_orbit eps polarRows polarRow
-    (fun _ => ColumnarSpec.mem_generated_singleton)).trans (by decide +kernel)
+  (ColumnarSpec.profile_rowsOf eps polarRow).trans (by decide +kernel)
 
 theorem profile_antipolar :
     (Finset.univ : Finset (lSpec (Fin 3)).G).val.map ((lSpec (Fin 3)).profile eps antipolarRows) =
       profilePolar :=
-  (ColumnarSpec.profile_eq_orbit eps antipolarRows antipolarRow
-    (fun _ => ColumnarSpec.mem_generated_singleton)).trans (by decide +kernel)
+  (ColumnarSpec.profile_rowsOf eps antipolarRow).trans (by decide +kernel)
 
 lemma natCard_lSpec_G : Nat.card (lSpec (Fin 3)).G = 64 :=
   Nat.card_eq_fintype_card.trans card_G

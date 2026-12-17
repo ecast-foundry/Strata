@@ -45,71 +45,44 @@ namespace Strata.Instances.Rectangle
 open Strata Strata.Framework Strata.Alphabets
 open Strata.Framework.ColumnarSpec
 
-/-! ## The options -/
+/-! ## The options
+
+Each option is the orbit of its base row (`rowsOf`). -/
 
 /-- Long edge, planar: `[+j, +j, 0, 0]`. -/
-abbrev longP : RowSystem (rectPlanar Unit).toSpec :=
-  RowSystem.generated ((({![.pos (), .pos (), .zero, .zero]} : Finset (rectPlanar Unit).toSpec.Row)) : Set _)
-/-- Short edge, planar: `[0, +j, +j, 0]`. -/
-abbrev shortP : RowSystem (rectPlanar Unit).toSpec :=
-  RowSystem.generated ((({![.zero, .pos (), .pos (), .zero]} : Finset (rectPlanar Unit).toSpec.Row)) : Set _)
-/-- Diagonal, planar: `[+j, 0, +j, 0]`. -/
-abbrev diagP : RowSystem (rectPlanar Unit).toSpec :=
-  RowSystem.generated ((({![.pos (), .zero, .pos (), .zero]} : Finset (rectPlanar Unit).toSpec.Row)) : Set _)
-/-- Long edge, buckled: `[+j, −j, 0, 0]`. -/
-abbrev longB : RowSystem (rectBuckled Unit).toSpec :=
-  RowSystem.generated ((({![.pos (), .neg (), .zero, .zero]} : Finset (rectBuckled Unit).toSpec.Row)) : Set _)
-/-- Short edge, buckled: `[0, +j, −j, 0]`. -/
-abbrev shortB : RowSystem (rectBuckled Unit).toSpec :=
-  RowSystem.generated ((({![.zero, .pos (), .neg (), .zero]} : Finset (rectBuckled Unit).toSpec.Row)) : Set _)
-/-- Diagonal, buckled: `[+j, 0, −j, 0]`. -/
-abbrev diagB : RowSystem (rectBuckled Unit).toSpec :=
-  RowSystem.generated ((({![.pos (), .zero, .neg (), .zero]} : Finset (rectBuckled Unit).toSpec.Row)) : Set _)
-
-/-! ## Base rows: fixed rows counted on the group (kernel-checkable) -/
-
-/-- The base row of `longP`. -/
 abbrev base_longP : (rectPlanar Unit).toSpec.Row := ![.pos (), .pos (), .zero, .zero]
-lemma fixRows_longP_eq (g : (rectPlanar Unit).G) : fixRows longP g = orbitFix base_longP g :=
-  fixRows_eq_orbitFix longP base_longP (fun _ => mem_generated_singleton) g
-
-/-- The base row of `shortP`. -/
+/-- Short edge, planar: `[0, +j, +j, 0]`. -/
 abbrev base_shortP : (rectPlanar Unit).toSpec.Row := ![.zero, .pos (), .pos (), .zero]
-lemma fixRows_shortP_eq (g : (rectPlanar Unit).G) : fixRows shortP g = orbitFix base_shortP g :=
-  fixRows_eq_orbitFix shortP base_shortP (fun _ => mem_generated_singleton) g
-
-/-- The base row of `diagP`. -/
+/-- Diagonal, planar: `[+j, 0, +j, 0]`. -/
 abbrev base_diagP : (rectPlanar Unit).toSpec.Row := ![.pos (), .zero, .pos (), .zero]
-lemma fixRows_diagP_eq (g : (rectPlanar Unit).G) : fixRows diagP g = orbitFix base_diagP g :=
-  fixRows_eq_orbitFix diagP base_diagP (fun _ => mem_generated_singleton) g
-
-/-- The base row of `longB`. -/
+/-- Long edge, buckled: `[+j, −j, 0, 0]`. -/
 abbrev base_longB : (rectBuckled Unit).toSpec.Row := ![.pos (), .neg (), .zero, .zero]
-lemma fixRows_longB_eq (g : (rectBuckled Unit).G) : fixRows longB g = orbitFix base_longB g :=
-  fixRows_eq_orbitFix longB base_longB (fun _ => mem_generated_singleton) g
-
-/-- The base row of `shortB`. -/
+/-- Short edge, buckled: `[0, +j, −j, 0]`. -/
 abbrev base_shortB : (rectBuckled Unit).toSpec.Row := ![.zero, .pos (), .neg (), .zero]
-lemma fixRows_shortB_eq (g : (rectBuckled Unit).G) : fixRows shortB g = orbitFix base_shortB g :=
-  fixRows_eq_orbitFix shortB base_shortB (fun _ => mem_generated_singleton) g
-
-/-- The base row of `diagB`. -/
+/-- Diagonal, buckled: `[+j, 0, −j, 0]`. -/
 abbrev base_diagB : (rectBuckled Unit).toSpec.Row := ![.pos (), .zero, .neg (), .zero]
-lemma fixRows_diagB_eq (g : (rectBuckled Unit).G) : fixRows diagB g = orbitFix base_diagB g :=
-  fixRows_eq_orbitFix diagB base_diagB (fun _ => mem_generated_singleton) g
+
+@[inherit_doc base_longP] abbrev longP : RowSystem (rectPlanar Unit).toSpec := rowsOf base_longP
+@[inherit_doc base_shortP] abbrev shortP : RowSystem (rectPlanar Unit).toSpec := rowsOf base_shortP
+@[inherit_doc base_diagP] abbrev diagP : RowSystem (rectPlanar Unit).toSpec := rowsOf base_diagP
+@[inherit_doc base_longB] abbrev longB : RowSystem (rectBuckled Unit).toSpec := rowsOf base_longB
+@[inherit_doc base_shortB] abbrev shortB : RowSystem (rectBuckled Unit).toSpec := rowsOf base_shortB
+@[inherit_doc base_diagB] abbrev diagB : RowSystem (rectBuckled Unit).toSpec := rowsOf base_diagB
+
+/-! ## The number of valid rows `q`, counted on the group by the kernel -/
 
 theorem card_longP : (Finset.univ.filter (· ∈ longP)).card = 2 :=
-  (card_filter_mem_eq_fixRows_one longP).trans ((fixRows_longP_eq 1).trans (by decide +kernel))
+  (card_rowsOf base_longP).trans (by decide +kernel)
 theorem card_shortP : (Finset.univ.filter (· ∈ shortP)).card = 2 :=
-  (card_filter_mem_eq_fixRows_one shortP).trans ((fixRows_shortP_eq 1).trans (by decide +kernel))
+  (card_rowsOf base_shortP).trans (by decide +kernel)
 theorem card_diagP : (Finset.univ.filter (· ∈ diagP)).card = 2 :=
-  (card_filter_mem_eq_fixRows_one diagP).trans ((fixRows_diagP_eq 1).trans (by decide +kernel))
+  (card_rowsOf base_diagP).trans (by decide +kernel)
 theorem card_longB : (Finset.univ.filter (· ∈ longB)).card = 4 :=
-  (card_filter_mem_eq_fixRows_one longB).trans ((fixRows_longB_eq 1).trans (by decide +kernel))
+  (card_rowsOf base_longB).trans (by decide +kernel)
 theorem card_shortB : (Finset.univ.filter (· ∈ shortB)).card = 4 :=
-  (card_filter_mem_eq_fixRows_one shortB).trans ((fixRows_shortB_eq 1).trans (by decide +kernel))
+  (card_rowsOf base_shortB).trans (by decide +kernel)
 theorem card_diagB : (Finset.univ.filter (· ∈ diagB)).card = 4 :=
-  (card_filter_mem_eq_fixRows_one diagB).trans ((fixRows_diagB_eq 1).trans (by decide +kernel))
+  (card_rowsOf base_diagB).trans (by decide +kernel)
 
 /-- A plain row as a row of the planar rectangular spec. -/
 def rectRow (w : Fin 4 → Token Unit) : (rectPlanar Unit).toSpec.Row := w
@@ -139,33 +112,27 @@ abbrev profileRB : Multiset (Bool × ℕ × ℕ) :=
 theorem profile_longP :
     (Finset.univ : Finset (rectPlanar Unit).G).val.map (profile (rectPlanar Unit).eps longP) =
       profileRP :=
-  (profile_eq_orbit _ longP base_longP (fun _ => mem_generated_singleton)).trans
-    (by decide +kernel)
+  (profile_rowsOf _ base_longP).trans (by decide +kernel)
 theorem profile_shortP :
     (Finset.univ : Finset (rectPlanar Unit).G).val.map (profile (rectPlanar Unit).eps shortP) =
       profileRP :=
-  (profile_eq_orbit _ shortP base_shortP (fun _ => mem_generated_singleton)).trans
-    (by decide +kernel)
+  (profile_rowsOf _ base_shortP).trans (by decide +kernel)
 theorem profile_diagP :
     (Finset.univ : Finset (rectPlanar Unit).G).val.map (profile (rectPlanar Unit).eps diagP) =
       profileRP :=
-  (profile_eq_orbit _ diagP base_diagP (fun _ => mem_generated_singleton)).trans
-    (by decide +kernel)
+  (profile_rowsOf _ base_diagP).trans (by decide +kernel)
 theorem profile_longB :
     (Finset.univ : Finset (rectBuckled Unit).G).val.map (profile (rectBuckled Unit).eps longB) =
       profileRB :=
-  (profile_eq_orbit _ longB base_longB (fun _ => mem_generated_singleton)).trans
-    (by decide +kernel)
+  (profile_rowsOf _ base_longB).trans (by decide +kernel)
 theorem profile_shortB :
     (Finset.univ : Finset (rectBuckled Unit).G).val.map (profile (rectBuckled Unit).eps shortB) =
       profileRB :=
-  (profile_eq_orbit _ shortB base_shortB (fun _ => mem_generated_singleton)).trans
-    (by decide +kernel)
+  (profile_rowsOf _ base_shortB).trans (by decide +kernel)
 theorem profile_diagB :
     (Finset.univ : Finset (rectBuckled Unit).G).val.map (profile (rectBuckled Unit).eps diagB) =
       profileRB :=
-  (profile_eq_orbit _ diagB base_diagB (fun _ => mem_generated_singleton)).trans
-    (by decide +kernel)
+  (profile_rowsOf _ base_diagB).trans (by decide +kernel)
 
 /-! ## Orbit counts -/
 

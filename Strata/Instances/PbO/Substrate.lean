@@ -53,7 +53,7 @@ namespace Strata.Instances.PbO
 open Strata.Framework DihedralGroup
 
 /-- The FeSe-type row, as a valid row. -/
-def feseBase : feseRows := ⟨feseRow, ColumnarSpec.mem_generated_singleton.2 ⟨1, one_smul _ _⟩⟩
+def feseBase : feseRows := ⟨feseRow, ColumnarSpec.mem_rowsOf.2 ⟨1, one_smul _ _⟩⟩
 
 /-- **Registries distinguished = a stack on a substrate**: `n` FeSe-type
 layers up to their layer group are the pairs (substrate layer, stack of
@@ -63,7 +63,7 @@ theorem orbits_fese_layer_eq_substrate (n : ℕ) :
         ((feseRows.restrict feseLayerGroup).chains n))) =
       Nat.card (Quotient (MulAction.orbitRel (vSpec (Fin 3)).G (feseRows × feseRows.chains n))) := by
   rw [card_orbits_prod_eq_stabilizer feseBase
-    (fun x => (ColumnarSpec.mem_generated_singleton.1 x.2).imp fun g hg => Subtype.ext hg) feseLayerGroup
+    (fun x => (ColumnarSpec.mem_rowsOf.1 x.2).imp fun g hg => Subtype.ext hg) feseLayerGroup
     (fun g => MulAction.mem_stabilizer_iff.trans ⟨fun h => Subtype.ext h, congrArg Subtype.val⟩)]
   exact card_orbits_eq_of_surjective (MonoidHom.id _) Function.surjective_id
     { toFun := fun x => ⟨x.1, x.2⟩
@@ -80,11 +80,11 @@ lemma eps_nGlide : eps nGlide ≠ 1 := by decide
 
 /-- The `n`-glide fixes each of the 4 positions of an FeSe-type layer. -/
 lemma fixRows_nGlide : ColumnarSpec.fixRows feseRows nGlide = 4 := by
-  rw [ColumnarSpec.fixRows_eq_orbitFix feseRows feseRow (fun _ => ColumnarSpec.mem_generated_singleton)]
+  rw [ColumnarSpec.fixRows_rowsOf]
   decide +kernel
 
 lemma fixRows_nGlide_sq : ColumnarSpec.fixRows feseRows (nGlide * nGlide) = 4 := by
-  rw [ColumnarSpec.fixRows_eq_orbitFix feseRows feseRow (fun _ => ColumnarSpec.mem_generated_singleton)]
+  rw [ColumnarSpec.fixRows_rowsOf]
   decide +kernel
 
 /-- **A substrate is not one more layer**: no bijection between the pairs

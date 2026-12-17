@@ -79,7 +79,7 @@ Rules:
 | alphabet | `A` | alfabeto | alphabet | `S.A` | `base_tokens_for_option` | — → `S::Token` |
 | token | `a ∈ A` | token | token | `S.A`, JAM `Token Atom` | token | `Token` |
 | row (a layer written) | `w : [r] → A` | fila | row | `S.Row` | row | `[Token; 3]` → `Row<S>` |
-| row system (valid rows) | `R` | sistema de filas | row system | `RowSystem S`, `RowSystem.generated` | `rows_for_option` | `all_rows` → `RowSystem<S>` |
+| row system (valid rows) | `R` | sistema de filas | row system | `RowSystem S`, `RowSystem.generated`, `rowsOf b` (one base row) | `rows_for_option` | `all_rows` → `RowSystem<S>` |
 | JAM option | `o` | opción | option | `OptionType`, `plRows`…`opt8Rows` | option `1..8` | `JamOption` |
 
 ## 4. Chains and stacks

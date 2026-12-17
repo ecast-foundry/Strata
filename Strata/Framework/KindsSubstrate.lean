@@ -60,7 +60,7 @@ variable {b}
 noncomputable def subW (p : SubChain b s n) : MvPolynomial ι ℕ :=
   PowerSpec.weight (fun c => (MvPolynomial.X (kind b n c) : MvPolynomial ι ℕ)) p.2
 
-omit [Fintype S.A] in
+omit [Fintype S.G] [Fintype S.A] in
 lemma subW_smul (hb : Distinct b) (g : (kP b n).G) (p : SubChain b s n) : subW s n (g • p) = subW s n p :=
   PowerSpec.weight_smul (PowerSpec.kindW_invariant (kind_invariant n hb)) g p.2
 
@@ -100,7 +100,7 @@ variable {ε : S.G →* Multiplicative (ZMod 2)}
 /-- The substrate positions fixed by `g`, counted on the group. -/
 lemma card_fixed_sub (g : S.G) :
     (Finset.univ.filter fun y : rowsOf s => g • y = y).card = orbitFix s g := by
-  rw [← fixRows_eq_orbitFix (rowsOf s) s (fun _ => mem_generated_singleton) g, ← natCard_fixRows,
+  rw [← fixRows_rowsOf s g, ← natCard_fixRows,
     Nat.card_eq_fintype_card, Fintype.card_subtype]
 
 /-- **Stacks on a substrate**: `|G| · N_n = Σ_g s(g) · kterm n (profileKinds g)`. -/

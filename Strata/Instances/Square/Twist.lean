@@ -81,8 +81,8 @@ theorem orbits_adjP_eq_diagB (n : ℕ) :
       Nat.card (Quotient (MulAction.orbitRel (sqBuckled Unit).G (diagB.chains n))) :=
   ColumnarSpec.card_orbits_twist (S := (sqPlanar Unit).toSpec.toSpec)
     (S' := (sqBuckled Unit).toSpec.toSpec) sqTwist
-    (fun _ => ColumnarSpec.mem_generated_singleton)
-    (fun _ => ColumnarSpec.mem_generated_singleton)
+    (fun _ => ColumnarSpec.mem_rowsOf)
+    (fun _ => ColumnarSpec.mem_rowsOf)
     stab_sqTwist (fun _ _ => rfl) n
 
 end Strata.Instances.Square

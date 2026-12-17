@@ -52,13 +52,13 @@ def profileJanus : Multiset (Bool × ℕ × ℕ) :=
 theorem profile_fese :
     (Finset.univ : Finset (vSpec (Fin 3)).G).val.map ((vSpec (Fin 3)).profile eps feseRows) =
       profileFeSe :=
-  (ColumnarSpec.profile_eq_orbit eps feseRows feseRow (fun _ => ColumnarSpec.mem_generated_singleton)).trans
+  (ColumnarSpec.profile_rowsOf eps feseRow).trans
     (by decide +kernel)
 
 theorem profile_janus :
     (Finset.univ : Finset (vSpec (Fin 3)).G).val.map ((vSpec (Fin 3)).profile eps janusRows) =
       profileJanus :=
-  (ColumnarSpec.profile_eq_orbit eps janusRows janusRow (fun _ => ColumnarSpec.mem_generated_singleton)).trans
+  (ColumnarSpec.profile_rowsOf eps janusRow).trans
     (by decide +kernel)
 
 lemma natCard_vSpec_G : Nat.card (vSpec (Fin 3)).G = 64 :=

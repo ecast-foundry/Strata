@@ -69,19 +69,10 @@ abbrev vB : Gs (Fin 2) .buckled := (1, Z2.v)
 /-! The row counts below are computed on the group (`orbitFix`), checked by
 the kernel: no `native_decide`. -/
 
-/-- The base rows of BPL and BU. -/
-abbrev baseBPL : (jamSpec (Fin 2) .planar).Row := mkRow .zero (.pos 0) (.pos 1)
-abbrev baseBU : (jamSpec (Fin 2) .buckled).Row := mkRow .zero (.pos 0) (.neg 0)
-
-lemma fixRows_BPL_eq (g : Gs (Fin 2) .planar) : fixRows bplRows g = orbitFix baseBPL g :=
-  fixRows_eq_orbitFix bplRows baseBPL (fun _ => mem_generated_singleton) g
-lemma fixRows_BU_eq (g : Gs (Fin 2) .buckled) : fixRows buRows g = orbitFix baseBU g :=
-  fixRows_eq_orbitFix buRows baseBU (fun _ => mem_generated_singleton) g
-
-theorem fixRows_BPL_v : fixRows bplRows vP = 6 := (fixRows_BPL_eq _).trans (by decide +kernel)
+theorem fixRows_BPL_v : fixRows bplRows vP = 6 := (fixRows_rowsOf baseBPL _).trans (by decide +kernel)
 theorem fixRows_BPL_vv : fixRows bplRows (vP * vP) = 6 :=
-  (fixRows_BPL_eq _).trans (by decide +kernel)
-theorem fixRows_BU_v : fixRows buRows vB = 0 := (fixRows_BU_eq _).trans (by decide +kernel)
+  (fixRows_rowsOf baseBPL _).trans (by decide +kernel)
+theorem fixRows_BU_v : fixRows buRows vB = 0 := (fixRows_rowsOf baseBU _).trans (by decide +kernel)
 
 /-- The group of BPL as the group of BU (they are the same `S₃ × ℤ/2`). -/
 def toB (g : Gs (Fin 2) .planar) : Gs (Fin 2) .buckled := g
@@ -94,7 +85,7 @@ theorem fixRows_BPL_BU : ∀ g : Gs (Fin 2) .planar,
   have h : ∀ g : Gs (Fin 2) .planar,
       (g.2 = 1 → orbitFix baseBPL g = orbitFix baseBU (toB g)) ∧
         orbitFix baseBPL (g * g) = orbitFix baseBU (toB (g * g)) := by decide +kernel
-  simpa only [fixRows_BPL_eq, fixRows_BU_eq] using h
+  simpa only [fixRows_rowsOf] using h
 
 lemma vP_ne : ¬ vP.2 = 1 := by decide
 lemma vB_ne : ¬ vB.2 = 1 := by decide
@@ -175,13 +166,13 @@ theorem fixRows_nontrivial : ∀ g : Gs (Fin 2) .planar, g.2 = 1 → g ≠ 1 →
     fixRows bplRows g = 0 ∧ fixRows buRows (toB g) = 0 := by
   have h : ∀ g : Gs (Fin 2) .planar, g.2 = 1 → g ≠ 1 →
       orbitFix baseBPL g = 0 ∧ orbitFix baseBU (toB g) = 0 := by decide +kernel
-  simpa only [fixRows_BPL_eq, fixRows_BU_eq] using h
+  simpa only [fixRows_rowsOf] using h
 
 theorem natCard_bplRows : Nat.card bplRows = 6 :=
-  (natCard_eq_fixRows_one bplRows).trans ((fixRows_BPL_eq _).trans (by decide +kernel))
+  (natCard_eq_fixRows_one bplRows).trans ((fixRows_rowsOf baseBPL _).trans (by decide +kernel))
 
 theorem natCard_buRows : Nat.card buRows = 6 :=
-  (natCard_eq_fixRows_one buRows).trans ((fixRows_BU_eq _).trans (by decide +kernel))
+  (natCard_eq_fixRows_one buRows).trans ((fixRows_rowsOf baseBU _).trans (by decide +kernel))
 
 /-- Marks on rows: every subgroup that keeps the layer order has the same
 mark on BPL rows as on BU rows (`6` if trivial, `0` otherwise). -/

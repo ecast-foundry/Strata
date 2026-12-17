@@ -51,27 +51,33 @@ open Strata.Framework.ColumnarSpec
 
 /-! ## The four extended options -/
 
+/-- The base rows of options 5–8: `[+0, *j, (+k−k)]`, `[*j, +k, −k]`,
+`[+0, *j, (+k−l)]`, `[*j, +k, −l]`. -/
+abbrev baseOpt5 : (jamSpec (Fin 2) .planar).Row := mkRow .zero (.fixed 0) (.pair 1 1)
+@[inherit_doc baseOpt5]
+abbrev baseOpt6 : (jamSpec (Fin 2) .buckled).Row := mkRow (.fixed 0) (.pos 1) (.neg 1)
+@[inherit_doc baseOpt5]
+abbrev baseOpt7 : (jamSpec (Fin 3) .buckled).Row := mkRow .zero (.fixed 0) (.pair 1 2)
+@[inherit_doc baseOpt5]
+abbrev baseOpt8 : (jamSpec (Fin 3) .buckled).Row := mkRow (.fixed 0) (.pos 1) (.neg 2)
+
 /-- Option 5 (1H): permutations of `[+0, *j, (+k−k)]`, planar. -/
 abbrev opt5Rows : RowSystem (jamSpec (Fin 2) .planar) :=
-  RowSystem.generated
-    (({mkRow .zero (.fixed 0) (.pair 1 1)} : Finset (jamSpec (Fin 2) .planar).Row) : Set _)
+  rowsOf baseOpt5
 
 /-- Option 6 (1T): permutations of `[*j, +k, −k]`, buckled. -/
 abbrev opt6Rows : RowSystem (jamSpec (Fin 2) .buckled) :=
-  RowSystem.generated
-    (({mkRow (.fixed 0) (.pos 1) (.neg 1)} : Finset (jamSpec (Fin 2) .buckled).Row) : Set _)
+  rowsOf baseOpt6
 
 /-- Option 7 (Janus 1H): permutations of `[+0, *j, (+k−l)]` and of its
 sign flip, buckled. -/
 abbrev opt7Rows : RowSystem (jamSpec (Fin 3) .buckled) :=
-  RowSystem.generated
-    (({mkRow .zero (.fixed 0) (.pair 1 2)} : Finset (jamSpec (Fin 3) .buckled).Row) : Set _)
+  rowsOf baseOpt7
 
 /-- Option 8 (Janus 1T): permutations of `[*j, +k, −l]` and of its sign
 flip, buckled. -/
 abbrev opt8Rows : RowSystem (jamSpec (Fin 3) .buckled) :=
-  RowSystem.generated
-    (({mkRow (.fixed 0) (.pos 1) (.neg 2)} : Finset (jamSpec (Fin 3) .buckled).Row) : Set _)
+  rowsOf baseOpt8
 
 /-! ## Number of valid rows `q` -/
 
@@ -90,13 +96,13 @@ theorem opt5Rows_tokens : ∀ w : Fin 3 → Token (Fin 2),
     jamRow (Fin 2) .planar w ∈ opt5Rows ↔
       tokens (jamRow (Fin 2) .planar w) =
         ({.zero, .fixed 0, .pair 1 1} : Multiset (jamSpec (Fin 2) .planar).A) := fun w =>
-  (mem_singleRows_iff_tokens _ _ _ (by decide +kernel) (by decide +kernel) _).trans or_self_iff
+  (mem_rowsOf_iff_tokens _ _ _ (by decide +kernel) (by decide +kernel) _).trans or_self_iff
 
 theorem opt6Rows_tokens : ∀ w : Fin 3 → Token (Fin 2),
     jamRow (Fin 2) .buckled w ∈ opt6Rows ↔
       tokens (jamRow (Fin 2) .buckled w) =
         ({.fixed 0, .pos 1, .neg 1} : Multiset (jamSpec (Fin 2) .buckled).A) := fun w =>
-  (mem_singleRows_iff_tokens _ _ _ (by decide +kernel) (by decide +kernel) _).trans or_self_iff
+  (mem_rowsOf_iff_tokens _ _ _ (by decide +kernel) (by decide +kernel) _).trans or_self_iff
 
 theorem opt7Rows_tokens : ∀ w : Fin 3 → Token (Fin 3),
     jamRow (Fin 3) .buckled w ∈ opt7Rows ↔
@@ -104,7 +110,7 @@ theorem opt7Rows_tokens : ∀ w : Fin 3 → Token (Fin 3),
           ({.zero, .fixed 0, .pair 1 2} : Multiset (jamSpec (Fin 3) .buckled).A) ∨
         tokens (jamRow (Fin 3) .buckled w) =
           ({.zero, .fixed 0, .pair 2 1} : Multiset (jamSpec (Fin 3) .buckled).A)) := fun w =>
-  mem_singleRows_iff_tokens _ _ _ (by decide +kernel) (by decide +kernel) _
+  mem_rowsOf_iff_tokens _ _ _ (by decide +kernel) (by decide +kernel) _
 
 theorem opt8Rows_tokens : ∀ w : Fin 3 → Token (Fin 3),
     jamRow (Fin 3) .buckled w ∈ opt8Rows ↔
@@ -112,7 +118,7 @@ theorem opt8Rows_tokens : ∀ w : Fin 3 → Token (Fin 3),
           ({.fixed 0, .pos 1, .neg 2} : Multiset (jamSpec (Fin 3) .buckled).A) ∨
         tokens (jamRow (Fin 3) .buckled w) =
           ({.fixed 0, .neg 1, .pos 2} : Multiset (jamSpec (Fin 3) .buckled).A)) := fun w =>
-  mem_singleRows_iff_tokens _ _ _ (by decide +kernel) (by decide +kernel) _
+  mem_rowsOf_iff_tokens _ _ _ (by decide +kernel) (by decide +kernel) _
 
 /-- **Option 5 is planar-type**: every one of its
 rows is fixed by the sign flip, because `*j` and `(+k−k)` are
@@ -139,23 +145,19 @@ theorem opt5Rows_sign : ∀ w : Fin 3 → Token (Fin 2),
 
 theorem profile_opt5 :
     (Finset.univ : Finset (Gs (Fin 2) .planar)).val.map (profile eps opt5Rows) = profileBPL :=
-  (profile_eq_orbit eps opt5Rows (mkRow .zero (.fixed 0) (.pair 1 1) : (jamSpec (Fin 2) .planar).Row)
-    (fun _ => mem_generated_singleton)).trans (by decide +kernel)
+  (profile_rowsOf eps baseOpt5).trans (by decide +kernel)
 
 theorem profile_opt6 :
     (Finset.univ : Finset (Gs (Fin 2) .buckled)).val.map (profile eps opt6Rows) = profileBU :=
-  (profile_eq_orbit eps opt6Rows (mkRow (.fixed 0) (.pos 1) (.neg 1) : (jamSpec (Fin 2) .buckled).Row)
-    (fun _ => mem_generated_singleton)).trans (by decide +kernel)
+  (profile_rowsOf eps baseOpt6).trans (by decide +kernel)
 
 theorem profile_opt7 :
     (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (profile eps opt7Rows) = profileBBU :=
-  (profile_eq_orbit eps opt7Rows (mkRow .zero (.fixed 0) (.pair 1 2) : (jamSpec (Fin 3) .buckled).Row)
-    (fun _ => mem_generated_singleton)).trans (by decide +kernel)
+  (profile_rowsOf eps baseOpt7).trans (by decide +kernel)
 
 theorem profile_opt8 :
     (Finset.univ : Finset (Gs (Fin 3) .buckled)).val.map (profile eps opt8Rows) = profileBBU :=
-  (profile_eq_orbit eps opt8Rows (mkRow (.fixed 0) (.pos 1) (.neg 2) : (jamSpec (Fin 3) .buckled).Row)
-    (fun _ => mem_generated_singleton)).trans (by decide +kernel)
+  (profile_rowsOf eps baseOpt8).trans (by decide +kernel)
 
 /-- **The Closed-Form Theorem, option 5 (1H), for all `n ≥ 2`**: the BPL closed form. -/
 theorem card_orbits_opt5 (n : ℕ) (hn : 2 ≤ n) :

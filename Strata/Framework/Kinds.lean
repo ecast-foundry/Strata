@@ -53,10 +53,10 @@ section Kinds
 
 variable (b : ι → S.Row)
 
-omit [Fintype S.A] in
+omit [Fintype S.G] [Fintype S.A] in
 lemma mem_kRows (w : S.Row) : w ∈ kRows b ↔ ∃ i, w ∈ rowsOf (b i) := by
   rw [RowSystem.mem_generated]
-  simp only [mem_generated_singleton]
+  simp only [mem_rowsOf]
   constructor
   · rintro ⟨_, hb', g, rfl⟩
     obtain ⟨i, _, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hb')
@@ -66,11 +66,11 @@ lemma mem_kRows (w : S.Row) : w ∈ kRows b ↔ ∃ i, w ∈ rowsOf (b i) := by
 
 variable {b}
 
-omit [Fintype S.A] [DecidableEq S.A] [Fintype ι] in
+omit [Fintype S.G] [Fintype S.A] [DecidableEq S.A] [Fintype ι] in
 lemma kind_unique (hb : Distinct b) {w : S.Row} {i j : ι} (hi : w ∈ rowsOf (b i))
     (hj : w ∈ rowsOf (b j)) : i = j := by
-  obtain ⟨x, rfl⟩ := mem_generated_singleton.1 hi
-  obtain ⟨y, hy⟩ := mem_generated_singleton.1 hj
+  obtain ⟨x, rfl⟩ := mem_rowsOf.1 hi
+  obtain ⟨y, hy⟩ := mem_rowsOf.1 hj
   apply hb i j (y⁻¹ * x)
   rw [mul_smul, ← hy, inv_smul_smul]
 
@@ -89,18 +89,18 @@ instance : DecidableEq (kP b n).C := inferInstanceAs (DecidableEq (kRows b))
 noncomputable def kind (c : (kP b n).C) : ι :=
   Classical.choose ((mem_kRows b (show kRows b from c).1).1 (show kRows b from c).2)
 
-omit [Fintype S.A] in
+omit [Fintype S.G] [Fintype S.A] in
 lemma kind_spec (c : (kP b n).C) : (show kRows b from c).1 ∈ rowsOf (b (kind b n c)) :=
   Classical.choose_spec ((mem_kRows b (show kRows b from c).1).1 (show kRows b from c).2)
 
 variable {b}
 
-omit [Fintype S.A] in
+omit [Fintype S.G] [Fintype S.A] in
 lemma kind_eq_iff (hb : Distinct b) (c : (kP b n).C) (i : ι) :
     kind b n c = i ↔ (show kRows b from c).1 ∈ rowsOf (b i) :=
   ⟨fun h => h ▸ kind_spec b n c, fun h => kind_unique hb (kind_spec b n c) h⟩
 
-omit [Fintype S.A] in
+omit [Fintype S.G] [Fintype S.A] in
 lemma kind_invariant (hb : Distinct b) : PowerSpec.IsKindInvariant (kind b n) := fun g c =>
   (kind_eq_iff n hb _ _).2 ((SubMulAction.smul_mem_iff' (rowsOf (b (kind b n c)))
     (show S.G from g) (x := (show kRows b from c).1)).2 (kind_spec b n c))
@@ -109,7 +109,7 @@ lemma kind_invariant (hb : Distinct b) : PowerSpec.IsKindInvariant (kind b n) :=
 lemma kindFix_eq (hb : Distinct b) (h : S.G) (i : ι) :
     Nat.card {c : (kP b n).C // (kP b n).col h c = c ∧ kind b n c = i} =
       orbitFix (b i) h := by
-  rw [← fixRows_eq_orbitFix (rowsOf (b i)) (b i) (fun _ => mem_generated_singleton) h,
+  rw [← fixRows_rowsOf (b i) h,
     ← natCard_fixRows]
   exact Nat.card_congr
     { toFun := fun c => ⟨⟨c.1.1, (kind_eq_iff n hb c.1 i).1 c.2.2⟩,

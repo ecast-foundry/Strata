@@ -30,7 +30,7 @@ stacks with `m` marked layers (`coeff_twoGen`).
 
 ## Main definitions
 
-- `rowsOf b`, `twoRows bN bT`: the rows of one kind, of both.
+- `twoRows bN bT`: the rows of both kinds (`rowsOf b`: of one).
 - `twoP bN bT n`: the stacks as a power action; `markT`: the marked rows.
 - `profileTwoKinds bN bT ε`, `hterm n`: the two-kind profile and its term.
 - `twoGen bN bT n`: the generating polynomial.
@@ -55,10 +55,6 @@ namespace ColumnarSpec
 
 variable {S : ColumnarSpec} [Fintype S.G] [Fintype S.A] [DecidableEq S.A]
 
-/-- The rows of one kind: the orbit of a base row. -/
-abbrev rowsOf (b : S.Row) : RowSystem S :=
-  RowSystem.generated (({b} : Finset S.Row) : Set _)
-
 /-- The rows of the stacks: both kinds. -/
 abbrev twoRows (bN bT : S.Row) : RowSystem S :=
   RowSystem.generated (({bN, bT} : Finset S.Row) : Set _)
@@ -67,9 +63,9 @@ section TwoKinds
 
 variable (bN bT : S.Row)
 
-omit [Fintype S.A] in
+omit [Fintype S.G] [Fintype S.A] in
 lemma mem_twoRows (w : S.Row) : w ∈ twoRows bN bT ↔ w ∈ rowsOf bN ∨ w ∈ rowsOf bT := by
-  rw [mem_generated_singleton, mem_generated_singleton, RowSystem.mem_generated]
+  rw [mem_rowsOf, mem_rowsOf, RowSystem.mem_generated]
   constructor
   · rintro ⟨b, hb, g, rfl⟩
     rcases Finset.mem_insert.1 (Finset.mem_coe.1 hb) with rfl | hb
@@ -83,11 +79,11 @@ lemma mem_twoRows (w : S.Row) : w ∈ twoRows bN bT ↔ w ∈ rowsOf bN ∨ w �
 
 variable {bN bT}
 
-omit [Fintype S.A] [DecidableEq S.A] in
+omit [Fintype S.G] [Fintype S.A] [DecidableEq S.A] in
 lemma not_mem_of_ne (hne : ∀ x : S.G, x • bN ≠ bT) {w : S.Row} (hw : w ∈ rowsOf bN) :
     w ∉ rowsOf bT := by
-  rw [mem_generated_singleton] at hw
-  rw [mem_generated_singleton]
+  rw [mem_rowsOf] at hw
+  rw [mem_rowsOf]
   rintro ⟨y, hy⟩
   obtain ⟨x, rfl⟩ := hw
   apply hne (y⁻¹ * x)
@@ -115,7 +111,7 @@ instance : Fintype (twoP bN bT n).C := inferInstanceAs (Fintype (twoRows bN bT))
 instance : DecidableEq (twoP bN bT n).C := inferInstanceAs (DecidableEq (twoRows bN bT))
 
 lemma markedFix_eq (h : S.G) : PowerSpec.markedFix (markT bN bT n) h = orbitFix bT h := by
-  rw [← fixRows_eq_orbitFix (rowsOf bT) bT (fun _ => mem_generated_singleton) h,
+  rw [← fixRows_rowsOf bT h,
     ← natCard_fixRows]
   exact Nat.card_congr
     { toFun := fun c => ⟨⟨c.1.1, c.2.2⟩,
@@ -129,7 +125,7 @@ variable {bN bT}
 
 lemma unmarkedFix_eq (hne : ∀ x : S.G, x • bN ≠ bT) (h : S.G) :
     PowerSpec.unmarkedFix (markT bN bT n) h = orbitFix bN h := by
-  rw [← fixRows_eq_orbitFix (rowsOf bN) bN (fun _ => mem_generated_singleton) h,
+  rw [← fixRows_rowsOf bN h,
     ← natCard_fixRows]
   exact Nat.card_congr
     { toFun := fun c => ⟨⟨c.1.1, ((mem_twoRows bN bT _).1 c.1.2).resolve_right c.2.2⟩,
@@ -154,12 +150,12 @@ which runs over the whole group. -/
 lemma orbitFix_eq_list (b : S.Row) (L : List S.Row) (hL : L.Nodup)
     (h1 : ∀ x : S.G, x • b ∈ L) (h2 : ∀ w ∈ L, ∃ x : S.G, x • b = w) (g : S.G) :
     orbitFix b g = (L.filter fun w => decide (g • w = w)).length := by
-  rw [← fixRows_eq_orbitFix (rowsOf b) b (fun _ => mem_generated_singleton) g, fixRows,
+  rw [← fixRows_rowsOf b g, fixRows,
     ← List.toFinset_card_of_nodup (hL.filter _)]
   congr 1
   ext w
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, List.mem_toFinset, List.mem_filter,
-    decide_eq_true_eq, mem_generated_singleton]
+    decide_eq_true_eq, mem_rowsOf]
   constructor
   · rintro ⟨⟨x, rfl⟩, hw⟩
     exact ⟨h1 x, hw⟩
@@ -173,13 +169,13 @@ lemma reach_of_card (b : S.Row) (L : List S.Row) (hL : L.Nodup) (h1 : ∀ x : S.
     (hc : orbitFix b 1 = L.length) : ∀ w ∈ L, ∃ x : S.G, x • b = w := by
   have hsub : Finset.univ.filter (· ∈ rowsOf b) ⊆ L.toFinset := by
     intro w hw
-    obtain ⟨x, rfl⟩ := mem_generated_singleton.1 (Finset.mem_filter.1 hw).2
+    obtain ⟨x, rfl⟩ := mem_rowsOf.1 (Finset.mem_filter.1 hw).2
     exact List.mem_toFinset.2 (h1 x)
   have heq := Finset.eq_of_subset_of_card_le hsub (by
-    rw [List.toFinset_card_of_nodup hL, card_generated_singleton, hc])
+    rw [List.toFinset_card_of_nodup hL, card_rowsOf, hc])
   intro w hw
   have hw' : w ∈ Finset.univ.filter (· ∈ rowsOf b) := heq ▸ List.mem_toFinset.2 hw
-  exact mem_generated_singleton.1 (Finset.mem_filter.1 hw').2
+  exact mem_rowsOf.1 (Finset.mem_filter.1 hw').2
 
 /-- The two-kind profile from explicit lists of the two orbits. -/
 def profileTwoKindsL (LN LT : List S.Row) (g : S.G) : Bool × ℕ × ℕ × ℕ × ℕ :=

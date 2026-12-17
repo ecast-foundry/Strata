@@ -58,18 +58,18 @@ def feteRow : (vSpec (Fin 3)).Row := ![fe, teUp, fe, teDown]
 
 /-- FeTe rows: the orbit of `feteRow`. -/
 abbrev feteRows : RowSystem (vSpec (Fin 3)) :=
-  RowSystem.generated (({feteRow} : Finset _) : Set _)
+  ColumnarSpec.rowsOf feteRow
 
 /-- **`q = 4`**, as for FeSe. -/
 theorem card_feteRows : (Finset.univ.filter (· ∈ feteRows)).card = 4 := by
-  rw [ColumnarSpec.card_generated_singleton]
+  rw [ColumnarSpec.card_rowsOf]
   decide +kernel
 
 /-- The profile of the FeTe rows is that of the FeSe-type rows. -/
 theorem profile_fete :
     (Finset.univ : Finset (vSpec (Fin 3)).G).val.map ((vSpec (Fin 3)).profile eps feteRows) =
       profileFeSe :=
-  (ColumnarSpec.profile_eq_orbit eps feteRows feteRow (fun _ => ColumnarSpec.mem_generated_singleton)).trans
+  (ColumnarSpec.profile_rowsOf eps feteRow).trans
     (by decide +kernel)
 
 /-- **Stacks of FeTe layers**: the count of FeSe-type stacks (`orbits_fese`). -/

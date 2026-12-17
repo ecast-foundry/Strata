@@ -63,7 +63,7 @@ abbrev posA : cpSpec.toSpec.Row := ![true, false, false]
 
 /-- The three positions: the orbit of `A`. -/
 abbrev positions : RowSystem cpSpec.toSpec :=
-  RowSystem.generated ((({posA} : Finset cpSpec.toSpec.Row)) : Set _)
+  rowsOf posA
 
 /-- The close-packed stacks of `n` layers: adjacent layers differ. -/
 abbrev cpChains (n : ℕ) := cpSpec.chainsNe positions n
@@ -84,7 +84,7 @@ theorem cp_profile :
       {(true, 3, 3), (true, 1, 3), (true, 1, 3), (true, 1, 3), (true, 0, 0), (true, 0, 0),
        (false, 3, 3), (false, 1, 3), (false, 1, 3), (false, 1, 3), (false, 0, 0),
        (false, 0, 0)} := by
-  rw [profile_eq_orbit _ positions posA (fun _ => mem_generated_singleton)]
+  rw [profile_rowsOf _ posA]
   decide +kernel
 
 /-- **Close-packed stacks, every length**:

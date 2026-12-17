@@ -198,19 +198,19 @@ open Strata.Framework.ColumnarSpec
 
 theorem profile_PL :
     (Finset.univ : Finset (Gs Unit .planar)).val.map (profile eps plRows) = profilePL :=
-  (profile_eq_orbit eps plRows (mkRow .zero (.pos ()) (.pos ()) : (jamSpec Unit .planar).Row) (fun _ => mem_generated_singleton)).trans (by decide +kernel)
+  (profile_rowsOf eps basePL).trans (by decide +kernel)
 
 theorem profile_BPL :
     (Finset.univ : Finset (Gs (Fin 2) .planar)).val.map (profile eps bplRows) = profileBPL :=
-  (profile_eq_orbit eps bplRows (mkRow .zero (.pos 0) (.pos 1) : (jamSpec (Fin 2) .planar).Row) (fun _ => mem_generated_singleton)).trans (by decide +kernel)
+  (profile_rowsOf eps baseBPL).trans (by decide +kernel)
 
 theorem profile_BU :
     (Finset.univ : Finset (Gs (Fin 2) .buckled)).val.map (profile eps buRows) = profileBU :=
-  (profile_eq_orbit eps buRows (mkRow .zero (.pos 0) (.neg 0) : (jamSpec (Fin 2) .buckled).Row) (fun _ => mem_generated_singleton)).trans (by decide +kernel)
+  (profile_rowsOf eps baseBU).trans (by decide +kernel)
 
 theorem profile_BBU :
     (Finset.univ : Finset (Gs (Fin 2) .buckled)).val.map (profile eps bbuRows) = profileBBU :=
-  (profile_eq_orbit eps bbuRows (mkRow .zero (.pos 0) (.neg 1) : (jamSpec (Fin 2) .buckled).Row) (fun _ => mem_generated_singleton)).trans (by decide +kernel)
+  (profile_rowsOf eps baseBBU).trans (by decide +kernel)
 
 /-- **The Closed-Form Theorem, PL, for all `n ≥ 2`.** -/
 theorem card_orbits_PL (n : ℕ) (hn : 2 ≤ n) :

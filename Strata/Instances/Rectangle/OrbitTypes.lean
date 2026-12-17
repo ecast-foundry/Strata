@@ -134,32 +134,32 @@ def tableDiagB : List (Bool × ℕ × ℕ) :=
 
 theorem rowTriple_longP : ∀ j : Fin 16,
     rowTripleOf longP (rectRep j : Finset (rectPlanar Unit).G) = tableLongP.getD j (false, 0, 0) := fun j =>
-  (rowTripleOf_eq_orbit longP base_longP (fun _ => mem_generated_singleton) _).trans
+  (rowTripleOf_rowsOf base_longP _).trans
     (by revert j; decide +kernel)
 
 theorem rowTriple_shortP : ∀ j : Fin 16,
     rowTripleOf shortP (rectRep j : Finset (rectPlanar Unit).G) = tableShortP.getD j (false, 0, 0) := fun j =>
-  (rowTripleOf_eq_orbit shortP base_shortP (fun _ => mem_generated_singleton) _).trans
+  (rowTripleOf_rowsOf base_shortP _).trans
     (by revert j; decide +kernel)
 
 theorem rowTriple_diagP : ∀ j : Fin 16,
     rowTripleOf diagP (rectRep j : Finset (rectPlanar Unit).G) = tableDiagP.getD j (false, 0, 0) := fun j =>
-  (rowTripleOf_eq_orbit diagP base_diagP (fun _ => mem_generated_singleton) _).trans
+  (rowTripleOf_rowsOf base_diagP _).trans
     (by revert j; decide +kernel)
 
 theorem rowTriple_longB : ∀ j : Fin 16,
     rowTripleOf longB (rectRep j : Finset (rectBuckled Unit).G) = tableLongB.getD j (false, 0, 0) := fun j =>
-  (rowTripleOf_eq_orbit longB base_longB (fun _ => mem_generated_singleton) _).trans
+  (rowTripleOf_rowsOf base_longB _).trans
     (by revert j; decide +kernel)
 
 theorem rowTriple_shortB : ∀ j : Fin 16,
     rowTripleOf shortB (rectRep j : Finset (rectBuckled Unit).G) = tableShortB.getD j (false, 0, 0) := fun j =>
-  (rowTripleOf_eq_orbit shortB base_shortB (fun _ => mem_generated_singleton) _).trans
+  (rowTripleOf_rowsOf base_shortB _).trans
     (by revert j; decide +kernel)
 
 theorem rowTriple_diagB : ∀ j : Fin 16,
     rowTripleOf diagB (rectRep j : Finset (rectBuckled Unit).G) = tableDiagB.getD j (false, 0, 0) := fun j =>
-  (rowTripleOf_eq_orbit diagB base_diagB (fun _ => mem_generated_singleton) _).trans
+  (rowTripleOf_rowsOf base_diagB _).trans
     (by revert j; decide +kernel)
 
 theorem marks_longP (j : Fin 16) (n : ℕ) :
